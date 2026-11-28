@@ -5947,3 +5947,10 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - monitor_oss：盲点 0；`wandb#13336 CONFLICTING→MERGEABLE` 确认（上轮 keep-both 解法生效）；dask#12636 CI 推进 12✓/0✗/24 running；过期行 1 = autogen#8437 索引假阳性（历史已知）。
 - review_sweep：2 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
 - **0 认领 / 0 新 PR / 0 评审回复 / 0 推送**。
+
+## 2026-11-29 round 340（静默轮）
+
+- 收件箱 3→0：python-genai#3440（人工门禁：不接收外部贡献+CLA）、openai-agents-python#6247（BLOCKED_REPOS+docs）、autogpt#17500（同仓 cap 2）。dispositions 7161→**7164**。
+- monitor_oss：盲点 0，本轮变化无（仅时间戳）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
+- review_sweep：2 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
+- **0 认领 / 0 新 PR / 0 评审回复 / 0 推送**。
