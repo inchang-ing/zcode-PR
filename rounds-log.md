@@ -5993,3 +5993,11 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - monitor_oss：盲点 0；上轮修复后 CI 重跑推进（repowise 9✓/0✗、xarray 30✓/1✗/7 running、autogpt 双 PR running）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
 - review_sweep：8 PR 更新（我方推送）/ 0 人工活动 / 0 ACTION。
 - **0 认领保留 / 0 新 PR / 0 评审回复 / 0 推送**。
+
+## 2026-11-29 round 345
+
+- 收件箱终检 **0 pending**。
+- monitor_oss：盲点 0；上轮修复后 CI 重跑推进（repowise 10✓/0✗、xarray 34✓/1✗/3 running）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
+- review_sweep：8 PR 更新（我方推送）/ 0 人工活动 / 0 ACTION。
+- **autogpt lint 收尾**：#16718 新跑仍红 = db.py 也需 format（本地对分支改动文件复现）→ 87271f6c15 已推；#16726 = time_blocks.py + helpers_test.py → 0fcb8f507e 已推。方法论修正：对 PR 分支相对 base 改动的 py 文件逐个 `ruff format --check`，本地复现 CI 的「would reformat」后一并修推（repo-wide check 有版本漂移噪声不可用）。
+- **0 认领 / 0 新 PR / 0 评审回复 / 2 返工推送**。
