@@ -5855,3 +5855,80 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - monitor_oss: 79/79 权 盲点 0
 - review_sweep: 6 更新 0 人工活动，0 ACTION
 - 0 干净候选，0 新 PR；dispositions 3284→3285
+
+## 2026-11-25 round 268（触发：每小时自动化，开关 ON，shift 45431206193）
+- 收件箱 **767 条历史积压（11-21~11-24 跨 4 天未消费）+ 轮内/写日志期间新投 14 条**：全当轮 disposition。GraphQL alias 批量四刀降维：①仓级 policy 门禁 339（pydantic-ai 73 / openhands 51 / langchain 39 / agno+inspect_ai 50 / fastmcp 22 / phoenix 17 / adk 17 / etc）②一刀(CLOSED 117 + 已 assignee 21 + 超 24h 201) 339 ③timeline cross-referenced 同仓竞品 PR 70（swarms/deer-flow/autogpt/litellm 大量 reporter 自开 +1 PR）④正文深查 19 条（claim_check + SOFT/NOT_READY 正则 + 逐条读正文）→ **1 干净候选**
+- **1 新 PR `qdrant/qdrant-client#1714`**（base dev，fork inchang-ing/qdrant-client，1380★）：`QdrantClient(url="qdrant:6333")` 被 urllib3 解析成 scheme `qdrant`+path `6333` 而报 `Unknown scheme: qdrant`，原代码只特判 `localhost`。修法：sync/async 两处 `url` 无 `://` 且不以 `/` 开头时前置 `//`，让任何 bare `host[:port]` 作 authority 解析；http/https、点分主机名、127.0.0.1 全保持。A/B：撤修复 2 failed→恢复 2 passed（两条新回归测试），7 种 URL 形式 sync==async，`host="http://..."` 仍被拒；AST 全绿、ruff 0.4.3 改动行无新增问题。full `test_qdrant_client.py` 有既有 Windows 环境性失败（sandbox sqlite .lock / 需 live server），代表用例在未改基线同样失败。quality_check EVIDENCE_OK；贡献记录+qdrant-1714 A/B 日志哈希留证。
+- 19 条深查弃因：软认领/feature 4（any-agent#970、browser-use#6524、guardrails#2642/2643）、同仓在飞 2 满额 7（litellm×5 / autogpt×4 / agentscope）、安全类 2（aider#6040/#6041 仓库配置任意命令执行）、TS 前端本机不可验 4（autogpt）、Docker/feature 不可验 2（langflow#16577、deer-flow#8586）。新投 8 条弃因：仓级门禁 3（agno + pydantic-ai×2）、feature/模型淘汰 2、其余同上。
+- 全池 `--all` 348 仓 **2518 NEW**（四刀后 192 条 24h 内 novel 全部台账化）；dispositions 3285→**5905**（+2620，LF/CR=0）
+- monitor_oss：coveragepy#2359 MERGED 离场、xarray#11759 与 autogpt#16726 MERGEABLE→CONFLICTING，盲点 0；台账 77→78（新 PR 同轮补录）；review_sweep 0 ACTION；rotator 57 奇数跳过（非连续）；claim-queue 已记录
+- **0 认领评论 / 1 新 PR / 0 评审回复 / 0 返工推送 / 0 跨仓裸引用外发**
+- 教训实证：①PR 模板要求 base=dev 时，cloned 默认分支 master 的代码与 dev 不同（dev 有 IPv6 处理），必须先 fetch dev 再重放 patch，不能基于 master 提交；②贡献记录 before/after 须 `scope=project` + `ran_at` 不得填未来时间 + `result` 用枚举 regression_failed/passed + 本地日志附 sha256；③Windows 上 `json.dump(open(...,'w'))` 会写 CRLF，dispositions 须用 `open(...,'wb')` 二进制写保 LF。
+- 收尾补记（所有日志写完后 17:42Z 新投 4 条）：`deer-flow#8599`→竞品 PR #8600、`swarms#3731`→竞品 PR #3732（均 timeline cross-referenced 确认）、`python-sdk#3907` 人工门禁、`pydantic-ai#14357` 禁投仓，全当轮 disposition。终检 **0 pending**（5281 reported / 5366 done），dispositions 5905→**5909**。开关 ON、台账 78、review_sweep 0 ACTION 复核不变，产出口径不变（1 新 PR / 0 其余）。
+
+
+## 2026-11-25 round 269（触发：每小时自动化，开关 ON，shift 45431206193）— 0 PR / 1 项政策下沉
+- 开关首查 effective=ON。收件箱首拉 10 条 + 轮内新投 1 条（swarms#3735）= **11 条全当轮 disposition**，终检 0 pending（5291 reported / 5376 done）。弃因：仓级门禁 6（phoenix×3 维护者确认制、langchain-ai/langgraph assign 制、pydantic-ai×2 禁投）、已 assign 2（phoenix#18201/#18200、swarms#3736，其中 phoenix 另计门禁）、reporter 自陈已有修复 + 同仓竞品 PR 2（opik#9757→#9758、holoviz/panel#9168→#9169、huggingface/datasets#9159→#9160 同族）、swarms#3734 竞品 PR #3737；swarms#3735 九查全清但本轮让出（AGENTS.md/CLAUDE.md 规定行为改动须配套独立 docs PR，否则「will not be merged」，且该仓 bot 竞品密集）。
+- 全池 `--all` 348 仓 26 NEW（10 与 inbox 重叠，16 扫描专属），四刀降维后 7 条看似干净：numpy#33448（ufunc C 内核）、polars#31078/#31079/#31080（Rust）、poetry#11270（需外部 solver 全链 + 多平台 torch 元数据）本机不可判别力验证；jupyterlab#20605 九查全清但命中 AGENTS.md「Do not open a PR for an issue labeled status:Needs Triage」且作者 association=CONTRIBUTOR（非 maintainer / 非本人协作对象）→ 弃；swarms#3735 如上让出。**0 干净可开工候选，不降标准凑数**。
+- **机制修复 1 项（0 发往 GitHub 文本）**：jupyterlab 的 Needs Triage / Needs Discussion 门禁原先只存在于 AGENTS.md，policy_reason() 返回空，险些把 #20605 当干净候选；新增通用 `blocked_labels` 准入分支 + jupyterlab 条目（带联网 evidence、allowed_kinds 保持、不带 interaction_hold 因该段明确允许在 triage issue 留言），派生 `BLOCKED_LABELS`。判别力回归：带标签 DROP / 不带标签仍可投 / 兄弟仓 jupyterlab-server 不受影响。tests.test_screening_regressions 36 passed（判据修正一次：标签先 lower() 后与 blocked_labels 集合比对），tests.test_self_tools 18 passed，ast.parse 两文件 OK。dispositions 5909→**5933**（+24，LF/CR=0；含巡检新面孔 phoenix#18022）。
+- monitor_oss：权威搜索 OPEN 77 / 台账 78，盲点 0；过期 1 = microsoft/autogen#8437 被 GitHub 搜索索引漏收，直查 `gh pr view` 确认 OPEN 且作者 inchang-ing → 不删台账行。review_sweep 1 PR 更新 / 0 人工活动 / **0 ACTION** 不回复。maintainer_sweep slice 57 防停摆强制跑（rotator 上轮奇数跳过一次）：102 仓 ok / 40 候选 / 唯一新面孔 phoenix#18022 仓级门禁+6d 窗口已过弃；rotator 57→58。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 发往 GitHub 文本**。预算：约 45 分钟，剩余预算用于收尾复核。
+- 收尾复核（所有日志写完后）：inbox 0 pending（5291 reported / 5376 done），无新投，产出口径不变。
+
+## 2026-11-25 round 270（触发：每小时自动化，开关 ON，shift 45431206193）— 0 产出
+- 开关首查 effective=ON。收件箱首拉 14 条 + 轮内新投 19 条 = **33 条全当轮 disposition**，终检 0 pending（5324 reported / 5409 done）。弃因：仓级门禁 19（pydantic-ai×15 禁投 / phoenix×3 维护者确认 / trl AI 政策）、作者自陈可自带补丁或测试 9（openinference×4、opik×3、litellm#54233 另加在飞满额）、feature/提案 3（crewai#9734、openinference#4453、inspect_ai 文档单）、inspect_ai 缺 accepted 2、litellm 在飞满额 1。
+- 全池 `--all` 348 仓 **25 NEW**（18 与 inbox 重叠，7 扫描专属）。novel 七条全弃：conda#17034 CI 自动跟踪单、dbt-core#17311 feature、dbt-core#17312 Fusion Rust 语法解析器本机不可验、duckdb#29322 C++ 路径、ray#68525 方案待 Ray Core 决定且需 Cython 运行时、scipy#26823 C/Fortran 扩展、pandera#2702 竞品 PR #2703。**0 干净可开工候选，不降标准凑数**。
+- monitor_oss：权威搜索 OPEN 77 / 台账 78，盲点 0；过期行 1 = microsoft/autogen#8437 搜索索引漏收，直查 gh pr view 确认 OPEN 且作者 inchang-ing，保留行不清理。review_sweep 1 PR 更新 / 0 人工活动 / **0 ACTION** 不回复。maintainer_sweep slice 58（rotator 偶数）：99 仓 ok / 3 仓失败 / 27 候选，唯一新面孔 weaviate-python-client#2261 命中同仓竞品 PR #2262（shadowmodder，OPEN）弃；rotator 58→59。dispositions 5933→**5941**（+8，LF/CR=0）。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 发往 GitHub 文本**。预算：约 30 分钟。
+- 收尾复核（所有日志写完后）：inbox 再查，产出口径不变。
+
+## 2026-11-25 round 271（触发：每小时自动化，开关 ON，shift 45431206193）— 0 产出 / 3 项政策下沉
+- 开关首查 effective=ON。收件箱首拉 13 条 + 轮内新投 7 条（phoenix×2、pydantic-ai×5）= **20 条全当轮 disposition**，终检 0 pending（5344 reported / 5429 done）。弃因：仓级门禁 12（pydantic-ai×7 禁投 / peft AGENTS 禁纯 agent PR / fastmcp 须 maintainer assign / phoenix×2 维护者确认 / mem0 缺 accepted）、已 assign 给 ransomr 3（inspect_ai#6765/#6766/#6767）、同仓竞品 PR 3（litellm#54245→#54247、mem0#8005→#8006/#8007、pydantic-ai#14396→#14395）、同仓在飞满额 1（litellm#54259，我方 #48309/#46262 达 2）、feature 设计待定 1（opik#9762）。
+- 全池 `--all` 348 仓 **28 NEW**（13 与 inbox 重叠 / 15 扫描专属），四刀降维后 **0 干净可开工候选，不降标准凑数**。扫描专属弃因：Rust/C++/Go/前端不可验 6（duckdb#29325、polars#31081、ccxt#31344、superset#46541 等）、仓级门禁新发现 3（sqlglot#9347、conda#17035、darts#3404）、维护者批量 AI 跟踪单 6（FBruzzesi narwhals hist/cum 系列，多后端矩阵）、竞品 PR 2（ibis#12232→#12233、sktime#11939→#11940）、人工门禁 2（phoenix×2）、软认领 1（bokeh#15842）、sdist 发布链 1（dbt-core#17313）。maintainer_sweep slice 59：101 仓 ok / 32 候选，3 条新面孔全超 24h 或不可验，rotator 59→60。
+- **机制修复 3 项（0 发往 GitHub 文本）**：三条扫描专属候选五项全清（0 评论 / 无竞品 xref / 无 assignee / 无阻断标签 / claim_check CLEAR），`policy_reason()` 返回空险些开工，准入探测 AGENTS.md/CONTRIBUTING 才发现门禁。① `tobymao/sqlglot`：2026-11-20 commit d43347cc 新增 maintainer-only PR 政策（AGENTS.md + CONTRIBUTING 双写），外部零 PR 通道 → `blocked` + `interaction_hold`；② `conda/conda`：AGENTS.md 首段生成式 AI 政策明禁代理开 PR → `blocked` + `interaction_hold`；③ `unit8co/darts`：AGENTS.md 贡献闸门须向真人核实 + issue 须 `ok` 标签 → `manual_gate` + `interaction_hold`（真人可复核解除，不编 blocked）。判别力回归 `test_round271_repo_gates_are_encoded_with_dual_channel`：三仓 DROP / 四 kind 全覆盖 / 双通道逐仓断言 / 兄弟仓仍空。回归 `test_screening_regressions` 37 passed、`test_self_tools`+`test_screening_structure` 32 passed。
+- monitor_oss：权威搜索 OPEN **77** / 台账 **78**，盲点 0；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（历史已知，直查 OPEN 保留行）。review_sweep 1 PR 更新 / 0 人工活动 / **0 ACTION** 不回复。dispositions 5941→**5981**（+40，二进制写保 LF/CR=0）。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 发往 GitHub 文本**。预算：约 40 分钟，剩余用于收尾复核。
+- 收尾复核（所有日志写完后）：inbox 再查，产出口径不变。
+
+## 2026-11-25 round 272（触发：每小时自动化，开关 ON，shift 45492758611）— 1 新 PR；收件箱 9 条清零
+- 开关首查 effective=ON。收件箱 9 条全当轮 disposition、终检 0 pending（5353 reported / 5438 done）：仓级门禁 3（pydantic-ai×3 禁投 pydanty:skip / phoenix 人工门禁 / adk-python Google CLA）、feature 2（opik#9770 / litellm#54269）、安全配置请求 1（deepchecks#2828）、litellm 在飞 2/2 硬上限 1（litellm#54272）。
+- 全池 `--all` 346 仓 **14 NEW**（9 与 inbox 重叠 / 5 扫描专属），四刀降维后 **1 干净候选** `getmoto/moto#10605`：五项全清（claim_check CLEAR 0 评论 / timeline 0 同仓 xref / 号段 #10606-10608 探测时全 404 / 无 assignee / 无阻断标签 / 8755★ 纯 Python 本机可验）。其余 5 条扫描专属弃：dbt-core#17314 zip crate CVE 须升级 Rust 依赖、fastapi#16803 repro 把字符串传 `endpoint=` 且 master 无 `_IncludedRouter` 类（描述与代码不符）、ray#68527 软认领 + Ray Data 重依赖、ray#68530 umbrella 跟踪单、scipy#26824 C/Fortran 扩展、snakemake#4401 安全配置请求。
+- **1 新 PR `getmoto/moto#10606`**（base=master，fork inchang-ing/moto）：5.2.6 把 `_get_action()` 改为 router-only 解析，`OPTIONS` 打到 S3 service root（无 bucket）匹配不到 operation → `serialized()` 里 `assert isinstance(result, Exception)` 崩；`all_buckets()` 其实已设 `Action=ListBuckets` 于 querystring。`S3Response._get_action()` 优先读显式 querystring Action 再回落基类，恢复 5.2.5 行为（OPTIONS / → 200 + ListBuckets XML，与 tag 5.2.5 实测基线一致）。A/B：撤修复回归 test fail（AssertionError）/ 恢复 pass；test_s3.py 157 passed；test_server.py + response 测试 20 passed / 1 既有 Windows ThreadedMotoServer 环境性失败（tag 5.2.5 同失败）；ruff format 干净。贡献记录 getmoto--moto--issue-10605 EVIDENCE_OK；DCO 已签；PR 正文如实披露 AI。
+- monitor_oss：权威搜索 OPEN 78 / 台账 79（新 PR 同轮补录），盲点 0；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（保留行）。review_sweep 1 PR 更新 / 0 人工活动 / **0 ACTION** 不回复。maintainer_sweep slice 60（rotator 偶数）：102 仓 ok / 44 候选全已处置、无新面孔；rotator 60→61。dispositions 5981→**5996**（+15，二进制写保 LF/CR=0）。
+- **0 认领评论 / 1 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 跨仓裸引用外发**。预算：约 45 分钟（含 clone/venv/依赖安装与 A/B 验证）。
+- 收尾复核（所有日志写完后）：inbox 再查，产出口径不变。
+- round 272 收尾补记（规律 120 再实证，所有日志写完后）：inbox 再查新投 **9 条**（22:52Z 一批：openinference×2 / phoenix#18219 / litellm×2 / crewai×2 / peft#4231 / pydantic-ai#14429）全当轮 disposition、终检 **0 pending（5362 reported / 5447 done）**；首段 9 条 / 5353 / 5438 为写日志前口径。9 条弃因：reporter 自开竞品 PR 4（openinference#4456→#4457、#4454→#4455、crewai#9741→#9738、#9739→#9740，均 timeline cross-referenced isPR）、仓级门禁 3（phoenix 人工 / peft Mandatory Agentic / pydantic-ai 禁投+feature）、litellm 在飞 2/2 满额 2。dispositions 5996→**6005**（校正值）。产出口径不变：**0 认领 / 1 新 PR / 0 评审回复 / 0 返工推送 / 0 发往 GitHub 文本**。
+
+
+## 2026-11-25 round 273（触发：每小时自动化，开关 ON，shift 45492758611）— 0 产出；收件箱 22 条清零
+- 开关首查 effective=ON。收件箱首拉 **22 条全当轮 disposition**，终检 0 pending（5384 reported / 5469 done）。弃因：仓级门禁 16（pydantic-ai×10 禁投 / agno×3 缺 ready / mem0 缺 accepted / adk-python×2 Google CLA+须征询 / openhands HUMAN 段真人声明 / python-genai 不收外部贡献+CLA）、本仓在飞 PR 2 条达硬上限 3（litellm×2、trulens#3104）、feature 1（openinference#4462）、同仓 reporter 自开竞品 PR 2（openinference#4460→#4461、#4458→#4459，timeline cross-referenced）。
+- 全池 `--all` 346 仓 **25 NEW**（22 与 inbox 重叠 / 3 扫描专属）四刀降维后 **0 干净可开工候选，未降标准凑数**。扫描专属弃因：同仓 reporter 自开竞品 PR 5（openinference#4454→#4455、#4456→#4457、crewai#9739→#9740、#9741→#9742、phoenix#18219→#18220）、Rust/内核 panic 本机不可验 1（polars#31086）。
+- monitor_oss：权威搜索 OPEN **78** / 台账 **79**，盲点 0 / 过期行 1（`microsoft/autogen#8437` 搜索索引漏收，历史已知保留行），本轮零变化（仅时间戳）。review_sweep 2 PR 更新 / 0 人工活动 / **0 ACTION** 不回复。maintainer_sweep slice 61（rotator 奇数，非连续且预算允许）：102 仓 ok / 38 候选全已 disposition，无新面孔；rotator 61→62。dispositions 6005→**6029**（+24，二进制写保 LF/CR=0）。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 发往 GitHub 文本**。预算：约 20 分钟。
+- 收尾复核（所有日志写完后）：inbox 再查，产出口径不变。
+
+
+## 2026-11-25 round 274（触发：每小时自动化，开关 ON，shift 45492758611）— 1 新 PR；收件箱 25 条清零
+- 开关首查 effective=ON。收件箱首拉 20 条 + 轮内新投 5 条 = **25 条全当轮 disposition**，终检 0 pending（5408 reported / 5493 done）。四刀降维：仓级门禁 17（pydantic-ai×12 禁投+is-working/skip/assign / adk-python CLA+须询问 / inspect_ai 缺 accepted / frappe vouched）、同仓竞品 PR 6（lm-eval#4660、adk#8335、trulens#3107、pydantic-ai#8563/#14476/#14465/#14457、crewai#9746、pandera#2705）、在飞满额 4（trulens×2 / litellm×2 / agentscope×2）、不可验或方案待定 4（lancedb Rust、crewai#9744 opt-out 二选一、deer-flow 站点改版、ccxt scam report）。1 条干净候选进写码。
+- 全池 `--all` 346 仓 **21 NEW**（15 与 inbox 重叠 / 6 扫描专属）四刀后 **0 干净候选**：sympy×2 AI 政策+AGENTS.md 人工门禁、twisted 生成式 AI 全面禁用、xarray#11940 CI 自动单、frappe 门禁、pandera#2704 竞品 PR、crewai#9745 竞品 PR、agentscope#4294 已 closed。maintainer_sweep slice 62：101 仓 ok / 32 候选全已 disposition，无新面孔；rotator 62→63。
+- **1 新 PR `lastmile-ai/mcp-agent#824`**（base=main，fork inchang-ing/mcp-agent，8594★）：`TokenCounter.watch()` 用 `asyncio.iscoroutinefunction(callback)` 判断回调异步性，对实现 `async def __call__` 的观察者对象为 False → 走同步 executor、返回的 coroutine 从未 await，观察者静默失效；改为同时识别 callable object 的 `__call__`。A/B（撤修复 1 failed / 1 passed，恢复 2 passed；`RuntimeWarning: coroutine was never awaited` 消失）、tests/tracing + token 管理/校验 70 passed / 1 既有环境性失败（`_DummyLLM` 缺抽象 `generate_stream`，基线复现），ruff 两文件相对基线零新增；贡献记录 EVIDENCE_OK；分支 `feature/` 前缀；PR 正文如实披露 AI。
+- monitor_oss 权威 OPEN 79 / 台账 80（新 PR 同轮补录后盲点 0）、过期行 1（`microsoft/autogen#8437` 搜索索引漏收保留行）；review_sweep 2 PR 更新 / 0 人工活动 / **0 ACTION**。dispositions 6029→**6061**（LF/CR=0）。
+- 机制提醒：`inbox.py done k1 k2 ... --note X` 会把同一备注写给所有 key；弃因不同必须逐条调用（本轮已逐条纠正 5 条备注）。
+- **0 认领评论 / 1 新 PR / 0 评审回复 / 0 返工推送 / 0 force-push / 0 跨仓裸引用外发**。预算：约 45 分钟（含 clone/uv 装依赖/A-B/PR/台账）。
+- 收尾复核（所有日志写完后）：inbox 再查，产出口径不变。
+
+## 2026-11-29 round 337（积压清算轮：4 天 1097 条收件箱全处置）
+
+- **积压背景**：会话压缩期 4 天（11-25→11-28）cron 提示排队未执行，收件箱积至 **1097 pending**（6505 reported）。单轮逐条 API 三角验证不可行（预算 ~500），改走**四刀静态漏斗**（0 API）：
+  1. 仓级门禁（repository_policy policy_reason）→ 608 条（pydantic-ai 278、assign/accepted/ready/CLA/人工门禁等 15 类）；
+  2. 标签类（kyegomez/swarms `[ai-generated]` ×35 = 维护者内部队列规律 55）+ 已登记重临 ×1；
+  3. 同仓在飞 cap（STATE.md 表本地计数 + hay#13740 fork 占位计入）→ 184 条（litellm 65 / docling 33 / agentscope 28 / haystack 23 / llama_index 19 / trulens 6 / aider 5 / autogpt 3 / qdrant-client 2）；
+  4. 剩 269 条 GraphQL 批量取证（author+state，1 次复合查询）：CLOSED ×58、Kiko0301 closed-loop ×15、feature/docs/TS/Rust/infra/安全硬化/环境类逐条题类 → 255 条；重报告者（splendorLee 14/SK、chaitanya0305 26/6 仓、GrandhiShryuk 7/swarms、beartester34/feiiiiii5）author-PR 搜索 ×12 全部 0 自开 PR（fields 开放）。
+- **撞车实证**：14 条候选池 timeline 全查（12 次调用）→ **13 条被竞品 PR 占据**（多为报告者分钟级自开：wandb#13469→#13470 feiiiiii5、unstructured#4859→#4860 Bensonluo 1 分钟、hub#5475→#5476 2 分钟、deepeval#3775→#3778 4 分钟、SK#14880→#14883+#14902、browser-use#6531→#6532+#6538、ragas#3159→#3173、pipecat#7012→#7042、mcp-agent#825→#831 等）；唯一净候选 chroma#8035 正文自陈要修并请求 assign（conditional-intent 让位先例）→ 也让。**本轮 0 新 PR 属实**。
+- **规律 98 又中一次（同轮自纠）**：第一批 record_handled 只写入 489 条（policy 门禁 608 条算出未落盘）→ 终检发现 608 pending 残留，同轮补录 → **终检 0 pending**（6590 done all-time）。教训重申：pending 总数只认工具输出，四刀漏斗每一刀都必须当场落盘。
+- **monitor_oss**：79/79 对账，离场 2 条（moto#10606、miloco#602 **CLOSED-UNMERGED** mergedAt=null，合并外计数不变），台账 78；`[mergeable] dask/dask#12636: MERGEABLE→CONFLICTING` → **冲突已解**；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（REST+GraphQL 双源证实 OPEN，保留行，历史已知）。
+- **dask#12636 冲突解法**：work/dask 浅克隆损坏（无提交 master）→ 换名 mv + fork SSH 浅克隆 + upstream deepen 300 找到 merge-base 6ce3740；冲突 = 上游 cc01ebf lint dict()→{} 撞上我方 dtype 加宽（sum(chunks[axis])）→ 解析取上游风格 + 我方修复行；15/15 shuffle 测试过（`-o addopts="" -W ignore::pytest.PytestConfigWarning` 绕过全局 timeout 配置陷阱）；merge commit a63f140 -s 已推 → **MERGEABLE**（UNSTABLE=CI 跑动中）。
+- review_sweep：0 PR 更新 / 0 人工活动 / 0 ACTION。
+- dispositions 6061→**7157**（+1096 全量登记，LF/CR=0）；STATE.md 表 80→78 行（monitor 自动清理）。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 1 返工推送（dask merge）/ 0 force-push**。API 预算约 120 次调用（漏斗 0 + GraphQL 复合 8 + timeline/作者 14 + 对账 45 + 杂项）。
+- 下轮候选（revival 已登记）：chroma#8035（若报告者未兑现）、SK InMemory 过滤 #14880/#14882（若竞品 PR 弃）、hub#5455/#5456、pipecat#7013/#7014、deepeval#3787/#3798、chroma#8016/#dask#12636 评审推进。

@@ -1,5 +1,9 @@
 # STATE.md — 跟踪范围 + 指针
 
+> 2026-11-25 09:5x GMT+8 round 274 对账：权威搜索 OPEN **79** / 台账 **80**（新 PR `lastmile-ai/mcp-agent#824` 同轮补录后盲点 0）；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（历史已知，直查 OPEN 保留行）。收件箱 25 条全当轮 disposition、终检 0 pending；全池 `--all` 346 仓 21 NEW 四刀后 0 干净候选（1 条 inbox 候选已开工）；review_sweep 0 ACTION；rotator 62→63；dispositions 6029→6061。1 新 PR / 0 离场，详见 rounds-log 本轮。
+> 2026-11-25 08:2x GMT+8 round 273 对账：权威搜索 OPEN **78** / 台账 **79**，盲点 0；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（历史已知，直查 OPEN 保留行）。在飞表数量不变（本轮 0 新 PR / 0 离场），monitor_oss 零变化（仅时间戳）；review_sweep 0 ACTION。收件箱 22 条全当轮 disposition、终检 0 pending；全池 `--all` 346 仓 25 NEW 四刀后 0 干净候选；rotator 61→62；dispositions 6005→6029。
+> 2026-11-25 05:5x GMT+8 round 271 对账：权威搜索 OPEN **77** / 台账 **78**，盲点 0；过期行 1 = `microsoft/autogen#8437` 搜索索引漏收（历史已知，直查 OPEN 保留行）。在飞表数量不变（本轮 0 新 PR / 0 离场），monitor_oss 零变化（仅时间戳）；review_sweep 0 ACTION。政策表新增 3 条门禁（sqlglot/conda/darts，均 blocked 或 manual_gate + interaction_hold），判别力回归 69 passed。
+
 > **权威源 = GitHub**。本文件只做一件事:声明监控的**跟踪范围**(下面两张 `OPEN(...)` 表)。
 > `tools/monitor_scope.py` 与 `tools/monitor_oss.py` 按行解析本文件(`github.com/.../pull/N` 且含 `OPEN`)。
 >
@@ -11,7 +15,10 @@
 > | 项目说明 / 目录 / 流程 / 飞书 / 换机 | **`README.md`** |
 > | 历史轮次 / 已合并 PR 验证记录 | **`rounds-log.md`**、**`STATE-archive.md`** |
 
-## OSS 贡献在飞（76）
+## OSS 贡献在飞（78）
+> 2026-11-24 20:2x UTC / 11-25 04:2x GMT+8 round 270 对账：权威搜索 OPEN **77** / 台账 **78**，盲点 0；过期行 1 仍为 `microsoft/autogen#8437`（GitHub 搜索索引漏收，本轮再直查 `gh pr view` 确认 OPEN、作者 inchang-ing），保留行不清理。在飞表数量不变（本轮 0 新 PR / 0 离场）。收件箱 33 条全当轮 disposition、终检 0 pending（5324/5409）；全池 `--all` 25 NEW 四刀后 0 干净候选；review_sweep 0 ACTION；rotator 58→59；dispositions 5933→5941。0 认领 / 0 新 PR / 0 评审回复 / 0 发往 GitHub 文本，详见 rounds-log 本轮。
+> 2026-11-25 02:5x UTC / 03:5x GMT+8 round 269 对账：权威搜索 OPEN **77** / 台账 **78**，盲点 0；过期行 1 = `microsoft/autogen#8437` 被 GitHub 搜索索引漏收，已直查 `gh pr view` 确认 OPEN 且作者 inchang-ing，故保留该行不清理。在飞表数量不变（本轮 0 新 PR / 0 离场），monitor_oss 报 [CI] qdrant/qdrant-client#1714 仅时间戳变化、review_sweep 0 ACTION。
+> 2026-11-24 17:5x UTC / 11-25 01:5x GMT+8 round 268 对账：权威在飞 **76→77** / 台账 77（新 PR `qdrant/qdrant-client#1714` 同轮补录）。开关 ON（shift 45431206193）。收件箱 **767 条历史积压（跨 4 天未消费）+ 轮内/写日志期间新投 14 条 = 全当轮 disposition**，终检 0 pending（5281 reported / 5366 done）；规律 120 第 N 轮实证，最后一次复核放在所有日志写完之后。GraphQL 批量四刀降维：仓级门禁 339 / 一刀(CLOSED+assignee+标签+超24h) 339 / timeline 同仓竞品 PR 70 / 正文深查 19 → **1 干净候选** `qdrant/qdrant-client#1712`（bare `host:port` URL 被 urllib3 当 scheme 拒绝；sync/async 两处改为无 `://` 且不以 `/` 开头时前置 `//`；A/B 撤修复 2 failed→恢复 2 passed，7 种 URL 形式 sync==async，贡献记录 EVIDENCE_OK）→ 投出 **PR #1714**（base=dev，fork inchang-ing/qdrant-client）。扫描 `--all` 348 仓 2518 NEW（四刀后 novel 192 台账化，dispositions +2620）。monitor_oss 76 权/77 台账（本行补录后 78），盲点 0；coveragepy#2359 MERGED 离场、xarray#11759 与 autogpt#16726 MERGEABLE→CONFLICTING；review_sweep 0 ACTION。rotator 57 奇数跳过（非连续）；**0 认领评论 / 1 新 PR / 0 评审回复 / 0 返工推送 / 0 跨仓裸引用外发**，详见 rounds-log 本轮。
 > 2026-11-18 09:1x GMT+8 / 11-18 01:1x UTC round 267 对账：权威在飞 **78→79** / 台账 79（新 PR `Suor/funcy#235` 同轮补录，monitor_oss 报 BLIND #235）。开关 ON（shift 44159487675）。收件箱首拉 5 条全当轮 disposition、0 pending（3643/3727）；全池 `--all` 348 仓 14 NEW 四刀降维 + novel 逐条读正文 → **1 干净候选** `suor/funcy#234`（`once=once_per()` 无 argnames 却在装饰期读 `func.__code__`，partial/内建/callable object 无法包装；改 `arggetter(func) if argnames else None`，撤修复回归 fail→pass、全量 296 passed、flake8 净、benchmark 微快，quality_check EVIDENCE_OK）→ 投出 **PR #235**（base master，3508★，fork inchang-ing/funcy）。review_sweep 1 ACTION `unstructured#4693`：维护者 APPROVED 并确认兼容性契约、明确要求更新正文匹配已实现策略 → 定点更新 PR 正文两处（orphan continuation 输出空白且省略自身文本 / 删「留待维护者决定」改为已确认契约）+ 1 条合并 PR 评论；无代码推送以保住已批准与绿 CI（51✓/0✗），测试注释/断言类非阻塞建议留跟进。1 新 PR / 1 评审回复 / 0 返工推送。**0 认领评论 / 0 force-push / 0 跨仓裸引用外发**，详见 rounds-log 本轮。
 
 > 2026-11-18 07:4x GMT+8 / 11-17 23:4x UTC round 266 对账：权威在飞 **78** / 台账 78，盲点 0 / 过期行 0，零变化（无新 PR、无离场）。开关 ON（shift 44159487675）。收件箱 6 条 + 轮末新投 1 条（fastmcp#6543，扫描阶段已判）= **7 条全当轮 disposition**、0 pending（3638/3722）；全池 `--all` 348 仓 19 NEW 四刀降维后 0 干净候选。review_sweep 1 ACTION 判读后不回复（unstructured#4693 第 4 条 codex review 为确认性收尾、无新可操作项，兼容性契约留维护者）；rotator 55→56；dispositions 3148→3162。**0 认领 / 0 新 PR / 0 评审回复 / 0 推送 / 0 跨仓裸引用外发**，详见 rounds-log 本轮。
@@ -100,10 +107,12 @@
 
 | PR | 仓库 | 状态 | 摘要 |
 | --- | --- | --- | --- |
+| [#824](https://github.com/lastmile-ai/mcp-agent/pull/824) | lastmile-ai/mcp-agent | OPEN(2026-11-25) | fix(tracing): await async callable objects in TokenCounter.watch |
 | [#235](https://github.com/Suor/funcy/pull/235) | Suor/funcy | OPEN(2026-11-18) | fix(flow): let once() wrap partials, builtins and callable objects |
 | [#14857](https://github.com/sphinx-doc/sphinx/pull/14857) | sphinx-doc/sphinx | OPEN(2026-11-17) | fix: render Callable[..., T] with bare ellipsis in type hints |
 | [#801](https://github.com/mahmoud/boltons/pull/801) | mahmoud/boltons | OPEN(2026-11-17) | fix(setutils): raise KeyError from IndexedSet.pop() on empty set |
 | [#1694](https://github.com/qdrant/qdrant-client/pull/1694) | qdrant/qdrant-client | OPEN(2026-11-13) | fix: honor the verify parameter in the client-server compatibility check |
+| [#1714](https://github.com/qdrant/qdrant-client/pull/1714) | qdrant/qdrant-client | OPEN(2026-11-24) | fix(client): parse bare host:port URL as authority, not scheme |
 | [#13703](https://github.com/deepset-ai/haystack/pull/13703) | deepset-ai/haystack | OPEN(2026-11-12) | fix: propagate caller cancellation from PipelineStreamHandle.aclose() |
 | [#3236](https://github.com/huggingface/smolagents/pull/3236) | huggingface/smolagents | OPEN(2026-11-21) | fix(agents): reset the Python executor when reset=True |
 | [#8016](https://github.com/chroma-core/chroma/pull/8016) | chroma-core/chroma | OPEN(2026-11-21) | fix(api): close the sync FastAPI httpx session on stop |
@@ -128,7 +137,6 @@
 | [#5945](https://github.com/Aider-AI/aider/pull/5945) | Aider-AI/aider | OPEN(2026-11-04) | fix: don't crash startup when litellm ships a new exception type |
 | [#3052](https://github.com/truera/trulens/pull/3052) | truera/trulens | OPEN(2026-11-03) | fix(dataset): keep parquet list columns as their elements when curating |
 | [#3057](https://github.com/truera/trulens/pull/3057) | truera/trulens | OPEN(2026-11-05) | fix(huggingface): score an empty statement as ungrounded, not nan |
-| [#2359](https://github.com/coveragepy/coveragepy/pull/2359) | coveragepy/coveragepy | OPEN(2026-11-04) | fix: don't treat a touched file as a conflicting tracer claim |
 | [#3981](https://github.com/Arize-ai/openinference/pull/3981) | Arize-ai/openinference | OPEN(2026-10-17) | Fix #3803: record attributes for tuple-valued and unsupported message content parts |
 | [#4633](https://github.com/traceloop/openllmetry/pull/4633) | traceloop/openllmetry | OPEN(2026-10-18) | fix(sdk): keep local dataset state when a delete request fails |
 | [#46262](https://github.com/BerriAI/litellm/pull/46262) | BerriAI/litellm | OPEN(2026-10-17) |  |
@@ -164,7 +172,6 @@
 | [#1161](https://github.com/FactoryBoy/factory_boy/pull/1161) | FactoryBoy/factory_boy | OPEN(2026-10-20) | Fix django_get_or_create for factories built through SubFact |
 | [#4023](https://github.com/mwaskom/seaborn/pull/4023) | mwaskom/seaborn | OPEN(2026-10-21) | Fix catplot crash when plotting an empty DataFrame |
 | [#600](https://github.com/XiaoMi/xiaomi-miloco/pull/600) | XiaoMi/xiaomi-miloco | OPEN(2026-10-21) | fix video mp4 container duration using capture window instea |
-| [#602](https://github.com/XiaoMi/xiaomi-miloco/pull/602) | XiaoMi/xiaomi-miloco | OPEN(2026-10-21) | fix(config): refuse to clobber unreadable config.json on mer |
 | [#48309](https://github.com/BerriAI/litellm/pull/48309) | BerriAI/litellm | OPEN(2026-10-25) | fix(docker): bump UI_BUILD_IMAGE to node 24.22.1 (Oct 2026 s |
 | [#4459](https://github.com/EleutherAI/lm-evaluation-harness/pull/4459) | EleutherAI/lm-evaluation-harness | OPEN(2026-10-25) | fix: only strip the thinking prefix when the token is presen |
 | [#56](https://github.com/explosion/preshed/pull/56) | explosion/preshed | OPEN(2026-10-25) | Fix OverflowError for keys above 2**63 after the Cython 3 re |
