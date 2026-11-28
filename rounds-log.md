@@ -5954,3 +5954,10 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - monitor_oss：盲点 0，本轮变化无（仅时间戳）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
 - review_sweep：2 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
 - **0 认领 / 0 新 PR / 0 评审回复 / 0 推送**。
+
+## 2026-11-29 round 341（静默轮）
+
+- 收件箱 2→0：adk-python#8432（Google CLA 门禁）、pydantic-ai#15131（BLOCKED_REPOS）。dispositions 7164→**7166**。
+- monitor_oss：盲点 0；dask#12636 CI 推进 33✓/0✗/4 running（merge 后接近全绿）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
+- review_sweep：2 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
+- **0 认领 / 0 新 PR / 0 评审回复 / 0 推送**。

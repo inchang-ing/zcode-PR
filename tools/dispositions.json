@@ -28663,5 +28663,13 @@
 "significant-gravitas/autogpt#17500": {
 "date": "2026-11-29",
 "reason": "同仓在飞 2 达硬上限（#16718/#16726）"
+},
+"google/adk-python#8432": {
+"date": "2026-11-29",
+"reason": "人工门禁: Google CLA + CONTRIBUTING 须先询问"
+},
+"pydantic/pydantic-ai#15131": {
+"date": "2026-11-29",
+"reason": "受限/禁投仓库（BLOCKED_REPOS）"
 }
 }
