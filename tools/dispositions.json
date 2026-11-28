@@ -28635,5 +28635,21 @@
 "pydantic/pydantic-ai#14485": {
 "date": "2026-11-29",
 "reason": "受限/禁投仓库: pydantic/pydantic-ai"
+},
+"mem0ai/mem0#8071": {
+"date": "2026-11-29",
+"reason": "issue-readiness 门禁仓: 缺少 accepted 标签"
+},
+"huggingface/trl#8646": {
+"date": "2026-11-29",
+"reason": "人工门禁: CONTRIBUTING AI usage policy（不评审 first-time 全 AI PR）+ feature 类"
+},
+"prefecthq/fastmcp#6895": {
+"date": "2026-11-29",
+"reason": "人工门禁: 外部 PR 须链接 issue 且作者被 assign，明禁 agent 认领"
+},
+"significant-gravitas/autogpt#17497": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限（#16718/#16726）"
 }
 }

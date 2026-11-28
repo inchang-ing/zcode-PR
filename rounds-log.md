@@ -5932,3 +5932,11 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - dispositions 6061→**7157**（+1096 全量登记，LF/CR=0）；STATE.md 表 80→78 行（monitor 自动清理）。
 - **0 认领评论 / 0 新 PR / 0 评审回复 / 1 返工推送（dask merge）/ 0 force-push**。API 预算约 120 次调用（漏斗 0 + GraphQL 复合 8 + timeline/作者 14 + 对账 45 + 杂项）。
 - 下轮候选（revival 已登记）：chroma#8035（若报告者未兑现）、SK InMemory 过滤 #14880/#14882（若竞品 PR 弃）、hub#5455/#5456、pipecat#7013/#7014、deepeval#3787/#3798、chroma#8016/#dask#12636 评审推进。
+
+## 2026-11-29 round 338
+
+- 收件箱 4→0：mem0#8071（缺 accepted 门禁）、trl#8646（AI 政策门禁+feature）、fastmcp#6895（须 assign 门禁）、autogpt#17497（同仓 cap 2 #16718/#16726）。dispositions 7157→**7161**。
+- monitor_oss：盲点 0；`dask#12636 CONFLICTING→MERGEABLE` 确认（上轮 merge a63f140 已生效，CI 10✓/0✗/26 running）；过期行 1 = autogen#8437 搜索索引假阳性（历史已知）。
+- **wandb#13336 CONFLICTING 复发已解**：fork 上 main 推进（cb5412d→f3bd329）后 CHANGELOG.unreleased.md 再撞 → keep-both 惯例（上游 ### Changed + 我方 ### Fixed 双节保留）；merge commit e2517c5。**新坑：本地分支名 -local 后缀 ≠ PR headRefName**，直接 push 建了游离新分支 → 改推 `HEAD:fix/cli-projects-unsized-paginator`（PR 真实 headRefName）后删游离分支；教训：推 PR 前先 `gh pr view --json headRefName` 核对。→ **MERGEABLE**（BLOCKED=待评审）。
+- review_sweep：1 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
+- **0 认领 / 0 新 PR / 0 评审回复 / 1 返工推送（wandb merge）**。
