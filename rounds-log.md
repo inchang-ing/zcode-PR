@@ -5968,3 +5968,20 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - monitor_oss：盲点 0；**dask#12636 CI 38✓/0✗/0 全绿**（merge a63f140 后）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
 - review_sweep：2 PR 更新（本方推送）/ 0 人工活动 / 0 ACTION。
 - **0 认领 / 0 新 PR / 0 评审回复 / 0 推送**。
+
+## 2026-11-29 round 343（在飞 PR 全面推进轮：用户指令「现有PR你处理一下」）
+
+- **冲突 ×5 全解 → 全部 MERGEABLE**：
+  - dd-trace#20873（APPROVED 优先）：fresh SSH 浅克隆 + upstream deepen；冲突 = 上游重排 anthropic.types 导入 vs 我方测试新增 → 保我方类型导入（我方 68 行测试必需）、去旧 httpx（上游改 utils 导入，我方 0 使用）；b2080685 已推。
+  - agentscope#3770：head 实为 fix/wakeup-resubscribe（台账摘要行错位提醒：认分支以 headRefName 为准）；冲突 2 处 = ChatInputQueue 4 参构造（双保留）+ 订阅循环语义（**保我方重订阅实现**，上游单次 try 被我方 `_serving` 启动失败语义覆盖）；f6ce2d24 已推。
+  - autogpt#16726：base=dev；冲突 = backend.data.model 导入块（双保留 APIKeyCredentials+USER_TIMEZONE_NOT_SET）+ executor/utils 上游新增导入（取上游）；0aa50b6e58 已推。
+  - xarray#11759：上游同区域独立修同族 GH#11336（_bottleneck_reduce 钳制）+ dask 命名 bug（variable._replace）→ 解析取上游 _replace 语义 + 保我方 _restore_input_chunks；6e7e1a3 已推。
+  - repowise#3187：无 merge-base 需 --unshallow（上游 400 层内无共同祖先）；冲突 = 双方独立新增（_is_tool_config_path vs _OTHER_REPOSITORY 正则）双保留；92454b415 已推。
+- **coveragepy#2350 CLOSED-SUPERSEDED**：上游 #2397（flush_data 原子快照，同思路）+ ef5624e 删 `_clear_data` → 死锁路径结构性消失；合并现场证实后中止 merge、留言致谢、关自家 PR；离场行自动清理。
+- **合并后 CI 修复 3 连**：
+  - xarray#11759 Mypy 双错 = 我方冲突解析残留旧 `_array_reduce` wrapper（调已不存在的 `_array_reduce_impl` + 重定义）→ 上游完整版已含我方 unpad 钩子，直接删 wrapper；ce6fa26 已推。
+  - repowise#3187 ruff F821 = 上游重构 `_resolve_path` 后 `target` 局部变量消失 → 调用点改 `ref.target`；f3f2a68b2 已推（本地 ruff 全绿）。
+  - autogpt#16718 lint = ruff format 重排 db_test.py（1 文件 8/6 行）→ 44b9f3ba0c 已推；autogpt#16726 lint = 同类（helpers.py+executor/utils.py，仓 pin ruff 0.17.6 vs 本地 0.17.1 同 minor 安全）→ 459451b625 已推。
+- **CI 三角验证结论（不动）**：sphinx#14857 = 继承仓级（兄弟 PR #14893 同组全败）；aiohttp#14017 = advisory（Backport-label 自动化 + codecov/patch，非阻断）；litellm#48309 = osv-scan 无 CVE 注解仅 exit 1（工具噪声）；deepeval#3529 = 仓级 black@stable 版本漂移重排 6 个非我方文件 + 无关 sqlite textwrap flake；dd-trace#20877 = devflow/mergegate 内部门禁 bot；nbconvert#2332 = enforce-label bot 门禁；any-agent#969 = check-template **陈旧结果**（10-30 跑在旧正文上，正文 11-01 已补齐 Checklist、无 missing-template 标签）；dagster#34406/haystack#13703 已自行转绿；litellm#46262 mergeable=UNKNOWN = GitHub 计算中。
+- monitor_oss：盲点 0，台账 77（-1 coveragepy）；review_sweep 8 PR 更新全为我方推送 / 0 人工活动 / 0 ACTION。
+- **0 认领评论 / 0 新 PR / 0 评审回复 / 8 返工推送 / 1 关 PR（superseded）**。
