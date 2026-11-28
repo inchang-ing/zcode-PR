@@ -28679,5 +28679,49 @@
 "truera/trulens#3119": {
 "date": "2026-11-29",
 "reason": "同仓在飞 2 达硬上限（#3052/#3057）"
+},
+"crewaiinc/crewai#9921": {
+"date": "2026-11-29",
+"reason": "同仓竞品 PR #9922（issue 后 2 分钟）"
+},
+"vibrantlabsai/ragas#3176": {
+"date": "2026-11-29",
+"reason": "报告者 conditional-intent 让位（Si sirve mando el parche）；revival 路径：_summarization.py:192 coeff 随 length_penalty 置 0 + cli.py:199/202 区分未测与零测"
+},
+"huggingface/trl#8647": {
+"date": "2026-11-29",
+"reason": "人工门禁: CONTRIBUTING AI usage policy + 算法语义类"
+},
+"pydantic/pydantic-ai#15133": {
+"date": "2026-11-29",
+"reason": "受限/禁投仓库（BLOCKED_REPOS）"
+},
+"modelcontextprotocol/servers#5693": {
+"date": "2026-11-29",
+"reason": "handoff-only 仓"
+},
+"significant-gravitas/autogpt#17501": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
+},
+"significant-gravitas/autogpt#17502": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
+},
+"significant-gravitas/autogpt#17503": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
+},
+"significant-gravitas/autogpt#17504": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
+},
+"significant-gravitas/autogpt#17505": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
+},
+"significant-gravitas/autogpt#17506": {
+"date": "2026-11-29",
+"reason": "同仓在飞 2 达硬上限 + 手机端 CSS 前端类"
 }
 }

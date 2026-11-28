@@ -5985,3 +5985,11 @@ agno#10647→#10652、crewAI#7797→#7798、mem0#7483→#7485、MCP servers#4885
 - **CI 三角验证结论（不动）**：sphinx#14857 = 继承仓级（兄弟 PR #14893 同组全败）；aiohttp#14017 = advisory（Backport-label 自动化 + codecov/patch，非阻断）；litellm#48309 = osv-scan 无 CVE 注解仅 exit 1（工具噪声）；deepeval#3529 = 仓级 black@stable 版本漂移重排 6 个非我方文件 + 无关 sqlite textwrap flake；dd-trace#20877 = devflow/mergegate 内部门禁 bot；nbconvert#2332 = enforce-label bot 门禁；any-agent#969 = check-template **陈旧结果**（10-30 跑在旧正文上，正文 11-01 已补齐 Checklist、无 missing-template 标签）；dagster#34406/haystack#13703 已自行转绿；litellm#46262 mergeable=UNKNOWN = GitHub 计算中。
 - monitor_oss：盲点 0，台账 77（-1 coveragepy）；review_sweep 8 PR 更新全为我方推送 / 0 人工活动 / 0 ACTION。
 - **0 认领评论 / 0 新 PR / 0 评审回复 / 8 返工推送 / 1 关 PR（superseded）**。
+
+## 2026-11-29 round 344（静默轮）
+
+- 收件箱 11→0：autogpt#17501-17506（cap 2 + 手机端 CSS 前端类 ×6）、trl#8647/pydantic-ai#15133（门禁）、mcp/servers#5693（handoff-only）、crewai#9921（竞品 PR #9922，issue 后 2 分钟）、ragas#3176（**conditional-intent**：正文自陈「Si sirve, mando el parche minimo… sin compromiso」→ hub#5357 先例让位；revival 路径已登记两处位点）。dispositions 7168→**7179**。
+- ragas#3176 曾认领并读码确认两位点（_summarization.py coeff 随 length_penalty 归零 + cli.py .get(score,0) 未测/零测混叠），后因正文尾部自陈补丁意向释放。
+- monitor_oss：盲点 0；上轮修复后 CI 重跑推进（repowise 9✓/0✗、xarray 30✓/1✗/7 running、autogpt 双 PR running）；过期行 1 = autogen#8437 索引假阳性（历史已知）。
+- review_sweep：8 PR 更新（我方推送）/ 0 人工活动 / 0 ACTION。
+- **0 认领保留 / 0 新 PR / 0 评审回复 / 0 推送**。
