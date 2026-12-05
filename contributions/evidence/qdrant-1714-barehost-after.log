@@ -1,0 +1,28 @@
+..                                                                       [100%]
+============================== warnings summary ===============================
+tests\test_async_qdrant_client.py:20
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:268
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:268: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:475
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:475: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:564
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:564: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:601
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:601: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:627
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:627: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 6 warnings in 2.73s

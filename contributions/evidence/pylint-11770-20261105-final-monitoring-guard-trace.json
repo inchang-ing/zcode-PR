@@ -1,0 +1,733 @@
+{
+  "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+  "clean_tree": true,
+  "ran_at": "2026-11-05T05:30:23.853700+00:00",
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "astroid": "4.3.4",
+  "astroid_source": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py",
+  "method": "CPython sys.monitoring.BRANCH, PY_RETURN and PY_YIELD events enabled only for the real helper/nested code objects during actual Pylint Run; no monkeypatches or source edits",
+  "coverage_limitation": "Supplemental native CPython branch/return measurement for the generator arcs that coverage.py does not expose; not a coverage.py 100% claim",
+  "supersedes": "sys.settrace artifact final-guard-trace.json has generator opcode event gaps and must not be used to infer missed source branches",
+  "code_objects": [
+    {
+      "code_name": "VariablesChecker._value_may_use_and_assign",
+      "first_line": 2622,
+      "branches": [],
+      "boolean_return_or_yield_values": [
+        false,
+        true
+      ],
+      "all_measured_edges": []
+    },
+    {
+      "code_name": "VariablesChecker._value_may_use_and_assign.<locals>.<genexpr>",
+      "first_line": 2632,
+      "branches": [
+        {
+          "offset": 12,
+          "operation": "FOR_ITER",
+          "source_line": 2632,
+          "source_columns": [
+            18,
+            9
+          ],
+          "required_edges": [
+            [
+              12,
+              16
+            ],
+            [
+              12,
+              576
+            ]
+          ],
+          "observed_edges": [
+            [
+              12,
+              16
+            ],
+            [
+              12,
+              576
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 90,
+          "operation": "POP_JUMP_IF_FALSE",
+          "source_line": 2633,
+          "source_columns": [
+            12,
+            13
+          ],
+          "required_edges": [
+            [
+              90,
+              92
+            ],
+            [
+              90,
+              564
+            ]
+          ],
+          "observed_edges": [
+            [
+              90,
+              92
+            ],
+            [
+              90,
+              564
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 184,
+          "operation": "POP_JUMP_IF_FALSE",
+          "source_line": 2633,
+          "source_columns": [
+            12,
+            13
+          ],
+          "required_edges": [
+            [
+              184,
+              186
+            ],
+            [
+              184,
+              564
+            ]
+          ],
+          "observed_edges": [
+            [
+              184,
+              186
+            ],
+            [
+              184,
+              564
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 272,
+          "operation": "POP_JUMP_IF_FALSE",
+          "source_line": 2633,
+          "source_columns": [
+            12,
+            13
+          ],
+          "required_edges": [
+            [
+              272,
+              274
+            ],
+            [
+              272,
+              564
+            ]
+          ],
+          "observed_edges": [
+            [
+              272,
+              274
+            ],
+            [
+              272,
+              564
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 304,
+          "operation": "POP_JUMP_IF_TRUE",
+          "source_line": 2637,
+          "source_columns": [
+            16,
+            53
+          ],
+          "required_edges": [
+            [
+              304,
+              306
+            ],
+            [
+              304,
+              450
+            ]
+          ],
+          "observed_edges": [
+            [
+              304,
+              306
+            ],
+            [
+              304,
+              450
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 362,
+          "operation": "POP_JUMP_IF_TRUE",
+          "source_line": 2637,
+          "source_columns": [
+            16,
+            53
+          ],
+          "required_edges": [
+            [
+              362,
+              364
+            ],
+            [
+              362,
+              450
+            ]
+          ],
+          "observed_edges": [
+            [
+              362,
+              364
+            ],
+            [
+              362,
+              450
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 394,
+          "operation": "POP_JUMP_IF_TRUE",
+          "source_line": 2637,
+          "source_columns": [
+            16,
+            53
+          ],
+          "required_edges": [
+            [
+              394,
+              396
+            ],
+            [
+              394,
+              450
+            ]
+          ],
+          "observed_edges": [
+            [
+              394,
+              396
+            ],
+            [
+              394,
+              450
+            ]
+          ],
+          "missing_edges": []
+        },
+        {
+          "offset": 452,
+          "operation": "POP_JUMP_IF_FALSE",
+          "source_line": 2633,
+          "source_columns": [
+            12,
+            13
+          ],
+          "required_edges": [
+            [
+              452,
+              454
+            ],
+            [
+              452,
+              564
+            ]
+          ],
+          "observed_edges": [
+            [
+              452,
+              454
+            ],
+            [
+              452,
+              564
+            ]
+          ],
+          "missing_edges": []
+        }
+      ],
+      "boolean_return_or_yield_values": [
+        false,
+        true
+      ],
+      "all_measured_edges": [
+        [
+          12,
+          16
+        ],
+        [
+          12,
+          576
+        ],
+        [
+          90,
+          92
+        ],
+        [
+          90,
+          564
+        ],
+        [
+          184,
+          186
+        ],
+        [
+          184,
+          564
+        ],
+        [
+          272,
+          274
+        ],
+        [
+          272,
+          564
+        ],
+        [
+          304,
+          306
+        ],
+        [
+          304,
+          450
+        ],
+        [
+          362,
+          364
+        ],
+        [
+          362,
+          450
+        ],
+        [
+          394,
+          396
+        ],
+        [
+          394,
+          450
+        ],
+        [
+          452,
+          454
+        ],
+        [
+          452,
+          564
+        ]
+      ]
+    },
+    {
+      "code_name": "VariablesChecker._value_may_use_and_assign.<locals>.<genexpr>.<genexpr>",
+      "first_line": 2642,
+      "branches": [
+        {
+          "offset": 8,
+          "operation": "FOR_ITER",
+          "source_line": 2642,
+          "source_columns": [
+            19,
+            13
+          ],
+          "required_edges": [
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              106
+            ]
+          ],
+          "observed_edges": [
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              106
+            ]
+          ],
+          "missing_edges": []
+        }
+      ],
+      "boolean_return_or_yield_values": [
+        false,
+        true
+      ],
+      "all_measured_edges": [
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          106
+        ]
+      ]
+    },
+    {
+      "code_name": "VariablesChecker._value_may_use_and_assign.<locals>.<genexpr>.<lambda>",
+      "first_line": 2645,
+      "branches": [],
+      "boolean_return_or_yield_values": [
+        false,
+        true
+      ],
+      "all_measured_edges": []
+    }
+  ],
+  "missing_conditional_edges": 0,
+  "runs": [
+    {
+      "fixture": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+      "arguments": [
+        "--persistent=n",
+        "--disable=all",
+        "--enable=used-before-assignment",
+        "--reports=n",
+        "--score=n",
+        "--output-format=json",
+        "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py"
+      ],
+      "status": 2,
+      "diagnostics": [
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "invalid",
+          "line": 6,
+          "column": 14,
+          "endLine": 6,
+          "endColumn": 15,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'a' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "invalid",
+          "line": 8,
+          "column": 14,
+          "endLine": 8,
+          "endColumn": 15,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'b' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "invalid",
+          "line": 9,
+          "column": 10,
+          "endLine": 9,
+          "endColumn": 11,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'c' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_unrelated_condition",
+          "line": 78,
+          "column": 23,
+          "endLine": 78,
+          "endColumn": 28,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_unrelated_walrus",
+          "line": 85,
+          "column": 18,
+          "endLine": 85,
+          "endColumn": 23,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_deferred_lambda",
+          "line": 93,
+          "column": 23,
+          "endLine": 93,
+          "endColumn": 28,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_short_circuit",
+          "line": 99,
+          "column": 32,
+          "endLine": 99,
+          "endColumn": 37,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_read_in_test",
+          "line": 105,
+          "column": 47,
+          "endLine": 105,
+          "endColumn": 52,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_conditional_binding",
+          "line": 125,
+          "column": 21,
+          "endLine": 125,
+          "endColumn": 26,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_short_circuit_binding",
+          "line": 136,
+          "column": 30,
+          "endLine": 136,
+          "endColumn": 35,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "used_before_assignment_ternary",
+          "obj": "nested_dict_lambda_local_binding",
+          "line": 146,
+          "column": 18,
+          "endLine": 146,
+          "endColumn": 23,
+          "path": "work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        }
+      ]
+    },
+    {
+      "fixture": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+      "arguments": [
+        "--persistent=n",
+        "--disable=all",
+        "--enable=used-before-assignment",
+        "--reports=n",
+        "--score=n",
+        "--output-format=json",
+        "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py"
+      ],
+      "status": 2,
+      "diagnostics": [
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "valid_wrapped_compare",
+          "line": 15,
+          "column": 32,
+          "endLine": 15,
+          "endColumn": 37,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "invalid_short_circuit_or",
+          "line": 20,
+          "column": 32,
+          "endLine": 20,
+          "endColumn": 37,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "invalid_short_circuit_and_else",
+          "line": 25,
+          "column": 70,
+          "endLine": 25,
+          "endColumn": 75,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "invalid_self_reference_test",
+          "line": 30,
+          "column": 51,
+          "endLine": 30,
+          "endColumn": 56,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "invalid_wrong_target",
+          "line": 35,
+          "column": 32,
+          "endLine": 35,
+          "endColumn": 37,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "additional_boundaries",
+          "obj": "invalid_earlier_item",
+          "line": 40,
+          "column": 23,
+          "endLine": 40,
+          "endColumn": 28,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\additional_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        }
+      ]
+    },
+    {
+      "fixture": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+      "arguments": [
+        "--persistent=n",
+        "--disable=all",
+        "--enable=used-before-assignment",
+        "--reports=n",
+        "--score=n",
+        "--output-format=json",
+        "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py"
+      ],
+      "status": 2,
+      "diagnostics": [
+        {
+          "type": "error",
+          "module": "ast_consumption_boundaries",
+          "obj": "invalid_outer_conditional_false",
+          "line": 5,
+          "column": 33,
+          "endLine": 5,
+          "endColumn": 38,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "ast_consumption_boundaries",
+          "obj": "invalid_outer_bool_short_circuit",
+          "line": 10,
+          "column": 43,
+          "endLine": 10,
+          "endColumn": 48,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "ast_consumption_boundaries",
+          "obj": "invalid_outer_conditional_else",
+          "line": 15,
+          "column": 51,
+          "endLine": 15,
+          "endColumn": 56,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "ast_consumption_boundaries",
+          "obj": "valid_outer_conditional_true",
+          "line": 30,
+          "column": 33,
+          "endLine": 30,
+          "endColumn": 38,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        },
+        {
+          "type": "error",
+          "module": "ast_consumption_boundaries",
+          "obj": "invalid_chained_compare",
+          "line": 56,
+          "column": 41,
+          "endLine": 56,
+          "endColumn": 46,
+          "path": "work\\backlog-20261105\\ci\\pylint-review\\ast_consumption_boundaries.py",
+          "symbol": "used-before-assignment",
+          "message": "Using variable 'value' before assignment",
+          "message-id": "E0601"
+        }
+      ]
+    }
+  ]
+}

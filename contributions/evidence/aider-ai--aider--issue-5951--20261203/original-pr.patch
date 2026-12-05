@@ -1,0 +1,103 @@
+diff --git a/aider/io.py b/aider/io.py
+index ed6f22d..4768792 100644
+--- a/aider/io.py
++++ b/aider/io.py
+@@ -1009,7 +1009,20 @@ class InputOutput:
+             style["reverse"] = bold
+ 
+         style = RichStyle(**style)
+-        self.console.print(*messages, style=style)
++        try:
++            self.console.print(*messages, style=style)
++        except UnicodeEncodeError:
++            # Fallback to ASCII-safe output (see assistant_output): repo-map
++            # decorations like U+22EE crash legacy Windows consoles (#5953).
++            messages = [
++                Text(
++                    str(m.plain if isinstance(m, Text) else m)
++                    .encode("ascii", errors="replace")
++                    .decode("ascii")
++                )
++                for m in messages
++            ]
++            self.console.print(*messages, style=style)
+ 
+     def get_assistant_mdstream(self):
+         mdargs = dict(
+@@ -1038,7 +1051,15 @@ class InputOutput:
+         else:
+             show_resp = Text(message or "(empty response)")
+ 
+-        self.console.print(show_resp)
++        try:
++            self.console.print(show_resp)
++        except UnicodeEncodeError:
++            # Fallback to ASCII-safe output: legacy Windows consoles (cp1252
++            # and friends) cannot encode every character a model may emit,
++            # and rich's legacy Windows renderer raises instead of replacing
++            # (see issue #5951). Mirrors the fallback in _tool_message.
++            text = str(message).encode("ascii", errors="replace").decode("ascii")
++            self.console.print(Text(text))
+ 
+     def set_placeholder(self, placeholder):
+         """Set a one-time placeholder text for the next input prompt."""
+diff --git a/tests/basic/test_io.py b/tests/basic/test_io.py
+index 270a3c2..9f6f6ac 100644
+--- a/tests/basic/test_io.py
++++ b/tests/basic/test_io.py
+@@ -360,6 +360,55 @@ class TestInputOutputMultilineMode(unittest.TestCase):
+         self.io.toggle_multiline_mode()
+         self.assertFalse(self.io.multiline_mode)
+ 
++    def test_tool_output_unicode_fallback(self):
++        """Repo-map output with U+22EE must survive legacy consoles (#5953)"""
++        io = InputOutput(pretty=False, fancy_input=False)
++
++        with patch.object(io.console, "print") as mock_print:
++            mock_print.side_effect = [
++                UnicodeEncodeError("cp1252", "", 0, 1, "character maps to <undefined>"),
++                None,
++            ]
++
++            io.tool_output("map: a ⋮ b")
++
++            self.assertEqual(mock_print.call_count, 2)
++            args, _ = mock_print.call_args
++            self.assertEqual(str(args[0]), "map: a ? b")
++
++    def test_assistant_output_unicode_fallback(self):
++        """Legacy Windows consoles crash rich on chars like U+25BA; the
++        assistant output must survive via the ASCII fallback (issue #5951)"""
++        io = InputOutput(pretty=False, fancy_input=False)
++
++        with patch.object(io.console, "print") as mock_print:
++            mock_print.side_effect = [
++                UnicodeEncodeError("cp1252", "", 0, 1, "character maps to <undefined>"),
++                None,
++            ]
++
++            io.assistant_output("Decision: ► proceed")
++
++            self.assertEqual(mock_print.call_count, 2)
++            args, _ = mock_print.call_args
++            self.assertEqual(str(args[0]), "Decision: ? proceed")
++
++    def test_assistant_output_markdown_unicode_fallback(self):
++        """The pretty (Markdown) path falls back to ASCII text as well"""
++        io = InputOutput(pretty=True, fancy_input=False)
++
++        with patch.object(io.console, "print") as mock_print:
++            mock_print.side_effect = [
++                UnicodeEncodeError("cp1252", "", 0, 1, "character maps to <undefined>"),
++                None,
++            ]
++
++            io.assistant_output("Decision: ► proceed", pretty=True)
++
++            self.assertEqual(mock_print.call_count, 2)
++            args, _ = mock_print.call_args
++            self.assertEqual(str(args[0]), "Decision: ? proceed")
++
+     def test_tool_message_unicode_fallback(self):
+         """Test that Unicode messages are properly converted to ASCII with replacement"""
+         io = InputOutput(pretty=False, fancy_input=False)

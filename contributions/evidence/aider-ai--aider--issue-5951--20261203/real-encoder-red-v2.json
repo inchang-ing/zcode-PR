@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-03T00:55:06.757756+00:00",
+  "finished": "2026-12-03T00:55:11.314987+00:00",
+  "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+  "command": [
+    "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/basic/test_io.py",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "files": {
+    "aider/io.py": "1e2a64871dffdb0417aa6914a0ab5c999ba81abb10de58a8e9510811500db3e3",
+    "tests/basic/test_io.py": "60347686eb549c42bee384572b5b22b5fb4976301ba6d90e7260a75199d27503"
+  },
+  "log_sha256": "a39da87d864d1e87d24225e904724044ac31405efd562f532ac4de60aac3760e"
+}

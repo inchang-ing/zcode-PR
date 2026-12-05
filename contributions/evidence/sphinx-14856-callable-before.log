@@ -1,0 +1,51 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_stringify_type_hints_Callable ______________________
+
+    def test_stringify_type_hints_Callable() -> None:
+        ann_str = stringify_annotation(t.Callable, 'fully-qualified-except-typing')
+        assert ann_str == 'Callable'
+        assert stringify_annotation(t.Callable, 'fully-qualified') == 'typing.Callable'
+        assert stringify_annotation(t.Callable, 'smart') == '~typing.Callable'
+    
+        ann_str = stringify_annotation(
+            t.Callable[[str], int], 'fully-qualified-except-typing'
+        )
+        assert ann_str == 'Callable[[str], int]'
+        ann_str = stringify_annotation(t.Callable[[str], int], 'fully-qualified')
+        assert ann_str == 'typing.Callable[[str], int]'
+        ann_str = stringify_annotation(t.Callable[[str], int], 'smart')
+        assert ann_str == '~typing.Callable[[str], int]'
+    
+        ann_str = stringify_annotation(
+            t.Callable[..., int], 'fully-qualified-except-typing'
+        )
+>       assert ann_str == 'Callable[..., int]'
+E       AssertionError: assert 'Callable[[...], int]' == 'Callable[..., int]'
+E         
+E         - Callable[..., int]
+E         + Callable[[...], int]
+E         ?          +   +
+
+tests\test_util\test_util_typing.py:822: AssertionError
+______________________ test_restify_type_hints_Callable _______________________
+
+    def test_restify_type_hints_Callable() -> None:
+        assert restify(t.Callable) == ':py:class:`~typing.Callable`'
+        assert restify(t.Callable[[str], int]) == (
+            ':py:class:`~typing.Callable`\\ [[:py:class:`str`], :py:class:`int`]'
+        )
+>       assert restify(t.Callable[..., int]) == (
+            ':py:class:`~typing.Callable`\\ [..., :py:class:`int`]'
+        )
+E       AssertionError: assert ':py:class:`~...:class:`int`]' == ':py:class:`~...:class:`int`]'
+E         
+E         - :py:class:`~typing.Callable`\ [..., :py:class:`int`]
+E         + :py:class:`~typing.Callable`\ [[...], :py:class:`int`]
+E         ?                               +    +
+
+tests\test_util\test_util_typing.py:307: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable
+FAILED tests/test_util/test_util_typing.py::test_restify_type_hints_Callable
+2 failed in 0.85s

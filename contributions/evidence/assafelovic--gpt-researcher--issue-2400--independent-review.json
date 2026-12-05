@@ -1,0 +1,133 @@
+{
+  "reviewed_at": "2026-12-02T16:39:52.443766+00:00",
+  "reviewer": "fresh-context independent code review subagent /root/gpt2400_review",
+  "status": "approved",
+  "base_sha": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "test_only_baseline_sha": "4c8ded3e60285a5f3203d8f0383e4f6904aaffc5",
+  "head_sha": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+  "summary": "Classifies the statically imported PWA plugin and its existing runtime dependency graph for production retention, and fails image construction if the pruned production configuration cannot import.",
+  "code_verdict": "No blocking or nonblocking code findings. The exact candidate configuration import, actual Dockerfile build, and published container entrypoint HTTP smoke test passed on Linux amd64; PR body claims match those checks.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "reviewed_scope": [
+    "Whole formal branch versus original upstream base: only frontend/nextjs/Dockerfile, package.json and package-lock.json.",
+    "Connected flow: npm ci --legacy-peer-deps -> next build -> npm prune --production -> new config import -> runner copies config and pruned node_modules -> npm run start -> next start.",
+    "Existing next.config.mjs options and PWA behavior; frontend deployment README, Dockerfile.dev, compose, fullstack builder, Docker build/publish CI, package.lib.json and Rollup library packaging.",
+    "Pinned plugin10.2.9 source at upstream commit89db47a129ec1b59c42573e808638c9961d4e823: withPWA returns a config object; service-worker asset mutation occurs inside the webpack callback, not the plain config import.",
+    "Design and root implementation plan; saved policy and complete open-PR/file census; baseline regression artifact and diagnostic harness."
+  ],
+  "lockfile_checks": {
+    "lockfile_version": 3,
+    "package_entries_before": 976,
+    "package_entries_after": 976,
+    "package_paths_added": 0,
+    "package_paths_removed": 0,
+    "all_versions_resolved_integrity_and_other_nonclassification_fields_unchanged": true,
+    "metadata_entries_changed": 322,
+    "dev_true_removed": 321,
+    "devOptional_true_removed": 1,
+    "devOptional_package": "node_modules/@types/trusted-types",
+    "plugin_range_before_and_after": "^10.0.1",
+    "plugin_locked_version_before_and_after": "10.2.9",
+    "plugin_dependency_and_optional_dependency_closure_packages": 362,
+    "missing_runtime_dependency_edges": 0,
+    "closure_entries_still_dev_or_devOptional": 0,
+    "all_metadata_changes_reachable_from_plugin_runtime_graph": true,
+    "peer_scope_limit": "Peer declarations are not a closed installed graph in the committed legacy-peer-deps lockfile; webpack and several optional Next peer entries are absent before and after. Real configuration and container startup checks, rather than peer-only graph assumptions, establish runtime viability."
+  },
+  "validation": [
+    {
+      "check": "git diff --check original-base candidate",
+      "result": "passed",
+      "observed_by_reviewer": true
+    },
+    {
+      "check": "baseline input manifest/config hashes equal original upstream",
+      "result": "passed",
+      "observed_by_reviewer": true
+    },
+    {
+      "check": "baseline production config regression",
+      "result": "expected_missing_plugin_failure",
+      "observed_by_reviewer": true,
+      "source": "baseline-evidence/runtime.log; exit.txt; source.txt; inputs.sha256",
+      "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46925437615",
+      "artifact_zip_sha256": "01b5808f8d782ec9b78394482d20e6f15277a46652923e98a4ae55f8d96a649e",
+      "environment": "Linux amd64 Node18.17.0/npm9.6.7 in pinned node18.17.0-alpine digest",
+      "failure": "ERR_MODULE_NOT_FOUND: Cannot find package '@ducanh2912/next-pwa'"
+    },
+    {
+      "check": "candidate exact-head production install/prune/config import",
+      "result": "passed",
+      "observed_by_reviewer": true,
+      "source": "candidate-comparison/runtime.log; source.txt; inputs.sha256; exit.txt",
+      "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806",
+      "exit_code": 0
+    },
+    {
+      "check": "candidate actual Dockerfile build and published entrypoint HTTP response",
+      "result": "passed",
+      "observed_by_reviewer": true,
+      "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806",
+      "docker_build_exit": 0,
+      "http_exit": 0,
+      "http_status": 200,
+      "homepage_html_bytes": 22829,
+      "actual_cmd": [
+        "npm",
+        "run",
+        "start"
+      ],
+      "container_running_at_inspection": true,
+      "container_id": "6f7cbb81008d088275b63eddf1324206a71190b901eae9bac09250c1ae3e6151",
+      "image_id": "sha256:e4f351d4558bd51f17d8b84ac9846cbd685674ed0df2d9a595d198f220bc59e9"
+    }
+  ],
+  "source_collision_review": {
+    "saved_census_pr_count": 39,
+    "pr_pagination_complete": true,
+    "all_relevant_file_pagination_complete": true,
+    "overlap_for_relevant_four_frontend_paths": [],
+    "limit": "Snapshot only; coordinator must perform required live prepublication checks."
+  },
+  "limitations": [
+    "The regression guard checks configuration loadability. The independent HTTP smoke test checked homepage startup only, not every application route or long-duration service health.",
+    "Linux arm64 and browser offline/install behavior were not exercised. PWA config and locked implementation versions are unchanged.",
+    "Backend/provider integrations were not run, and no upstream PR CI result is claimed by this review.",
+    "Existing dependency engine and audit warnings were emitted. The tested Linux amd64 Docker build and homepage startup passed despite them; this review does not certify all dependency engine compatibility or security properties.",
+    "The existing npm prune command mutates installation/peer metadata during testing. Committed input hashes were restored and rechecked before the actual Docker build; unchanged locked resolutions refers to the submitted lockfile, not a claim that npm prune never changes its working tree.",
+    "Saved collision evidence is a snapshot. Required live prepublication policy/capacity/collision checks remain the coordinator responsibility.",
+    "No backend/provider API calls, registry publication, source changes, root-record mutations, or upstream changes were performed by this reviewer."
+  ],
+  "external_source_links": [
+    "https://github.com/DuCanhGH/next-pwa/blob/89db47a129ec1b59c42573e808638c9961d4e823/packages/next-pwa/src/index.ts",
+    "https://github.com/DuCanhGH/next-pwa/blob/89db47a129ec1b59c42573e808638c9961d4e823/packages/next-pwa/src/context.ts"
+  ],
+  "verdict": "Ship for the reviewed frontend Linux amd64 scope.",
+  "artifact_review": {
+    "comparison_run_status": "completed",
+    "comparison_run_conclusion": "success",
+    "harness_sha": "8bd56329590ae1ab36609aa4d1e5584d24c4d33e",
+    "remote_github_metadata_independently_checked": true,
+    "zip_digests_match_github_artifact_digests": true,
+    "all_zip_members_equal_extracted_files_and_receipt_hashes": true,
+    "both_source_input_hashes_match_exact_git_objects": true,
+    "candidate_tracked_source_clean_before_actual_docker_build": true,
+    "candidate_source_clean_evidence": "Independently read GitHub job143621854678 decoded log: exact candidate checkout, git restore after npm prune, git diff --exit-code and SHA256 checks all succeeded before docker build. Diagnostic workflow at frozen harness SHA was also inspected.",
+    "baseline_artifact_id": 15628869902,
+    "baseline_zip_sha256": "2cae3a6b131aa9cfb77902074fbfd613b44ae373693dd284a9047b94074a29f2",
+    "candidate_artifact_id": 15632450037,
+    "candidate_zip_sha256": "2615f87ef2e0b7feb5c605771b55948b4d6ad0f31b51104f90400670aaf6c01e",
+    "initial_earlier_baseline_zip_digest_independently_matches_github": true,
+    "chronology": "Same-matrix baseline and candidate checks ran concurrently. The earlier genuine RED run46925437615 establishes chronological before/after; the comparison run is A/B evidence without ordering claims."
+  },
+  "pr_body_review": {
+    "file": "pr-body.md",
+    "sha256": "31a1280f2ba133696082e477d354c23810cfa6997adfcc054a21f705160e4352",
+    "result": "claims_supported",
+    "fixes_issue": 2400,
+    "ai_assistance_disclosed": true,
+    "scope_limit_disclosed": true,
+    "no_upstream_ci_or_other_architecture_or_backend_provider_success_claim": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+  "sdk": "0.117.0",
+  "sdk_file": "/home/bits/project/.cache/test-environments/95857972cb3e/lib/python3.12/site-packages/anthropic/__init__.py",
+  "source_imports": {
+    "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+    "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+    "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+  }
+}

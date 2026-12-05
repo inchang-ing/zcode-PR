@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "id": "executablebooks--markdown-it-py--issue-441",
+  "repo": "executablebooks/markdown-it-py",
+  "issue": 441,
+  "pr": 443,
+  "title": "Guard against parser rules that do not advance",
+  "problem_type": "nontermination",
+  "approach": "progress-guard",
+  "created_at": "2026-10-26T09:45:18+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-05T04:39:15.902439+00:00",
+    "labels": [],
+    "assignees": [],
+    "summary": "Refreshed current AGENTS.md, docs/contributing.md, EBP contribution guide and development conventions. No prohibition on this metadata-only correction was found. The user explicitly authorized the existing gh login to save the exact prepared body after the connector integration 403. No code push, new PR or comment is included.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/executablebooks/markdown-it-py/blob/6f586542653a56d2ee8549a0dccfaa6ba5ebe14a/docs/contributing.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://executablebooks.org/en/latest/contribute/"
+      },
+      {
+        "kind": "url",
+        "ref": "https://compass.executablebooks.org/en/latest/development/conventions.html"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261105.json",
+        "sha256": "7a703cebd666f9b066d5013db863be1368863343af75fa896567d601ba73c717"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-05T04:39:15.902439+00:00",
+    "summary": "Issue author acaprino still offers to open a PR, and competing #444 remains open. The earlier ownership concern is retained. This authorized action only replaces the malformed local-path body of the existing #443; it does not publish an implementation or claim the issue is free. No maintainer decision or review was found.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/executablebooks/markdown-it-py/issues/441"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/executablebooks/markdown-it-py/pull/444"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/executablebooks/markdown-it-py/pull/443"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261026.json",
+        "sha256": "c2c54c0eac35f4c6a3c1d6b6d93e52bc581da81e7da6d2143dca4b918fd0970c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261105.json",
+        "sha256": "7a703cebd666f9b066d5013db863be1368863343af75fa896567d601ba73c717"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/test_rule_guard.py (all four existing cases; bounded pytest children)",
+    "summary": "Reverification for a metadata-only correction. Baseline is current PR's parent plus the unchanged regression file in local detached commit ea94ddf; block and inline tokenize timed out, skipToken failed with DID NOT RAISE RuntimeError, built-in rendering passed. Current PR head passes all four cases. Source modules and regression tests in the existing PR checkout were not modified.",
+    "before": {
+      "commit": "ea94ddf12323a080469ca66075eb8ca4ea887d3b",
+      "command": "E:/zcode-PR/workspaces/markdown-it-py-venv/Scripts/python.exe E:/zcode-PR/contributions/evidence/markdown-it-py-443-verify.py E:/zcode-PR/workspaces/markdown-it-py-443-baseline-20261026 E:/zcode-PR/contributions/evidence/markdown-it-py-443-before.log E:/zcode-PR/contributions/evidence/markdown-it-py-443-before.json",
+      "environment": "Windows win32; Python 3.13.14 AMD64; pytest 9.1.1; mdurl 0.1.2; existing markdown-it-py-venv; pytest-timeout absent; real checkout import checked; each existing pytest test run in a child with external 10-second timeout.",
+      "test_case": "tests/test_rule_guard.py (all four existing cases; bounded pytest children)",
+      "ran_at": "2026-10-26T09:45:47.222506+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-before.log",
+        "sha256": "37769d279fd3c5dbce34a01ac18b42c3ee4b2dd84a76ca019951377f39c2093b"
+      }
+    },
+    "after": {
+      "commit": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+      "command": "E:/zcode-PR/workspaces/markdown-it-py-venv/Scripts/python.exe E:/zcode-PR/contributions/evidence/markdown-it-py-443-verify.py E:/zcode-PR/workspaces/markdown-it-py E:/zcode-PR/contributions/evidence/markdown-it-py-443-after.log E:/zcode-PR/contributions/evidence/markdown-it-py-443-after.json",
+      "environment": "Windows win32; Python 3.13.14 AMD64; pytest 9.1.1; mdurl 0.1.2; existing markdown-it-py-venv; pytest-timeout absent; real checkout import checked; each existing pytest test run in a child with external 10-second timeout.",
+      "test_case": "tests/test_rule_guard.py (all four existing cases; bounded pytest children)",
+      "ran_at": "2026-10-26T09:46:18.799491+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-after.log",
+        "sha256": "e9223147891281a25baadf4a23743bc9cc68c245ea8fe9bb235c876c18b20282"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-05T04:39:15.902439+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Still open. Latest conversation contains only the author's old review ping; no external review or maintainer decision was observed. Competing #444 remains open. No inference of acceptance or rejection.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/executablebooks/markdown-it-py/pull/443"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261026.json",
+        "sha256": "c2c54c0eac35f4c6a3c1d6b6d93e52bc581da81e7da6d2143dca4b918fd0970c"
+      }
+    ]
+  },
+  "next_actions": [
+    "正文已按用户明确授权通过现有 gh 保存并读回一致；等维护者评审/在 #443 与 #444 之间决策，不再重复催评审或推代码。"
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261026.json",
+      "sha256": "c2c54c0eac35f4c6a3c1d6b6d93e52bc581da81e7da6d2143dca4b918fd0970c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/markdown-it-py-443-verify.py",
+      "sha256": "957c8e923446115a71db633ffcdef79f611d578bf9ef3a0ff52b0c9ed7cc3dd2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261105.json",
+      "sha256": "7a703cebd666f9b066d5013db863be1368863343af75fa896567d601ba73c717"
+    }
+  ],
+  "submission": {
+    "head": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/executablebooks--markdown-it-py--issue-441--body-3fefcb7a0c74838052d3c7e5cc6df66a440331b39325a8eb43934ff2ae42b54a.md",
+      "sha256": "3fefcb7a0c74838052d3c7e5cc6df66a440331b39325a8eb43934ff2ae42b54a"
+    },
+    "claims": [
+      {
+        "text": "on Windows with Python 3.13.14 and pytest 9.1.1: **4 passed**.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "This recheck covers the focused tests only; the full suite, lint, type checks, and coverage were not rerun.",
+      "The environment lacks pytest-timeout, so each test ran in a child process with an external 10-second limit; pytest reported the unknown `timeout` configuration warning."
+    ],
+    "feedback": []
+  },
+  "followup_history": [
+    {
+      "checked_at": "2026-11-05T04:39:15.902439+00:00",
+      "action": "body-only repair explicitly authorized by user using the existing gh login",
+      "previous_next_actions": [
+        "正文稿及门禁已就绪；GitHub 连接器保存返回 403 Resource not accessible by integration。已停止该写入，等用户确认是否允许使用现有 inchang-ing 的 gh 认证保存正文；未换凭据重试。"
+      ],
+      "source": {
+        "kind": "local",
+        "ref": "contributions/evidence/markdown-it-py-443-live-snapshot-20261105.json",
+        "sha256": "7a703cebd666f9b066d5013db863be1368863343af75fa896567d601ba73c717"
+      }
+    },
+    {
+      "action": "body saved with existing gh login; remote reread exactly matches approved body after newline normalization; code head unchanged",
+      "updated_at": "2026-11-05T04:39:54Z",
+      "body_sha256": "3fefcb7a0c74838052d3c7e5cc6df66a440331b39325a8eb43934ff2ae42b54a",
+      "evidence": "work/backlog-20261105/markdown-it-py-443-saved.json"
+    }
+  ]
+}

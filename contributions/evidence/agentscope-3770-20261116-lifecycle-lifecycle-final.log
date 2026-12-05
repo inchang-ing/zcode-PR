@@ -1,0 +1,356 @@
+commit=6f9c53135678bc98cec3349bceb2d97c3e301292
+command=E:\zcode-PR\work\ag_venv\Scripts\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py tests/chat_input_queue_test.py tests/service_chat_run_context_test.py tests/in_memory_message_bus_test.py tests/service_message_bus_test.py -q --tb=short -p no:cacheprovider
+ran_at=2026-11-16T10:10:35.366822+00:00
+PYTHONPATH=E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src;E:\zcode-PR\work\backlog-20261116\agentscope\test-deps
+3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]
+Windows-11-10.0.26100-SP0
+E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\__init__.py
+E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\app\_manager\_wakeup_dispatcher.py
+.............................................................. [ 30%]
+.............................................. [ 53%]
+...................................................... [ 79%]
+.........................................                              [100%]
+============================== warnings summary ===============================
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:603: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:605: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t1", '{"tool":"a"}')
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:606: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t2", '{"tool":"b"}')
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:608: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:610: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    await self.bus.bg_task_list(sid),
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:614: DeprecationWarning: Use registry_del(MessageBusKeys.bg_tasks(sid), tid) directly.
+    await self.bus.bg_task_unregister(sid, "t1")
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:615: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:617: DeprecationWarning: Use registry_drop(MessageBusKeys.bg_tasks(sid)) directly.
+    await self.bus.bg_task_purge(sid)
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_bg_task_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:618: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    self.assertEqual(await self.bus.bg_task_list(sid), {})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_enqueue_wakeup_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:569: DeprecationWarning: Use subscribe(MessageBusKeys.wakeup_signal(), ...) directly.
+    async for payload in self.bus.subscribe_wakeup_signal(
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_enqueue_wakeup_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:578: DeprecationWarning: Use enqueue_run_trigger(bus, ...) from agentscope.app._bus_ops directly.
+    await self.bus.enqueue_wakeup(
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_enqueue_wakeup_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:586: DeprecationWarning: Use queue_drain(MessageBusKeys.wakeup_queue(), ...) directly.
+    entries = await self.bus.dequeue_wakeups(max_count=10)
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_inbox_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:551: DeprecationWarning: Use queue_push(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_push(sid, {"hint": "a"})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_inbox_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:552: DeprecationWarning: Use queue_push(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_push(sid, {"hint": "b"})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_inbox_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:553: DeprecationWarning: Use queue_drain(MessageBusKeys.inbox(sid), ...) directly.
+    entries = await self.bus.inbox_drain(sid, max_count=10)
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_inbox_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:559: DeprecationWarning: Use queue_drain(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_drain(sid, max_count=10),
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_is_running_reflects_lock
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:543: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertFalse(await self.bus.session_is_running(sid))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_is_running_reflects_lock
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:544: DeprecationWarning: Use acquire_lock(MessageBusKeys.session_lock(sid), ...) directly.
+    async with self.bus.session_run(sid):
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_is_running_reflects_lock
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:545: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertTrue(await self.bus.session_is_running(sid))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_is_running_reflects_lock
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:546: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertFalse(await self.bus.session_is_running(sid))
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:624: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"e": 1})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:625: DeprecationWarning: Use queue_push(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_push(sid, {"m": 1})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:630: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t1", "{}")
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:642: DeprecationWarning: Call log_trim / queue_delete / registry_drop with MessageBusKeys directly.
+    await self.bus.session_purge(sid)
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:644: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    self.assertEqual(await self.bus.session_read_events(sid), [])
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:646: DeprecationWarning: Use queue_drain(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_drain(sid, max_count=10),
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_purge_clears_all_bus_state
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:656: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    self.assertEqual(await self.bus.bg_task_list(sid), {})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_run_trims_log_on_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:533: DeprecationWarning: Use acquire_lock(MessageBusKeys.session_lock(sid), ...) directly.
+    async with self.bus.session_run(sid):
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_run_trims_log_on_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:534: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"i": 1})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_run_trims_log_on_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:535: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"i": 2})
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_run_trims_log_on_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:536: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    mid = await self.bus.session_read_events(sid)
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_session_run_trims_log_on_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:538: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    self.assertEqual(await self.bus.session_read_events(sid), [])
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_task_cancel_pub_sub
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:677: DeprecationWarning: Use subscribe(MessageBusKeys.task_cancel_channel(), ...) directly, extracting task_id from the payload.
+    async for tid in self.bus.task_subscribe_cancel(
+
+tests/in_memory_message_bus_test.py::TestDomainHelpers::test_task_cancel_pub_sub
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\in_memory_message_bus_test.py:686: DeprecationWarning: Use publish(MessageBusKeys.task_cancel_channel(), {'task_id': tid}) directly.
+    await self.bus.task_publish_cancel("task-X")
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_happens_on_session_run_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:754: DeprecationWarning: Use acquire_lock(MessageBusKeys.session_lock(sid), ...) directly.
+    async with self.bus.session_run(sid):
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_happens_on_session_run_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:755: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"i": 1})
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_happens_on_session_run_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:756: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"i": 2})
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_happens_on_session_run_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:757: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    mid = await self.bus.session_read_events(sid)
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_happens_on_session_run_exit
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:759: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    self.assertEqual(await self.bus.session_read_events(sid), [])
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_runs_even_when_body_raises
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:770: DeprecationWarning: Use acquire_lock(MessageBusKeys.session_lock(sid), ...) directly.
+    async with self.bus.session_run(sid):
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_runs_even_when_body_raises
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:771: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"i": 1})
+
+tests/service_message_bus_test.py::TestSessionRunAutoTrimsLog::test_log_trim_runs_even_when_body_raises
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:774: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    self.assertEqual(await self.bus.session_read_events(sid), [])
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_publish_event_writes_to_log_and_pubsub
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:799: DeprecationWarning: Use subscribe(MessageBusKeys.session_events(sid), ...) directly, stripping _entry_id from each payload.
+    async for payload in self.bus.session_subscribe_events(
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_publish_event_writes_to_log_and_pubsub
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:809: DeprecationWarning: Use publish_session_event(bus, sid, event) from agentscope.app._bus_ops directly.
+    await self.bus.session_publish_event(sid, {"hello": "world"})
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_publish_event_writes_to_log_and_pubsub
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:813: DeprecationWarning: Use log_read(MessageBusKeys.session_events(sid), ...) directly.
+    log_entries = await self.bus.session_read_events(sid)
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_session_is_running_reflects_session_run
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:824: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertFalse(await self.bus.session_is_running(sid))
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_session_is_running_reflects_session_run
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:825: DeprecationWarning: Use acquire_lock(MessageBusKeys.session_lock(sid), ...) directly.
+    async with self.bus.session_run(sid):
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_session_is_running_reflects_session_run
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:826: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertTrue(await self.bus.session_is_running(sid))
+
+tests/service_message_bus_test.py::TestSessionDomainHelpers::test_session_is_running_reflects_session_run
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:827: DeprecationWarning: Use is_locked(MessageBusKeys.session_lock(sid)) directly.
+    self.assertFalse(await self.bus.session_is_running(sid))
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_enqueue_wakeup_signals_and_queues
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:867: DeprecationWarning: Use subscribe(MessageBusKeys.wakeup_signal(), ...) directly.
+    async for payload in self.bus.subscribe_wakeup_signal(
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_enqueue_wakeup_signals_and_queues
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:876: DeprecationWarning: Use enqueue_run_trigger(bus, ...) from agentscope.app._bus_ops directly.
+    await self.bus.enqueue_wakeup(
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_enqueue_wakeup_signals_and_queues
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:889: DeprecationWarning: Use queue_drain(MessageBusKeys.wakeup_queue(), ...) directly.
+    entries = await self.bus.dequeue_wakeups(max_count=10)
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_inbox_push_drain_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:847: DeprecationWarning: Use queue_push(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_push(sid, {"hint": "a"})
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_inbox_push_drain_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:848: DeprecationWarning: Use queue_push(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_push(sid, {"hint": "b"})
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_inbox_push_drain_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:849: DeprecationWarning: Use queue_drain(MessageBusKeys.inbox(sid), ...) directly.
+    entries = await self.bus.inbox_drain(sid, max_count=10)
+
+tests/service_message_bus_test.py::TestInboxAndWakeupHelpers::test_inbox_push_drain_round_trip
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:855: DeprecationWarning: Use queue_drain(MessageBusKeys.inbox(sid), ...) directly.
+    await self.bus.inbox_drain(sid, max_count=10),
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1106: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t1", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1107: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t2", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1109: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register("s-keep", "t", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1111: DeprecationWarning: Use registry_drop(MessageBusKeys.bg_tasks(sid)) directly.
+    await self.bus.bg_task_purge(sid)
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1113: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    self.assertEqual(await self.bus.bg_task_list(sid), {})
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1114: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_purge_clears_all_session_entries
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1115: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists("s-keep", "t"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_applies_fallback_ttl
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1088: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_applies_fallback_ttl
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1096: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t2", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_isolates_sessions
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1078: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register("s1", "t", "{}")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_isolates_sessions
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1080: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists("s1", "t"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_isolates_sessions
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1081: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists("s2", "t"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_isolates_sessions
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1082: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    self.assertEqual(await self.bus.bg_task_list("s2"), {})
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1055: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1057: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t1", '{"tool":"a"}')
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1058: DeprecationWarning: Use registry_set(MessageBusKeys.bg_tasks(sid), ...) directly.
+    await self.bus.bg_task_register(sid, "t2", '{"tool":"b"}')
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1060: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1061: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists(sid, "t2"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1063: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    await self.bus.bg_task_list(sid),
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1067: DeprecationWarning: Use registry_del(MessageBusKeys.bg_tasks(sid), tid) directly.
+    await self.bus.bg_task_unregister(sid, "t1")
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1068: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertFalse(await self.bus.bg_task_exists(sid, "t1"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1069: DeprecationWarning: Use registry_exists(MessageBusKeys.bg_tasks(sid), tid) directly.
+    self.assertTrue(await self.bus.bg_task_exists(sid, "t2"))
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_register_then_exists_list_unregister
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1071: DeprecationWarning: Use registry_getall(MessageBusKeys.bg_tasks(sid)) directly.
+    await self.bus.bg_task_list(sid),
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_task_publish_cancel_reaches_subscriber
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1125: DeprecationWarning: Use subscribe(MessageBusKeys.task_cancel_channel(), ...) directly, extracting task_id from the payload.
+    async for tid in self.bus.task_subscribe_cancel(
+
+tests/service_message_bus_test.py::TestBackgroundTaskRegistryHelpers::test_task_publish_cancel_reaches_subscriber
+  E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_message_bus_test.py:1134: DeprecationWarning: Use publish(MessageBusKeys.task_cancel_channel(), {'task_id': tid}) directly.
+    await self.bus.task_publish_cancel("task-X")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+203 passed, 81 warnings, 56 subtests passed in 25.73s
+Name                                                                Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------------------
+src\agentscope\app\_manager\__init__.py                                 6      0      0      0   100%
+src\agentscope\app\_manager\_background_task_manager.py               282    183     72      0    28%   186-188, 207, 228-276, 313-317, 362-416, 424-452, 456-464, 473-498, 506-535, 542-570, 574-583, 595-608, 632-639, 667-672, 694, 715-728, 749-760, 772, 776-838
+src\agentscope\app\_manager\_cancel_dispatcher.py                      87     62     30      1    22%   89-109, 113-127, 140-155, 164-190, 208-230, 244-257, 272->exit
+src\agentscope\app\_manager\_chat_input_queue.py                      334     37     88     13    88%   94, 104->exit, 136-137, 158, 160, 169-170, 226, 233, 258->264, 260-263, 278-279, 403-404, 442, 457-458, 484, 519, 523-529, 618-621, 639->650, 690-697, 721, 844->856, 945-951, 1007
+src\agentscope\app\_manager\_chat_run_registry.py                      33      0     10      0   100%
+src\agentscope\app\_manager\_scheduler\__init__.py                      2      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_scheduler_manager.py          177    142     36      0    16%   84-98, 114-137, 141-149, 182-329, 366-441, 454-460, 481-482, 486-507, 523-537, 541-543, 554-569, 584-591, 603, 639
+src\agentscope\app\_manager\_scheduler\_tools\__init__.py               5      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_create.py      47     16      0      0    66%   147-151, 159, 208-240
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_delete.py      40     17      2      0    55%   78-82, 90, 119-152
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_list.py        34     14      4      0    53%   61-63, 71, 84-112
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_view.py        33     12      2      0    60%   65-67, 75, 95-135
+src\agentscope\app\_manager\_wakeup_dispatcher.py                     180     13     44      2    93%   225-226, 327-329, 431-437, 444-452, 569, 633-634
+---------------------------------------------------------------------------------------------------------------
+TOTAL                                                                1260    496    288     16    58%

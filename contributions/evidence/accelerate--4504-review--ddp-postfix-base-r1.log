@@ -1,0 +1,2 @@
+E:\zcode-PR\work\accelerate\src\accelerate\state.py:279: UserWarning: OMP_NUM_THREADS/MKL_NUM_THREADS unset, we set it at 24 to improve oob performance.
+  warnings.warn(

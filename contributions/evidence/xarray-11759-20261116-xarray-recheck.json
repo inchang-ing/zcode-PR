@@ -1,0 +1,25 @@
+{
+  "commit": "8c1ad9e88dd58d5e56b80c9f1b6d58998be0b479",
+  "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\xarray-11759",
+  "command": [
+    "E:\\zcode-PR\\.venv-dask\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "xarray/tests/test_rolling.py",
+    "-k",
+    "TestDatasetRolling and test_rolling_dask_result_keeps_input_chunks or test_rolling_dask_with_differently_chunked_coord",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=E:\\zcode-PR\\work\\backlog-20261116\\xarray-recheck-temp"
+  ],
+  "started_at": "2026-11-16T09:55:50.001868+00:00",
+  "finished_at": "2026-11-16T09:56:17.582019+00:00",
+  "exit_code": 0,
+  "imports": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]\nE:\\zcode-PR\\work\\backlog-20261105\\xarray-11759\\xarray\\__init__.py\nE:\\zcode-PR\\work\\backlog-20261105\\xarray-deps\\dask\\__init__.py\n2.5.4\n",
+  "log": "E:\\zcode-PR\\work\\backlog-20261116\\xarray-recheck.log",
+  "sha256": "3f813cb2ab89eed3a4b4fbaf1faad599d207c9451e560168442ed20a90ea4b76",
+  "scope": "64 focused cases; full rolling run remains prior evidence on unchanged same commit"
+}

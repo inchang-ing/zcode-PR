@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-03T02:13:30.727815+00:00",
+  "pr": 48309,
+  "state": "OPEN",
+  "head": "8daa0bf66c600c9840693286e3d299e7eb398e5c",
+  "body_sha256": "61783905cfd8c1163b110273c255e8f4800abf24c3958a10946920637be72fca",
+  "body_verified_equal_to_api": true,
+  "code_pushed": false,
+  "public_comment_posted": false,
+  "maintainer_review_requested": false,
+  "current_checks": "only successful CLA observed;0 CheckRuns",
+  "partial_issue_reference": true,
+  "human_review_attestation_removed_or_disclaimed": true,
+  "current_head_positive_test_claims_added": false
+}

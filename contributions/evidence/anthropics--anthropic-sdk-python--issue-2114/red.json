@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-03T02:34:07.130751+00:00",
+  "finished": "2026-12-03T02:35:14.361245+00:00",
+  "commit": "25994853f514cd458407c2c3138c8f03d4cb317e",
+  "command": [
+    "E:/git/Git/bin/bash.exe",
+    "./scripts/test",
+    "tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted",
+    "tests/lib/test_bedrock.py::test_client_beta_header_precedence",
+    "tests/lib/test_bedrock.py::test_betas_parameter_overrides_client_beta_header",
+    "-n0",
+    "-q"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 1,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "0000016F191C8360> = json.loads\nE    +        and   b'{\"max_tokens\":16,\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"anthropic_version\":\"2026-10-21\"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content\nE    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request\n------------------------------ Captured log call ------------------------------\nDEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-b2ffb018-c10c-4716-a513-384582585358', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}\nDEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke\nDEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke \"200 OK\" Headers({'content-length': '13', 'content-type': 'application/json'})\nDEBUG    anthropic._base_client:_base_client.py:2273 request_id: None\nDEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None\n=========================== short test summary info ===========================\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-stable-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-stable-async]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-beta-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-beta-async]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-stable-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-stable-async]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-beta-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-beta-async]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-stable-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-stable-async]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-beta-sync]\nFAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-beta-async]\n12 failed, 22 passed in 9.66s\n",
+  "stderr_tail": "Installed 93 packages in 2.68s\n"
+}

@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-16T11:33:01.819715+00:00",
+  "pr": "https://github.com/DataDog/dd-trace-py/pull/20873",
+  "validation_status": "passed",
+  "publication_performed_by_this_task": false,
+  "run": {
+    "id": 43856923758,
+    "html_url": "https://github.com/inchang-ing/dd-trace-py/actions/runs/43856923758",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "head_branch": "codex/dd20873-linux-validation-20261116",
+    "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98",
+    "run_attempt": 1,
+    "created_at": "2026-11-16T11:20:45Z",
+    "updated_at": "2026-11-16T11:31:30Z"
+  },
+  "candidate_sha": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+  "baseline_sha": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+  "upstream_main_sha": "14b932594537dc40c50b791bd55532667941dc33",
+  "harness_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98",
+  "shared_regression_test_blob": "5a9e0cdfe089f83df24653ce901e3c3dc516850e",
+  "signature": {
+    "github_verified": true,
+    "reason": "valid",
+    "verified_at": "2026-11-16T11:20:44Z",
+    "source": "https://api.github.com/repos/inchang-ing/dd-trace-py/commits/ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+    "evidence": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\commit-api.json",
+    "parent": "14b932594537dc40c50b791bd55532667941dc33",
+    "whole_tree": "c29079a57fa1628d6272664c9d4c1d6fad5847cf",
+    "same_tree_as_original_candidate": "482b189a65a6ca24ab215199f1e8ae78ff5f7dfe",
+    "two_original_unsigned_commits_are_ancestors": false
+  },
+  "identity_checks": {
+    "same_regression_test_blob": true,
+    "baseline_production_equals_main": true,
+    "workflow_equals_reviewed_draft": true,
+    "imports_from_real_checkout_verified_in_job": true,
+    "real_locked_sdk_verified_in_job": true
+  },
+  "sdk_runs": [
+    {
+      "sdk": "0.28.1",
+      "environment_hash": "65dc301ce378",
+      "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+      "baseline": {
+        "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+        "exit_code": 1,
+        "passed": 4,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "failure_kind": "target TTL AssertionError",
+        "failed_cases": [
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]"
+        ]
+      },
+      "candidate": {
+        "commit": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+        "exit_code": 0,
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "full_affected_suite": {
+        "collected": 124,
+        "passed": 108,
+        "skipped": 16,
+        "failed": 0,
+        "errors": 0,
+        "skip_reasons": {
+          "Anthropic Beta API not available until 0.37.0, skipping.": 10,
+          "Thinking support requires anthropic>=0.47.0": 5,
+          "1h cache TTL not available until 0.66.0, skipping.": 1
+        },
+        "existing_cache_fixtures": {
+          "test_beta_server_tool_use_stream[iterate_stream][py3.12]": "skipped",
+          "test_beta_server_tool_use_stream[next_stream][py3.12]": "skipped",
+          "test_beta_server_tool_use_non_stream[py3.12]": "skipped",
+          "test_completion_prompt_caching[py3.12]": "passed",
+          "test_completion_prompt_caching_1h_ttl[py3.12]": "skipped",
+          "test_completion_stream_prompt_caching[py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]": "passed"
+        }
+      },
+      "streaming_module_coverage": {
+        "statements": 187,
+        "missing_statements": 18,
+        "branches": 98,
+        "partial_branches": 14,
+        "combined_percent": 86,
+        "uncovered_lines_or_arcs": "64->exit, 83-84, 86, 134->158, 137->139, 139->158, 164->190, 170-171, 189, 196, 198->216, 202-204, 207, 235->238, 239->258, 262-268"
+      },
+      "source_imports": {
+        "baseline": {
+          "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+          "sdk": "0.28.1",
+          "sdk_file": "/home/bits/project/.cache/test-environments/65dc301ce378/lib/python3.12/site-packages/anthropic/__init__.py",
+          "source_imports": {
+            "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+            "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+            "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+          }
+        },
+        "candidate": {
+          "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+          "sdk": "0.28.1",
+          "sdk_file": "/home/bits/project/.cache/test-environments/65dc301ce378/lib/python3.12/site-packages/anthropic/__init__.py",
+          "source_imports": {
+            "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+            "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+            "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+          }
+        }
+      },
+      "lock_sha256": "7e15167abbee42fc90d018fa5dcf93760d50622668e680b4819fa26363a4e45b",
+      "tracked_diff_clean": true,
+      "evidence_directory": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked",
+      "coverage_warning": "ddtrace was imported before coverage; the targeted streaming module still has measured coverage. Repository-wide TOTAL is 6% because this is only the Anthropic suite."
+    },
+    {
+      "sdk": "0.117.0",
+      "environment_hash": "95857972cb3e",
+      "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+      "baseline": {
+        "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+        "exit_code": 1,
+        "passed": 4,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "failure_kind": "target TTL AssertionError",
+        "failed_cases": [
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]"
+        ]
+      },
+      "candidate": {
+        "commit": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+        "exit_code": 0,
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "full_affected_suite": {
+        "collected": 124,
+        "passed": 124,
+        "skipped": 0,
+        "failed": 0,
+        "errors": 0,
+        "skip_reasons": {},
+        "existing_cache_fixtures": {
+          "test_beta_server_tool_use_stream[iterate_stream][py3.12]": "passed",
+          "test_beta_server_tool_use_stream[next_stream][py3.12]": "passed",
+          "test_beta_server_tool_use_non_stream[py3.12]": "passed",
+          "test_completion_prompt_caching[py3.12]": "passed",
+          "test_completion_prompt_caching_1h_ttl[py3.12]": "passed",
+          "test_completion_stream_prompt_caching[py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]": "passed",
+          "test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]": "passed"
+        }
+      },
+      "streaming_module_coverage": {
+        "statements": 187,
+        "missing_statements": 12,
+        "branches": 98,
+        "partial_branches": 12,
+        "combined_percent": 89,
+        "uncovered_lines_or_arcs": "64->exit, 83-84, 86, 134->158, 137->139, 139->158, 164->190, 189, 196, 198->216, 203->216, 235->238, 239->258, 262-268"
+      },
+      "source_imports": {
+        "baseline": {
+          "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+          "sdk": "0.117.0",
+          "sdk_file": "/home/bits/project/.cache/test-environments/95857972cb3e/lib/python3.12/site-packages/anthropic/__init__.py",
+          "source_imports": {
+            "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+            "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+            "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+          }
+        },
+        "candidate": {
+          "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+          "sdk": "0.117.0",
+          "sdk_file": "/home/bits/project/.cache/test-environments/95857972cb3e/lib/python3.12/site-packages/anthropic/__init__.py",
+          "source_imports": {
+            "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+            "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+            "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+          }
+        }
+      },
+      "lock_sha256": "71018c8998221f48f3422f81c730dbfd5fae6c877c0bb56b042b356e7727a8b8",
+      "tracked_diff_clean": true,
+      "evidence_directory": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked",
+      "coverage_warning": "ddtrace was imported before coverage; the targeted streaming module still has measured coverage. Repository-wide TOTAL is 6% because this is only the Anthropic suite."
+    }
+  ],
+  "official_checks": {
+    "scripts/lint checks": 0,
+    "env -u GITHUB_EVENT_PATH scripts/check-releasenotes": 0,
+    "uvx --from reno==4.1.0 reno lint": 0,
+    "mypy_source_files": 1219,
+    "tracked_diff_clean": true
+  },
+  "local_checkout_snapshot": {
+    "candidate_tracked_clean": true,
+    "baseline_tracked_clean": true
+  },
+  "artifacts": [
+    {
+      "id": 14222566175,
+      "name": "dd20873-oldest-locked",
+      "size_in_bytes": 64662,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222566175",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222566175/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:31:08Z",
+      "expires_at": "2026-11-23T11:31:07Z",
+      "updated_at": "2026-11-16T11:31:08Z",
+      "digest": "sha256:38945a95986956b01bbd650eaf9db6313130208a5615e740078c889c70144f9e",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    },
+    {
+      "id": 14222336567,
+      "name": "dd20873-newer-locked",
+      "size_in_bytes": 64197,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222336567",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222336567/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:31:27Z",
+      "expires_at": "2026-11-23T11:31:26Z",
+      "updated_at": "2026-11-16T11:31:27Z",
+      "digest": "sha256:f3fa8665693a3a3300e16a5952f1c6c6b0c165a8e72fd3198edd64efabb9ee30",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    },
+    {
+      "id": 14220309588,
+      "name": "dd20873-linux-checks",
+      "size_in_bytes": 135273,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14220309588",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14220309588/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:22:41Z",
+      "expires_at": "2026-11-23T11:22:39Z",
+      "updated_at": "2026-11-16T11:22:41Z",
+      "digest": "sha256:36a82fcf7840714b5fd96926af3c2549f4fe629ef9c626888d977cb42787b6ec",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\artifacts-final.json",
+      "bytes": 2543,
+      "sha256": "9c02b064132cf29a878edfa40ccb23b89f6a9b7f630b9188aedd310a621151ca"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\checks-job.log",
+      "bytes": 2128685,
+      "sha256": "6d2eea48b4ca7c8ec5c9e1c7b09766de74127e61017e6fdee49c069291ffea5e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\commit-api.json",
+      "bytes": 25770,
+      "sha256": "a9ad91efdd752278ea7b398c563cd36adf1539c177865a6e843eff44b60de9fa"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks\\candidate-tracked-diff.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks\\check-exit-codes.txt",
+      "bytes": 21,
+      "sha256": "1d303a970278357125bdf3f3a90d577ab763a2c9ea1800c14a845f9979a0bcb9"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks\\check-releasenotes.log",
+      "bytes": 164,
+      "sha256": "7a5ccb6e1fe185c8c68b68e421d859c8182f9659e21cbddc6caf3a81a8456a88"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks\\lint-checks.log",
+      "bytes": 708947,
+      "sha256": "10a6327c44458de245ecc97b5a5e51076f836e2f74d5d740d0b5fff495d26243"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks\\reno-lint.log",
+      "bytes": 382019,
+      "sha256": "b5378afbb18fa09fc55e7466208892b0e317a2851049ec1f63f46cccc30e08a7"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks-manifest.json",
+      "bytes": 1001,
+      "sha256": "3c6af7134a1ef178e4d3c40510a0bac38fc0d31f8b9584948bc39b99a9071e57"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-linux-checks.zip",
+      "bytes": 135273,
+      "sha256": "36a82fcf7840714b5fd96926af3c2549f4fe629ef9c626888d977cb42787b6ec"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-commit.txt",
+      "bytes": 352,
+      "sha256": "4db55181ec20177a867b11fcdb211a860cd82b4825745dc6b4fc32cdd7c0fa3f"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-environments.json",
+      "bytes": 130469,
+      "sha256": "eaae4de58628cda6a2fab094e86c9e9acfa31081e856b7803c8f00a851b45847"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-lock.sha256",
+      "bytes": 108,
+      "sha256": "b6506d4a6d89e14864008e6ebd86c059d1b3c2f9d589e44aa7f264383702e190"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-regression.log",
+      "bytes": 66512,
+      "sha256": "c0a99152e7a498ae178fdd36bd2bda14e8208ffc4a253b979bf25bce663f8ad9"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-regression.xml",
+      "bytes": 23306,
+      "sha256": "2e27e99ad043ca204e99518f6b80a77b9bace699f359d35463d24c8dd33d0331"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\baseline-source-imports.log",
+      "bytes": 468,
+      "sha256": "73f7f3e8f9178d0d677d29376b74fc2ff7876b6ed8ba0f6bfceefa92835f2a33"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-affected-suite.log",
+      "bytes": 213374,
+      "sha256": "860e66189cc490a16996a89063a88a4bc800dbc93db1a59d9755f330c8a63c20"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-affected-suite.xml",
+      "bytes": 19162,
+      "sha256": "0508b17a06ec9415d066d479765c53d69d64883c5d389b3cbdca38e6f299f966"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-commit.txt",
+      "bytes": 1000,
+      "sha256": "da33eb5160599f5bf9a7ab81327d4b12e2e4b57223522627ba066f99be79bf90"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-environments.json",
+      "bytes": 130469,
+      "sha256": "eaae4de58628cda6a2fab094e86c9e9acfa31081e856b7803c8f00a851b45847"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-lock.sha256",
+      "bytes": 108,
+      "sha256": "b6506d4a6d89e14864008e6ebd86c059d1b3c2f9d589e44aa7f264383702e190"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-regression.log",
+      "bytes": 7795,
+      "sha256": "740c31a36ad4a0a2fb1816361f5b24ac29110a41c2153948287d9b40014ac786"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-regression.xml",
+      "bytes": 1780,
+      "sha256": "f49d08c55619e5291f2ec9e8c062392ec0342954be0f58400a2c961c1fc364d2"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-source-imports.log",
+      "bytes": 468,
+      "sha256": "73f7f3e8f9178d0d677d29376b74fc2ff7876b6ed8ba0f6bfceefa92835f2a33"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\candidate-tracked-diff.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\docker.txt",
+      "bytes": 769,
+      "sha256": "8402d8b7679b4087fa4fb62264e49054f974146c5d134195d8b7a341747ab4ed"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked\\selection.json",
+      "bytes": 68,
+      "sha256": "13ce2a592fab6dd2a57bdc2fdecdfab45398458e1a69815443525513f82a27b8"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked-manifest.json",
+      "bytes": 3221,
+      "sha256": "e019a7c55c908386b061dfc41c4d34bd2024e39430b21f934d2a56244950d1ba"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked.zip",
+      "bytes": 64197,
+      "sha256": "f3fa8665693a3a3300e16a5952f1c6c6b0c165a8e72fd3198edd64efabb9ee30"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-commit.txt",
+      "bytes": 352,
+      "sha256": "4db55181ec20177a867b11fcdb211a860cd82b4825745dc6b4fc32cdd7c0fa3f"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-environments.json",
+      "bytes": 130469,
+      "sha256": "e0699f73b2941c74f9eb87f5d621910b25ff22ed5042faeae0bae644fdb3c7c3"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-lock.sha256",
+      "bytes": 108,
+      "sha256": "9e1f9ea79baee010c355d0ced40a05d2ad8ed19bfccc9ffaae35a7e05bdcd4c3"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-regression.log",
+      "bytes": 74582,
+      "sha256": "ad3c1d19c21ba6e4665af32f3eb4e622c1d82cb0804d06d719d56a45f24cf5ca"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-regression.xml",
+      "bytes": 23304,
+      "sha256": "d37b18c7220b7f4610e970d94645e51325ad222744d5a1c7be83a568f5a2570d"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\baseline-source-imports.log",
+      "bytes": 467,
+      "sha256": "2bb731531c182cffc9d4065ef02e2086c4629d9e8d0f812fb514dcab1effa2ef"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-affected-suite.log",
+      "bytes": 199567,
+      "sha256": "94ec27998a662a5e4871dde57c048c2dd864f2111e95b4ee02ebb86531d0c2f1"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-affected-suite.xml",
+      "bytes": 22900,
+      "sha256": "fe0cb134f6a38a3bf7e9bbc4d054a46fde2be0165b9be53e09b41afcb1e79269"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-commit.txt",
+      "bytes": 1000,
+      "sha256": "da33eb5160599f5bf9a7ab81327d4b12e2e4b57223522627ba066f99be79bf90"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-environments.json",
+      "bytes": 130469,
+      "sha256": "e0699f73b2941c74f9eb87f5d621910b25ff22ed5042faeae0bae644fdb3c7c3"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-lock.sha256",
+      "bytes": 108,
+      "sha256": "9e1f9ea79baee010c355d0ced40a05d2ad8ed19bfccc9ffaae35a7e05bdcd4c3"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-regression.log",
+      "bytes": 8006,
+      "sha256": "7a97129006c001e1413c5892e62821e83e388c4341d171cccd86ee4d884878d8"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-regression.xml",
+      "bytes": 1778,
+      "sha256": "0a537d4442ce5e56c2be0d57c688f6eacdda1fe9a27480e9eb4b03dad815f571"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-source-imports.log",
+      "bytes": 467,
+      "sha256": "2bb731531c182cffc9d4065ef02e2086c4629d9e8d0f812fb514dcab1effa2ef"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\candidate-tracked-diff.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\docker.txt",
+      "bytes": 769,
+      "sha256": "8402d8b7679b4087fa4fb62264e49054f974146c5d134195d8b7a341747ab4ed"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked\\selection.json",
+      "bytes": 67,
+      "sha256": "1666bae8290b327541ece680552c0f7b58e484a13b3dbd74e892d6ca0267e072"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked-manifest.json",
+      "bytes": 3222,
+      "sha256": "7e6bb02427615168b783aa0b363acb5a0d5f673cf116ac8279ac024218024144"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked.zip",
+      "bytes": 64662,
+      "sha256": "38945a95986956b01bbd650eaf9db6313130208a5615e740078c889c70144f9e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\harness-workflow.yml",
+      "bytes": 9823,
+      "sha256": "0a4966a3d70186201160356cec6c795dad8678497c0939d46e006b63f0ce25d0"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\jobs-final.json",
+      "bytes": 7050,
+      "sha256": "dc07a0a9f0afff032aade05f76b5645a2ae89daad3066d507b2363024f5e4168"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\latest-check-runs.json",
+      "bytes": 16997,
+      "sha256": "1a476c1673e00c7acab50fd197aed0084e37324573f98608a0ce47e61a5339b6"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\latest-comments.json",
+      "bytes": 14768,
+      "sha256": "982b4fad3952d5f40377428cb64ec343adcea9ba34e79c19920f61876c277463"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\latest-inline.json",
+      "bytes": 479,
+      "sha256": "cc34d6087b2487eba70f48b3ef3a8f134bf309f49aabc911494c5b4aa47a1a83"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\latest-pr.json",
+      "bytes": 36116,
+      "sha256": "1d2ed403940451de68c7345eca2b335c609c704e98c430365b5c9e2c8221656d"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\latest-reviews.json",
+      "bytes": 17083,
+      "sha256": "ef21a6846be46ba9eada1bf0178e1522f535622d585e2b3228a44345c5392a5b"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\mergegate-read-error.json",
+      "bytes": 166,
+      "sha256": "87af17e69a22bbb00512bddcaa53aa02a3abb0c320c9feca494439ed28b70f94"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\newer-job.log",
+      "bytes": 1318786,
+      "sha256": "078701ce4e810b86f29d5cdfe53f7bece5a9da61f71af84b054fb7bc961e85b1"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\oldest-job.log",
+      "bytes": 1311750,
+      "sha256": "1fac3c7e31e92691d38dabb73cdf302ed3357d04d3a881f0315452e5d09075b4"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\run-final.json",
+      "bytes": 27439,
+      "sha256": "34203281cfd24046599256d55eb089e0706d5d65fae62cce9348d67f37ff7bd4"
+    }
+  ],
+  "limitations": [
+    "Validation covers the two official Python 3.12 locked Anthropic environments and the complete Anthropic suite; it is not the full repository test matrix.",
+    "Old SDK 0.28.1 skips 16 unsupported beta/thinking/1h API tests by official version guards; the new regression's eight model/extraction cases all pass on both SDKs.",
+    "GitHub commits API verifies this signed candidate as valid. The final original-PR mergegate must be reread after publication; ml-observability team approval remains an external requirement."
+  ],
+  "old_candidate_evidence_preserved": true
+}

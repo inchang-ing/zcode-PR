@@ -1,0 +1,3679 @@
+{
+  "at": "2026-12-03T01:08:54.261006+00:00",
+  "status": "passed",
+  "runs": 30,
+  "baseline_target_failures": 5,
+  "current_public_head_target_failures": 5,
+  "normal_controls": 15,
+  "fixed_passing": 10,
+  "native_character_device_and_real_legacy_renderer": true,
+  "mocked_console_or_exception": false,
+  "results": [
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "plain",
+      "sample": "unencodable",
+      "pid": 8280,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 90
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "assistant_output",
+            "line": 1041
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 19
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "baseline",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "plain",
+      "sample": "encodable",
+      "pid": 49652,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "baseline",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "markdown",
+      "sample": "unencodable",
+      "pid": 37340,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 90
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "assistant_output",
+            "line": 1041
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "baseline",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "markdown",
+      "sample": "encodable",
+      "pid": 32552,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "baseline",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "tool",
+      "sample": "unencodable",
+      "pid": 48652,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "map: a ⋮ b",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u22ee' in position 7: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 87
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "tool_output",
+            "line": 1012
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 19
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "tool_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "map: a ? b",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "baseline",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "tool",
+      "sample": "encodable",
+      "pid": 55008,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "baseline",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "error",
+      "sample": "unencodable",
+      "pid": 58600,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 88
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "tool_error",
+            "line": 990
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "_tool_message",
+            "line": 986
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "tool_error",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "baseline",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "error",
+      "sample": "encodable",
+      "pid": 3756,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "baseline",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "warning",
+      "sample": "unencodable",
+      "pid": 24336,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 89
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "tool_warning",
+            "line": 993
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+            "function": "_tool_message",
+            "line": 986
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/baseline/aider/io.py",
+          "function": "tool_warning",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "baseline",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline",
+      "entry": "warning",
+      "sample": "encodable",
+      "pid": 44708,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\baseline\\aider\\io.py",
+      "source_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "baseline",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "plain",
+      "sample": "unencodable",
+      "pid": 48812,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 90
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "assistant_output",
+            "line": 1062
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 19
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "head",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "plain",
+      "sample": "encodable",
+      "pid": 55268,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "head",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "markdown",
+      "sample": "unencodable",
+      "pid": 21668,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 90
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "assistant_output",
+            "line": 1062
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "assistant_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "head",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "markdown",
+      "sample": "encodable",
+      "pid": 56380,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "head",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "tool",
+      "sample": "unencodable",
+      "pid": 50428,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "map: a ⋮ b",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u22ee' in position 7: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 87
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "tool_output",
+            "line": 1025
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 19
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "tool_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "tool_output",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "map: a ? b",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "head",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "tool",
+      "sample": "encodable",
+      "pid": 23320,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "head",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "error",
+      "sample": "unencodable",
+      "pid": 13212,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 88
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "tool_error",
+            "line": 990
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "_tool_message",
+            "line": 986
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "tool_error",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "head",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "error",
+      "sample": "encodable",
+      "pid": 30772,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "head",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "warning",
+      "sample": "unencodable",
+      "pid": 37048,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": {
+        "type": "UnicodeEncodeError",
+        "message": "'charmap' codec can't encode character '\\u25ba' in position 10: character maps to <undefined>",
+        "frames": [
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\native_console_probe_v3.py",
+            "function": "native_child",
+            "line": 89
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "tool_warning",
+            "line": 993
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+            "function": "_tool_message",
+            "line": 986
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "print",
+            "line": 1697
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "__exit__",
+            "line": 870
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_exit_buffer",
+            "line": 826
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_check_buffer",
+            "line": 2042
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\console.py",
+            "function": "_write_buffer",
+            "line": 2078
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_windows_renderer.py",
+            "function": "legacy_windows_render",
+            "line": 17
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_styled",
+            "line": 441
+          },
+          {
+            "file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\.venv\\Lib\\site-packages\\rich\\_win32_console.py",
+            "function": "write_text",
+            "line": 402
+          },
+          {
+            "file": "D:\\python\\Lib\\encodings\\cp1252.py",
+            "function": "encode",
+            "line": 19
+          }
+        ]
+      },
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_write_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_check_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "_exit_buffer",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "__exit__",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/console.py",
+          "function": "print",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "_tool_message",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/head/aider/io.py",
+          "function": "tool_warning",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "                                                                                                                                                                                                                                                ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": false,
+      "expected_text_count": 0,
+      "subsequent_output_count": 0,
+      "source_name": "head",
+      "child_exit_code": 1
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head",
+      "entry": "warning",
+      "sample": "encodable",
+      "pid": 28428,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\head\\aider\\io.py",
+      "source_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "head",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "plain",
+      "sample": "unencodable",
+      "pid": 50332,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/candidate/aider/io.py",
+          "function": "write",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "Decision: ? proceed                                                                                                     Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "plain",
+      "sample": "encodable",
+      "pid": 53080,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "markdown",
+      "sample": "unencodable",
+      "pid": 11360,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/candidate/aider/io.py",
+          "function": "write",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "Decision: ? proceed                                                                                                     Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "markdown",
+      "sample": "encodable",
+      "pid": 20548,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "tool",
+      "sample": "unencodable",
+      "pid": 26876,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "map: a ⋮ b",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/candidate/aider/io.py",
+          "function": "write",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "map: a ? b                                                                                                              Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "map: a ? b",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "tool",
+      "sample": "encodable",
+      "pid": 22960,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "error",
+      "sample": "unencodable",
+      "pid": 56292,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/candidate/aider/io.py",
+          "function": "write",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "Decision: ? proceed                                                                                                     Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "error",
+      "sample": "encodable",
+      "pid": 11456,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "warning",
+      "sample": "unencodable",
+      "pid": 56920,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "Decision: ► proceed",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/candidate/aider/io.py",
+          "function": "write",
+          "encoding": "charmap",
+          "reason": "character maps to <undefined>"
+        }
+      ],
+      "screen": "Decision: ? proceed                                                                                                     Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "Decision: ? proceed",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    },
+    {
+      "source": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate",
+      "entry": "warning",
+      "sample": "encodable",
+      "pid": 22964,
+      "status": "measured",
+      "native": {
+        "file_type": 2,
+        "fileno": 1,
+        "isatty": true,
+        "codepage": 1252,
+        "output_codepage": 1252,
+        "mode_before": 3,
+        "mode_after": 3,
+        "console_window_exists": true,
+        "window_visible": false,
+        "encoding": "cp1252",
+        "errors": "strict",
+        "raw_stream_type": "FileIO"
+      },
+      "dependencies": {
+        "rich": "14.3.3",
+        "prompt-toolkit": "3.0.52"
+      },
+      "source_file": "E:\\zcode-PR\\work\\mail-pr-20261203-t\\aider5952\\candidate\\aider\\io.py",
+      "source_git_blob": "44ab5cbd14bcabc7ce4874745c44b42843fd90c3",
+      "console": {
+        "class": "rich.console.Console",
+        "legacy_windows": true,
+        "is_terminal": true
+      },
+      "input": "control: café intact",
+      "escaped": null,
+      "rich_calls": [
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_windows_renderer.py",
+          "function": "legacy_windows_render"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_styled"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        },
+        {
+          "file": "e:/zcode-pr/work/mail-pr-20261203-t/aider5952/.venv/lib/site-packages/rich/_win32_console.py",
+          "function": "write_text"
+        }
+      ],
+      "unicode_events": [],
+      "screen": "control: café intact                                                                                                    Afterward: intact                                                                                                                                                                                                                                                                                                                                                       ",
+      "expected_screen_text": "control: café intact",
+      "expected_text_present": true,
+      "expected_text_count": 1,
+      "subsequent_output_count": 1,
+      "source_name": "fixed",
+      "child_exit_code": 0
+    }
+  ],
+  "source_manifest": {
+    "at": "2026-12-03T00:26:49.106641+00:00",
+    "source": "E:\\zcode-PR\\work\\aider",
+    "exports": [
+      {
+        "name": "baseline",
+        "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+        "archive_sha256": "382caeca9804017b42e3fe963ba302a3fc1dd5b50814e38faf99f777fdecabf1",
+        "io_git_blob": "ed6f22d51ae1b1dee249be67f6750498cbf0e905",
+        "whole_tree_archive": true,
+        "source_modified": false
+      },
+      {
+        "name": "head",
+        "commit": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+        "archive_sha256": "9d64cbf0bc45645e7b5bb7759944c59f1dce8e528ede2e452dc64c88bd1f1f7a",
+        "io_git_blob": "4768792b5be30563c52ce34447ff356bdd0ca378",
+        "whole_tree_archive": true,
+        "source_modified": false
+      }
+    ],
+    "scope": "Whole tracked source archives from exact baseline and current PR head; no AST extraction or shared-checkout edits"
+  }
+}

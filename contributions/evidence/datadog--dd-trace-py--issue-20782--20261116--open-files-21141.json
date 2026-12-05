@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "filenames": [
+      "ddtrace/llmobs/_integrations/anthropic.py",
+      "releasenotes/notes/fix-llmobs-anthropic-temperature-zero-e77fd9913e85b521.yaml",
+      "tests/llmobs/test_llmobs_integrations.py"
+    ]
+  },
+  "isError": false
+}

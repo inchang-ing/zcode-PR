@@ -1,0 +1,34 @@
+{"command": ["E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe", "-c", "import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\"pytest\",run_name=\"__main__\")", "E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps", "--basetemp", "E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-after-commit", "tests/unit/litellm_core_utils/test_streaming_handler.py", "tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py", "-k", "delta_content_list or content_part_list or delta_content_as_str or content_part_with_null_text", "-q"], "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\litellm-46262-checkout", "native_wheel": "litellm 1.106.3, SHA256 27db586d0c13f72fa17906ea8e040226fb8c3a68ca321d936905227c5875749a"}
+.....                                                                    [100%]
+============================== warnings summary ===============================
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_accumulates_content_part_with_null_text
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:837
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\tests\unit\litellm_core_utils\test_streaming_handler.py:837: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=3)
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:8047
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\tests\unit\litellm_core_utils\test_streaming_handler.py:8047: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(retries=3, delay=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 569 deselected, 14 warnings in 3.84s

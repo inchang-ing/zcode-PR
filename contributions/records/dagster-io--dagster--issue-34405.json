@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "id": "dagster-io--dagster--issue-34405",
+  "repo": "dagster-io/dagster",
+  "issue": 34405,
+  "pr": 34406,
+  "title": "Helm chart emits nonconforming YAML indentation in daemon and webserver command sequences",
+  "kind": "small_fix",
+  "problem_type": "Strict YAML 1.2 downstream parsers reject daemon and webserver commands in rendered Helm deployment manifests",
+  "approach": "Preserve the parsed command arguments while rendering the two lists as YAML block sequences",
+  "created_at": "2026-12-02T14:32:28+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T14:32:28.475206+00:00",
+    "summary": "The current contribution guide describes bug-fix contributions, fork PRs, accurate motivation/test coverage, core review and passing Buildkite checks before merge. No AI contribution restriction was found in the checked contributing materials or PR template. The exact draft discloses Codex assistance with verification and the description update.",
+    "labels": [
+      "type: bug"
+    ],
+    "assignees": [],
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://dagster.io/docs/about/contributing"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/dagster-io/dagster/blob/5ea1505f6853cd2683fa1dddf586ce945a495618/.github/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/dagster-io/dagster/blob/5ea1505f6853cd2683fa1dddf586ce945a495618/.github/PULL_REQUEST_TEMPLATE.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T14:32:28.475206+00:00",
+    "summary": "The source issue has no assignee or discussion comments, and its timeline cross-references this PR only. Searches by issue number and by strict YAML and Helm terms return this existing PR as the only matching PR. The reported template filenames match the actual two-file diff.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/dagster-io/dagster/issues/34405"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/dagster-io/dagster/pull/34406/files"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "base_commit": "70fcace7e7f9ef9dc24b015b8bbadb94c1496ab1",
+    "case": "Helm template followed by strict YAML parsing of daemon and webserver deployments, with the optional read-only webserver enabled in one render",
+    "summary": "Actual repository Helm renders from both exact commits. The strict parser rejects all three targeted baseline render scenarios on the flow closing bracket, then accepts all three with the reviewed fix. The permissive parser confirms equal command arrays. Local Helm 4.3.1 strict lint returns 1 on both revisions for vendored chart engine metadata. Buildkite remains at the manual Unblock? input step and ran zero jobs.",
+    "before": {
+      "commit": "70fcace7e7f9ef9dc24b015b8bbadb94c1496ab1",
+      "command": "python -u verify_chart.py baseline (in the verification directory with PYTHONPATH=python-deps)",
+      "environment": "Windows 11 x64 (26100), CPython 3.12.4, Helm 4.3.1+gc0d08d0 from official SHA-256-verified Windows archive, YAMLrocks 0.7.0 (OPT_PYYAML_COMPAT), PyYAML 6.0.3, commit-exact Git archives with checked-in subcharts",
+      "test_case": "Helm template followed by strict YAML parsing of daemon and webserver deployments, with the optional read-only webserver enabled in one render",
+      "ran_at": "2026-12-02T14:30:57.5601285Z",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/dagster-io--dagster--issue-34405--helm-baseline.log",
+        "sha256": "7b3e0ef9699f54c58ecac923bb1f4e989dc761b28c8b0ec96e721f49219998c0"
+      }
+    },
+    "after": {
+      "commit": "88802b135d02cb858d7fbd79e3ede322fc4859f2",
+      "command": "python -u verify_chart.py head (in the verification directory with PYTHONPATH=python-deps)",
+      "environment": "Windows 11 x64 (26100), CPython 3.12.4, Helm 4.3.1+gc0d08d0 from official SHA-256-verified Windows archive, YAMLrocks 0.7.0 (OPT_PYYAML_COMPAT), PyYAML 6.0.3, commit-exact Git archives with checked-in subcharts",
+      "test_case": "Helm template followed by strict YAML parsing of daemon and webserver deployments, with the optional read-only webserver enabled in one render",
+      "ran_at": "2026-12-02T14:31:05.7018633Z",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/dagster-io--dagster--issue-34405--helm-head.log",
+        "sha256": "83e74f3f29479fb9a7bfe203ff0a34cb744463966ded7e05a4d52e97259f276a"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T14:32:28.475206+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Maintainer armingerten suggested using block style for the multiline command sequences.",
+        "observed_at": "2026-11-06T12:43:16Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/dagster-io/dagster/pull/34406#issuecomment-6685088551"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Saved accurate Helm block-sequence title/body at unchanged88802b1. Three Helm-rendered deployment scenarios fail strict YAML parsing at baseline and pass at head with identical command vectors. Strict lint fails on both revisions with the same bundled-chart metadata warnings. Public Buildkite3971 is blocked before test pipeline upload: manual Unblock? waiting_for_input, pipeline waiting_for_dependencies, no tests started.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-c-dagster-published-c09b2ab0fbb3d2ed.json",
+        "sha256": "c09b2ab0fbb3d2ed611e3903291816f1049ff9f54bcfb6a62c60000f5844346b"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-c-dagster-validation-5429676dd6d4e508.json",
+        "sha256": "5429676dd6d4e508880e1d0804b4af585f2f9e303a7b64e0f3265769e4a00f45"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for a Dagster member with Buildkite permissions to unblock3971; inspect actual tests once they run. No author code repair is justified by the current manual input gate."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/dagster-io/dagster/pull/34406#issuecomment-6689952995"
+    },
+    {
+      "kind": "url",
+      "ref": "https://buildkite.com/dagster/unit-tests/builds/3971/data/steps"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/dagster-io--dagster--issue-34405--verify-chart.py",
+      "sha256": "272af79fab34561c4cc42d791dfc2f41b28b7f71315d4b866085a6b350f861f4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/dagster-io--dagster--issue-34405--helm-baseline-lint.log",
+      "sha256": "1ae4dd8c3591b3d169c12ab367668d5b912f9f018edfcfd9ef27e25a801b31c9"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/dagster-io--dagster--issue-34405--helm-head-lint.log",
+      "sha256": "26947dc05e811c25dd5f480168a889ae21cf9cb46201323f1041f815dac51e00"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/dagster-io--dagster--issue-34405--buildkite.json",
+      "sha256": "d7c189a22444ca85f2e5312163e51ab5c8eab77ea93e37588892be8e002ec08b"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-c-dagster-published-c09b2ab0fbb3d2ed.json",
+      "sha256": "c09b2ab0fbb3d2ed611e3903291816f1049ff9f54bcfb6a62c60000f5844346b"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-c-dagster-validation-5429676dd6d4e508.json",
+      "sha256": "5429676dd6d4e508880e1d0804b4af585f2f9e303a7b64e0f3265769e4a00f45"
+    }
+  ],
+  "submission": {
+    "head": "88802b135d02cb858d7fbd79e3ede322fc4859f2",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/dagster-io--dagster--issue-34405--body-aab8ad26f254ca256915aea668426e06fefdc87fc4abeeb0585394c345bd91d1.md",
+      "sha256": "aab8ad26f254ca256915aea668426e06fefdc87fc4abeeb0585394c345bd91d1"
+    },
+    "claims": [
+      {
+        "text": "With Helm 4.3.1 on Windows, YAMLrocks 0.7.0 rejects the baseline daemon and webserver manifests at the closing bracket and accepts the updated manifests, including the read-only webserver.",
+        "run": "after"
+      },
+      {
+        "text": "PyYAML 6.0.3 confirms identical `command` arrays between revisions for the daemon, webserver, and read-only webserver.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Helm 4.3.1 strict lint fails on both revisions with the same `engine` metadata warnings in the bundled PostgreSQL and RabbitMQ charts.",
+      "Buildkite is waiting at its manual `Unblock?` step. Its test jobs have yet to run."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "afd71e0d56aa02b1ecd435473ccf5765cc0ca92066f71d482b5ec98a7c608127",
+        "request": "Maintainer armingerten suggested using block style for the multiline command sequences.",
+        "status": "addressed",
+        "summary": "The two actual chart templates now render their command lists in block style at 88802b1. Helm renders, strict parsing and cross-revision command-vector comparison confirm that the changed style covers the daemon and both webserver modes and preserves all arguments.",
+        "test_case": "Helm template followed by strict YAML parsing of daemon and webserver deployments, with the optional read-only webserver enabled in one render"
+      }
+    ]
+  }
+}

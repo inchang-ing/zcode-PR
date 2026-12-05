@@ -1,0 +1,80 @@
+{
+  "pr": "https://github.com/pydata/xarray/pull/11759",
+  "review_role": "independent agent review; no source edits, claims, GitHub writes or publication",
+  "reviewed_commit": "8c1ad9e88dd58d5e56b80c9f1b6d58998be0b479",
+  "reviewed_checkout": "E:/zcode-PR/work/backlog-20261105/xarray-11759",
+  "checkout_clean_at_probe_start": true,
+  "decision": "No remaining concrete blocking finding in the final local patch",
+  "source_review": {
+    "files": [
+      "xarray/computation/rolling.py",
+      "xarray/tests/test_rolling.py",
+      "doc/whats-new.rst"
+    ],
+    "helper_callers": [
+      "Rolling.count after count masking",
+      "DataArrayRolling.reduce after window-dimension reduction and masking",
+      "DataArrayRolling._bottleneck_reduce after centered padding is cropped"
+    ],
+    "size_guard": "Removal is correct: construct/stride does not invoke restoration and all real callers preserve rolled-dimension lengths",
+    "retained_guards": "Missing and unknown (NaN) input chunks still skip restoration",
+    "dataarray_chunks": "variable.chunksizes reads data chunks without rejecting a differently chunked coordinate",
+    "dataset_chunks": "Restores each data variable through its DataArrayRolling; assigning Variable preserves Dataset coordinates without DataArray coordinate merging",
+    "semantic_preservation": "Existing Dataset count masking, unrolled-variable handling and min_periods semantics remain in the inherited count implementation"
+  },
+  "confirmed_original_pr_regressions": {
+    "upstream_commit": "984d7aa01ba937d5b96bf1ee1e2770aed6a8ea9e",
+    "original_pr_commit": "758a3ff6b8db769ea2cad135a0e81ac934b1d533",
+    "heterogeneous_dataset_chunks": {
+      "upstream": "8/8 public API combinations work",
+      "original_pr": "Dataset.count fails in both center modes; mean/sum/reduce succeed",
+      "evidence": ["upstream-heterogeneous-count.json", "pr-heterogeneous-count.json"]
+    },
+    "differently_chunked_dataarray_coordinate": {
+      "upstream": "8/8 public API combinations work",
+      "original_pr": "mean/sum/count/reduce fail in both center modes",
+      "evidence": ["upstream-coordinate-chunks.json", "pr-coordinate-chunks.json"]
+    }
+  },
+  "independent_final_probe": {
+    "script": "review_final_metadata.py",
+    "evidence": "final-metadata.json",
+    "ran_at": "2026-11-05T04:59:13.524578+00:00",
+    "exit_code": 0,
+    "passed": 64,
+    "matrix": "count/mean/sum/reduce x center true/false x bottleneck true/false x keep_attrs true/false x b Dask/eager NumPy",
+    "input": "Dataset with a(t,s) data chunks t=1,s=10; b(s) chunks=5 or NumPy; aux(s) coordinate chunks=4; unrolled(t) NumPy variable",
+    "assertions": [
+      "Numeric equality with eager Dataset oracle using default min_periods",
+      "Every data variable keeps its original chunks, including eager variables",
+      "Per-variable and Dataset attrs match eager keep_attrs behavior",
+      "Coordinate chunks and attrs match the input/oracle",
+      "No Dask tasks execute while constructing any of the 64 results",
+      "Auxiliary coordinate graph token is unchanged in all 64 results"
+    ],
+    "command": "$env:PYTHONPATH='E:\\zcode-PR\\work\\backlog-20261105\\xarray-11759;E:\\zcode-PR\\work\\backlog-20261105\\xarray-deps'; $env:PYTHONDONTWRITEBYTECODE='1'; & 'E:\\zcode-PR\\.venv-dask\\Scripts\\python.exe' 'E:\\zcode-PR\\work\\backlog-20261105\\xarray-review\\review_final_metadata.py' > 'E:\\zcode-PR\\work\\backlog-20261105\\xarray-review\\final-metadata.json'",
+    "environment": {
+      "python": "3.13.14",
+      "xarray": "2026.9.0 metadata, source from reviewed checkout",
+      "dask": "2026.8.0 official package from xarray-deps overlay",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "bottleneck": "1.6.0",
+      "numbagg": "not installed; disabled in probe"
+    }
+  },
+  "project_regression_tests_inspected": {
+    "dataarray_cases": 16,
+    "dataset_cases": 48,
+    "result": "64 passed, 3843 deselected in 8.05s",
+    "evidence": "E:/zcode-PR/work/backlog-20261105/xarray-after-final-tests.log",
+    "coverage": "DataArray differently chunked coordinate; Dataset differently chunked variables and coordinate; NaNs; center; bottleneck switch; numeric/chunk/coordinate/attrs assertions",
+    "test_blob": "ec5e3ff (same final test file in test-only baselines)"
+  },
+  "limits_and_release_conditions": [
+    "The implementation owner is independently running the full test_rolling suite and coverage; that run was still in progress when this review record was written",
+    "No actual numbagg execution was tested; Dask rolling does not take the numbagg path",
+    "PR #11349 handles pre-compute chunks-smaller-than-window behavior in dask_rolling_wrapper; it remains a separate pre-existing boundary and was not incorporated here",
+    "The repository AI policy requires the human contributor to personally review the changes before publication; this agent review does not satisfy that requirement"
+  ]
+}

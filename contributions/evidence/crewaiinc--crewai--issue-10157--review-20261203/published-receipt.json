@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-03T01:51:24.147796+00:00",
+  "pr": 10181,
+  "state": "OPEN",
+  "head": "d92a519356791d2dff31e8426c4b53520883fe4c",
+  "base": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+  "body_sha256": "c041e43ada25dcb02f20395bcff1ecc46f65cb490a700ae7d67d7c675723e050",
+  "tests": 43,
+  "followup_test_only": true,
+  "pushed_without_force": true,
+  "body_saved": true,
+  "body_channel": "GitHub connector",
+  "ci": "1 success,1 in_progress at first post-push observation; no current test-suite CI claimed",
+  "public_comment_posted": false,
+  "independent_review": "order counterexample fixed; no unresolved findings"
+}

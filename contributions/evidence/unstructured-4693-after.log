@@ -1,0 +1,7 @@
+=== ruff 0.15.10 format --check . ===
+357 files already formatted
+All checks passed!
+
+=== related docx regressions ===
+.........                                                                [100%]
+9 passed, 210 deselected in 186.09s (0:03:06)

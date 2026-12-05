@@ -1,0 +1,680 @@
+{
+  "recorded_at": "2026-11-16T12:02:21.949067+00:00",
+  "repo": "inchang-ing/AutoGPT",
+  "upstream_pr": 16726,
+  "run_id": 43857314218,
+  "job_id": 133264787286,
+  "run_url": "https://github.com/inchang-ing/AutoGPT/actions/runs/43857314218",
+  "harness_sha": "3e36e15fba7c8f04672bce8d0724519313964740",
+  "target_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "status": "incomplete_affected_hang; mandatory_passed; final_gate_not_green",
+  "job_status": "completed",
+  "job_conclusion": "cancelled",
+  "termination": {
+    "raw_error": "The operation was canceled.",
+    "configured_job_timeout_minutes": 35,
+    "job_started_at": "2026-11-16T11:23:26Z",
+    "cancellation_log_timestamp": "2026-11-16T11:58:39.8365617Z",
+    "raw_log_last_timestamp": "2026-11-16T11:58:41.7032156Z",
+    "note": "Job API reports cancelled, not timed_out. Cancellation occurred about35m14s after start, at the configured35m limit. No manual cancellation was performed by this agent. REST run-level metadata retrieval returned public-IP403 and was not bypassed."
+  },
+  "mandatory": {
+    "case_count": 4259,
+    "counts": {
+      "passed": 4175,
+      "failed": 0,
+      "error": 0,
+      "skipped": 84
+    },
+    "architecture_case_count": 119,
+    "architecture_file_count": 10,
+    "architecture_files": [
+      "backend/util/architecture_credential_headers_test.py",
+      "backend/util/architecture_direct_block_runs_test.py",
+      "backend/util/architecture_graph_writes_test.py",
+      "backend/util/architecture_platform_spend_test.py",
+      "backend/util/architecture_request_bounds_test.py",
+      "backend/util/architecture_response_content_type_test.py",
+      "backend/util/architecture_sandboxes_test.py",
+      "backend/util/architecture_test.py",
+      "backend/util/architecture_transaction_client_test.py",
+      "backend/util/architecture_validation_errors_test.py"
+    ],
+    "prior_clamav_failures_comparison": [
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageCustomizerBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageGeneratorBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIVideoGeneratorBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageEditorBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[CreateTalkingAvatarVideoBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[FileReadBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[GetTelegramFileBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[BannerbearTextOverlayBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AgentFileInputBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIShortformVideoCreatorBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIAdMakerVideoCreatorBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIScreenshotToVideoAdBlock]",
+        "baseline_status": "failed",
+        "final_status": "passed"
+      }
+    ],
+    "skips": [
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[HumanInTheLoopBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[ExecuteCodeBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[GetWeatherInformationBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[CountdownTimerBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[GithubListStargazersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistCreateLabelBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistListLabelsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetLabelBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistUpdateLabelBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistDeleteLabelBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetSharedLabelsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistRenameSharedLabelsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistRemoveSharedLabelsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistCreateProjectBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetProjectBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistUpdateProjectBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistDeleteProjectBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistListCollaboratorsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistListSectionsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetSectionBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistDeleteSectionBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistCreateTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetTasksBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistUpdateTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistCloseTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistReopenTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistDeleteTaskBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetCommentsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistGetCommentBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistUpdateCommentBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TodoistDeleteCommentBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterSearchSpacesBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetSpacesBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetSpaceByIdBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetSpaceBuyersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetSpaceTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterRemoveListMemberBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterAddListMemberBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetListMembersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetListMembershipsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetOwnedListsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnfollowListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterFollowListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetListTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnpinListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterPinListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetPinnedListsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterDeleteListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUpdateListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterCreateListBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterRetweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterRemoveRetweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetRetweetersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterLikeTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetLikingUsersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetLikedTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnlikeTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterHideReplyBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnhideReplyBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetQuoteTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterPostTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterDeleteTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterSearchRecentTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetUserMentionsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetHomeTimelineBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetUserTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterBookmarkTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetBookmarkedTweetsBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterRemoveBookmarkTweetBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetBlockedUsersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnfollowUserBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterFollowUserBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetFollowersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetFollowingBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetUserBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetUsersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterUnmuteUserBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterGetMutedUsersBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[TwitterMuteUserBlock]",
+        "status": "skipped"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_block_ids_valid[Slant3DSlicerBlock]",
+        "status": "skipped"
+      }
+    ],
+    "junit": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\mandatory.xml"
+  },
+  "clamav": {
+    "real_service": true,
+    "readiness_protocol": "PONG observed in raw job log",
+    "unchanged_defaults": "localhost:3310; scanning enabled; failed scans are not marked clean",
+    "actual_proof": "All12 block node IDs which reached scanning and failed on localhost:3310 in baseline pass in the final mandatory XML; no test/scan bypass was added.",
+    "image": "clamav/clamav-debian:latest (official mutable tag, no immutable digest pin claimed)"
+  },
+  "affected": {
+    "complete": false,
+    "collected_case_count": null,
+    "completed_progress_dots": 119,
+    "faulthandler_timeout_seconds": 300,
+    "missing_reports": [
+      "affected.xml",
+      "affected-coverage.json",
+      "affected-coverage.xml"
+    ],
+    "junit_case_results_available": false,
+    "raw_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\affected.log",
+    "test_blobs_unchanged_since_RED": [
+      {
+        "path": "backend/blocks/time_blocks_test.py",
+        "baseline_blob": "e9eb5b0eca5b1ec7b12371d09e3b44e855128bc4",
+        "final_blob": "e9eb5b0eca5b1ec7b12371d09e3b44e855128bc4"
+      },
+      {
+        "path": "backend/api/external/v1/routes_test.py",
+        "baseline_blob": "d50975a854d355c2508ded0ccb4cf98158b2df3d",
+        "final_blob": "d50975a854d355c2508ded0ccb4cf98158b2df3d"
+      },
+      {
+        "path": "backend/api/features/blocks/routes_test.py",
+        "baseline_blob": "6cb9b55d662c6d686f85639eed3dad3a9a0582e7",
+        "final_blob": "6cb9b55d662c6d686f85639eed3dad3a9a0582e7"
+      },
+      {
+        "path": "backend/api/features/graph_executions/review/resume_reads_test.py",
+        "baseline_blob": "6bebc435fd2ce1d3abdd53932705be6bfcdda36e",
+        "final_blob": "6bebc435fd2ce1d3abdd53932705be6bfcdda36e"
+      },
+      {
+        "path": "backend/executor/run_start_reads_test.py",
+        "baseline_blob": "7b34c78f7139abfafe44dd84d09fee06704c0303",
+        "final_blob": "7b34c78f7139abfafe44dd84d09fee06704c0303"
+      },
+      {
+        "path": "backend/copilot/tools/helpers_test.py",
+        "baseline_blob": "4ef9867b8de00f22d9940d4e6176bda389314ecf",
+        "final_blob": "4ef9867b8de00f22d9940d4e6176bda389314ecf"
+      }
+    ],
+    "baseline_17_comparison": [
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+        "baseline_status": "failed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "baseline_status": "failed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+        "baseline_status": "failed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+        "baseline_status": "passed",
+        "final_status": "unverified_missing_final_JUnit"
+      }
+    ]
+  },
+  "coverage": {
+    "available": false,
+    "branch_coverage_requested": true,
+    "new_paths_measured": false,
+    "reason": "Pytest hung before report finalization; artifact contains no coverage JSON/XML. Do not infer coverage from119 dots or preceding imports."
+  },
+  "diagnosis": {
+    "observed": "119 completed progress dots, then a300-second faulthandler dump; direct worker threads idle in event-loop selectors; main pytest_asyncio runner waits in its event loop.",
+    "candidate_only": {
+      "reader": "/root/agentscope_review_1116",
+      "expanded_case_count": 170,
+      "predicted_hanging_ordinal": 120,
+      "nodeid": "backend/copilot/tools/helpers_test.py::test_prepare_block_missing_credentials",
+      "line": 1235,
+      "candidate_path": "_make_prep_session only sets session_id; MagicMock expert_id is non-None; prepare_block_for_execution:1347 -> ungranted_credential_hint -> expert_scope:368 _ungranted_credentials -> resolve_credential_scope:87 -> IntegrationCredentialsManager().store.get_all_creds -> credentials_store:349 -> DatabaseManager.get_user_credentials",
+      "status": "Static candidate matching observed progress; not a runtime-confirmed root cause or observed failure node."
+    },
+    "limit": "Raw dump has no async task/test frames and no exact current node ID. The static120th-case candidate is not a runtime-confirmed root cause."
+  },
+  "environment": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43\n3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python\nbackend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py\nautogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py\nprisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\n",
+  "artifact": {
+    "id": 14223657113,
+    "sha256": "2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88",
+    "digest_matches_github": true,
+    "files": [
+      "affected.log",
+      "dependencies.txt",
+      "mandatory.log",
+      "mandatory.xml",
+      "runtime.log"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\affected.log",
+      "sha256": "fa19a0eb2070ff650728a58f2a00a421080be28b47f5538e0dabdba812a4ed0f"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\dependencies.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\mandatory.log",
+      "sha256": "e167c5204c49c60b3d0efa0aab4d7aa8781b62b8a0c739eabfb4ee671cf386f8"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\mandatory.xml",
+      "sha256": "45a6106c18e760658cc3e054699b984ae26a83774c1f5a076b3f72d176db7b1e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact\\runtime.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact-metadata.json",
+      "sha256": "e213d741158ced7ca9b16d94d3240de02d945ce65110561d0817ff816e79b3a0"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\artifact.zip",
+      "sha256": "2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\browser-live-log-excerpt.txt",
+      "sha256": "a2ca5944c2a161ca17fa390c42c21fdb174a90743d6faf7a8d6562e0eadead80"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\job-timings.json",
+      "sha256": "619706306c6414be49e466599f862cc370800641bad462e3787fdabbccb176c7"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\job.log",
+      "sha256": "78f9ba21141414610c3f2544e00d131ba0329d9e5658e05732d9b74c81f1cb22"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\jobs-completed.json",
+      "sha256": "9ad537e3647245b0533a135ea2d95fdbd21e826ed80f38f323ff060b775b0d7e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\jobs-timeout-cleanup.json",
+      "sha256": "2287c88fb10fe05724fbfaef19a37e490f1630f1c71887b084b501b181a819eb"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\precompletion-diagnostics.json",
+      "sha256": "615e0b117498a69825e6c8b70ecddd3890313801cf9b8b7b814fe11572e0e573"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\target-source-diff.patch",
+      "sha256": "6aada32ac66d1be8f84a694f5e817bb6614b019824033402c277823346daea84"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-evidence\\workflow.yml",
+      "sha256": "9c3083608c829cf9d6377588f4ee3290dd951a32ff533c4da3a39d4e01634d0c"
+    }
+  ],
+  "actions_taken": "Read-only jobs/logs/artifact retrieval, isolated browser inspection and local evidence preparation. No source, workflow, assertion, skip policy, PR, cancellation or CI approval changed.",
+  "remaining": "Separate three-source diagnostic run43862152493 is handled by the root/datadog agent; this incomplete run is retained and must not be reported as full final GREEN."
+}

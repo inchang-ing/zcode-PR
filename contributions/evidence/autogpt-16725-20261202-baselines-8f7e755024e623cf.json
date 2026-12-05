@@ -1,0 +1,164 @@
+{
+  "created_at": "2026-12-02T10:02:46.793595+00:00",
+  "run_id": 46853847506,
+  "harness": "688cdef99b4069b1679090d878e1eeb7be982837",
+  "sources": {
+    "dev": {
+      "source": "bcc3c4bd35e28275980d0e27150820c7a83bbc68",
+      "cases": {
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]": "failed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]": "passed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[America/New_York-America/New_York]": "passed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[not-set-not-set]": "failed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[Invalid/Timezone-UTC]": "passed",
+        "backend.api.features.graph_executions.review.resume_reads_test::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]": "passed",
+        "backend.api.features.graph_executions.review.resume_reads_test::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]": "failed",
+        "backend.executor.run_start_reads_test::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]": "passed",
+        "backend.executor.run_start_reads_test::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]": "failed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]": "failed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[9007199254740993]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[12345678901234567890]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[1000000]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[-3000000]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_applies_offset[7-2026-11-24]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_applies_offset[abc-2026-12-01]": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_excessive_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_cumulative_duration_over_cap": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_negative_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_repeat_zero_at_schema": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_repeat_over_max_at_schema": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_allows_duration_at_cap": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_execution_timeout_covers_max_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_get_field_errors_reports_per_field_bound_violations": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_get_field_errors_clean_when_within_bounds": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_non_numeric_string_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_emits_one_message_per_repeat": "passed",
+        "backend.blocks.time_blocks_test::test_validate_graph_surfaces_bound_violation_inline_on_field": "passed",
+        "backend.blocks.time_blocks_test::test_validate_graph_skips_bound_check_when_field_is_linked": "passed",
+        "backend.blocks.time_blocks_test::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set": "failed",
+        "backend.blocks.time_blocks_test::test_get_timezone_prefers_user_timezone_when_set": "passed",
+        "backend.blocks.time_blocks_test::test_get_timezone_falls_back_when_user_timezone_missing": "passed"
+      },
+      "counts": {
+        "passed": 36,
+        "failed": 6,
+        "error": 0,
+        "skipped": 0
+      },
+      "command_exit": 1,
+      "coverage_meta": {
+        "format": 3,
+        "version": "7.13.5",
+        "timestamp": "2026-12-02T09:47:20.375889",
+        "branch_coverage": true,
+        "show_contexts": false
+      },
+      "job_id": 143365171194
+    },
+    "review": {
+      "source": "6190687e60bb13e10ede7fb75b690e8ff173e4e8",
+      "cases": {
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]": "passed",
+        "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]": "passed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[America/New_York-America/New_York]": "passed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[not-set-not-set]": "passed",
+        "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[Invalid/Timezone-UTC]": "failed",
+        "backend.api.features.graph_executions.review.resume_reads_test::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]": "passed",
+        "backend.api.features.graph_executions.review.resume_reads_test::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]": "passed",
+        "backend.executor.run_start_reads_test::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]": "passed",
+        "backend.executor.run_start_reads_test::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]": "passed",
+        "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[9007199254740993]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[12345678901234567890]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[1000000]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_rejects_out_of_range_offset[-3000000]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_applies_offset[7-2026-11-24]": "passed",
+        "backend.blocks.time_blocks_test::test_get_current_date_applies_offset[abc-2026-12-01]": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_excessive_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_cumulative_duration_over_cap": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_negative_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_repeat_zero_at_schema": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_repeat_over_max_at_schema": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_allows_duration_at_cap": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_execution_timeout_covers_max_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_get_field_errors_reports_per_field_bound_violations": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_get_field_errors_clean_when_within_bounds": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_rejects_non_numeric_string_duration": "passed",
+        "backend.blocks.time_blocks_test::test_countdown_timer_emits_one_message_per_repeat": "passed",
+        "backend.blocks.time_blocks_test::test_validate_graph_surfaces_bound_violation_inline_on_field": "passed",
+        "backend.blocks.time_blocks_test::test_validate_graph_skips_bound_check_when_field_is_linked": "passed",
+        "backend.blocks.time_blocks_test::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set": "passed",
+        "backend.blocks.time_blocks_test::test_get_timezone_prefers_user_timezone_when_set": "passed",
+        "backend.blocks.time_blocks_test::test_get_timezone_falls_back_when_user_timezone_missing": "passed"
+      },
+      "counts": {
+        "passed": 41,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "command_exit": 1,
+      "coverage_meta": {
+        "format": 3,
+        "version": "7.13.5",
+        "timestamp": "2026-12-02T09:46:49.100855",
+        "branch_coverage": true,
+        "show_contexts": false
+      },
+      "job_id": 143365170751
+    }
+  },
+  "same_test_ids": true,
+  "same_runtime_and_dependencies": true,
+  "test_blobs": {
+    "autogpt_platform/backend/backend/api/external/v1/routes_test.py": "fa2fc8346e2ce1571048e8f6c0f4882d65de0acb",
+    "autogpt_platform/backend/backend/api/features/blocks/routes_test.py": "a9d87b735b4813ae4c9b761597ea8e81249da7cc",
+    "autogpt_platform/backend/backend/api/features/graph_executions/review/resume_reads_test.py": "6bebc435fd2ce1d3abdd53932705be6bfcdda36e",
+    "autogpt_platform/backend/backend/blocks/time_blocks_test.py": "49b0ef513af172c90a7f1054e376d087aeb6fd2e",
+    "autogpt_platform/backend/backend/copilot/tools/helpers_test.py": "6525bef2ea40ebe6efeabf4f934a22d3b7a018ff",
+    "autogpt_platform/backend/backend/executor/run_start_reads_test.py": "7b34c78f7139abfafe44dd84d09fee06704c0303"
+  },
+  "policy_sources": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261202\\policy\\AGENTS.md",
+      "sha256": "26f9f664f869fc789cb62d0e862ee3b39d399bf617475431fbfa4b22ce89cddb",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/b0b9b71bb77f25d7496a8f0c511f374903b8b739/AGENTS.md"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261202\\policy\\autogpt_platform_AGENTS.md",
+      "sha256": "9ad72132d5ceac62ca4f83026c68dfeb839e2b594ad0e549c05ce2c430fc7ff8",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/b0b9b71bb77f25d7496a8f0c511f374903b8b739/autogpt_platform/AGENTS.md"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261202\\policy\\autogpt_platform_backend_AGENTS.md",
+      "sha256": "51a6b70c6cd71ebc109f2a616e8ce331d5f1aa14a019437b1658d2903967037e",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/b0b9b71bb77f25d7496a8f0c511f374903b8b739/autogpt_platform/backend/AGENTS.md"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261202\\policy\\.github_PULL_REQUEST_TEMPLATE.md",
+      "sha256": "1ec6f3f8ba0277622453baaed724353b8149f6768234bd6c459b1904514d6edc",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/b0b9b71bb77f25d7496a8f0c511f374903b8b739/.github/PULL_REQUEST_TEMPLATE.md"
+    }
+  ],
+  "final_verification": "pending"
+}

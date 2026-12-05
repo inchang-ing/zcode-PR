@@ -1,0 +1,18 @@
+2026-11-16T10:08:32.505325+00:00
+{"command": ["wsl", "-d", "Ubuntu-22.04-ROS", "--", "bash", "-lc", "uname -a"], "exit_code": 4294967295}
+stdout:
+当前计算机配置不支持 WSL2。
+请启用“虚拟机平台”可选组件，并确保在 BIOS 中启用虚拟化。
+通过运行以下命令启用“虚拟机平台”: wsl.exe --install --no-distribution
+有关信息，请访问 https://aka.ms/enablevirtualization
+错误代码: Wsl/Service/CreateInstance/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED
+
+stderr:
+
+{"command": ["docker", "version", "--format", "{{.Server.Version}}"], "exit_code": 1}
+stdout:
+
+
+stderr:
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+

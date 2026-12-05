@@ -734,7 +734,7 @@ agent 生态的**外围基础设施**子生态,竞争度显著低于核心框架
 | [#20874](https://github.com/DataDog/dd-trace-py/pull/20874)                  | DataDog/dd-trace-py                    | CLOSED(2026-10-09 被 upstream #20820 等价修复取代,已关)                      | 生成 dd tracestate 超 256 字符 → upstream #20820 已合入等价修复,冗余关闭            |
 | [#20877](https://github.com/DataDog/dd-trace-py/pull/20877)                  | DataDog/dd-trace-py                    | OPEN(2026-10-09 rebase 到 main, 冲突已解, head=492fd0648, mergeable 重算中) | ASGI keep-alive 跨请求链到上请求 context → nearest_active_context           |
 | [#20883](https://github.com/DataDog/dd-trace-py/pull/20883)                  | DataDog/dd-trace-py                    | OPEN                                                                | google_genai 漏 tool_use_prompt_token_count → input+output==total    |
-| [#20886](https://github.com/DataDog/dd-trace-py/pull/20886)                  | DataDog/dd-trace-py                    | OPEN                                                                | gevent 下 warnings 被卸载致 captureWarnings 失效 → KEEP_MODULES 加 warnings |
+| [#20886](https://github.com/DataDog/dd-trace-py/pull/20886)                  | DataDog/dd-trace-py                    | CLOSED-landed ✅(fix 经维护者 signed-commits 版 #21065 于 10-19 合并) | gevent 下 warnings 被卸载致 captureWarnings 失效 → KEEP_MODULES 加 warnings |
 | [#3981](https://github.com/Arize-ai/openinference/pull/3981)                 | Arize-ai/openinference                 | OPEN                                                                | tuple/不支持 content part 无属性 → 记录 type                                |
 | [#3982](https://github.com/Arize-ai/openinference/pull/3982)                 | Arize-ai/openinference                 | OPEN                                                                | 流提前退出把占位 {} 当最终 tool args → 省略占位                                    |
 | [#3050](https://github.com/snowflakedb/snowflake-connector-python/pull/3050) | snowflakedb/snowflake-connector-python | OPEN                                                                | force_microsecond_precision 对 NTZ/LTZ(7) 未截断为微秒                     |
@@ -826,3 +826,19 @@ agent 生态的**外围基础设施**子生态,竞争度显著低于核心框架
 
 ### 本轮延迟→已投
 - polars#29919(pola-rs/polars): **干净**(无 assignee/0 评论/无关联 PR)。原判根因在 Rust,实测根因为 **Python**(`py-polars/src/polars/io/delta/_utils.py` 的 `_extract_table_statistics_from_delta_add_actions` 对部分覆盖 stats 的 struct 做严格 cast 失败)→ 用预编译 wheel+deltalake 验证(撤修复复现崩溃/恢复全过,26–33 前导列全绿),已投 **PR #29928**(head=75198b4)。同仓在飞≤1 不冲突。
+
+## 2026-11-04 积压 PR 专项处理（Codex）
+
+- 经用户明确同意，已关闭重复 Langflow #16113；原报告者的 #16111 提前约8小时提交同题方案。保留本地 d1c2c6f、分支与真实5-seed/Ruff证据。
+- 本轮核对67个在飞PR的当前提交、完整CI检查与工作流；收尾66个，STATE与GitHub清单逐条一致，0漏登/0过期/0查询错误。补录Opik #9427，纠正四条旧OPEN状态（semantic-kernel #14586、sqlglot #8892已合；markdown #1666、swarms #2881已关）。
+- 19个在飞PR写入有证据的处置：14项等待、5项讨论/发布条件待办；没有把审批、标签、取消任务当成已修复代码。完整当前清单在 work/backlog-20261104/report.md。
+- Opik #9427：本地15a4bacc修复worker close异常导致缓存未失效；提交绑定test-only基线2失败/6通过，修后相关两文件96通过/1跳过。未进行真实后端验证；按仓库AI输出审核要求保留待真人审阅，未推送。
+- LiteLLM #46262：本地6a18b73e合入main并解唯一冲突、适配stop终止fixture；新增5例通过。完整574例同环境对照基线17失败/557通过，补丁13失败/561通过，无新增失败；不是全绿。完整PR不适用机械例外，仍缺live provider E2E，且issue有更早认领；保留本地，未推送。
+- Browser-use #6300：固定同一真实下载输入，Windows下base/head脚本均exit1且差异相同。输入来自未锁定的browser-harness main，不是旧评论声称的固定依赖；未冒充Ubuntu基线CI。
+- 根贡献记录增至8条，原始日志及SHA256保存在 contributions/evidence；现有脏checkout未覆盖，没有发评论、代签CLA、空提交或推送代码。
+
+## 2026-11-05 积压 PR 离场核对（Codex）
+
+- OpenInference [#3995](https://github.com/Arize-ai/openinference/pull/3995)：2026-11-04T18:21:59Z 已合并，最终 head c329963b；本轮只读确认。
+- OpenInference [#3998](https://github.com/Arize-ai/openinference/pull/3998)：2026-11-05T02:43:40Z 已合并，最终 head ca7c7677；本轮只读确认。
+- DeerFlow [#7860](https://github.com/bytedance/deer-flow/pull/7860)：用户明确同意后于 2026-11-05T04:44:47Z 关闭，未合并；更早的同题 PR 为 #7765，5bc25ca 分支和补丁记录保留。

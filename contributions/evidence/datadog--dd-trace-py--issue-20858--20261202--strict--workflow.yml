@@ -1,0 +1,138 @@
+name: dd20877 strict ASGI snapshots
+
+on:
+  push:
+    branches: [codex/dd20877-strict-snapshots-20261202]
+    paths: [.github/workflows/dd20877-strict-snapshots.yml]
+
+permissions:
+  contents: read
+
+env:
+  BASE_SHA: b2fc81914fd7026cbddba74bc18a70c0aaa695ea
+  CANDIDATE_SHA: 89210c34e95c9d7cd80f63ae1d25c00d38b517f3
+  BASELINE_SHA: 879264b5f62c54ae569cc9b28af61d0b624d01db
+  TEST_FILE: tests/contrib/asgi/test_asgi.py
+  LOCK_SHA: dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8
+
+jobs:
+  asgi:
+    if: github.repository == 'inchang-ing/dd-trace-py'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phase: baseline
+            commit: 879264b5f62c54ae569cc9b28af61d0b624d01db
+          - phase: candidate
+            commit: 89210c34e95c9d7cd80f63ae1d25c00d38b517f3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@cec208311dfd045dd5311c1add060b2062131d57
+        with:
+          version: '0.10.4'
+      - name: Verify exact checkout and find matching locked ASGI environment
+        env:
+          EXPECTED_SHA: ${{ matrix.commit }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/snapshot-evidence"
+          mkdir -p "$evidence"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git show -s --format=fuller HEAD > "$evidence/commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$evidence/tree.txt"
+          test "$(git diff --name-only "$BASE_SHA" "$BASELINE_SHA")" = "$TEST_FILE"
+          test "$(git rev-parse "HEAD:$TEST_FILE")" = d7d4cda3d96156411c74c3100c09b7f05036d38d
+          git diff --exit-code "$BASELINE_SHA" "$CANDIDATE_SHA" -- tests/snapshots "$TEST_FILE" scripts/run-tests tests/utils.py tests/conftest.py
+          scripts/run-tests --list ddtrace/contrib/internal/asgi/middleware.py "$TEST_FILE" > "$evidence/environments.json"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          evidence = Path(os.environ["RUNNER_TEMP"]) / "snapshot-evidence"
+          suites = json.loads((evidence / "environments.json").read_text())["suites"]
+          selected, = [item for suite in suites if suite["name"].split("::")[-1] == "asgi" for item in suite["venvs"]
+                       if item["python_version"] == "3.12" and re.search(r"(?:^|, )asgiref(?:, |$)", item["packages"])]
+          locked = Path("tests/requirements_locks", f"{selected['hash']}.txt").read_bytes()
+          assert hashlib.sha256(locked).hexdigest() == os.environ["LOCK_SHA"]
+          selected["asgiref"] = re.search(rb"^asgiref==(.*)$", locked, re.M).group(1).decode()
+          selected["lock_sha256"] = hashlib.sha256(locked).hexdigest()
+          (evidence / "selection.json").write_text(json.dumps(selected))
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              print(f"ENV_HASH={selected['hash']}", file=output)
+          PY
+      - name: Place strict snapshot configuration on the actual testagent service
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/snapshot-bin"
+          command -v docker > "$RUNNER_TEMP/real-docker"
+          cat > "$RUNNER_TEMP/snapshot-compose.yml" <<'YAML'
+          services:
+            testagent:
+              environment:
+                SNAPSHOT_CI: "1"
+          YAML
+          cat > "$RUNNER_TEMP/snapshot-bin/docker" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          read -r docker_executable < "$RUNNER_TEMP/real-docker"
+          if [[ ${1:-} != compose || ${2:-} != -f || ${3:-} != "$GITHUB_WORKSPACE/docker-compose.yml" ]]; then
+            exec "$docker_executable" "$@"
+          fi
+          compose=(compose -f "$3" -f "$RUNNER_TEMP/snapshot-compose.yml")
+          shift 3
+          if [[ ${1:-} == up && ${*: -1} == testagent ]]; then
+            "$docker_executable" "${compose[@]}" "$@"
+            agent=$("$docker_executable" "${compose[@]}" ps -q testagent)
+            test -n "$agent"
+            "$docker_executable" inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$agent" | grep -Fx SNAPSHOT_CI=1
+            "$docker_executable" inspect --format '{{.Id}} {{.Config.Image}} {{.Image}} {{.State.Running}}' "$agent" > "$DD_AGENT_RECEIPT"
+            "$docker_executable" inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$agent" |
+              grep -E '^(SNAPSHOT_CI|SNAPSHOT_DIR|ENABLED_CHECKS|DD_POOL_TRACE_CHECK_FAILURES|DD_DISABLE_ERROR_RESPONSES|SNAPSHOT_IGNORED_ATTRS)=' >> "$DD_AGENT_RECEIPT"
+            exit
+          fi
+          exec "$docker_executable" "${compose[@]}" "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/snapshot-bin/docker"
+          echo "$RUNNER_TEMP/snapshot-bin" >> "$GITHUB_PATH"
+      - name: Compare focused snapshots and full suite with independent strict agents
+        env:
+          PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/snapshot-evidence"
+          mkdir -p .cache/snapshot-evidence
+          for scenario in focused full; do
+            export COMPOSE_PROJECT_NAME="dd20877-$PHASE-$scenario"
+            export DD_AGENT_RECEIPT="$evidence/$scenario-agent.txt"
+            filter=()
+            if [[ "$scenario" == focused ]]; then filter=(-k test_span_attribute_schema_service_name); fi
+            set +e
+            scripts/run-tests --venv "$ENV_HASH" -- -vv --randomly-seed=20877 "${filter[@]}" --junitxml=".cache/snapshot-evidence/$scenario.xml" 2>&1 | tee "$evidence/$scenario.log"
+            result=${PIPESTATUS[0]}
+            set -e
+            echo "$result" > "$evidence/$scenario-exit.txt"
+            cp ".cache/snapshot-evidence/$scenario.xml" "$evidence/$scenario.xml"
+            test -s "$DD_AGENT_RECEIPT"
+            git diff --exit-code
+          done
+          test "$(cut -d' ' -f1 "$evidence/focused-agent.txt" | head -1)" != "$(cut -d' ' -f1 "$evidence/full-agent.txt" | head -1)"
+          scripts/ddtest env DD_TRACE_ENABLED=false DD_INSTRUMENTATION_TELEMETRY_ENABLED=false ".cache/test-environments/$ENV_HASH/bin/python" -c 'from pathlib import Path; import asgiref,ddtrace,sys; from ddtrace.contrib.internal.asgi import middleware; from ddtrace.internal import core; paths=[Path(m.__file__).resolve() for m in (ddtrace, middleware, core)]; assert all(p.is_relative_to("/home/bits/project") for p in paths); print(sys.version,asgiref.__version__); print(*paths,sep="\n")' > "$evidence/source-imports.log" 2>&1
+      - name: Upload the result files even if a test or setup fails
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: dd20877-strict-${{ matrix.phase }}
+          path: ${{ runner.temp }}/snapshot-evidence
+          retention-days: 7

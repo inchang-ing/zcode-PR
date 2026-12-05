@@ -1,0 +1,3 @@
+lint=0
+note=0
+reno=0

@@ -1,0 +1,27 @@
+{
+  "archive": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov.zip",
+  "sha256": "02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571",
+  "bytes": 5876,
+  "members": [
+    {
+      "name": "dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "name": "exit-diagnostic-exit-codes.txt",
+      "bytes": 26,
+      "sha256": "6f864dea592935a239f2e5c340e9f898ba5cb3e18d2358b37ab64fcbfdc4df54"
+    },
+    {
+      "name": "exit-diagnostic.log",
+      "bytes": 22442,
+      "sha256": "bff06610d1b08bf7abd2293fbab0f0272f92f321f6fc158239a7815ebe948b2b"
+    },
+    {
+      "name": "runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    }
+  ]
+}

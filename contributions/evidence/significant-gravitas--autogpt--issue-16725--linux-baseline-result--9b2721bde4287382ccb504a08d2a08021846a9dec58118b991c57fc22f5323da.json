@@ -1,0 +1,270 @@
+{
+  "recorded_at": "2026-11-16T11:16:23.347660+00:00",
+  "repo": "inchang-ing/AutoGPT",
+  "upstream_pr": 16726,
+  "run_url": "https://github.com/inchang-ing/AutoGPT/actions/runs/43849875872",
+  "run_id": 43849875872,
+  "job_id": 133239365074,
+  "harness_sha": "3930a9f652c1f0ede356d29fe5c8f8ced5d17fca",
+  "target_sha": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+  "status": "real_target_RED_observed; mandatory_environment_failed",
+  "job_conclusion": "failure",
+  "regressions": {
+    "case_count": 17,
+    "counts": {
+      "passed": 14,
+      "failed": 3,
+      "error": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+        "status": "failed",
+        "message": "AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}\n  \n  Differing items:\n  {'time': ['+0000']} != {'time': ['+0900']}\n  \n  Full diff:\n    {\n        'time': [\n  -         '+0900',\n  ?            ^\n  +         '+0000',\n  ?            ^\n        ],\n    }",
+        "assertion_text": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ced4531db80>\ntest_user_id = '3e53486c-cf57-477e-ba2a-cb02dc828e1a'\nprofile_timezone = 'not-set', use_user_timezone = True\nexpected_offset = '+0900'\n\n    @pytest.mark.parametrize(\n        (\"profile_timezone\", \"use_user_timezone\", \"expected_offset\"),\n        [\n            (USER_TIMEZONE_NOT_SET, True, \"+0900\"),\n            (\"UTC\", True, \"+0000\"),\n            (\"Invalid/Timezone\", True, \"+0000\"),\n            (None, True, \"+0000\"),\n            (\"UTC\", False, \"+0900\"),\n        ],\n    )\n    def test_execute_time_block_uses_the_profile_or_configured_timezone(\n        monkeypatch: pytest.MonkeyPatch,\n        test_user_id: str,\n        profile_timezone: str | None,\n        use_user_timezone: bool,\n        expected_offset: str,\n    ) -> None:\n        \"\"\"Unset profiles reach the real block without losing its timezone fallback.\"\"\"\n        block = GetCurrentTimeBlock()\n        monkeypatch.setattr(\"backend.blocks.get_block\", lambda _: block)\n        monkeypatch.setattr(\n            \"backend.executor.utils.block_usage_cost\", lambda *_a, **_k: (0, {})\n        )\n        user = MagicMock(id=test_user_id, timezone=profile_timezone)\n        monkeypatch.setattr(\n            \"backend.api.external.v1.routes.user_db.get_user_by_id\",\n            AsyncMock(return_value=user),\n        )\n    \n        response = client.post(\n            f\"/blocks/{block.id}/execute\",\n            json={\n                \"trigger\": \"timezone regression\",\n                \"format_type\": {\n                    \"discriminator\": \"strftime\",\n                    \"format\": \"%z\",\n                    \"timezone\": \"Asia/Tokyo\",\n                    \"use_user_timezone\": use_user_timezone,\n                },\n            },\n        )\n    \n        assert response.status_code == 200, response.text\n>       assert response.json() == {\"time\": [expected_offset]}\nE       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}\nE         \nE         Differing items:\nE         {'time': ['+0000']} != {'time': ['+0900']}\nE         \nE         Full diff:\nE           {\nE               'time': [\nE         -         '+0900',\nE         ?            ^\nE         +         '+0000',\nE         ?            ^\nE               ],\nE           }\n\nbackend/api/external/v1/routes_test.py:236: AssertionError"
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "status": "failed",
+        "message": "AssertionError: assert 'UTC' == 'not-set'\n  \n  - not-set\n  + UTC",
+        "assertion_text": "profile_timezone = 'not-set'\n\n    @pytest.mark.asyncio\n    @pytest.mark.parametrize(\"profile_timezone\", [\"Europe/Paris\", USER_TIMEZONE_NOT_SET])\n    async def test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace(\n        profile_timezone: str,\n    ) -> None:\n        meeting = Rendezvous(2)\n        answered: list[str] = []\n        answered_before_the_workspace: list[str] = []\n    \n        async def read_user(*_args: object, **_kwargs: object) -> SimpleNamespace:\n            await meeting.arrive()\n            answered.append(\"user\")\n            return SimpleNamespace(timezone=profile_timezone)\n    \n        async def read_settings(*_args: object, **_kwargs: object) -> SimpleNamespace:\n            await meeting.arrive()\n            answered.append(\"settings\")\n            return SimpleNamespace(\n                human_in_the_loop_safe_mode=False, sensitive_action_safe_mode=True\n            )\n    \n        async def get_or_create_workspace(*_args: object) -> SimpleNamespace:\n            answered_before_the_workspace.extend(answered)\n            return SimpleNamespace(id=\"workspace-1\")\n    \n        add_execution = AsyncMock()\n        with (\n            patch.object(review_service, \"get_user_by_id\", read_user),\n            patch.object(review_service, \"get_graph_settings\", read_settings),\n            patch.object(\n                review_service, \"get_or_create_workspace\", get_or_create_workspace\n            ),\n            patch.object(review_service, \"add_graph_execution\", add_execution),\n        ):\n            await review_service._resume(\n                USER_ID, \"x1\", \"g1\", 3, organization_id=\"org-1\", team_id=\"team-1\"\n            )\n    \n        assert sorted(answered_before_the_workspace) == [\"settings\", \"user\"]\n        context = add_execution.await_args.kwargs[\"execution_context\"]\n>       assert context.user_timezone == profile_timezone\nE       AssertionError: assert 'UTC' == 'not-set'\nE         \nE         - not-set\nE         + UTC\n\nbackend/api/features/graph_executions/review/resume_reads_test.py:56: AssertionError"
+      },
+      {
+        "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+        "status": "failed",
+        "message": "AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}\n  \n  Differing items:\n  {'time': ['+0000']} != {'time': ['+0900']}\n  \n  Full diff:\n    {\n        'time': [\n  -         '+0900',\n  ?            ^\n  +         '+0000',\n  ?            ^\n        ],\n    }",
+        "assertion_text": "profile_timezone = 'not-set', use_user_timezone = True\nexpected_offset = '+0900'\n\n    @pytest.mark.asyncio(loop_scope=\"session\")\n    @pytest.mark.parametrize(\n        (\"profile_timezone\", \"use_user_timezone\", \"expected_offset\"),\n        [\n            (USER_TIMEZONE_NOT_SET, True, \"+0900\"),\n            (\"Asia/Kolkata\", True, \"+0530\"),\n            (\"UTC\", True, \"+0000\"),\n            (\"Invalid/Timezone\", True, \"+0000\"),\n            (None, True, \"+0000\"),\n            (\"UTC\", False, \"+0900\"),\n        ],\n    )\n    async def test_execute_time_block_uses_profile_or_configured_timezone(\n        profile_timezone: str | None,\n        use_user_timezone: bool,\n        expected_offset: str,\n    ) -> None:\n        block = GetCurrentTimeBlock()\n        with (\n            _patch_workspace(),\n            _patch_user_db() as user_accessor,\n            patch(\n                \"backend.copilot.tools.helpers.block_usage_cost\",\n                return_value=(0, {}),\n            ),\n        ):\n            user_accessor.return_value.get_user_by_id.return_value.timezone = (\n                profile_timezone\n            )\n            result = await execute_block(\n                block=block,\n                block_id=block.id,\n                input_data={\n                    \"trigger\": \"timezone regression\",\n                    \"format_type\": {\n                        \"discriminator\": \"strftime\",\n                        \"format\": \"%z\",\n                        \"timezone\": \"Asia/Tokyo\",\n                        \"use_user_timezone\": use_user_timezone,\n                    },\n                },\n                user_id=_USER,\n                session_id=_SESSION,\n                node_exec_id=\"exec-timezone\",\n                matched_credentials={},\n                dry_run=False,\n            )\n    \n        assert isinstance(result, BlockOutputResponse), result\n        assert result.success is True\n>       assert result.outputs == {\"time\": [expected_offset]}\nE       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}\nE         \nE         Differing items:\nE         {'time': ['+0000']} != {'time': ['+0900']}\nE         \nE         Full diff:\nE           {\nE               'time': [\nE         -         '+0900',\nE         ?            ^\nE         +         '+0000',\nE         ?            ^\nE               ],\nE           }\n\nbackend/copilot/tools/helpers_test.py:229: AssertionError"
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      },
+      {
+        "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+        "status": "passed",
+        "message": "",
+        "assertion_text": null
+      }
+    ]
+  },
+  "mandatory": {
+    "case_count": 4259,
+    "counts": {
+      "passed": 4163,
+      "failed": 12,
+      "error": 0,
+      "skipped": 84
+    },
+    "failures": [
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageCustomizerBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "backend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1086: in _execute\n    raise BlockExecutionError(\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageGeneratorBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "backend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1086: in _execute\n    raise BlockExecutionError(\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIVideoGeneratorBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "backend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1086: in _execute\n    raise BlockExecutionError(\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIImageEditorBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/flux_kontext.py:164: in run\n    await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[CreateTalkingAvatarVideoBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/talking_head.py:181: in run\n    stored_url = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[FileReadBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/text.py:448: in run\n    stored_file_path = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[GetTelegramFileBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/telegram/blocks.py:609: in run\n    file_result = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/telegram/blocks.py:618: in run\n    raise ValueError(f\"Failed to download file: {e}\") from e\nE   ValueError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[BannerbearTextOverlayBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/bannerbear/text_overlay.py:253: in run\n    stored_url = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AgentFileInputBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/io.py:456: in run\n    yield \"result\", await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIShortformVideoCreatorBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/ai_shortform_video_block.py:362: in run\n    stored_url = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIAdMakerVideoCreatorBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/ai_shortform_video_block.py:514: in run\n    stored_url = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      },
+      {
+        "nodeid": "backend/blocks/test/test_block.py::test_available_blocks[AIScreenshotToVideoAdBlock]",
+        "status": "failed",
+        "message": "backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310",
+        "assertion_text": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__\n    self.reader, self.writer = await asyncio.open_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection\n    transport, _ = await loop.create_connection(\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection\n    raise OSError('Multiple exceptions: {}'.format(\nE   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)\n\nThe above exception was the direct cause of the following exception:\nbackend/util/virus_scanner.py:268: in scan_content_safe\n    result = await get_virus_scanner().scan_file(content, filename=filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:134: in scan_file\n    if not await self._client.ping():\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:203: in ping\n    return await self._answered(super().ping())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbackend/util/virus_scanner.py:207: in _answered\n    return await asyncio.wait_for(call, self.timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for\n    return await fut\n           ^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping\n    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__\n    raise ClamdConnectionError(\nE   aioclamd.ClamdConnectionError: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/_base.py:879: in execute\n    async for output_name, output_data in self._execute(\nbackend/blocks/_base.py:1080: in _execute\n    async for output_name, output_data in self.run(\nbackend/blocks/ai_shortform_video_block.py:654: in run\n    stored_url = await store_media_file(\nbackend/util/file.py:358: in store_media_file\n    await scan_content_safe(content, filename=filename)\nbackend/util/virus_scanner.py:282: in scan_content_safe\n    raise VirusScanError(f\"Virus scanning failed: {str(e)}\") from e\nE   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310\n\nThe above exception was the direct cause of the following exception:\nbackend/blocks/test/test_block.py:50: in test_available_blocks\n    await execute_block_test(block_instance)\nbackend/util/test.py:206: in execute_block_test\n    async for output_name, output_data in block.execute(\nbackend/blocks/_base.py:887: in execute\n    raise (\nE   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310"
+      }
+    ],
+    "architecture_counts": {
+      "passed": 119,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "architecture_case_count": 119
+  },
+  "environment": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43\n3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python\nbackend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py\nautogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py\nprisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\n",
+  "interpretation": "The target regression proof is real: exactly the three expected not-set assertions failed and the other14 cases passed with zero errors/skips. Mandatory is not green:12 block cases reached real virus scanning and failed because no ClamAV daemon listened at the unchanged localhost:3310 default. Do not attribute these failures to production changes or hide them.",
+  "service_correction": {
+    "draft": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-clamav-service.yml",
+    "required": "Real ClamAV service with host port3310 published; scanning stays enabled and mark_failed_scans_as_clean stays false.",
+    "image": "clamav/clamav-debian:latest (same mutable upstream tag, no digest pin claimed)",
+    "yaml_and_bash_syntax": "passed without executing service/workflow",
+    "sha256": "34b7362b4ecb4c681b1d2f2a8d2fc214e877a717bed7c728760c643116dcedcf"
+  },
+  "evidence": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact.zip",
+      "sha256": "cfd4dfdd9ece8142fef4c0ac6a98f98f8049e54bd123ae58006f826faf39f3cc"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\job.log",
+      "sha256": "76e0f37577c8aa6c982d86d6032241e7f1907cd5c659d68c8f4b85c74d03ee3e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\dependencies.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\mandatory.log",
+      "sha256": "ee2d984041d6ae1a332db3ce6618af50be898656064d906b2f389329f1eb3895"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\mandatory.xml",
+      "sha256": "6d0406bdd5a021b8a5818c66e07d4964b7d6a1db473042796617224670f7c645"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\regressions.log",
+      "sha256": "3b40f091161bdf3d48625aa5d33e8c03261412ea43aefd17d38f5f7c284cfb38"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\regressions.xml",
+      "sha256": "f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-baseline-evidence\\artifact\\runtime.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    }
+  ],
+  "artifact": {
+    "id": 14217786133,
+    "digest": "cfd4dfdd9ece8142fef4c0ac6a98f98f8049e54bd123ae58006f826faf39f3cc",
+    "download_reference": "GitHub artifact ID; no signed download URL is persisted in this result"
+  },
+  "actions_taken": "Read-only jobs/logs/artifact retrieval and local evidence/service proposal files. No source, shared workflow, PR, assertions, skip policy or CI approval changed.",
+  "remaining": "Root to review three assertion failures, apply and validate production fix, provision real ClamAV, run final affected tests+mandatory+branch coverage on exact final SHA.",
+  "final_commands": {
+    "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-linux-final-commands.sh",
+    "coverage": "Official --cov=backend --cov-branch; inspect added branches of external/v1/routes.py, review/service.py and copilot/tools/helpers.py in JSON report.",
+    "scope": "Six full affected test files include all17 baseline cases and complete time_blocks_test.py; mandatory architecture+block harness remains a separate required step."
+  }
+}

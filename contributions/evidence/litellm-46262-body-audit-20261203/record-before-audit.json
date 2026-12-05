@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "berriai--litellm--issue-46209",
+  "repo": "BerriAI/litellm",
+  "issue": 46209,
+  "pr": 46262,
+  "title": "Preserve streamed list content in accumulated and final text",
+  "kind": "bug",
+  "problem_type": "streaming-content-loss",
+  "approach": "content-normalization",
+  "created_at": "2026-10-13T19:00:29Z",
+  "policy": {
+    "status": "unverified",
+    "checked_at": "2026-11-04T14:20:03.160040+00:00",
+    "summary": "欢迎AI协助，但完整PR改变provider/SDK输出语义，AGENTS机械例外不适用；尚缺真实proxy/provider前后e2e，因此本地合并不发布。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/blob/f5e740e69ab20b010f6477f2837684aaf3b06539/AGENTS.md#L46"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/blob/f5e740e69ab20b010f6477f2837684aaf3b06539/CONTRIBUTING.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "issue#46209有旧认领评论，尚需澄清；编号搜索仅见我方PR不等于无认领。未把本地合并当成投稿许可。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/issues/46209"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "streamed-list-content-wrapper-and-builder",
+    "summary": "提交绑定的test-only基线两例失败；本地合并后新增5例通过。完整574例基线17失败/557通过，合并后13失败/561通过，无新增失败，非全绿。",
+    "method": "regression",
+    "base_commit": null,
+    "before": {
+      "commit": "9c581fa57f7b7481629dea49c2c713676510dd9a",
+      "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-before-commit tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_delta_content_list_accumulates_as_str tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta -q",
+      "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+      "test_case": "streamed-list-content-wrapper-and-builder",
+      "ran_at": "2026-11-04T14:13:05.840365+00:00",
+      "exit_code": 1,
+      "scope": "project",
+      "result": "regression_failed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/litellm-46262-20261104-before.log",
+        "sha256": "11ca33e85a321e7418d7e9dfca0ecbb71fb6374f9589986433222d28642c2a4b"
+      }
+    },
+    "after": {
+      "commit": "6a18b73e8ab8be1c71a50a14ac4c26ac6dc891c2",
+      "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-after-commit tests/unit/litellm_core_utils/test_streaming_handler.py tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py -k \"delta_content_list or content_part_list or delta_content_as_str or content_part_with_null_text\" -q",
+      "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+      "test_case": "streamed-list-content-wrapper-and-builder",
+      "ran_at": "2026-11-04T14:13:06.601265+00:00",
+      "exit_code": 0,
+      "scope": "project",
+      "result": "passed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/litellm-46262-20261104-after.log",
+        "sha256": "b9d469740b16c4910a2c87cbe33fe0dad21233d1e3d0259363a91c9c229daf7b"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": null,
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "澄清issue旧认领；补同配置真实proxy/provider前后e2e，不能用机械例外跳过。",
+    "修正文中的过期提交SHA、全CI通过勾选及AI披露，完成quality_check后才能发布本地6a18b73e。",
+    "完整相关测试仍有13项共同失败；保留环境/原生扩展限制，不宣称全量通过。"
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-result.json",
+      "sha256": "609cf5aac1de00f52544f1542ca4d3d34cc7c1911aabd37541304e5bcbfd6f03"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-baseline-full.log",
+      "sha256": "d90d4f9e1e865be8626580c42a53ca69ea729521d8a0fdb8fbf738961b5b11e5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-after-full.log",
+      "sha256": "48b2aa319e333fc5e7374207cef9523db3e2c06e501eca7f8b08022d34ea465d"
+    }
+  ]
+}

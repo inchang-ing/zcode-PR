@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "id": "paramiko--paramiko--issue-2726",
+ "repo": "paramiko/paramiko",
+ "issue": 2726,
+ "pr": 2727,
+ "title": "Strip OpenSSH-style inline comments from SSHConfig values",
+ "kind": "bug",
+ "problem_type": "correctness: SSHConfig.lookup() returns trailing inline comments as part of values, unlike OpenSSH",
+ "approach": "token-boundary inline comment stripping in SSHConfig.parse, mirroring OpenSSH argv_split",
+ "created_at": "2026-11-08T08:01:18+00:00",
+ "policy": {
+  "status": "verified",
+  "checked_at": "2026-11-08T08:01:57.090190+00:00",
+  "summary": "No AGENTS.md / CONTRIBUTING contribution gate, no AI or human-review policy, no PR template, no CLA or DCO requirement; .github contains only FUNDING.yml and ISSUE_TEMPLATE. Issue #2726 has no labels, no assignee, 0 comments and asks whether a PR would be welcome (no maintainer gate).",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/issues/2726"
+   },
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/tree/main/.github"
+   },
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/pull/2727"
+   }
+  ]
+ },
+ "collision": {
+  "status": "verified",
+  "checked_at": "2026-11-08T08:01:57.090190+00:00",
+  "summary": "Open PRs in the repo stop at #2725 (created before issue #2726); none addresses the issue. Issue timeline has no cross-referenced event; the reporter did not open a PR, did not self-claim and did not post a patch. Fork inchang-ing/paramiko created fresh for this submission.",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/pulls"
+   },
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/issues/2726"
+   },
+   {
+    "kind": "url",
+    "ref": "https://github.com/paramiko/paramiko/pull/2727"
+   }
+  ]
+ },
+ "verification": {
+  "status": "recorded",
+  "method": "regression",
+  "case": "tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values + test_inline_comment_on_host_line_is_dropped + test_inline_comment_stripping_keeps_multi_word_and_quoted_values",
+  "summary": "Pre-fix (tests only): 6 failed / 119 passed / 7 skipped, the six failures being exactly the trailing-comment, Host-line and quoted-value cases. Post-fix (submission commit 30405276b109): 125 passed / 7 skipped. flake8 7.3.x clean on both changed files; black 22.12 and ruff findings are identical to the pristine baseline and touch no added line. Broader explicit-file run: baseline and patch failure sets identical (one pre-existing Windows integration failure), 202 -> 214 passed.",
+  "base_commit": "1caaf8e27ba94ff6c23d379a3ac95ea450c04345",
+  "before": {
+   "commit": "1caaf8e27ba94ff6c23d379a3ac95ea450c04345",
+   "command": "work/tmp/pmk_venv/Scripts/python.exe -m pytest tests/test_config.py -q -p no:cacheprovider",
+   "environment": "Windows (Git Bash), Python 3.13.14 virtualenv work/tmp/pmk_venv, paramiko imported from the checkout (verified via paramiko.__file__), pytest-relaxed + flake8~=7.3 + black==22.12",
+   "test_case": "tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values + test_inline_comment_on_host_line_is_dropped + test_inline_comment_stripping_keeps_multi_word_and_quoted_values",
+   "ran_at": "2026-11-08T07:58:39.539633+00:00",
+   "exit_code": 1,
+   "result": "regression_failed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/paramiko--2726--before.log",
+    "sha256": "01425f2062ced1daa44667328903a34a0496600cc982252688d10430bb637ac9"
+   }
+  },
+  "after": {
+   "commit": "30405276b1092191bafa0692db698e6c2e616674",
+   "command": "work/tmp/pmk_venv/Scripts/python.exe -m pytest tests/test_config.py -q -p no:cacheprovider ; flake8 7.3.x on both changed files ; ruff check ; import-path check",
+   "environment": "Windows (Git Bash), Python 3.13.14 virtualenv work/tmp/pmk_venv, paramiko imported from the checkout (verified via paramiko.__file__), pytest-relaxed + flake8~=7.3 + black==22.12",
+   "test_case": "tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values + test_inline_comment_on_host_line_is_dropped + test_inline_comment_stripping_keeps_multi_word_and_quoted_values",
+   "ran_at": "2026-11-08T08:04:40.479522+00:00",
+   "exit_code": 0,
+   "result": "passed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/paramiko--2726--after.log",
+    "sha256": "cc1561dbec10456754973d7c589181c1bb6fca580be30f01c9b27c5581a00924"
+   }
+  }
+ },
+ "feedback": {
+  "checked_at": "2026-11-08T08:06:17.516922+00:00",
+  "items": []
+ },
+ "outcome": {
+  "reason_category": "unknown",
+  "summary": "",
+  "sources": []
+ },
+ "next_actions": [],
+ "provenance": [
+  {
+   "kind": "local",
+   "ref": "contributions/evidence/paramiko--2726--before.log",
+   "sha256": "01425f2062ced1daa44667328903a34a0496600cc982252688d10430bb637ac9"
+  },
+  {
+   "kind": "local",
+   "ref": "contributions/evidence/paramiko--2726--after.log",
+   "sha256": "cc1561dbec10456754973d7c589181c1bb6fca580be30f01c9b27c5581a00924"
+  }
+ ],
+ "submission": {
+  "head": "30405276b1092191bafa0692db698e6c2e616674",
+  "body": {
+   "kind": "local",
+   "ref": "contributions/evidence/paramiko--paramiko--issue-2726--body-01adb2b88d4e5d908e4d6e5dd0007b1fd15a193fb2e232e3cd92950052d5afed.md",
+   "sha256": "01adb2b88d4e5d908e4d6e5dd0007b1fd15a193fb2e232e3cd92950052d5afed"
+  },
+  "claims": [
+   {
+    "text": "125 passed, 7 skipped",
+    "run": "after"
+   },
+   {
+    "text": "flake8 7.3.x reports zero issues on both changed files",
+    "run": "after"
+   }
+  ],
+  "limitations": [
+   "The OpenSSH binary was not run locally; the token-boundary rule comes from the `ssh -G` result quoted in the issue and from OpenSSH's `argv_split` comment handling.",
+   "A full-repository pytest run cannot be collected on Windows with pytest 9 because of the pre-existing module-level `pytest.skip()` in `tests/test_sftp.py` (identical before and after this change); an explicit list of test files was used instead to compare failure sets."
+  ],
+  "feedback": []
+ }
+}

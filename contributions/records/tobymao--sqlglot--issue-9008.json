@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "id": "tobymao--sqlglot--issue-9008",
+ "repo": "tobymao/sqlglot",
+ "issue": 9008,
+ "pr": 9010,
+ "title": "Postgres: transpile writes a function parameter mode twice",
+ "kind": "bug",
+ "problem_type": "correctness",
+ "approach": "generator-non-mutating",
+ "created_at": "2026-11-11T23:51:49+00:00",
+ "policy": {
+  "status": "verified",
+  "checked_at": "2026-11-12T00:11:00+00:00",
+  "summary": "AGENTS.md 要求先读 CONTRIBUTING.md 并用 pytest/unittest 验证；CONTRIBUTING.md 要求 agent 在 PR 标题末尾加模型名、披露 LLM 使用、正文自写且不带 AI 套话，低投入 AI PR 会被关闭；仓库 policy_reason 为空（不属禁投）。本 PR 带新增回归测试、A/B 判别力证据与全量单测，正文简洁自写并如实披露 AI。",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/tobymao/sqlglot/blob/main/AGENTS.md"
+   },
+   {
+    "kind": "url",
+    "ref": "https://github.com/tobymao/sqlglot/blob/main/CONTRIBUTING.md"
+   }
+  ],
+  "labels": [],
+  "assignees": []
+ },
+ "collision": {
+  "status": "verified",
+  "checked_at": "2026-11-12T00:11:00+00:00",
+  "summary": "issue #9008 正文无自陈补丁/愿提 PR、0 评论、无 assignee、无标签；timeline 唯一 cross-referenced 是他仓 issue (metabase),非 PR,不构成撞车;号段 PR #9007/#9009 为他仓无关主题, #9010/#9011 不存在;同仓 6 个 open PR 按 join/mode/parameter 关键词比对无同缺陷命中;claim_check 两条 CLEAR;repo_capacity ALLOW(同仓我方在飞 0);session_claims 原子认领 token ba075cc3af0b4eac8d41287d5ca98d8d。",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/tobymao/sqlglot/issues/9008"
+   }
+  ]
+ },
+ "verification": {
+  "status": "recorded",
+  "method": "regression",
+  "case": "tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy",
+  "summary": "改前: 阶段一提交 817948c0(仅新增回归测试,generator 为原版)上该用例 7 个 subTest 全部失败,输出 CREATE FUNCTION foo(IN a INT IN) 等重复 mode; 改后: 最终提交 c7a801feb 上同用例通过（含一项 ruff-format 格式修正）。A/B 判别力: 仅撤掉 generator 修复 -> 7 failures, 恢复 -> OK。最终 HEAD 上 postgres 全文件 + oracle/duckdb/redshift 共 166 tests 全过;全量纯 Python 单测 SKIP_INTEGRATION=1 共 1625 tests / 60 skipped 全过。另有不依赖 C 扩展的 discover 入口误用 (-s tests) 导致的加载期报错,经改用仓库规定入口 python -m unittest 后消失,判为环境/入口问题,与补丁无关。 推送后 CI 的 run-checks (3.12) 报 ruff-format 失败（我方新增测试一处 assertEqual 需折叠为单行），已按 ruff format 修正并追加 style 提交，本地 ruff format --check 两文件通过；格式修正后回归用例、相关 166 项与全量 1625 项均重跑通过。",
+  "base_commit": "539d7b94dd553b1df478b46ed3a789383c5e82f1",
+  "before": {
+   "commit": "817948c047a2f22caaf4c9ea797200f02c4da3d4",
+   "command": "python -m unittest tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy -v",
+   "environment": "Windows (Git Bash), Python 3.13.12, sqlglot pure-Python checkout at 539d7b94dd553b1df478b46ed3a789383c5e82f1 (no editable install, no mypyc C extension).",
+   "test_case": "tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy",
+   "ran_at": "2026-11-11T23:59:34+00:00",
+   "exit_code": 1,
+   "result": "regression_failed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/sqlglot-9008-before.log",
+    "sha256": "ef2df03a6bc7d7bb577647a0cd11ea5f5a63d3dc265fb3604b0fab0a62c41aa7"
+   }
+  },
+  "after": {
+   "commit": "c7a801feb19d35060c60d1bbca6c6113ba91e8f9",
+   "command": "python -m unittest tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy -v",
+   "environment": "Windows (Git Bash), Python 3.13.12, sqlglot pure-Python checkout at 539d7b94dd553b1df478b46ed3a789383c5e82f1 (no editable install, no mypyc C extension).",
+   "test_case": "tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy",
+   "ran_at": "2026-11-12T00:10:55+00:00",
+   "exit_code": 0,
+   "result": "passed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/sqlglot-9008-after.log",
+    "sha256": "af80cab3eab35f1b8d2dbb718962ba6dee00c29211dd714baabaf83d3bbe75fd"
+   }
+  }
+ },
+ "feedback": {
+  "checked_at": "2026-11-12T00:11:00+00:00",
+  "items": []
+ },
+ "outcome": {
+  "reason_category": "unknown",
+  "summary": "",
+  "sources": []
+ },
+ "next_actions": [
+  "等维护者评审；如有反馈先还原为行为要求并复跑同一回归用例。"
+ ],
+ "provenance": [],
+ "submission": {
+  "head": "c7a801feb19d35060c60d1bbca6c6113ba91e8f9",
+  "body": {
+   "kind": "local",
+   "ref": "contributions/evidence/tobymao--sqlglot--issue-9008--body-6e7bb1812e212ba64009c363e20be955e6492097253d7be170f4c98d45cdd03a.md",
+   "sha256": "6e7bb1812e212ba64009c363e20be955e6492097253d7be170f4c98d45cdd03a"
+  },
+  "claims": [
+   {
+    "text": "It passes on the final commit.",
+    "run": "after"
+   },
+   {
+    "text": "Reverting only the generator change makes that test fail (7 failures); restoring it passes.",
+    "run": "after"
+   }
+  ],
+  "limitations": [
+   "Integration tests and the mypyc C extension build were not run locally."
+  ],
+  "feedback": []
+ },
+ "submission_history": [
+  {
+   "head": "964de474de9fb7e05b4f2bb64e9d28f330f41a6f",
+   "body": {
+    "kind": "local",
+    "ref": "contributions/evidence/tobymao--sqlglot--issue-9008--body-6e7bb1812e212ba64009c363e20be955e6492097253d7be170f4c98d45cdd03a.md",
+    "sha256": "6e7bb1812e212ba64009c363e20be955e6492097253d7be170f4c98d45cdd03a"
+   },
+   "claims": [
+    {
+     "text": "It passes on the final commit.",
+     "run": "after"
+    },
+    {
+     "text": "Reverting only the generator change makes that test fail (7 failures); restoring it passes.",
+     "run": "after"
+    }
+   ],
+   "limitations": [
+    "Integration tests and the mypyc C extension build were not run locally."
+   ],
+   "feedback": []
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "head": "d92a519356791d2dff31e8426c4b53520883fe4c",
+      "ran_at": "2026-12-03T01:41:35.421378+00:00",
+      "command": [
+        "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "run",
+        "--branch",
+        "--source=lib/crewai/src/crewai/utilities",
+        "-m",
+        "pytest",
+        "lib/crewai/tests/cli/test_cli.py",
+        "-n",
+        "0",
+        "-q",
+        "--allowed-hosts=127\\.0\\.0\\.1,localhost,::1",
+        "--randomly-seed=10157",
+        "--junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-t\\crewai10181\\published-full.xml"
+      ],
+      "environment": {
+        "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26100-SP0",
+        "imports": {
+          "crewai": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+          "crewai_cli": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\cli\\src\\crewai_cli\\__init__.py",
+          "crewai_core": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py"
+        }
+      },
+      "uv_lock_sha256": "d3da852c503d7b3860128ca005bed1d223f9603655c767755247ed9c26f9061d",
+      "files": {
+        "lib/crewai/tests/cli/test_cli.py": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54",
+        "lib/crewai/src/crewai/utilities/reset_memories.py": "0674f83bf42582183f80d71b8dc67aea724df5fa4c4fddf1e2cc71715db5170f"
+      },
+      "exit_code": 0,
+      "log": "work/mail-pr-20261203-t/crewai10181/published-full-1.log",
+      "log_sha256": "c383c3df0518713c96661bb89b4f5f3b874d939c80285122274e91a5501cfdc6"
+    }
+  ]
+}

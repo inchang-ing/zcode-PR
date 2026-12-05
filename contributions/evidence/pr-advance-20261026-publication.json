@@ -1,0 +1,33 @@
+{
+  "tortoise": {
+    "pr": "https://github.com/tortoise/tortoise-orm/pull/2307",
+    "head": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+    "code_pushed": true,
+    "remote_mergeable": true,
+    "remote_changelog_verified": true,
+    "body": "work/tortoise-2307-20261026-body.md",
+    "body_saved": false,
+    "ci": {
+      "ci": 40303128232,
+      "CodSpeed": 40303128234,
+      "conclusion": "action_required"
+    }
+  },
+  "markdown_it": {
+    "pr": "https://github.com/executablebooks/markdown-it-py/pull/443",
+    "head": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+    "code_unchanged": true,
+    "body": "work/markdown-it-py-443-body-20261026.md",
+    "body_saved": false,
+    "connector_error": {
+      "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#update-a-pull-request\",\"status\":\"403\"}",
+      "error_code": "FORBIDDEN",
+      "error_data": {
+        "message": "Resource not accessible by integration",
+        "documentation_url": "https://docs.github.com/rest/pulls/pulls#update-a-pull-request",
+        "status": "403"
+      }
+    },
+    "approval_question": "Pending user authorization to use existing inchang-ing gh authentication after connector write denied per RULES.md; no credential fallback attempted for this write."
+  }
+}

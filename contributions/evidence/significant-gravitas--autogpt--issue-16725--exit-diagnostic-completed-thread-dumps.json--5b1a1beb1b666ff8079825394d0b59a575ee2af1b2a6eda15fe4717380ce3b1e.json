@@ -1,0 +1,1359 @@
+{
+  "final17-no-cov": [
+    {
+      "index": 1,
+      "raw": "Timeout (0:00:30)!\nThread 0x00007a7076ffe6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a7077fff6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a7089ffd6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a708affe6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a708bfff6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a70992fc6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a709a2fd6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a709b2fe6c0 (most recent call first):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py\", line 468 in select\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 1961 in _run_once\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 645 in run_forever\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py\", line 244 in _serve\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1012 in run\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 1032 in _bootstrap\n\nThread 0x00007a70e0aa6bc0 (most recent call first):\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py\", line 33 in gc_collect_harder\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py\", line 94 in cleanup\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\", line 478 in _exit_wrapper\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\", line 595 in __exit__\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\", line 618 in close\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1131 in _ensure_unconfigure\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py\", line 331 in wrap_session\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py\", line 336 in pytest_cmdline_main\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 175 in main\n  File \"<string>\", line 1 in <module>\n\n\n=============================== warnings summary ===============================\n../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22\n  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/\n    class SearchInterface(BaseModel):\n\n../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45\n  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]\n\nbackend/api/rest_api.py:49\n  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.\n    import backend.api.features.feedback_prompts.routes as feedback_prompt_routes\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/exit-diagnostic.xml -\n======================== 17 passed, 3 warnings in 5.69s ========================\n",
+      "frames": [
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1075,
+          "function": "_bootstrap_inner"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1032,
+          "function": "_bootstrap"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py",
+          "line": 33,
+          "function": "gc_collect_harder"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py",
+          "line": 94,
+          "function": "cleanup"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py",
+          "line": 478,
+          "function": "_exit_wrapper"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py",
+          "line": 595,
+          "function": "__exit__"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py",
+          "line": 618,
+          "function": "close"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1131,
+          "function": "_ensure_unconfigure"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py",
+          "line": 331,
+          "function": "wrap_session"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py",
+          "line": 336,
+          "function": "pytest_cmdline_main"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 175,
+          "function": "main"
+        },
+        {
+          "file": "<string>",
+          "line": 1,
+          "function": "<module>"
+        }
+      ],
+      "top_frames": [
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+          "line": 468,
+          "function": "select"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 1961,
+          "function": "_run_once"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+          "line": 645,
+          "function": "run_forever"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+          "line": 244,
+          "function": "_serve"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 1012,
+          "function": "run"
+        }
+      ]
+    }
+  ],
+  "final35-no-cov": [],
+  "final35-focused-cov": [
+    {
+      "index": 1,
+      "raw": "Timeout (0:00:30)!\nThread 0x00007751fc4e8bc0 (most recent call first):\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_typing_extra.py\", line 682 in safe_get_annotations\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_fields.py\", line 287 in collect_model_fields\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py\", line 579 in set_model_fields\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py\", line 243 in __new__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_completed_event.py\", line 18 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_stream_event.py\", line 7 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/__init__.py\", line 71 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1415 in _handle_fromlist\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/__init__.py\", line 9 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1310 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1310 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/copilot/tools/__init__.py\", line 7 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib.util>\", line 91 in find_spec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py\", line 116 in file_and_path_for_module\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py\", line 316 in set_matchers_depending_on_syspath\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py\", line 353 in should_trace\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/control.py\", line 454 in _should_trace\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py\", line 97 in settrace\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/collector.py\", line 335 in start\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/control.py\", line 721 in start\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/engine.py\", line 261 in start\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/engine.py\", line 44 in ensure_topdir_wrapper\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py\", line 266 in start\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py\", line 253 in __init__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py\", line 203 in pytest_load_initial_conftests\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1431 in _preparse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1527 in parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1146 in pytest_cmdline_parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 342 in _prepareconfig\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 156 in main\n  File \"<string>\", line 1 in <module>\n",
+      "frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_typing_extra.py",
+          "line": 682,
+          "function": "safe_get_annotations"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_fields.py",
+          "line": 287,
+          "function": "collect_model_fields"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+          "line": 579,
+          "function": "set_model_fields"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+          "line": 243,
+          "function": "__new__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_completed_event.py",
+          "line": 18,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_stream_event.py",
+          "line": 7,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/__init__.py",
+          "line": 71,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1415,
+          "function": "_handle_fromlist"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/__init__.py",
+          "line": 9,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/copilot/tools/__init__.py",
+          "line": 7,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib.util>",
+          "line": 91,
+          "function": "find_spec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py",
+          "line": 116,
+          "function": "file_and_path_for_module"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py",
+          "line": 316,
+          "function": "set_matchers_depending_on_syspath"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/inorout.py",
+          "line": 353,
+          "function": "should_trace"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/control.py",
+          "line": 454,
+          "function": "_should_trace"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+          "line": 97,
+          "function": "settrace"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/collector.py",
+          "line": 335,
+          "function": "start"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/coverage/control.py",
+          "line": 721,
+          "function": "start"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/engine.py",
+          "line": 261,
+          "function": "start"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/engine.py",
+          "line": 44,
+          "function": "ensure_topdir_wrapper"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py",
+          "line": 266,
+          "function": "start"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py",
+          "line": 253,
+          "function": "__init__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_cov/plugin.py",
+          "line": 203,
+          "function": "pytest_load_initial_conftests"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1431,
+          "function": "_preparse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1527,
+          "function": "parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1146,
+          "function": "pytest_cmdline_parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 342,
+          "function": "_prepareconfig"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 156,
+          "function": "main"
+        },
+        {
+          "file": "<string>",
+          "line": 1,
+          "function": "<module>"
+        }
+      ],
+      "top_frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_typing_extra.py",
+          "line": 682,
+          "function": "safe_get_annotations"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_fields.py",
+          "line": 287,
+          "function": "collect_model_fields"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+          "line": 579,
+          "function": "set_model_fields"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+          "line": 243,
+          "function": "__new__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_completed_event.py",
+          "line": 18,
+          "function": "<module>"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "raw": "Timeout (0:00:30)!\nThread 0x00007751fc4e8bc0 (most recent call first):\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py\", line 120988 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1415 in _handle_fromlist\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/client.py\", line 51 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\", line 27 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1310 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/subscription_pending_cache.py\", line 21 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/conftest.py\", line 23 in <module>\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/assertion/rewrite.py\", line 186 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1387 in _gcd_import\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py\", line 90 in import_module\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/pathlib.py\", line 587 in import_path\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 712 in _importconftest\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 661 in _loadconftestmodules\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 621 in _try_load_conftest\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 583 in _set_initial_conftests\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1228 in pytest_load_initial_conftests\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1431 in _preparse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1527 in parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1146 in pytest_cmdline_parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 342 in _prepareconfig\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 156 in main\n  File \"<string>\", line 1 in <module>\n",
+      "frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+          "line": 120988,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1415,
+          "function": "_handle_fromlist"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/client.py",
+          "line": 51,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py",
+          "line": 27,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/subscription_pending_cache.py",
+          "line": 21,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/conftest.py",
+          "line": 23,
+          "function": "<module>"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/assertion/rewrite.py",
+          "line": 186,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1387,
+          "function": "_gcd_import"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py",
+          "line": 90,
+          "function": "import_module"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/pathlib.py",
+          "line": 587,
+          "function": "import_path"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 712,
+          "function": "_importconftest"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 661,
+          "function": "_loadconftestmodules"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 621,
+          "function": "_try_load_conftest"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 583,
+          "function": "_set_initial_conftests"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1228,
+          "function": "pytest_load_initial_conftests"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1431,
+          "function": "_preparse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1527,
+          "function": "parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1146,
+          "function": "pytest_cmdline_parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 342,
+          "function": "_prepareconfig"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 156,
+          "function": "main"
+        },
+        {
+          "file": "<string>",
+          "line": 1,
+          "function": "<module>"
+        }
+      ],
+      "top_frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+          "line": 120988,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "raw": "Timeout (0:00:30)!\nThread 0x00007751fc4e8bc0 (most recent call first):\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py\", line 320041 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1415 in _handle_fromlist\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/client.py\", line 51 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\", line 27 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1310 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/subscription_pending_cache.py\", line 21 in <module>\n  File \"<frozen importlib._bootstrap>\", line 488 in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap_external>\", line 999 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/conftest.py\", line 23 in <module>\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/assertion/rewrite.py\", line 186 in exec_module\n  File \"<frozen importlib._bootstrap>\", line 935 in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1331 in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1360 in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1387 in _gcd_import\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py\", line 90 in import_module\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/pathlib.py\", line 587 in import_path\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 712 in _importconftest\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 661 in _loadconftestmodules\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 621 in _try_load_conftest\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 583 in _set_initial_conftests\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1228 in pytest_load_initial_conftests\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1431 in _preparse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1527 in parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 1146 in pytest_cmdline_parse\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py\", line 121 in _multicall\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py\", line 120 in _hookexec\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py\", line 512 in __call__\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 342 in _prepareconfig\n  File \"/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 156 in main\n  File \"<string>\", line 1 in <module>\n",
+      "frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+          "line": 320041,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1415,
+          "function": "_handle_fromlist"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/client.py",
+          "line": 51,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py",
+          "line": 27,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/subscription_pending_cache.py",
+          "line": 21,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/conftest.py",
+          "line": 23,
+          "function": "<module>"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/assertion/rewrite.py",
+          "line": 186,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1387,
+          "function": "_gcd_import"
+        },
+        {
+          "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py",
+          "line": 90,
+          "function": "import_module"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/pathlib.py",
+          "line": 587,
+          "function": "import_path"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 712,
+          "function": "_importconftest"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 661,
+          "function": "_loadconftestmodules"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 621,
+          "function": "_try_load_conftest"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 583,
+          "function": "_set_initial_conftests"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1228,
+          "function": "pytest_load_initial_conftests"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1431,
+          "function": "_preparse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1527,
+          "function": "parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 1146,
+          "function": "pytest_cmdline_parse"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py",
+          "line": 121,
+          "function": "_multicall"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py",
+          "line": 120,
+          "function": "_hookexec"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py",
+          "line": 512,
+          "function": "__call__"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 342,
+          "function": "_prepareconfig"
+        },
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py",
+          "line": 156,
+          "function": "main"
+        },
+        {
+          "file": "<string>",
+          "line": 1,
+          "function": "<module>"
+        }
+      ],
+      "top_frames": [
+        {
+          "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+          "line": 320041,
+          "function": "<module>"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        }
+      ]
+    }
+  ]
+}

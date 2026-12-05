@@ -1,0 +1,161 @@
+{
+  "status": "verified_ready_for_exact_body_publication",
+  "reviewed_at": "2026-12-02T14:44:37.978938+00:00",
+  "pull_request": "https://github.com/DataDog/dd-trace-py/pull/20877",
+  "scope": "Independent review of strict Linux A/B evidence and exact staged PR text for the unchanged published head.",
+  "blocking_findings": [],
+  "formal_state_at_review": {
+    "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+    "base": "91081a80d88edce7480f50ca613637820cec3124",
+    "body_sha256": "8fc21d1a2f2eb95e630b30b31a5b0dd7776d1dab34f34a4a095cb5da9ac4c838",
+    "source": "https://api.github.com/repos/DataDog/dd-trace-py/pulls/20877"
+  },
+  "proposed_body": {
+    "path": "body-strict-follow-up-exact.md",
+    "sha256": "99cb316652cf958dfbb20dccbdd3d5ceafdf0fc9993f796d180d1cace0d734f7",
+    "record": "quality-root/contributions/records/datadog--dd-trace-py--issue-20858.json",
+    "quality_gate": "Independent read-only invocation of quality_check.check, exit 0, four exact statements.",
+    "contribution_record_unmodified_at_review": true,
+    "staged_record_evidence_digests_verified": true,
+    "claim_assessment": "The proposed text limits findings to the two tested revisions and one locked Linux ASGI environment, retains the prior workflow verifier failure, and calls for separate validation of the internal GitLab workflow and other dependencies."
+  },
+  "runtime": {
+    "run": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46902705827",
+    "harness": "4c540f7bd8240c77eb8b98704a347355572f01c2",
+    "workflow_file": ".github/workflows/dd20877-strict-snapshots.yml",
+    "workflow_sha256": "deaec0da04ebfba5329b44e099e84b5bd0f40ea19afd9277727a0b938a2c65c1",
+    "workflow_record": "Exact Git object bytes compared to archived workflow. Fresh GitHub Actions job and artifact metadata matched archived receipts.",
+    "base": "b2fc81914fd7026cbddba74bc18a70c0aaa695ea",
+    "test_only_baseline": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+    "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+    "test_path": "tests/contrib/asgi/test_asgi.py",
+    "test_blob": "d7d4cda3d96156411c74c3100c09b7f05036d38d",
+    "baseline_tree": "5d364d47fe416c3a9005ddbf7f950387e98a0db8",
+    "candidate_tree": "e1e81d77300ea65f4f7627de869f42e436acb604",
+    "environment": {
+      "python": "3.12.15",
+      "asgiref": "3.9.1",
+      "id": "6f34ecc00ec2",
+      "lock_sha256": "dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8"
+    },
+    "artifacts": {
+      "baseline": {
+        "id": 15617671260,
+        "size": 32298,
+        "sha256": "8586b5e516284e8abfb4fa48ab215d98db0fa1d50a894b9719c57dce47c7848e",
+        "member_sha256": {
+          "environments.json": "94b562a52d8962bea175f2dd94fc959ddc6bb85e776f198469af9c4e698d4a0a",
+          "focused-agent.txt": "cd7f6e4988f6697d3aa7d46550a3b80081273f7ad9fc19a0454492417b6661b9",
+          "focused-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "commit.txt": "1a52dcfa2e243e866f19bfcded097685f9300aa94206adfadc2d748ed2e44236",
+          "focused.log": "a619ff2102ea58be01c09f0e080d974bb9cd43e7ed84424c128d395b7b748b4f",
+          "focused.xml": "f1365ac8e607d33b6cf0666590e84449eaec403e26f2a068d562bf31163a8824",
+          "full-agent.txt": "582db32a2b5fdd7c4dd99e226cd7b7038eb0839e0790a68c1400f1b61823028a",
+          "full-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "full.log": "5eab2dd3a0c8fe4618e31a0164738f3745037b3d8ec416a18262b296f8ebc3d0",
+          "full.xml": "8cbaf924c129d477feff272320352d90819c675eeea3d6774cead1b37c782898",
+          "selection.json": "543da8180b28e7a50ae47d03ad20cb5289ba7533e4021de0e5f3a784f5c11e92",
+          "source-imports.log": "8dc0faf838362d082f8142f744010e3f848329709fdb239d9fba9dcbe26e6ee9",
+          "tree.txt": "9ae2fa8956ae4f40a1898db9a0814119211fa8303aa8a7fa432c179d0fea32ee"
+        }
+      },
+      "candidate": {
+        "id": 15618370928,
+        "size": 29843,
+        "sha256": "0629e88d6f9e3350790f0e1c81023fb2b26e9ac633f982f7576921f821ab1196",
+        "member_sha256": {
+          "environments.json": "b8b6150b8b7d4b27cb1f05e80d9441529f93e8f44b547011561a12be73305a9d",
+          "commit.txt": "d1d91a62c52936419c03ecb9366ec33b715ae80841bef3ff28f5ba2fe0afd003",
+          "focused-agent.txt": "1b8ae6799d7338429dd63b8eb2baf419bd755d9174161c2277bf0f18be99b8a4",
+          "focused-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "focused.log": "1291227edbc55ca79a283ed58cfcb09813b83102d064dcc89db2c8f6f329606b",
+          "focused.xml": "24895049337e4591c3f917c54745c49b400401bcd6c51b39e439a3e4123ec4a3",
+          "full-agent.txt": "1909f68669701c527e2f3edadfa1a058dbce3a3dabd51802fef33b8d087c0374",
+          "full-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "full.log": "2c5c2f990d7ace46570cc2ec2fe4273eb60424f3c979a83bf567643f2f49bbae",
+          "full.xml": "3f7365543020e9b7019254cacf1dde9f959fb3111fe0fa63bc0bc96b55194484",
+          "selection.json": "543da8180b28e7a50ae47d03ad20cb5289ba7533e4021de0e5f3a784f5c11e92",
+          "source-imports.log": "8dc0faf838362d082f8142f744010e3f848329709fdb239d9fba9dcbe26e6ee9",
+          "tree.txt": "9cc1e3e52fc52696f9f1812273642ecb916545305535abc8a8e317ed0eb25b98"
+        }
+      }
+    },
+    "jobs": {
+      "baseline": 143536375478,
+      "candidate": 143536375327
+    },
+    "agent_image": {
+      "tag": "ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent:v1.69.1",
+      "image_id": "sha256:701c69e05e156dbdc2964902caf5a206dbb49eb264fadc8814c17c578cedceb3"
+    },
+    "agent_receipts": {
+      "baseline": {
+        "focused": "02b8b265c319bfae24d5ff86ca63677da1adaf115194c1a3f7546f4b03983280",
+        "full": "1e7779b29290b1bf120d14606d122adfc8b66c08329e715be568d84c6bee0671"
+      },
+      "candidate": {
+        "focused": "70f57e2947e12a472134fcd5a08ee8d3eaaf425f53dbd9f7b854aa68bda22675",
+        "full": "b53b62634f9878d9464e26670c6a30b82445b5ff52d77a559e88d85cc1eee826"
+      }
+    },
+    "agent_comparison": "Four distinct live Docker container IDs, exact shared image ID and inspected environment, SNAPSHOT_CI=1 in all four. Logs show unique compose projects and the agent diagnostics independently report CI mode 1.",
+    "outcome_comparison": {
+      "cases_keyed_by": [
+        "classname",
+        "name"
+      ],
+      "focused": {
+        "distinct_per_phase": 6,
+        "baseline": {
+          "passed": 4,
+          "xfail": 2,
+          "exit": 0
+        },
+        "candidate": {
+          "passed": 4,
+          "xfail": 2,
+          "exit": 0
+        },
+        "outcome_changes": []
+      },
+      "full": {
+        "distinct_per_phase": 270,
+        "baseline": {
+          "passed": 267,
+          "xfail": 2,
+          "failure": 1,
+          "exit": 1
+        },
+        "candidate": {
+          "passed": 268,
+          "xfail": 2,
+          "exit": 0
+        },
+        "outcome_changes": [
+          {
+            "name": "test_asgi_request_does_not_chain_to_previous_request_context[py3.12]",
+            "baseline": "failure",
+            "candidate": "passed",
+            "baseline_assertion": "[1, 2, 3, 4, 5] == [1, 1, 1, 1, 1]"
+          }
+        ]
+      },
+      "repeated_snapshot_mismatches": {
+        "names": [
+          "test_span_attribute_schema_service_name[None-None][py3.12]",
+          "test_span_attribute_schema_service_name[v0-None][py3.12]"
+        ],
+        "disposition": "dynamic pytest.xfail in fixture teardown",
+        "expected_traces_each": 1,
+        "received_traces_each": 8,
+        "unmatched_asgi_request_traces_each": 7
+      }
+    }
+  },
+  "scope_observations": [
+    "The two one-trace references and relevant test fixtures are byte-identical between the exact historical A/B revisions. The compared baseline contains only the shared test file change against b2fc8191.",
+    "Current upstream main 91081a80d is a different revision from the test-only baseline. The two one-trace references have different blob IDs, all six tracked references on main contain one trace, and the main subprocess test explicitly parametrizes one scope. Main snapshot_context and verify helpers also differ, including no explicit unmatched-traces xfail branch in verify. No runtime characterization of current main follows from this A/B run.",
+    "The green custom workflow steps indicate execution and artifact collection. The baseline suite command exit 1, candidate exit 0, and all JUnit outcomes come from the phase artifacts.",
+    "No changes were made to production code, snapshot data, the published branch or PR body, or the live contribution record by this review."
+  ]
+}

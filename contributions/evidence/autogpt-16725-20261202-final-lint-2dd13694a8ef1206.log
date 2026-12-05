@@ -1,0 +1,4 @@
+>>>>> Running poetry run ruff check . ../autogpt_libs
+>>>>> Running poetry run ruff format --diff --check ../autogpt_libs
+>>>>> Running poetry run isort --diff --check --profile black .
+>>>>> Running poetry run black --diff --check .

@@ -431,7 +431,6 @@
     "more-itertools/more-itertools",
     "aio-libs/async-timeout",
     "seddonym/import-linter",
-    "boltons/boltons",
     "Textualize/trogon",
     "pydantic/pydantic-settings",
     "encode/databases",

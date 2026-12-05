@@ -1,0 +1,22 @@
+S603 `subprocess` call: check for execution of untrusted input
+  --> src\lfx\tests\unit\graph\graph\test_graph_edge_order_16110.py:50:20
+   |
+48 |         # Insertion order is A -> B, A -> C, so the edge targets must be B, C.
+49 |         for seed in ("0", "1", "123", "9999", "42"):
+50 |             proc = subprocess.run(
+   |                    ^^^^^^^^^^^^^^
+51 |                 [sys.executable, path],
+52 |                 check=False,
+   |
+
+PTH108 `os.unlink()` should be replaced by `Path.unlink()`
+  --> src\lfx\tests\unit\graph\graph\test_graph_edge_order_16110.py:60:9
+   |
+58 |             assert proc.stdout.strip() == "B,C", f"edge order unstable under PYTHONHASHSEED={seed}: {proc.stdout!r}"
+59 |     finally:
+60 |         os.unlink(path)
+   |         ^^^^^^^^^
+   |
+help: Replace with `Path(...).unlink()`
+
+Found 2 errors.

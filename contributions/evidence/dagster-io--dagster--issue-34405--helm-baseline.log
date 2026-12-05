@@ -1,0 +1,13 @@
+2026-12-02T14:30:57.5601285Z baseline 70fcace7e7f9ef9dc24b015b8bbadb94c1496ab1
+Windows-11-10.0.26100-SP0 Python 3.12.4 Helm v4.3.1+gc0d08d0
+PyYAML 6.0.3 YAMLrocks 0.7.0
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster --show-only templates/deployment-daemon.yaml
+daemon PyYAML command {"dagster-daemon": ["/bin/bash", "-c", "dagster-daemon run -w /dagster-workspace/workspace.yaml"]}
+daemon YAMLrocks rejected the Helm output flow content must be indented more than its block context at line 67, column 11
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster --show-only templates/deployment-webserver.yaml
+webserver PyYAML command {"dagster-dagster-webserver": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml"]}
+webserver YAMLrocks rejected the Helm output flow content must be indented more than its block context at line 58, column 11
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster --show-only templates/deployment-webserver.yaml --set dagsterWebserver.enableReadOnly=true
+read-only-enabled PyYAML command {"dagster-dagster-webserver": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml"], "dagster-dagster-webserver-read-only": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml --read-only"]}
+read-only-enabled YAMLrocks rejected the Helm output flow content must be indented more than its block context at line 58, column 11
+exit_code=1

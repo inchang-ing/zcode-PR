@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "id": "tortoise--tortoise-orm--issue-2305",
+  "repo": "tortoise/tortoise-orm",
+  "issue": 2305,
+  "pr": 2307,
+  "title": "Scope migration graph leaf/root nodes to same-app edges",
+  "problem_type": "correctness",
+  "approach": "graph-edge-filtering",
+  "created_at": "2026-10-26T09:50:56+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-10-26T09:50:56.871170+00:00",
+    "summary": "Read the current upstream contributor guide and repository instruction files. External contributions are welcome. No AI prohibition was present in the checked guide. The body discloses WorkBuddy history and this Codex agent-assisted conflict resolution and verification; human review remains pending.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/blob/develop/docs/CONTRIBUTING.rst"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-10-26T09:52:22.288285+00:00",
+    "summary": "Refreshed issue-number and leaf/root title/signature searches, issue body/comments, and related open migration PRs. The duplicate #2308 was explicitly closed by its author as a duplicate of this earlier PR. Same-file #2306 changes iterative DFS cycle detection rather than boundary filtering; #2278 changes API connection/app visibility. No active duplicate of the app-scoped leaf/root repair was found. The maintainer has asked the reporter to verify #2307.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/issues/2305"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/issues/2305#issuecomment-6138885952"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/pull/2308#issuecomment-6095535658"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/pull/2306"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/tortoise/tortoise-orm/pull/2278"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/migrations/",
+    "summary": "The same existing PR regression file was committed on fetched develop in a separate worktree. The full migration suite fails at the app-scoped leaf/root regression there and passes on the final merged commit, using real package imports and the same installed dependencies.",
+    "before": {
+      "commit": "293e8c32c68ac3590f097bd8ed205813853ee7ea",
+      "command": "E:\\zcode-PR\\workspaces\\tortoise2305-venv\\Scripts\\python.exe -m coverage run --branch --source=tortoise.migrations -m pytest tests/migrations/ -q -p no:cacheprovider --basetemp=E:/zcode-PR/work/tortoise2307-before-evidence-20261026-30a6d9 --tb=short",
+      "environment": "Windows 11; Python 3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]; {\"aiosqlite\": \"0.22.1\", \"coverage\": \"7.17.0\", \"pypika-tortoise\": \"0.6.5\", \"pytest\": \"9.1.1\", \"pytest-asyncio\": \"1.4.0\"}",
+      "test_case": "tests/migrations/",
+      "ran_at": "2026-10-26T09:50:15.065463+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/tortoise-2307-20261026-before.log",
+        "sha256": "56b39bbfafa7593be7796cc26216673176603f8789ed5c8b17383d48f1c3271a"
+      }
+    },
+    "after": {
+      "commit": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+      "command": "E:\\zcode-PR\\workspaces\\tortoise2305-venv\\Scripts\\python.exe -m coverage run --branch --source=tortoise.migrations -m pytest tests/migrations/ -q -p no:cacheprovider --basetemp=E:/zcode-PR/work/tortoise2307-after-evidence-20261026-30a6d9 --tb=short",
+      "environment": "Windows 11; Python 3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]; {\"aiosqlite\": \"0.22.1\", \"coverage\": \"7.17.0\", \"pypika-tortoise\": \"0.6.5\", \"pytest\": \"9.1.1\", \"pytest-asyncio\": \"1.4.0\"}",
+      "test_case": "tests/migrations/",
+      "ran_at": "2026-10-26T09:50:37.060345+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/tortoise-2307-20261026-after.log",
+        "sha256": "d161ce31d01f87ba6e6188fad6cbd4f47243ffdf0826c691b88d9ffdf4546abe"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-10-26T09:50:56.871170+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Use shared boundary filtering while selecting parents for roots and children for leaves.",
+        "observed_at": "2026-10-26T09:50:56.871170+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4255014293"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "Use PR number #2307 in the changelog.",
+        "observed_at": "2026-10-26T09:50:56.871170+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4358703710"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "Import Literal at module level with the existing typing import.",
+        "observed_at": "2026-10-26T09:50:56.871170+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4358716376"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "冲突修复 8116caf 已增量推送，远端确认 mergeable=true，changelog 两条记录已回读。",
+    "新 ci/CodSpeed workflow 均为 action_required，等待维护者批准；本地 319 passed / 6 skipped。",
+    "本轮新版 PR 正文已验证并保存在 work/tortoise-2307-20261026-body.md，尚未保存至 GitHub。"
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/tortoise/tortoise-orm/pull/2307"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/tortoise-2307-20261026-followup.json",
+      "sha256": "7d7966f8b5f42ae6965b5d6c2857fd8e1c69c94c092ff7c9bee6338736a31f2a"
+    }
+  ],
+  "submission": {
+    "head": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/tortoise--tortoise-orm--issue-2305--body-043bf8dc74f221e270aec9f2015b493ac5a499b5968b21e2d04f0f9ea64ec7b7.md",
+      "sha256": "043bf8dc74f221e270aec9f2015b493ac5a499b5968b21e2d04f0f9ea64ec7b7"
+    },
+    "claims": [
+      {
+        "text": "On `8116caf`, `tests/migrations/` reports 319 passed, 6 skipped.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Local verification used Windows and SQLite. PostgreSQL, MySQL, MSSQL, Linux CI, and the full make check were not rerun."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "b2b8e3802c50ca30a72e52151d677b243c8504d482cc82bc01ca5e2d227158a4",
+        "request": "Use shared boundary filtering while selecting parents for roots and children for leaves.",
+        "status": "addressed",
+        "summary": "Inspected _filter_boundary_keys and its callers: getattr(node, attr) selects parents for roots and children for leaves. Both app-scoped and global graph regression assertions pass within the final 319-passing migration suite.",
+        "test_case": "tests/migrations/"
+      },
+      {
+        "fingerprint": "618f8491070c5b535e9fce73a95f150cb5b1489abde3009f5446a8d1c9cc35fa",
+        "request": "Use PR number #2307 in the changelog.",
+        "status": "addressed",
+        "summary": "Inspected the resolved changelog: the #2307 entry is retained once, alongside the upstream #2381 entry. No conflict markers remain; the final migration suite passes.",
+        "test_case": "tests/migrations/"
+      },
+      {
+        "fingerprint": "a78ff6ffa91c2418d798ffa42b0718504eb6e9009290a488f94beab6ce1658b6",
+        "request": "Import Literal at module level with the existing typing import.",
+        "status": "addressed",
+        "summary": "Inspected the final module-level typing import: TYPE_CHECKING and Literal are together. Targeted Ruff lint and format checks pass; the final migration suite imports the real module and passes.",
+        "test_case": "tests/migrations/"
+      }
+    ]
+  }
+}

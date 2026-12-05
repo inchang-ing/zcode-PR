@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "getmoto--moto--issue-10605",
+  "repo": "getmoto/moto",
+  "issue": 10605,
+  "pr": 10606,
+  "title": "Return list-buckets for OPTIONS on S3 service root",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "querystring-action-fallback",
+  "created_at": "2026-11-24T22:54:36.322514+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-24T22:54:36.322514+00:00",
+    "summary": "getmoto/moto has no AGENTS.md at default branch; CONTRIBUTING.md contains no AI/bot ban or assignment gate; repository_policy.policy_reason('getmoto/moto') is empty and repo is not in BLOCKED_REPOS. DCO sign-off applied via git commit -s with the configured noreply identity.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/getmoto/moto/blob/master/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/getmoto/moto/issues/10605"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-24T22:54:36.322514+00:00",
+    "summary": "Issue #10605 is OPEN with no assignee, no labels, 0 comments; claim_check reports CLEAR; timeline has no cross-referenced PR; neighbouring PR numbers 10606-10608 are 404; GitHub search for open PRs mentioning 10605 returns 0; no moto PR in our in-flight ledger. session_claims atomically claimed the key before editing.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/getmoto/moto/issues/10605"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/test_s3/test_s3.py::test_options_on_service_root_does_not_raise",
+    "summary": "Root cause: 5.2.6 switched _get_action() to router-only resolution, so OPTIONS on the S3 service root (no bucket) could not be mapped to an operation and crashed in serialized() with AssertionError; all_buckets() already sets Action=ListBuckets on the querystring. Fix: S3Response._get_action() honours an explicit querystring Action before the base router. A/B on repo venv work/moto10605/work_venv (Python 3.13): removing the fix fails with the reported AssertionError; restoring it passes. tests/test_s3/test_s3.py 157 passed; test_server.py + response tests 20 passed with 1 pre-existing environment-only failure (ThreadedMotoServer 0.0.0.0 connection, reproduced on tag 5.2.5); ruff format clean.",
+    "base_commit": "4298bf13054e9b55fadabf0b8e0d432f7cc2a48c",
+    "before": {
+      "commit": "4298bf13054e9b55fadabf0b8e0d432f7cc2a48c",
+      "command": "work_venv/Scripts/python.exe -m pytest tests/test_s3/test_s3.py::test_options_on_service_root_does_not_raise -q",
+      "environment": "Windows Git Bash, Python 3.13.12 repo venv work/moto10605/work_venv",
+      "test_case": "tests/test_s3/test_s3.py::test_options_on_service_root_does_not_raise",
+      "ran_at": "2026-11-24T22:54:36.322514+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/moto-10605-before.log",
+        "sha256": "b6b1b22b69edc5af191e9df78b5a78599514280cc1a223dae9e22de4ae0539c2"
+      }
+    },
+    "after": {
+      "commit": "f3da3744ba60972c83537b417b644314be6bcdc0",
+      "command": "work_venv/Scripts/python.exe -m pytest tests/test_s3/test_s3.py::test_options_on_service_root_does_not_raise -q",
+      "environment": "Windows Git Bash, Python 3.13.12 repo venv work/moto10605/work_venv",
+      "test_case": "tests/test_s3/test_s3.py::test_options_on_service_root_does_not_raise",
+      "ran_at": "2026-11-24T22:54:36.322514+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/moto-10605-after.log",
+        "sha256": "8aedb3805e6df3b927833705f2b35d9174396f7a280c85999ded4f95dfb1bd14"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-24T22:55:26.752166+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [],
+  "provenance": [],
+  "submission": {
+    "head": "f3da3744ba60972c83537b417b644314be6bcdc0",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/getmoto--moto--issue-10605--body-0a2e6060666d7a7bb5740b0d3b8315ee6b9e5a781353535242fb15250305669f.md",
+      "sha256": "0a2e6060666d7a7bb5740b0d3b8315ee6b9e5a781353535242fb15250305669f"
+    },
+    "claims": [
+      {
+        "text": "A/B on the repo venv (Python 3.13): with the fix removed the test fails with the reported `AssertionError`; with the fix restored it passes.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "1 pre-existing environment-only failure (`ThreadedMotoServer` endpoint connection on `0.0.0.0`, reproduced unchanged on tag 5.2.5)."
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "ref": "refs/heads/codex/dd20877-linux-validation-20261202",
+  "harness": "fe2c1e5ebbbe989596ce32b6a2d21410e8c73e2f",
+  "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+  "baseline": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+  "base": "b2fc81914fd7026cbddba74bc18a70c0aaa695ea",
+  "workflow": ".github/workflows/dd20877-linux-validation.yml",
+  "test_blob": "d7d4cda3d96156411c74c3100c09b7f05036d38d",
+  "url": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46893000274",
+  "job_id": 143501824312,
+  "artifact_id": 15611128195,
+  "artifact_sha256": "da7fb302524b0b3666290488b47402ee522e72bbb8f70a08b194d89bade8a0f1",
+  "environment_hash": "6f34ecc00ec2",
+  "lock_sha256": "dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8",
+  "asgiref": "3.9.1",
+  "python": "3.12",
+  "before_result": "Expected chain-depth assertion failure, 1 failed",
+  "after_result": "1 passed",
+  "regression_timestamps_utc": {
+    "baseline": "2026-12-02T13:41:37.083935+00:00",
+    "candidate": "2026-12-02T13:46:06.514837+00:00"
+  },
+  "workflow_outcome": "The JUnit-name assertion rejected pytest's Python suffix after the regression commands completed. JUnit verifies the expected baseline failure and candidate regression pass. The ASGI suite command exited 0 with two runner-marked snapshot mismatches. The temporary verifier was corrected locally.",
+  "asgi_suite": {
+    "command_exit_code": 0,
+    "terminal_passed": 270,
+    "terminal_xfailed": 2,
+    "warnings": 47,
+    "junit_testcase_count": 270,
+    "junit_outcomes": {
+      "passed": 268,
+      "xfail": 2
+    },
+    "snapshot_mismatches": [
+      "test_span_attribute_schema_service_name[None-None][py3.12]",
+      "test_span_attribute_schema_service_name[v0-None][py3.12]"
+    ],
+    "testagent_ci_mode": 0,
+    "snapshot_mismatch_detail": "Both reports show one expected trace, eight received, and seven unmatched asgi.request traces.",
+    "strict_ci_snapshot_mode_verified": false
+  },
+  "coverage": {
+    "ddtrace/contrib/internal/asgi/middleware.py": {
+      "branches": 110,
+      "coverage_percent": 73
+    },
+    "ddtrace/internal/core/__init__.py": {
+      "branches": 40,
+      "coverage_percent": 27
+    }
+  }
+}

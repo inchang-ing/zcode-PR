@@ -1,0 +1,1821 @@
+{
+  "scope": "This turn's complete human feedback reads and current check observations; no source changes or public comments.",
+  "prs": [
+    {
+      "repo": "Arize-ai/phoenix",
+      "pr": 17429,
+      "url": "https://github.com/Arize-ai/phoenix/pull/17429",
+      "head": "e57f29496f82c888508506a709502f0692b81651",
+      "state": "open",
+      "updated_at": "2026-11-26T08:22:19Z",
+      "feedback_url": "https://github.com/Arize-ai/phoenix/pull/17429",
+      "comment_count": 14,
+      "human_comments": [
+        {
+          "url": "https://github.com/Arize-ai/phoenix/pull/17429#issuecomment-6540384126",
+          "user": "inchang-ing",
+          "body": "I have read the CLA Document and I hereby sign the CLA",
+          "created_at": "2026-10-31T07:02:37Z",
+          "updated_at": "2026-10-31T07:02:37Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 139781489318,
+          "name": "Check preview eligibility",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45782593753/job/139781489318"
+        },
+        {
+          "id": 139781467872,
+          "name": "finish",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45782593388/job/139781467872"
+        },
+        {
+          "id": 139781465563,
+          "name": "Build and deploy the preview",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45782593753/job/139781465563"
+        },
+        {
+          "id": 139781417361,
+          "name": "review",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45782593385/job/139781417361"
+        },
+        {
+          "id": 139777772319,
+          "name": "Build and deploy the preview",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45781465839/job/139777772319"
+        },
+        {
+          "id": 139777707260,
+          "name": "finish",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45781466014/job/139777707260"
+        },
+        {
+          "id": 139777704397,
+          "name": "Check preview eligibility",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45781465839/job/139777704397"
+        },
+        {
+          "id": 139777703193,
+          "name": "review",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/45781465685/job/139777703193"
+        },
+        {
+          "id": 130341480641,
+          "name": "Python CI Required",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341480641"
+        },
+        {
+          "id": 130341314483,
+          "name": "zizmor",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/runs/130341314483"
+        },
+        {
+          "id": 130341281526,
+          "name": "Build and test wheels",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890415/job/130341281526"
+        },
+        {
+          "id": 130341279473,
+          "name": "phoenix-sqlean CI Required",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890415/job/130341279473"
+        },
+        {
+          "id": 130341270594,
+          "name": "Compile Prompts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270594"
+        },
+        {
+          "id": 130341270444,
+          "name": "Unit Tests (${{ matrix.db }}, ${{ matrix.py }})",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270444"
+        },
+        {
+          "id": 130341270323,
+          "name": "Type Check Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270323"
+        },
+        {
+          "id": 130341270270,
+          "name": "Phoenix Evals",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270270"
+        },
+        {
+          "id": 130341270255,
+          "name": "DB Migration Continuity (${{ matrix.db }}${{ (((matrix.concurrently == true) && ', concurrently') || '') }})",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270255"
+        },
+        {
+          "id": 130341270198,
+          "name": "Check uv.lock is up to date",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270198"
+        },
+        {
+          "id": 130341270083,
+          "name": "JSON Canonicalization Schema (${{ matrix.py }}, ${{ matrix.os }})",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270083"
+        },
+        {
+          "id": 130341270061,
+          "name": "Compile Harbor GraphQL Queries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270061"
+        },
+        {
+          "id": 130341270050,
+          "name": "Integration Tests",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270050"
+        },
+        {
+          "id": 130341270011,
+          "name": "Check Docs Code Snippets",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341270011"
+        },
+        {
+          "id": 130341269997,
+          "name": "Build GraphQL Schema",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269997"
+        },
+        {
+          "id": 130341269979,
+          "name": "Check Skills",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269979"
+        },
+        {
+          "id": 130341269950,
+          "name": "Check Filter DSL Snippets",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269950"
+        },
+        {
+          "id": 130341269818,
+          "name": "Test Model Cost Sync Script",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269818"
+        },
+        {
+          "id": 130341269761,
+          "name": "Check Skill Examples",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269761"
+        },
+        {
+          "id": 130341269711,
+          "name": "Build DDL Schema",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269711"
+        },
+        {
+          "id": 130341269567,
+          "name": "Build OpenAPI Schema",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269567"
+        },
+        {
+          "id": 130341269388,
+          "name": "Doctests",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269388"
+        },
+        {
+          "id": 130341269139,
+          "name": "Clean Jupyter Notebooks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269139"
+        },
+        {
+          "id": 130341269089,
+          "name": "Phoenix Client",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341269089"
+        },
+        {
+          "id": 130341268261,
+          "name": "Phoenix OTel (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341268261"
+        },
+        {
+          "id": 130341268205,
+          "name": "Phoenix OTel (3.15)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341268205"
+        },
+        {
+          "id": 130341258743,
+          "name": "CI Typescript",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890380/job/130341258743"
+        },
+        {
+          "id": 130341257785,
+          "name": "TypeScript CI Required",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890380/job/130341257785"
+        },
+        {
+          "id": 130341256844,
+          "name": "Lint Storybook",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890425/job/130341256844"
+        },
+        {
+          "id": 130341242940,
+          "name": "e2e-test",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890389/job/130341242940"
+        },
+        {
+          "id": 130341242723,
+          "name": "Slack Notification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890389/job/130341242723"
+        },
+        {
+          "id": 130341241643,
+          "name": "Playwright CI Required",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890389/job/130341241643"
+        },
+        {
+          "id": 130341234946,
+          "name": "publish-experimental-packages",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890433/job/130341234946"
+        },
+        {
+          "id": 130341225408,
+          "name": "claude-review",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890323/job/130341225408"
+        },
+        {
+          "id": 130341211290,
+          "name": "Filter Changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890415/job/130341211290"
+        },
+        {
+          "id": 130341205914,
+          "name": "Filter Changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341205914"
+        },
+        {
+          "id": 130341205657,
+          "name": "Format and Lint (3.15, ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890860/job/130341205657"
+        },
+        {
+          "id": 130341200067,
+          "name": "Filter Changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890380/job/130341200067"
+        },
+        {
+          "id": 130341194496,
+          "name": "guard",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890584/job/130341194496"
+        },
+        {
+          "id": 130341188307,
+          "name": "changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890433/job/130341188307"
+        },
+        {
+          "id": 130341182748,
+          "name": "Filter Changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890425/job/130341182748"
+        },
+        {
+          "id": 130341175713,
+          "name": "Filter Changes",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890389/job/130341175713"
+        },
+        {
+          "id": 130341173329,
+          "name": "Run zizmor 🌈",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890315/job/130341173329"
+        },
+        {
+          "id": 130341164347,
+          "name": "Validate PR title",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472890346/job/130341164347"
+        },
+        {
+          "id": 125437060927,
+          "name": "review",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41491982945/job/125437060927"
+        },
+        {
+          "id": 125431844978,
+          "name": "review",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41490476213/job/125431844978"
+        },
+        {
+          "id": 125370799121,
+          "name": "CLAAssistant",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Arize-ai/phoenix/actions/runs/41472883657/job/125370799121"
+        },
+        {
+          "id": 125370781072,
+          "name": "Mintlify Preview (fork)",
+          "status": "completed",
+          "conclusion": "neutral",
+          "url": "https://github.com/Arize-ai/phoenix/runs/125370781072"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 57851367282,
+          "context": "docs/readthedocs.org:phoenix-evals",
+          "state": "success",
+          "description": "Read the Docs build succeeded!",
+          "url": "https://arize-phoenix--17429.org.readthedocs.build/projects/evals/"
+        },
+        {
+          "id": 57851367385,
+          "context": "docs/readthedocs.org:phoenix-otel",
+          "state": "success",
+          "description": "Read the Docs build succeeded!",
+          "url": "https://arize-phoenix--17429.org.readthedocs.build/projects/otel/"
+        },
+        {
+          "id": 57851370078,
+          "context": "docs/readthedocs.org:phoenix-client",
+          "state": "success",
+          "description": "Read the Docs build succeeded!",
+          "url": "https://arize-phoenix--17429.org.readthedocs.build/projects/client/"
+        },
+        {
+          "id": 57851472742,
+          "context": "docs/readthedocs.org:arize-phoenix",
+          "state": "success",
+          "description": "Read the Docs build succeeded!",
+          "url": "https://arize-phoenix--17429.org.readthedocs.build/"
+        }
+      ]
+    },
+    {
+      "repo": "dask/dask",
+      "pr": 12636,
+      "url": "https://github.com/dask/dask/pull/12636",
+      "head": "a63f1405d5aa41cb29d3f5489ecf2add61a13d2d",
+      "state": "open",
+      "updated_at": "2026-11-28T18:25:10Z",
+      "feedback_url": "https://github.com/dask/dask/pull/12636",
+      "comment_count": 2,
+      "human_comments": [
+        {
+          "url": "https://github.com/dask/dask/pull/12636#issuecomment-6210893230",
+          "user": "inchang-ing",
+          "body": "For the record: the red `Upstream` job failed on `dask/dataframe/tests/test_ufunc.py::test_ufunc_wrapped_not_implemented` (\"Regex pattern did not match\") — that test asserts the exact `NotImplementedError` message pandas raises, and it runs against pandas nightly, so upstream message changes break it. This PR only touches `dask/array/_shuffle.py` and its tests (widen the shuffle taker dtype to cover the whole axis length), and the regular unit-test job is fully green (18,482 passed, 0 failed).\n",
+          "created_at": "2026-10-16T07:59:44Z",
+          "updated_at": "2026-10-16T07:59:44Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 141073854305,
+          "name": "Unit Test Results",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/runs/141073854305"
+        },
+        {
+          "id": 141073597604,
+          "name": "codecov/project",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/runs/141073597604"
+        },
+        {
+          "id": 141066207088,
+          "name": "ubuntu-latest py312 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207088"
+        },
+        {
+          "id": 141066207080,
+          "name": "ubuntu-latest py311 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207080"
+        },
+        {
+          "id": 141066207049,
+          "name": "ubuntu-latest py313 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207049"
+        },
+        {
+          "id": 141066207029,
+          "name": "ubuntu-24.04-arm py315 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207029"
+        },
+        {
+          "id": 141066207022,
+          "name": "ubuntu-24.04-arm py314 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207022"
+        },
+        {
+          "id": 141066207003,
+          "name": "ubuntu-24.04-arm py312 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066207003"
+        },
+        {
+          "id": 141066206997,
+          "name": "ubuntu-latest py310 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206997"
+        },
+        {
+          "id": 141066206995,
+          "name": "ubuntu-24.04-arm py313 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206995"
+        },
+        {
+          "id": 141066206983,
+          "name": "ubuntu-latest py315 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206983"
+        },
+        {
+          "id": 141066206965,
+          "name": "ubuntu-24.04-arm py311 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206965"
+        },
+        {
+          "id": 141066206955,
+          "name": "ubuntu-24.04-arm py310 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206955"
+        },
+        {
+          "id": 141066206793,
+          "name": "ubuntu-latest py314 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206793"
+        },
+        {
+          "id": 141066206791,
+          "name": "ubuntu-latest py314t test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206791"
+        },
+        {
+          "id": 141066206735,
+          "name": "ubuntu-latest spark test-spark",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206735"
+        },
+        {
+          "id": 141066206727,
+          "name": "macos-latest py315 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206727"
+        },
+        {
+          "id": 141066206722,
+          "name": "ubuntu-latest mindeps-array test-array-expr",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206722"
+        },
+        {
+          "id": 141066206710,
+          "name": "ubuntu-latest mindeps-optional test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206710"
+        },
+        {
+          "id": 141066206709,
+          "name": "ubuntu-latest py315 test-array-expr",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206709"
+        },
+        {
+          "id": 141066206703,
+          "name": "ubuntu-latest mindeps-array test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206703"
+        },
+        {
+          "id": 141066206700,
+          "name": "ubuntu-latest mindeps-dataframe test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206700"
+        },
+        {
+          "id": 141066206693,
+          "name": "windows-latest py315 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206693"
+        },
+        {
+          "id": 141066206681,
+          "name": "ubuntu-latest py315t test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206681"
+        },
+        {
+          "id": 141066206662,
+          "name": "ubuntu-latest mindeps-non-optional test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206662"
+        },
+        {
+          "id": 141066206654,
+          "name": "ubuntu-latest mindeps-distributed test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206654"
+        },
+        {
+          "id": 141066206643,
+          "name": "windows-latest py312 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206643"
+        },
+        {
+          "id": 141066206596,
+          "name": "windows-latest py311 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206596"
+        },
+        {
+          "id": 141066206571,
+          "name": "windows-latest py310 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206571"
+        },
+        {
+          "id": 141066206569,
+          "name": "windows-latest py314 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206569"
+        },
+        {
+          "id": 141066206552,
+          "name": "windows-latest py313 test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206552"
+        },
+        {
+          "id": 141066206369,
+          "name": "py315",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257174/job/141066206369"
+        },
+        {
+          "id": 141066206322,
+          "name": "Event File",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257156/job/141066206322"
+        },
+        {
+          "id": 141066206182,
+          "name": "nightly",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257174/job/141066206182"
+        },
+        {
+          "id": 141066206000,
+          "name": "Build (and upload)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257145/job/141066206000"
+        },
+        {
+          "id": 141066205979,
+          "name": "doctest",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257129/job/141066205979"
+        },
+        {
+          "id": 141066205785,
+          "name": "pre-commit hooks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/dask/dask/actions/runs/46173257169/job/141066205785"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 60115178792,
+          "context": "docs/readthedocs.org:dask",
+          "state": "success",
+          "description": "Read the Docs build succeeded!",
+          "url": "https://dask--12636.org.readthedocs.build/en/12636/"
+        }
+      ]
+    },
+    {
+      "repo": "tortoise/tortoise-orm",
+      "pr": 2307,
+      "url": "https://github.com/tortoise/tortoise-orm/pull/2307",
+      "head": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+      "state": "open",
+      "updated_at": "2026-11-21T06:56:30Z",
+      "feedback_url": "https://github.com/tortoise/tortoise-orm/pull/2307",
+      "comment_count": 11,
+      "human_comments": [
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#issuecomment-6110134578",
+          "user": "inchang-ing",
+          "body": "CI is now fully green — `check` plus `test-sqlite`/`test-postgres`/`test-mysql`/`test-mssql` across Python 3.10–3.14, plus coverage and CodSpeed, all SUCCESS (runs triggered 2026-10-11). The fix scopes leaf/root migration nodes to same-app edges. Ready for review/merge when you have a chance. Thanks!",
+          "created_at": "2026-10-11T14:37:25Z",
+          "updated_at": "2026-10-11T14:37:25Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4255014293",
+          "user": "waketzheng",
+          "body": "How about:\n```\n    @staticmethod\n    def _has_related_node(related: set[Node], app_label: str | None) -> bool:\n        # For a single-app request only same-app edges decide whether that app has a root or\n        # a leaf: an app whose newest migration is depended on from another app, or whose\n        # first migration depends on another app, still has its own target.\n        return any(node.key.app_label == app_label for node in related)\n\n    def _filter_boundary_keys(\n        self, attr: Literal[\"parents\", \"children\"], app_label: str | None\n    ) -> list[MigrationKey]:\n        nodes = self.node_map.values()\n        if app_label is None:\n            return sorted([node.key for node in nodes if not getattr(node, attr)])\n        keys = [\n            node.key\n            for node in nodes\n            if node.key.app_label == app_label\n            and not self._has_related_node(node.parents, app_label)\n        ]\n        return sorted(keys)\n\n    def root_nodes(self, app_label: str | None = None) -> list[MigrationKey]:\n        return self._filter_boundary_keys(\"parents\", app_label)\n\n    def leaf_nodes(self, app_label: str | None = None) -> list[MigrationKey]:\n        return self._filter_boundary_keys(\"children\", app_label)\n```",
+          "created_at": "2026-10-13T05:23:19Z",
+          "updated_at": "2026-10-13T05:23:19Z",
+          "review": null,
+          "path": "tortoise/migrations/graph.py",
+          "line": 134
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#pullrequestreview-5499146551",
+          "user": "waketzheng",
+          "body": "",
+          "created_at": "2026-10-13T05:23:19Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4291452004",
+          "user": "inchang-ing",
+          "body": "Good call — adopted. `_filter_boundary_keys` now takes the attr and handles the global case once up front, and `_has_related_node` is a plain same-app check without the `app_label is None` branch. One correction to the sketch: it hardcoded `node.parents`, so `leaf_nodes()` would have kept using parents; it uses `getattr(node, attr)` now. Rebased onto current develop while at it (the changelog was the only conflict).",
+          "created_at": "2026-10-16T06:10:27Z",
+          "updated_at": "2026-10-16T06:10:59Z",
+          "review": null,
+          "path": "tortoise/migrations/graph.py",
+          "line": 134
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#pullrequestreview-5543718739",
+          "user": "inchang-ing",
+          "body": "",
+          "created_at": "2026-10-16T06:10:27Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4358703710",
+          "user": "waketzheng",
+          "body": "Use `#2307` instead of `#2305`",
+          "created_at": "2026-10-23T10:46:42Z",
+          "updated_at": "2026-10-23T10:46:42Z",
+          "review": null,
+          "path": "CHANGELOG.rst",
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#pullrequestreview-5627177615",
+          "user": "waketzheng",
+          "body": "",
+          "created_at": "2026-10-23T10:46:42Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#discussion_r4358716376",
+          "user": "waketzheng",
+          "body": "`typing` is part of the standard library and is already imported on line 5, so there is no need to put it under `TYPE_CHECKING`.",
+          "created_at": "2026-10-23T10:48:24Z",
+          "updated_at": "2026-10-23T10:48:24Z",
+          "review": null,
+          "path": "tortoise/migrations/graph.py",
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#pullrequestreview-5627193678",
+          "user": "waketzheng",
+          "body": "",
+          "created_at": "2026-10-23T10:48:24Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2307#issuecomment-6366401230",
+          "user": "inchang-ing",
+          "body": "Both points are addressed in 3502453: the changelog entry now references #2307, and `Literal` is imported together with `TYPE_CHECKING` at module level instead of a `TYPE_CHECKING`-local import.\n\n`pytest tests/migrations/test_migration_graph.py` (2 passed) and `ruff check` pass locally.\n",
+          "created_at": "2026-10-23T13:48:14Z",
+          "updated_at": "2026-10-23T13:48:14Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 136767510178,
+          "name": "coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136767510178"
+        },
+        {
+          "id": 136766527257,
+          "name": "CodSpeed Performance Analysis",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/runs/136766527257"
+        },
+        {
+          "id": 136765984939,
+          "name": "test-mssql (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984939"
+        },
+        {
+          "id": 136765984923,
+          "name": "test-postgres (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984923"
+        },
+        {
+          "id": 136765984900,
+          "name": "test-mysql (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984900"
+        },
+        {
+          "id": 136765984861,
+          "name": "test-postgres (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984861"
+        },
+        {
+          "id": 136765984858,
+          "name": "test-postgres (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984858"
+        },
+        {
+          "id": 136765984857,
+          "name": "test-sqlite (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984857"
+        },
+        {
+          "id": 136765984837,
+          "name": "test-mysql (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984837"
+        },
+        {
+          "id": 136765984836,
+          "name": "test-mysql (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984836"
+        },
+        {
+          "id": 136765984830,
+          "name": "test-mssql (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984830"
+        },
+        {
+          "id": 136765984829,
+          "name": "test-sqlite (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984829"
+        },
+        {
+          "id": 136765984825,
+          "name": "test-mysql (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984825"
+        },
+        {
+          "id": 136765984822,
+          "name": "test-mssql (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984822"
+        },
+        {
+          "id": 136765984809,
+          "name": "test-postgres (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984809"
+        },
+        {
+          "id": 136765984799,
+          "name": "test-sqlite (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984799"
+        },
+        {
+          "id": 136765984788,
+          "name": "check (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984788"
+        },
+        {
+          "id": 136765984759,
+          "name": "test-sqlite (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984759"
+        },
+        {
+          "id": 136765984755,
+          "name": "test-mssql (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984755"
+        },
+        {
+          "id": 136765984742,
+          "name": "test-sqlite (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984742"
+        },
+        {
+          "id": 136765984718,
+          "name": "check (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984718"
+        },
+        {
+          "id": 136765984715,
+          "name": "test-postgres (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984715"
+        },
+        {
+          "id": 136765984707,
+          "name": "test-mysql (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984707"
+        },
+        {
+          "id": 136765984508,
+          "name": "test-mssql (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128232/job/136765984508"
+        },
+        {
+          "id": 136765980017,
+          "name": "Run benchmarks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/40303128234/job/136765980017"
+        }
+      ],
+      "statuses": []
+    },
+    {
+      "repo": "tortoise/tortoise-orm",
+      "pr": 2392,
+      "url": "https://github.com/tortoise/tortoise-orm/pull/2392",
+      "head": "97c1c35e0968bffdb181aaf1025781fe414ccb8b",
+      "state": "open",
+      "updated_at": "2026-11-28T20:04:20Z",
+      "feedback_url": "https://github.com/tortoise/tortoise-orm/pull/2392",
+      "comment_count": 2,
+      "human_comments": [
+        {
+          "url": "https://github.com/tortoise/tortoise-orm/pull/2392#pullrequestreview-6099880943",
+          "user": "joshuavivo",
+          "body": "Fix looks right to me. Here is a check against a real PostgreSQL 16 to go with the stub tests (tortoise-orm 1.1.9, asyncpg 0.32.0, psycopg 3.3.9, Python 3.14). `base/client.py` on `develop` (37eba854) is identical to 1.1.9's. For the \"with PR\" runs I applied this PR's `__aenter__` and `_discard_failed_transaction` to 1.1.9, as written in the diff.\n\nThe test: 8 tasks run 400 `async with in_transaction()` blocks in total around `select pg_sleep(0-20ms)`, with a pool of 4, and each block is cancelled after a random 0-15 ms. Afterwards, 4 tasks each sleep 0.3 s through the pool at the same time. That takes 0.3 s when all 4 slots are free, takes longer when slots are gone, and times out when none are left. Then `pg_stat_activity` is checked for the run's backends.\n\n| backend | cancel | 1.1.9 | with this PR |\n|---|---|---|---|\n| asyncpg | one `cancel()` | 5/5 seeds leak, pool dead in 3 | 5/5 clean (0.3 s) |\n| asyncpg | `cancel()` every loop turn until done (anyio-style) | 5/5 leak | 5/5 clean |\n| psycopg | one `cancel()` | 5/5 leak | 5/5 clean |\n| psycopg | every loop turn | 5/5 leak | 5/5 clean |\n\n- **asyncpg:** the leaked connections sit in `pg_stat_activity` as `idle in transaction` (1-4 per run), and `Tortoise.close_connections()` then times out. I also reproduced the counter check from #2391: the number of `CancelledError`s raised out of `begin()` matched the leaked connections on every seed. With the PR there are 0 idle-in-transaction connections and close returns.\n- **psycopg:** the server shows nothing. Once nothing references a leaked connection, Python closes it on the client side, so `pg_stat_activity` has no idle-in-transaction session and often no backend at all. The pool still counts the slot as checked out and stops handing out connections. Monitoring Postgres for idle-in-transaction sessions won't catch this on psycopg, which might be worth a word in the changelog entry.\n- **Controls:** plain `execute_query()` with no transaction, and raw asyncpg `acquire()` + `transaction()` under the same storm, were both clean on 1.1.9.\n\nNot covered: CI runs the new stub tests, so MySQL and MSSQL weren't checked against a real server, and neither was Oracle, which also uses `TransactionContextPooled`.\n\nTests run with Claude. Happy to share the script.\n",
+          "created_at": "2026-11-28T20:04:20Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 125701464854,
+          "name": "coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125701464854"
+        },
+        {
+          "id": 125698147027,
+          "name": "CodSpeed Performance Analysis",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/runs/125698147027"
+        },
+        {
+          "id": 125697382795,
+          "name": "Run benchmarks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125234/job/125697382795"
+        },
+        {
+          "id": 125697380896,
+          "name": "test-mysql (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380896"
+        },
+        {
+          "id": 125697380893,
+          "name": "test-sqlite (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380893"
+        },
+        {
+          "id": 125697380848,
+          "name": "test-mssql (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380848"
+        },
+        {
+          "id": 125697380818,
+          "name": "test-mssql (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380818"
+        },
+        {
+          "id": 125697380789,
+          "name": "test-mssql (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380789"
+        },
+        {
+          "id": 125697380754,
+          "name": "test-mssql (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380754"
+        },
+        {
+          "id": 125697380752,
+          "name": "check (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380752"
+        },
+        {
+          "id": 125697380741,
+          "name": "test-postgres (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380741"
+        },
+        {
+          "id": 125697380738,
+          "name": "test-sqlite (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380738"
+        },
+        {
+          "id": 125697380721,
+          "name": "test-postgres (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380721"
+        },
+        {
+          "id": 125697380715,
+          "name": "test-sqlite (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380715"
+        },
+        {
+          "id": 125697380713,
+          "name": "test-mysql (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380713"
+        },
+        {
+          "id": 125697380702,
+          "name": "test-mysql (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380702"
+        },
+        {
+          "id": 125697380701,
+          "name": "test-mysql (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380701"
+        },
+        {
+          "id": 125697380700,
+          "name": "test-postgres (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380700"
+        },
+        {
+          "id": 125697380691,
+          "name": "test-postgres (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380691"
+        },
+        {
+          "id": 125697380684,
+          "name": "check (3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380684"
+        },
+        {
+          "id": 125697380676,
+          "name": "test-sqlite (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380676"
+        },
+        {
+          "id": 125697380627,
+          "name": "test-sqlite (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380627"
+        },
+        {
+          "id": 125697380615,
+          "name": "test-mssql (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380615"
+        },
+        {
+          "id": 125697380559,
+          "name": "test-mysql (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380559"
+        },
+        {
+          "id": 125697380537,
+          "name": "test-postgres (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/tortoise/tortoise-orm/actions/runs/41360125198/job/125697380537"
+        }
+      ],
+      "statuses": []
+    },
+    {
+      "repo": "truera/trulens",
+      "pr": 3052,
+      "url": "https://github.com/truera/trulens/pull/3052",
+      "head": "94b197f3b424f7db63c072a803a973c8c85d8e63",
+      "state": "open",
+      "updated_at": "2026-11-06T17:35:46Z",
+      "feedback_url": "https://github.com/truera/trulens/pull/3052",
+      "comment_count": 11,
+      "human_comments": [
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6615145931",
+          "user": "inchang-ing",
+          "body": "I have read the CLA Document and I hereby sign the CLA",
+          "created_at": "2026-11-03T20:52:16Z",
+          "updated_at": "2026-11-03T20:52:16Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#pullrequestreview-5762288475",
+          "user": "ashwingadhave",
+          "body": "Thanks for the clear repro. The array handling in `_as_elements` reads right to me.\n\nOne gap remains in `_normalize_text`, which this PR does not change. On main, a parquet list cell in the query column becomes `\"['hi' 'there']\"` instead of `'[\"hi\", \"there\"]'`, so the same row curated from a parquet and a JSON export gives two ground truths instead of one. A struct cell with a list field raises `TypeError: Object of type ndarray is not JSON serializable`, even with `on_error=\"collect\"`. Could you cover these here, or should it be a follow-up?\n\nAlso, please add `Closes #3051`.\n",
+          "created_at": "2026-11-04T02:16:33Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6621244924",
+          "user": "inchang-ing",
+          "body": "Both covered here rather than deferred, and `Closes #3051` is in the body now.\n\n`_normalize_text` gets the same coercion the rest of the row already had: containers go through `_json_safe` before serializing, and array-likes are serialized as the list they represent. The two symptoms you described:\n\n- the query column now reduces to `'[\"hi\", \"there\"]'` for a parquet row, matching what the same row built from Python lists or a JSON export gives, so one example no longer curates into two ground truths;\n- a struct cell with a list field no longer raises. The `TypeError` escaped `collect` mode because the query is normalized outside the per-row handling, so it never reached the `CurationRowError` conversion; it is now serialized instead of raised.\n\nThree tests: array versus list equality, an array nested inside a dict, and one struct-column row curated end to end in `collect` mode. On unchanged code all three fail — `\"['hi' 'there']\" != '[\"hi\", \"there\"]'` and `TypeError: Object of type ndarray is not JSON serializable` — and pass with the change.\n\nWhole file: `43 failed, 30 passed` with the fix against `45 failed, 27 passed` on unchanged code, the 43 being a strict subset of the 45. Remaining failures are the local Windows sqlite teardown described in the body; the new struct test asserts correctly here but still reports that teardown failure, so CI is the one that will show it green.\n\n`ruff check` and `ruff format --check` (0.16.3, the pinned version) pass.\n",
+          "created_at": "2026-11-04T02:53:16Z",
+          "updated_at": "2026-11-04T02:53:16Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6621447154",
+          "user": "ashwingadhave",
+          "body": "Thanks for the quick update. One concern: plain Python dicts and lists now go through `_json_safe` too, and it turns empty strings and NaN into null. So `{\"question\": \"q\", \"context\": \"\"}` now becomes `{\"context\": null, \"question\": \"q\"}` instead of `{\"context\": \"\", \"question\": \"q\"}`. A dataset curated before this change would get duplicate rows when the same records are curated again. A `default=` hook on `json.dumps` that only converts arrays would keep the old text for plain values.\n\nAlso, `Closes #3051` is inside backticks, so GitHub does not link the issue.\n",
+          "created_at": "2026-11-04T03:08:02Z",
+          "updated_at": "2026-11-04T03:08:02Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6622336058",
+          "user": "inchang-ing",
+          "body": "Both taken, and the first one was a real regression — thanks for catching it.\n\n**1. Plain values were being rewritten.** You were right about the cause: `_json_safe` treats a blank string as missing (that guard predates this PR, it is what the contexts path wants), so running the whole container through it turned `{\"question\": \"q\", \"context\": \"\"}` into `{\"context\": null, \"question\": \"q\"}`. Re-curating the same records would then have produced different text, and a different content-addressed id, for rows a dataset already held.\n\n`_normalize_text` no longer pre-processes the value. It passes `default=` to `json.dumps`, so the conversion happens only for types the encoder refuses: a numpy array comes back as the list it represents, and everything the encoder already accepts — strings including empty ones, numbers, booleans, NaN — is serialized exactly as before. `_json_safe` is unchanged and still serves the contexts path, which already had that behaviour.\n\n`test_serializing_an_array_does_not_change_plain_values` pins it:\n\n- `{\"question\": \"q\", \"context\": \"\"}` → `{\"context\": \"\", \"question\": \"q\"}`\n- `{\"score\": float(\"nan\")}` → `{\"score\": NaN}`\n- `{\"context\": \"\", \"parts\": np.array([\"hi\"])}` → `{\"context\": \"\", \"parts\": [\"hi\"]}`\n\nAgainst the previous revision of this branch the first assertion fails with `{\"context\": null, \"question\": \"q\"}`; with the change all three pass.\n\n**2. `Closes #3051`** is plain text in the description now — it was inside backticks, so it never linked.\n\nRe-ran after the change: `TestNormalization` 24 passed. Whole file 43 failed, 31 passed, which is the same 43 sqlite-teardown failures as before this commit (none of them in `TestNormalization`); `ruff check` and `ruff format --check` are clean on both files at the pinned 0.16.3.\n",
+          "created_at": "2026-11-04T04:12:28Z",
+          "updated_at": "2026-11-04T04:12:28Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#pullrequestreview-5775990209",
+          "user": "sfc-gh-jreini",
+          "body": "Ashwin's concerns are fully addressed—plain value serialization preserved, array handling added to `_normalize_text`, issue linked. The `_as_elements()` / `_json_default()` architecture is clean and correct: arrays normalize identically whether from parquet or JSON exports, struct columns with list fields no longer raise, and backward compat is maintained (empty strings and NaN keep their original repr). Tests comprehensively pin the new behavior including edge cases (empty arrays, single-element arrays, nested arrays in dicts). Ready to merge.",
+          "created_at": "2026-11-04T21:21:55Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#pullrequestreview-5776356808",
+          "user": "Abelo9996",
+          "body": "74 tests pass here, and 9 fail with the base implementation. The string-array cases look good.\n\n- should-fix: `_as_elements` calls `.tolist()`, which turns a parquet `list<timestamp[ns]>` into integers. I checked `2024-01-01`: curation stores context text `1704067200000000000` instead of `2024-01-01 00:00:00`, and the equivalent Python list gets a different ground truth id. For 1-D cells, `pd.Series(value).tolist()` keeps the timestamps. A parquet round-trip test would catch this, as in #2987.\n\nVerdict: Comment. 1 should-fix. Not blocking.\n",
+          "created_at": "2026-11-04T21:50:52Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6643719602",
+          "user": "inchang-ing",
+          "body": "Fixed in 94b197f: `_as_elements` now routes 1-D arrays through `pd.Series(value).tolist()` (higher-dimensional arrays keep plain `.tolist()`), and `_json_default` renders `datetime`/`date` values (including `pd.Timestamp`) as text so the equivalent Python list serializes instead of crashing the encoder.\r\n\r\nOn the review's example, `_normalize_text` now gives `[\"2024-01-01 00:00:00\", ...]` for both the parquet cell and the Python list — one text, one ground truth id. Three regression tests added, including the parquet round-trip in the #2987 shape: `TestNormalization` is 27/27 (3 failed before the change, with `_as_elements` returning `[1704067200000000000]` verbatim as reported). ruff 0.16.3 check+format clean on both touched files.",
+          "created_at": "2026-11-04T22:26:27Z",
+          "updated_at": "2026-11-04T22:26:27Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/truera/trulens/pull/3052#issuecomment-6691269563",
+          "user": "Abelo9996",
+          "body": "Verified at 94b197f3b: my parquet `list<timestamp[ns]>` repro now curates the same context text and ground truth id as the equivalent Python list, and `test_trace_curation.py` passes (77 tests). Ruff 0.16.3 is clean on both files. My should-fix is resolved.\n",
+          "created_at": "2026-11-06T17:35:46Z",
+          "updated_at": "2026-11-06T17:35:46Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 126921670218,
+          "name": "PR Validation Eval",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126921670218"
+        },
+        {
+          "id": 126921657200,
+          "name": "PR Validation Eval (PRBranchProtect py310-static)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126921657200"
+        },
+        {
+          "id": 126919556942,
+          "name": "PR Validation Eval (PRBranchProtect default)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126919556942"
+        },
+        {
+          "id": 126919443757,
+          "name": "PR Validation Eval (PRBranchProtect py311-static)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126919443757"
+        },
+        {
+          "id": 126919287331,
+          "name": "PR Validation Eval (PRBranchProtect py314-static)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126919287331"
+        },
+        {
+          "id": 126919057056,
+          "name": "PR Validation Eval (PRBranchProtect py313-static)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126919057056"
+        },
+        {
+          "id": 126911817040,
+          "name": "PR Validation Eval (BuildCondaPackages)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126911817040"
+        },
+        {
+          "id": 126909464574,
+          "name": "PR Validation Eval (Lint & format (pre-commit))",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126909464574"
+        },
+        {
+          "id": 126908301556,
+          "name": "PR Validation Eval (Detect changed paths)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126908301556"
+        },
+        {
+          "id": 126907916465,
+          "name": "cla",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/actions/runs/41925274852/job/126907916465"
+        },
+        {
+          "id": 126907907576,
+          "name": "GitGuardian Security Checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/truera/trulens/runs/126907907576"
+        }
+      ],
+      "statuses": []
+    },
+    {
+      "repo": "xiaomi/xiaomi-miloco",
+      "pr": 600,
+      "url": "https://github.com/XiaoMi/xiaomi-miloco/pull/600",
+      "head": "4ab41d89f9eac15692c9452147da1571e9a9dff7",
+      "state": "open",
+      "updated_at": "2026-11-21T09:58:32Z",
+      "feedback_url": "https://github.com/xiaomi/xiaomi-miloco/pull/600",
+      "comment_count": 6,
+      "human_comments": [
+        {
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/pull/600#issuecomment-6310159375",
+          "user": "CLAassistant",
+          "body": "[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/XiaoMi/xiaomi-miloco?pullRequest=600) <br/>All committers have signed the CLA.",
+          "created_at": "2026-10-21T07:04:50Z",
+          "updated_at": "2026-10-21T07:08:56Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/pull/600#issuecomment-6311007685",
+          "user": "inchang-ing",
+          "body": "三条建议都改了，重要问题也修了：LocalMediaInfo.fps 改成实际编码帧率（float），跟容器同源；音频补静音目标改从 eff_rate 推导，去掉重复的 duration_s>0 分叉；crop 路注释更新了，PR 描述也补了 crop 路一并修复的说明。测试加了两条断言：media_info.fps 必须等于真实 rate，以及 2 秒音频在 4 秒窗里被补齐到窗口（覆盖 padding 分支）。commit 4ab41d8。",
+          "created_at": "2026-10-21T07:56:42Z",
+          "updated_at": "2026-10-21T07:56:42Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/pull/600#issuecomment-7039541489",
+          "user": "inchang-ing",
+          "body": "这个修复仍希望继续推进。当前提交 `4ab41d8` 的 CI 已通过，回归测试覆盖 4 秒 MP4 容器时长、实际帧率和音频补齐。这个 PR 只处理 #560 中的 MP4 时长问题，不改切窗逻辑。如果还有需要补充验证的地方，请告诉我。",
+          "created_at": "2026-11-20T12:27:56Z",
+          "updated_at": "2026-11-20T12:27:56Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 119106927115,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/runs/119106927115"
+        },
+        {
+          "id": 119106785823,
+          "name": "Opengrep OSS",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/runs/119106785823"
+        },
+        {
+          "id": 119106642960,
+          "name": "web-test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642960"
+        },
+        {
+          "id": 119106642832,
+          "name": "hermes-test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642832"
+        },
+        {
+          "id": 119106642797,
+          "name": "workflow-sanity",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642797"
+        },
+        {
+          "id": 119106642728,
+          "name": "Quality (ts-shard)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492307/job/119106642728"
+        },
+        {
+          "id": 119106642724,
+          "name": "plugin-test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642724"
+        },
+        {
+          "id": 119106642707,
+          "name": "backend-test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642707"
+        },
+        {
+          "id": 119106642633,
+          "name": "cli-test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642633"
+        },
+        {
+          "id": 119106642554,
+          "name": "Scan changed paths",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492789/job/119106642554"
+        },
+        {
+          "id": 119106642532,
+          "name": "Quality (python-shard)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492307/job/119106642532"
+        },
+        {
+          "id": 119106642337,
+          "name": "lint",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492297/job/119106642337"
+        },
+        {
+          "id": 119106641553,
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492316/job/119106641553"
+        },
+        {
+          "id": 119106641449,
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492316/job/119106641449"
+        },
+        {
+          "id": 119106641102,
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565492316/job/119106641102"
+        },
+        {
+          "id": 119106628017,
+          "name": "guard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565488422/job/119106628017"
+        },
+        {
+          "id": 119106627749,
+          "name": "path-labels",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565488399/job/119106627749"
+        },
+        {
+          "id": 119106627689,
+          "name": "pr-review",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565488389/job/119106627689"
+        },
+        {
+          "id": 119106627423,
+          "name": "size-label",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/XiaoMi/xiaomi-miloco/actions/runs/39565488399/job/119106627423"
+        }
+      ],
+      "statuses": [
+        {
+          "id": 56867309988,
+          "context": "license/cla",
+          "state": "success",
+          "description": "Contributor License Agreement is signed.",
+          "url": "https://cla-assistant.io/XiaoMi/xiaomi-miloco?pullRequest=600"
+        },
+        {
+          "id": 56869175248,
+          "context": "pr-review",
+          "state": "success",
+          "description": "未发现严重/重要问题",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "pr": 46262,
+      "url": "https://github.com/BerriAI/litellm/pull/46262",
+      "head": "021c26039ec1859d13c405710c4300379852bd20",
+      "state": "open",
+      "updated_at": "2026-12-01T17:19:38Z",
+      "feedback_url": "https://github.com/BerriAI/litellm/pull/46262",
+      "comment_count": 12,
+      "human_comments": [
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6152960813",
+          "user": "CLAassistant",
+          "body": "[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/BerriAI/litellm?pullRequest=46262) <br/>All committers have signed the CLA.",
+          "created_at": "2026-10-13T19:00:36Z",
+          "updated_at": "2026-10-14T01:58:15Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#pullrequestreview-5509017142",
+          "user": "VANDRANKI",
+          "body": "Community review (does not clear the merge gate).\n\nI read the full diff and ran it on Python 3.13, using a `CustomStreamWrapper` over hand-built `ModelResponseStream` chunks whose `delta.content` is a list like `[{\"type\": \"text\", \"text\": \"hello \"}]`. I compared origin/main with this branch (the PR base differs from current main, but `git diff` shows streaming_handler.py is unchanged between them).\n\nBug on main: iterating the wrapper with `custom_llm_provider` openai, azure and mistral (sync) and openai (async) raises `MidStreamFallbackError` wrapping `APIConnectionError: ... can only concatenate str (not \"list\") to str`. On this branch all four iterate to the end and `response_uptil_now` is \"hello world!\". The new unit test passes on the branch (`-k list_accumulates`, 1 passed). I did not run it against main.\n\nTwo things I saw that the description does not say:\n\n1. The chunks the wrapper yields still carry the list in `delta.content`. The PR description says each chunk \"arrives with its text part joined into a plain string\"; in my run the emitted `delta.content` stays a list for every chunk. Only the internal `response_uptil_now` (used by the rules) is a string. If a plain string for the client is the goal, this PR does not do it; if pass-through is the goal, the description is slightly off.\n\n2. `litellm.stream_chunk_builder` returns an empty message content for the same list-content chunks (I called it directly on three chunks: list content gives `''`, plain string content gives `'hello world'`). That function is unchanged by this PR, and streaming_handler.py and logging_utils.py both call it for the aggregated response. So after this PR the stream no longer crashes, but I would expect the aggregated or logged text to be empty for these providers. I only showed the builder output, I did not trace the logging or spend path end to end.\n\n`_delta_content_as_str` drops non-text parts: a `{\"type\": \"thinking\", ...}` part contributed nothing to `response_uptil_now` in my run. That seems right for text accumulation, just noting it.\n\nThe crash fix is correct and minimal for what it targets. Whether the builder gap belongs in this PR or a follow-up is the author's and maintainers' call.\n",
+          "created_at": "2026-10-13T19:41:53Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6209741485",
+          "user": "inchang-ing",
+          "body": "Rebased onto current main — the branch had fallen 323 commits behind and showed as DIRTY.\n\nThe fix itself is unchanged in substance: `_delta_content_as_str()` coerces list-shaped `delta.content` to text at all 4 accumulation sites. Porting it forward required adapting to upstream refactors that landed in the meantime:\n\n- the two `provider_specific_fields` setattr loops are now upstream's `_apply_provider_fields()` helper, so those call sites use the helper rather than reintroducing the inline loops\n- upstream also added `close()`/`aclose()` lifecycle methods, `OllamaResponseIdNormalizer`, and `received_model_id` tracking to this file — all preserved untouched\n\nDiff is now 2 files: `streaming_handler.py` (+28/-4) and the unit test (+36). The earlier osv-scan failure came from the old base's uv.lock pinning a vulnerable mlflow; current main no longer does, and CI is re-running on the new base.\n",
+          "created_at": "2026-10-16T06:43:17Z",
+          "updated_at": "2026-10-16T06:43:17Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6227439952",
+          "user": "VANDRANKI",
+          "body": "Thanks for the rebase. I re-checked head 989069e (community check, not a maintainer review; it does not clear the merge gate).\r\n\r\nMain has moved since then, and it affects this PR. What I ran, Python 3.13, a `CustomStreamWrapper` over hand-built `ModelResponseStream` chunks with `delta.content = [{\"type\": \"text\", \"text\": ...}]` (three text chunks and a stop chunk), for `openai`, `azure` and `mistral`, sync. I used current origin/main (3ef0b35) and this head:\r\n\r\n| | origin/main 3ef0b35 | this head |\r\n|---|---|---|\r\n| iteration | finishes, no error | finishes, no error |\r\n| `response_uptil_now` | empty string | `hello world!` |\r\n| `delta.content` of the yielded chunks | None | still the list |\r\n| `litellm.stream_chunk_builder` on the 3 chunks | empty string | empty string |\r\n\r\nTwo things from that:\r\n1. The crash from my first review does not reproduce on current main with these chunks. Since #41127 the `response_uptil_now +=` sites go through `_accumulate_streamed_delta`, which adds the content only when it is a `str`. A list is silently skipped there. So the remaining gap on main is that list text is not accumulated, not a crash.\r\n2. `git merge-tree` of this branch onto origin/main reports a conflict in `litellm/litellm_core_utils/streaming_handler.py`. Three of the four sites this PR edits (the `response_uptil_now +=` lines) are the ones main replaced. I did not check the fourth one (the `text = ...delta.content` line). The branch needs another rebase, and the fix would probably become a change to `_accumulate_streamed_delta` instead.\r\n\r\nMy two earlier notes still hold on this head: the yielded chunks keep the list in `delta.content`, and `stream_chunk_builder` still returns an empty message for list content. I did not trace the logging or spend path, and I did not run the unit tests.\r\n",
+          "created_at": "2026-10-17T00:38:23Z",
+          "updated_at": "2026-10-17T00:38:35Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6231977928",
+          "user": "inchang-ing",
+          "body": "@VANDRANKI rebased onto current main, the fix now sits in `_accumulate_streamed_delta` and the chunk builder, and the description now notes the yielded chunks keep the list shape",
+          "created_at": "2026-10-17T08:53:24Z",
+          "updated_at": "2026-10-17T08:53:24Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#discussion_r4302308166",
+          "user": "BrickerP",
+          "body": "`part.get(\"text\", \"\")` returns `None` when `\"text\"` is present and null — `\"\".join` then TypeErrors. Non-dict elements (str / objects) AttributeError on `.get`. Suggest something like:\n\n```python\ntexts = []\nfor part in content:\n    if isinstance(part, Mapping):\n        value = part.get(\"text\")\n    else:\n        value = getattr(part, \"text\", None) if not isinstance(part, str) else part\n    if isinstance(value, str):\n        texts.append(value)\nreturn \"\".join(texts)\n```",
+          "created_at": "2026-10-17T10:10:30Z",
+          "updated_at": "2026-10-17T10:10:30Z",
+          "review": null,
+          "path": "litellm/litellm_core_utils/streaming_chunk_builder_utils.py",
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#pullrequestreview-5557345875",
+          "user": "BrickerP",
+          "body": "## Review (COMMENT)\n\nThe list→str coercion on the accumulation / `stream_chunk_builder` paths is the right fix for providers that stream `delta.content` as content-part lists (was `str + list` / silent drop). Two hardening gaps in `delta_content_as_str` still let mid-stream crashes through.\n\n### 1. `text: null` → `TypeError` in `\"\".join`\n\n`part.get(\"text\", \"\")` returns `None` when the key is present with a null value (default only applies when missing). `\"\".join` then raises `TypeError: sequence item N: expected str instance, NoneType found` — same class of mid-stream abort the PR is fixing for bare lists.\n\nTrigger: chunk with `delta.content=[{\"type\":\"text\",\"text\":null}]`.\n\n### 2. Non-mapping list elements → `AttributeError`\n\n`part.get(...)` assumes every element is a `Mapping`. A string element (or a typed object with `.text`) raises `AttributeError` and aborts the stream. Guard with `isinstance(part, Mapping)` (and optionally `getattr(part, \"text\", None)` for objects).\n\nNit already noted elsewhere: yielded chunks still carry list `delta.content`; only the accumulated text path is coerced — fine if intentional, but worth aligning the PR description.\n\nNo approve from me; the happy-path tests are good but I'd want the null/non-mapping cases covered before calling this hot-path safe.",
+          "created_at": "2026-10-17T10:10:30Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6425477881",
+          "user": "inchang-ing",
+          "body": "Both hardening gaps are fixed in cf4ee17.\n\n1. `text: null` — dropped `part.get(\"text\", \"\")` for an explicit loop that keeps only `str` values, so a null-valued part contributes nothing instead of raising `TypeError` inside `\"\".join`.\n2. Non-mapping elements — guarded with `isinstance(part, Mapping)` and fell back to `getattr(part, \"text\", None)`, so string/int elements no longer raise `AttributeError` and objects exposing `.text` still contribute their text.\n\nTests cover both cases plus an end-to-end `CustomStreamWrapper` run with `delta.content=[{\"type\": \"text\", \"text\": None}]`.\n\nOn your nit: the coercion is deliberately scoped to the accumulation path. The wrapper yields the provider chunk verbatim, so consumers branching on the shape of `delta.content` keep seeing exactly what the API sent; rewriting it would change the public stream contract. I left it as-is — say the word if you'd rather have the yielded chunks coerced too.",
+          "created_at": "2026-10-26T19:34:19Z",
+          "updated_at": "2026-10-26T19:34:19Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/46262#issuecomment-6489896415",
+          "user": "inchang-ing",
+          "body": "Gentle ping for a maintainer review — CI is green. The osv-scan \"Scan lockfiles\" failure is pre-existing (dependency-vuln scan; this change only touches two `.py` files, no deps). The fix is isolated to `_accumulate_streamed_delta` / the chunk builder and handles list-type `delta.content` and `null` text. Thanks!",
+          "created_at": "2026-10-29T06:43:53Z",
+          "updated_at": "2026-10-29T06:43:53Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [],
+      "statuses": [
+        {
+          "id": 60347791925,
+          "context": "license/cla",
+          "state": "success",
+          "description": "Contributor License Agreement is signed.",
+          "url": "https://cla-assistant.io/BerriAI/litellm?pullRequest=46262"
+        }
+      ]
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "pr": 48309,
+      "url": "https://github.com/BerriAI/litellm/pull/48309",
+      "head": "8daa0bf66c600c9840693286e3d299e7eb398e5c",
+      "state": "open",
+      "updated_at": "2026-12-01T17:18:14Z",
+      "feedback_url": "https://github.com/BerriAI/litellm/pull/48309",
+      "comment_count": 2,
+      "human_comments": [
+        {
+          "url": "https://github.com/BerriAI/litellm/pull/48309#issuecomment-6652092585",
+          "user": "CLAassistant",
+          "body": "[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/BerriAI/litellm?pullRequest=48309) <br/>All committers have signed the CLA.",
+          "created_at": "2026-11-05T07:13:35Z",
+          "updated_at": "2026-11-05T10:08:05Z",
+          "review": null,
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [],
+      "statuses": [
+        {
+          "id": 60347645052,
+          "context": "license/cla",
+          "state": "success",
+          "description": "Contributor License Agreement is signed.",
+          "url": "https://cla-assistant.io/BerriAI/litellm?pullRequest=48309"
+        }
+      ]
+    },
+    {
+      "repo": "DataDog/dd-trace-py",
+      "pr": 20873,
+      "url": "https://github.com/DataDog/dd-trace-py/pull/20873",
+      "head": "b2080685d62365ec49b01f45a39f8a100c2b071a",
+      "state": "open",
+      "updated_at": "2026-11-28T18:50:14Z",
+      "feedback_url": "https://github.com/DataDog/dd-trace-py/pull/20873",
+      "comment_count": 6,
+      "human_comments": [
+        {
+          "url": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5478369255",
+          "user": "chrikrah",
+          "body": "@inchang-ing this fixes #20782, approving. The repro from the issue now books the streamed 1h write as 1h. The new test fails without the `_streaming.py` hunk.\n\n```\n$ python l17_ddtrace_anthropic_stream_cache_ttl.py   # ddtrace 4.16.0rc1 wheel, anthropic 1.13.0, _streaming.py from each commit\nf53dbc3 (base):\nephemeral_1h_input_tokens      non-stream=3000  stream=0\nephemeral_5m_input_tokens      non-stream=0  stream=3000\n0bb2404 (head):\nephemeral_1h_input_tokens      non-stream=3000  stream=3000\nephemeral_5m_input_tokens      non-stream=0  stream=0\n\n$ pytest tests/contrib/anthropic/test_anthropic_llmobs.py -k streamed_cache_creation\n0bb2404: 3 passed\n_streaming.py reverted to f53dbc3, test kept: 2 failed, 1 passed (the 1h and the mixed case fail)\n\n$ git apply --check <f53dbc3..0bb2404>   # on main 1ff6b81\nclean\n# not run: the cassette and snapshot tests, which need the CI test agent\n```\n\nnon-blocking: `ruff format --check` with ruff 0.14.10 (the `pyproject.toml` pin) wants each `_get_attr(...)` call in the new `cache_creation` dict on one line., so the style job will flag `_streaming.py`.\n\nnon-blocking: `docs/contributing.rst:70` says CI checks the title for Conventional Commits. An example: `fix(llmobs): keep the 1h cache-write split on streamed anthropic spans`.\n\nnon-blocking: `docs/releasenotes.rst:12` requires a reno note for a bug fix, and there is none under `releasenotes/notes/`. A `fixes:` entry could say streamed 1h cache writes were reported as 5m.\n\n@Yun-Kim, you added the TTL split in #16843. Could you review this one?\n",
+          "created_at": "2026-10-10T08:48:58Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/DataDog/dd-trace-py/pull/20873#issuecomment-6212461177",
+          "user": "inchang-ing",
+          "body": "@chrikrah thanks for the verification runs — that the repro now books `stream=3000` for the 1h class is exactly the outcome #20782 asked for. All three non-blocking items are addressed in 3309440:\n\n- **ruff format**: joined the two `_get_attr(...)` calls in the `cache_creation` dict onto single lines. I installed the pinned `ruff==0.14.10` and ran `ruff format --check` against `pyproject.toml` — `_streaming.py` is now clean, and the test file was already clean under that version.\n- **Title**: retitled to `fix(llmobs): keep the 1h cache-write split on streamed anthropic spans` (`llmobs` matches the scope convention used by the merged LLMObs fixes).\n- **Release note**: added `releasenotes/notes/fix-anthropic-streamed-cache-ttl-5256553a40860160.yaml` with a `fixes:` entry — \"LLM Observability: streamed Anthropic cache writes are now reported with the TTL class the API returned (1h or 5m) instead of always being booked as 5m.\" `Fixes #20782.` stays at the top of the description.\n\nThe PR is now 2 commits / 3 files; happy to squash if you prefer. Since you mentioned \"approving\" — if you have a moment, a formal approval would unblock the merge queue (the fork workflows need a maintainer approval to run as well).\n",
+          "created_at": "2026-10-16T09:28:50Z",
+          "updated_at": "2026-10-16T09:28:50Z",
+          "review": null,
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5580771132",
+          "user": "chrikrah",
+          "body": "@inchang-ing all three items from my review on the 10th landed in `3309440`, and nothing blocks. Approving, though a review from me doesn't count toward the merge queue.\n\n```\n$ uvx ruff@0.14.10 format --check ddtrace/contrib/internal/anthropic/_streaming.py   # the pyproject.toml:127 pin, head 3309440 via git archive\n1 file already formatted\n# same file from 0bb2404, my last review head\nWould reformat: ddtrace/contrib/internal/anthropic/_streaming.py\n\n$ pytest tests/contrib/anthropic/test_anthropic_llmobs.py -k streamed_cache_creation -q --no-cov   # ddtrace 4.16.0rc1 wheel with this head's _streaming.py over it (ddtrace.__file__ checked), anthropic 1.13.0, CPython 3.12\n3 passed, 57 deselected in 0.39s\n# _streaming.py from f53dbc3, test kept\n2 failed, 1 passed, 57 deselected in 0.45s   # the 1h and the mixed case\n# not run: reno lint, the cassette and snapshot tests, which need the CI test agent\n```\n\nThe title now passes the Conventional Commits rule in `docs/contributing.rst:70`, and `releasenotes/notes/fix-anthropic-streamed-cache-ttl-5256553a40860160.yaml` carries the `fixes:` entry. No need to squash for my sake.\n\n@Yun-Kim, this protects the TTL split you added in #16843. @r1viollet, you're the requested reviewer, and the fork workflows wait on a maintainer too: could you review it and approve them?\n",
+          "created_at": "2026-10-20T04:29:26Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "path": null,
+          "line": null
+        },
+        {
+          "url": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5581505013",
+          "user": "r1viollet",
+          "body": "I checked that these are reported values for anthropic.\nLGTM",
+          "created_at": "2026-10-20T06:30:58Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "path": null,
+          "line": null
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 141080986361,
+          "name": "devflow/mergegate",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/DataDog/dd-trace-py/runs/141080986361"
+        },
+        {
+          "id": 141080964556,
+          "name": "Team freeze guard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/DataDog/dd-trace-py/actions/runs/46177997923/job/141080964556"
+        }
+      ],
+      "statuses": []
+    }
+  ]
+}

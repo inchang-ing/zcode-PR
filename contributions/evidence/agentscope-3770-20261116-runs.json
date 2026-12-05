@@ -1,0 +1,43 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "workflow_runs": [
+      {
+        "id": 42026874035,
+        "name": "PR Title Check",
+        "status": "completed",
+        "conclusion": "action_required",
+        "run_number": 4046,
+        "jobs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874035/jobs",
+        "logs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874035/logs",
+        "workflow_id": 233288022
+      },
+      {
+        "id": 42026874039,
+        "name": "Pre-commit",
+        "status": "completed",
+        "conclusion": "action_required",
+        "run_number": 8226,
+        "jobs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874039/jobs",
+        "logs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874039/logs",
+        "workflow_id": 82100440
+      },
+      {
+        "id": 42026874076,
+        "name": "Python Unittest Coverage",
+        "status": "completed",
+        "conclusion": "action_required",
+        "run_number": 8213,
+        "jobs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874076/jobs",
+        "logs_url": "https://api.github.com/repos/agentscope-ai/agentscope/actions/runs/42026874076/logs",
+        "workflow_id": 82108653
+      }
+    ]
+  },
+  "isError": false
+}

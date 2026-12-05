@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "crewaiinc--crewai--issue-7791",
+  "repo": "crewAIInc/crewAI",
+  "issue": 7791,
+  "pr": 7795,
+  "title": "Multimodal GPT-6 support superseded by upstream PR 9272",
+  "kind": "bug",
+  "problem_type": "model-capability",
+  "approach": "upstream-superseded",
+  "created_at": "2026-11-16T10:22:22+00:00",
+  "policy": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "",
+    "sources": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-16T10:23:09.038091+00:00",
+    "summary": "Upstream #9272 landed the same GPT-6 multimodal support. The same 22 real-source cases fail 12/pass10 on the old baseline and all pass on current main; 36 related tests also pass. This earlier PR was closed as superseded, not merged.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/pull/9272"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewai-7795-20261116-result.json",
+        "sha256": "ef235f164ac7defca2333c21e79718736c362e9410e4e2c83ee7b712fd047171"
+      }
+    ]
+  },
+  "verification": {
+    "status": "unverified",
+    "case": "",
+    "summary": "Closure evidence only, not certification for a new PR push. Real-source same fixtures: old baseline 12 failed/10 passed, upstream main 22 passed; 36 related tests passed. The old dependency overlay is not the complete current uv.lock environment; full suite/live model APIs were not tested. Exact SHAs, commands, imports, versions and raw log digests are retained in provenance.",
+    "method": "regression",
+    "base_commit": null,
+    "before": null,
+    "after": null
+  },
+  "feedback": {
+    "checked_at": null,
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "other",
+    "summary": "User explicitly approved closing #7795 after upstream #9272 superseded it. Closed unmerged at 2026-11-16T10:05:13Z. Original remote branch remains at 3f451575e95e19f4e6c920121509d2f912badc19. Upstream work is attributed to joaomdmoura/Claude; do not count this as an inchang-ing PR merge.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/pull/7795"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/pull/9272"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewai-7795-20261116-closure.json",
+        "sha256": "c2aaa046a522e5be155fb6f570519ceb4ada7ae5ecebbc27c017f27462115696"
+      }
+    ]
+  },
+  "next_actions": [],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewai-7795-20261116-closure.json",
+      "sha256": "c2aaa046a522e5be155fb6f570519ceb4ada7ae5ecebbc27c017f27462115696"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewai-7795-20261116-result.json",
+      "sha256": "ef235f164ac7defca2333c21e79718736c362e9410e4e2c83ee7b712fd047171"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewai-7795-20261116-before.log",
+      "sha256": "1b56419c2f2b70dd9b506a4f050307a11bc935d221f2316da7f431628d7f0954"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewai-7795-20261116-after.log",
+      "sha256": "c0b274d0b98895244fefd8e2ba2db53d23e6f5d3b8db0221bdc081669af06a02"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewai-7795-20261116-project-after.log",
+      "sha256": "a6bab3e17bf84cb3c03c66f4244f607336414dae0a92da104a74c41c312ff0d8"
+    }
+  ]
+}

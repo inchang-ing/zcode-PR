@@ -1,0 +1,309 @@
+{
+  "checked_at": "2026-12-02T14:30:58.947684+00:00",
+  "builds": [
+    {
+      "urls": [
+        "https://buildkite.com/dagster/unit-tests/builds/3952",
+        "https://buildkite.com/dagster/unit-tests/builds/3952.json",
+        "https://buildkite.com/dagster/unit-tests/builds/3952/data/steps",
+        "https://buildkite.com/dagster/unit-tests/builds/3952/data/jobs"
+      ],
+      "summary": {
+        "commit_id": "98665438ff0889b9d8d886f4068527c8d9655fbd",
+        "branch_name": "inchang-ing:fix-helm-command-flow-indent",
+        "pull_request": {
+          "id": "34406",
+          "url": "https://github.com/dagster-io/dagster/pull/34406"
+        },
+        "pull_request_repo_is_fork": true,
+        "number": 3952,
+        "state": "blocked",
+        "blocked_state": "failed",
+        "started_at": null,
+        "finished_at": "2026-11-05T15:45:47.481Z",
+        "step_uploads_count": 0,
+        "statistics": {
+          "jobs_count": 2,
+          "jobs_started_count": 0,
+          "jobs_failed_count": 0,
+          "job_annotation_counts_by_style": {},
+          "total_annotation_size_bytes": 0,
+          "steps_failed_count": 0,
+          "steps_passed_count": 0,
+          "steps_running_count": 0,
+          "steps_scheduled_count": 0,
+          "steps_soft_failed_count": 0,
+          "steps_waiting_count": 1,
+          "steps_waiting_for_input_count": 1,
+          "steps_canceled_count": 0,
+          "steps_ignored_count": 0,
+          "steps_count": 2
+        },
+        "can_retry_failed_jobs": false
+      },
+      "steps": [
+        {
+          "uuid": "01a1ac63-3cf9-4048-a421-6d0a8ca11774",
+          "label": "Unblock?",
+          "type": "input",
+          "state": "waiting_for_input",
+          "dependencies": [],
+          "outcome": null,
+          "has_input_fields": false,
+          "statistics": {
+            "retries_count": 0,
+            "jobs_retried_count": 0,
+            "jobs_count": 1,
+            "jobs_finished_count": 0,
+            "jobs_cumulative_filter_counts": {
+              "failed": 0,
+              "canceled": 0,
+              "waiting_for_input": 1,
+              "running": 1,
+              "scheduled": 1,
+              "waiting": 1,
+              "soft_failed": 1,
+              "passed": 1,
+              "skipped": 1
+            },
+            "step_children_count": 0,
+            "step_children_finished_count": 0,
+            "step_children_failed_count": 0,
+            "step_children_running_count": 0,
+            "step_children_scheduled_count": 0,
+            "step_children_waiting_count": 0,
+            "step_children_waiting_for_input_count": 0,
+            "step_children_soft_failed_count": 0,
+            "step_children_passed_count": 0,
+            "step_children_canceled_count": 0,
+            "step_children_ignored_count": 0,
+            "latest_job_state": "blocked",
+            "latest_job_id": "01a1ac63-3d2a-429f-9361-af2779ee208c",
+            "latest_job_started_at": null,
+            "latest_job_finished_at": null,
+            "latest_job_queue": null,
+            "latest_job_runnable_at": null,
+            "latest_job_operating_system": null,
+            "annotation_counts_by_style": {}
+          }
+        },
+        {
+          "uuid": "01a1ac63-3d08-46cc-9a0a-9ab772303f8c",
+          "label": ":pipeline:",
+          "type": "command",
+          "state": "waiting_for_dependencies",
+          "dependencies": [],
+          "outcome": null,
+          "statistics": {
+            "retries_count": 0,
+            "jobs_retried_count": 0,
+            "jobs_count": 1,
+            "jobs_finished_count": 0,
+            "jobs_cumulative_filter_counts": {
+              "failed": 0,
+              "canceled": 0,
+              "waiting_for_input": 1,
+              "running": 1,
+              "scheduled": 1,
+              "waiting": 1,
+              "soft_failed": 1,
+              "passed": 1,
+              "skipped": 1
+            },
+            "step_children_count": 0,
+            "step_children_finished_count": 0,
+            "step_children_failed_count": 0,
+            "step_children_running_count": 0,
+            "step_children_scheduled_count": 0,
+            "step_children_waiting_count": 0,
+            "step_children_waiting_for_input_count": 0,
+            "step_children_soft_failed_count": 0,
+            "step_children_passed_count": 0,
+            "step_children_canceled_count": 0,
+            "step_children_ignored_count": 0,
+            "latest_job_state": "blocked",
+            "latest_job_id": "01a1ac63-3d2c-4033-8dd7-d1c7d8454acc",
+            "latest_job_started_at": null,
+            "latest_job_finished_at": null,
+            "latest_job_queue": "kubernetes-eks",
+            "latest_job_runnable_at": null,
+            "latest_job_operating_system": null,
+            "annotation_counts_by_style": {}
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": "01a1ac63-3d2c-4033-8dd7-d1c7d8454acc",
+          "name": ":pipeline:",
+          "type": "script",
+          "state": "blocked",
+          "command": "git config --global --add safe.directory /workdir\npython3 -m pip install --user -e .buildkite/dagster-buildkite -e .buildkite/buildkite-shared\n~/.local/bin/dagster-buildkite | buildkite-agent pipeline upload",
+          "path": "/dagster/unit-tests/builds/3952#01a1ac63-3d2c-4033-8dd7-d1c7d8454acc",
+          "started_at": null,
+          "finished_at": null,
+          "exit_status": null,
+          "will_fail": false,
+          "unblocked_at": null,
+          "retryable": {
+            "allowed": false,
+            "message": "Only failed, timed out, canceled or expired jobs can be retried"
+          }
+        }
+      ],
+      "job_page_http": 200
+    },
+    {
+      "urls": [
+        "https://buildkite.com/dagster/unit-tests/builds/3971",
+        "https://buildkite.com/dagster/unit-tests/builds/3971.json",
+        "https://buildkite.com/dagster/unit-tests/builds/3971/data/steps",
+        "https://buildkite.com/dagster/unit-tests/builds/3971/data/jobs"
+      ],
+      "summary": {
+        "commit_id": "88802b135d02cb858d7fbd79e3ede322fc4859f2",
+        "branch_name": "inchang-ing:fix-helm-command-flow-indent",
+        "pull_request": {
+          "id": "34406",
+          "url": "https://github.com/dagster-io/dagster/pull/34406"
+        },
+        "pull_request_repo_is_fork": true,
+        "number": 3971,
+        "state": "blocked",
+        "blocked_state": "failed",
+        "started_at": null,
+        "finished_at": "2026-11-06T16:33:29.775Z",
+        "step_uploads_count": 0,
+        "statistics": {
+          "jobs_count": 2,
+          "jobs_started_count": 0,
+          "jobs_failed_count": 0,
+          "job_annotation_counts_by_style": {},
+          "total_annotation_size_bytes": 0,
+          "steps_failed_count": 0,
+          "steps_passed_count": 0,
+          "steps_running_count": 0,
+          "steps_scheduled_count": 0,
+          "steps_soft_failed_count": 0,
+          "steps_waiting_count": 1,
+          "steps_waiting_for_input_count": 1,
+          "steps_canceled_count": 0,
+          "steps_ignored_count": 0,
+          "steps_count": 2
+        },
+        "can_retry_failed_jobs": false
+      },
+      "steps": [
+        {
+          "uuid": "01a1b1b5-45d5-4b61-9048-eaab309178a4",
+          "label": "Unblock?",
+          "type": "input",
+          "state": "waiting_for_input",
+          "dependencies": [],
+          "outcome": null,
+          "has_input_fields": false,
+          "statistics": {
+            "retries_count": 0,
+            "jobs_retried_count": 0,
+            "jobs_count": 1,
+            "jobs_finished_count": 0,
+            "jobs_cumulative_filter_counts": {
+              "failed": 0,
+              "canceled": 0,
+              "waiting_for_input": 1,
+              "running": 1,
+              "scheduled": 1,
+              "waiting": 1,
+              "soft_failed": 1,
+              "passed": 1,
+              "skipped": 1
+            },
+            "step_children_count": 0,
+            "step_children_finished_count": 0,
+            "step_children_failed_count": 0,
+            "step_children_running_count": 0,
+            "step_children_scheduled_count": 0,
+            "step_children_waiting_count": 0,
+            "step_children_waiting_for_input_count": 0,
+            "step_children_soft_failed_count": 0,
+            "step_children_passed_count": 0,
+            "step_children_canceled_count": 0,
+            "step_children_ignored_count": 0,
+            "latest_job_state": "blocked",
+            "latest_job_id": "01a1b1b5-45f4-4701-9f6d-1e693af4f254",
+            "latest_job_started_at": null,
+            "latest_job_finished_at": null,
+            "latest_job_queue": null,
+            "latest_job_runnable_at": null,
+            "latest_job_operating_system": null,
+            "annotation_counts_by_style": {}
+          }
+        },
+        {
+          "uuid": "01a1b1b5-45d7-4ba5-b776-623743c723d4",
+          "label": ":pipeline:",
+          "type": "command",
+          "state": "waiting_for_dependencies",
+          "dependencies": [],
+          "outcome": null,
+          "statistics": {
+            "retries_count": 0,
+            "jobs_retried_count": 0,
+            "jobs_count": 1,
+            "jobs_finished_count": 0,
+            "jobs_cumulative_filter_counts": {
+              "failed": 0,
+              "canceled": 0,
+              "waiting_for_input": 1,
+              "running": 1,
+              "scheduled": 1,
+              "waiting": 1,
+              "soft_failed": 1,
+              "passed": 1,
+              "skipped": 1
+            },
+            "step_children_count": 0,
+            "step_children_finished_count": 0,
+            "step_children_failed_count": 0,
+            "step_children_running_count": 0,
+            "step_children_scheduled_count": 0,
+            "step_children_waiting_count": 0,
+            "step_children_waiting_for_input_count": 0,
+            "step_children_soft_failed_count": 0,
+            "step_children_passed_count": 0,
+            "step_children_canceled_count": 0,
+            "step_children_ignored_count": 0,
+            "latest_job_state": "blocked",
+            "latest_job_id": "01a1b1b5-45f5-4a0a-b2f7-8d1c1a696469",
+            "latest_job_started_at": null,
+            "latest_job_finished_at": null,
+            "latest_job_queue": "kubernetes-eks",
+            "latest_job_runnable_at": null,
+            "latest_job_operating_system": null,
+            "annotation_counts_by_style": {}
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": "01a1b1b5-45f5-4a0a-b2f7-8d1c1a696469",
+          "name": ":pipeline:",
+          "type": "script",
+          "state": "blocked",
+          "command": "git config --global --add safe.directory /workdir\npython3 -m pip install --user -e .buildkite/dagster-buildkite -e .buildkite/buildkite-shared\n~/.local/bin/dagster-buildkite | buildkite-agent pipeline upload",
+          "path": "/dagster/unit-tests/builds/3971#01a1b1b5-45f5-4a0a-b2f7-8d1c1a696469",
+          "started_at": null,
+          "finished_at": null,
+          "exit_status": null,
+          "will_fail": false,
+          "unblocked_at": null,
+          "retryable": {
+            "allowed": false,
+            "message": "Only failed, timed out, canceled or expired jobs can be retried"
+          }
+        }
+      ],
+      "job_page_http": 200
+    }
+  ]
+}

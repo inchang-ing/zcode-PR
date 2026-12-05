@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "pydata--xarray--issue-11689",
+  "repo": "pydata/xarray",
+  "issue": 11689,
+  "pr": 11759,
+  "title": "Restore rolling data chunks without requiring uniform variable and coordinate chunks",
+  "kind": "bug",
+  "problem_type": "rolling-chunk-regression",
+  "approach": "per-variable-chunk-restoration",
+  "created_at": "2026-11-05T05:06:18+00:00",
+  "policy": {
+    "status": "unverified",
+    "checked_at": "2026-11-16T10:23:09.038091+00:00",
+    "summary": "Current policy reread 2026-11-16 still requires the human submitter to personally review/understand all changes and provide substantive reasoning in their own words. The user delegated handling; that is authorization to prepare work, not evidence of personal review. Local patch remains unpublished. The unchanged final SHA 8c1ad9e was freshly retested: 64 focused cases passed; prior full rolling evidence remains on the same commit.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pydata/xarray/blob/26e76f663383c7691ab4578c819a2470d0155a57/doc/contribute/ai-policy.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/xarray-11759-20261105-xarray-result.json",
+        "sha256": "495294dca47eb640b1f7676719ed0f0a41a2cb1e4fd04976010ae2e68b354e8a"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-05T04:59:00.102Z",
+    "summary": "Older ezgilks offer to implement #11689 is retained. This is maintenance of existing #11759 explicitly requested by repository COLLABORATOR headtr1ck in review5666328950, not a new ownership claim. #11349 changes pre-computation small-chunk handling; no source from that PR was copied. Number/title/timeline/file/signature checks are in the source.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pydata/xarray/pull/11759#pullrequestreview-5666328950"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/pydata/xarray/issues/11689#issuecomment-6049311648"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/xarray-11759-20261105-xarray-result.json",
+        "sha256": "495294dca47eb640b1f7676719ed0f0a41a2cb1e4fd04976010ae2e68b354e8a"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "xarray/tests/test_rolling.py: TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks + TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord (64 cases)",
+    "summary": "Committed current-head test-only baseline32cf746 and final8c1ad9e contain the same final test blob. 40 failed/24 passed before, 64 passed after. Original pre-fix test-only baseline has53 failed/11 passed. Full rolling on final:3828 passed/79 skipped. Concrete restore methods have no missing lines/arcs; whole rolling.py is73.43% statement and61.25% branch coverage, not100%. Standard pinned Ruff passes; extra D420 preview command fails identically on baseline/final due unsupported rule. Exact Sphinx release-note rendering passes; whole docs/repository and alternative chunk managers not run.",
+    "before": {
+      "commit": "32cf746a32d56cca1d571e920c497e53560d5505",
+      "command": "E:\\zcode-PR\\.venv-dask\\Scripts\\python.exe -m pytest xarray/tests/test_rolling.py -k \"TestDatasetRolling and test_rolling_dask_result_keeps_input_chunks or test_rolling_dask_with_differently_chunked_coord\" -q -o addopts= -p no:cacheprovider --basetemp=E:\\zcode-PR\\work\\backlog-20261105\\xarray-tmp-before-current-final",
+      "environment": "Windows; CPython3.13.14; actual checkout xarray2026.9.0; numpy2.5.4, pandas3.1.1, dask2026.8.0, bottleneck1.6.0, pytest9.1.1; private real dependency overlay. Numbagg unavailable; missing pytest-asyncio emits retained config warning.",
+      "test_case": "xarray/tests/test_rolling.py: TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks + TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord (64 cases)",
+      "ran_at": "2026-11-05T04:56:47.248338+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/xarray-11759-20261105-xarray-before-current-final-tests.log",
+        "sha256": "171cc810f4afb33bbd77d883b33bb1a3a8c1e99570ec2ac0b773ebed04df089c"
+      }
+    },
+    "after": {
+      "commit": "8c1ad9e88dd58d5e56b80c9f1b6d58998be0b479",
+      "command": "E:\\zcode-PR\\.venv-dask\\Scripts\\python.exe -m pytest xarray/tests/test_rolling.py -k \"TestDatasetRolling and test_rolling_dask_result_keeps_input_chunks or test_rolling_dask_with_differently_chunked_coord\" -q -o addopts= -p no:cacheprovider --basetemp=E:\\zcode-PR\\work\\backlog-20261105\\xarray-tmp-after-final",
+      "environment": "Windows; CPython3.13.14; actual checkout xarray2026.9.0; numpy2.5.4, pandas3.1.1, dask2026.8.0, bottleneck1.6.0, pytest9.1.1; private real dependency overlay. Numbagg unavailable; missing pytest-asyncio emits retained config warning.",
+      "test_case": "xarray/tests/test_rolling.py: TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks + TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord (64 cases)",
+      "ran_at": "2026-11-05T04:59:43.304721+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/xarray-11759-20261105-xarray-after-final-tests.log",
+        "sha256": "5bc59a11e3077fd02426b8a432f26b3ffe50a085064f354c90dc853c407924b1"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-05T05:06:18.299935+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Move the duplicate whats-new entry into the existing Bug Fixes section and shorten it.",
+        "observed_at": "2026-10-27T11:27:21Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/pydata/xarray/pull/11759#pullrequestreview-5666328950"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "Remove the unused strided-construct size guard from chunk restoration.",
+        "observed_at": "2026-10-27T11:27:21Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/pydata/xarray/pull/11759#pullrequestreview-5666328950"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "Add a Dataset regression case to rolling chunk tests.",
+        "observed_at": "2026-10-27T11:27:21Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/pydata/xarray/pull/11759#pullrequestreview-5666328950"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Existing PR remains open at remote758a3ff. Local8c1ad9e addresses requested changes and two real regressions found by Dataset/coordinate tests. No code push, PR-description update or review comment performed in this round.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pydata/xarray/pull/11759"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/xarray-11759-20261105-xarray-result.json",
+        "sha256": "495294dca47eb640b1f7676719ed0f0a41a2cb1e4fd04976010ae2e68b354e8a"
+      }
+    ]
+  },
+  "next_actions": [
+    "Actual submitter must review and understand full PR plus followup and supply their own reasoning/wording for any description update.",
+    "After that input, prepare exact body and feedback resolutions, run quality_check against8c1ad9e, refresh head/policy/collision and fast-forward only if remote remains758a3ff."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/xarray-11759-20261105-xarray-result.json",
+      "sha256": "495294dca47eb640b1f7676719ed0f0a41a2cb1e4fd04976010ae2e68b354e8a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/xarray-11759-20261105-result.json",
+      "sha256": "81b20e5d116246ed1e35190ec8210491beb0d76f036d59eb58d18639b945da49"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/xarray-11759-20261116-xarray-recheck.json",
+      "sha256": "fe54dd004ab259cdbb7e43def55419a6abd545d29dc28ea04570e5d4b7f6ce09"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/xarray-11759-20261116-xarray-recheck.log",
+      "sha256": "3f813cb2ab89eed3a4b4fbaf1faad599d207c9451e560168442ed20a90ea4b76"
+    }
+  ]
+}

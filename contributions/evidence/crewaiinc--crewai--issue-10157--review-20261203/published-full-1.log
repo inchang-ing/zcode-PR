@@ -1,0 +1,39 @@
+{"head": "d92a519356791d2dff31e8426c4b53520883fe4c", "ran_at": "2026-12-03T01:41:35.421378+00:00", "command": ["E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe", "-m", "coverage", "run", "--branch", "--source=lib/crewai/src/crewai/utilities", "-m", "pytest", "lib/crewai/tests/cli/test_cli.py", "-n", "0", "-q", "--allowed-hosts=127\\.0\\.0\\.1,localhost,::1", "--randomly-seed=10157", "--junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-t\\crewai10181\\published-full.xml"], "environment": {"python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]", "platform": "Windows-11-10.0.26100-SP0", "imports": {"crewai": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\crewai\\src\\crewai\\__init__.py", "crewai_cli": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\cli\\src\\crewai_cli\\__init__.py", "crewai_core": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py"}}, "uv_lock_sha256": "d3da852c503d7b3860128ca005bed1d223f9603655c767755247ed9c26f9061d", "files": {"lib/crewai/tests/cli/test_cli.py": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "lib/crewai/src/crewai/utilities/reset_memories.py": "0674f83bf42582183f80d71b8dc67aea724df5fa4c4fddf1e2cc71715db5170f"}}
+
+...........................................                              [100%]
+============================== warnings summary ===============================
+lib/crewai/tests/cli/test_cli.py: 12 warnings
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\.venv\Lib\site-packages\pydantic\main.py:250: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:193: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "created_at": datetime.utcnow().isoformat(),
+
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:194: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "last_accessed": datetime.utcnow().isoformat(),
+
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--memory]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+lib/crewai/tests/cli/test_cli.py::test_reset_multiple_flows_stops_at_first_error[--all]
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:220: DeprecatedWarning: create_scalar_index is deprecated as of 0.25.0. Use create_index() with config=BTree()/Bitmap()/LabelList() instead.
+    self._table.create_scalar_index("scope", index_type="BTREE", replace=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 30 warnings in 7.41s
+
+STDERR

@@ -1,0 +1,176 @@
+{
+  "pr": "https://github.com/DataDog/dd-trace-py/pull/20877",
+  "formal_head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+  "run": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46902705827",
+  "harness": "4c540f7bd8240c77eb8b98704a347355572f01c2",
+  "policy_main": "91081a80d88edce7480f50ca613637820cec3124",
+  "runner": "Official scripts/run-tests in GitHub Actions Linux with strict snapshot validation on the public testagent container. Internal GitLab workflow scope was outside this exercise.",
+  "testagent_image": {
+    "tag": "ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent:v1.69.1",
+    "image_id": "sha256:701c69e05e156dbdc2964902caf5a206dbb49eb264fadc8814c17c578cedceb3"
+  },
+  "testagent_settings": [
+    "DD_DISABLE_ERROR_RESPONSES=true",
+    "DD_POOL_TRACE_CHECK_FAILURES=true",
+    "ENABLED_CHECKS=trace_content_length,trace_stall,meta_tracer_version_header,trace_count_header,trace_peer_service,trace_dd_service",
+    "SNAPSHOT_CI=1",
+    "SNAPSHOT_DIR=/snapshots",
+    "SNAPSHOT_IGNORED_ATTRS=span_id,trace_id,parent_id,duration,start,metrics.system.pid,metrics.system.process_id,metrics.process_id,meta.runtime-id,meta._dd.p.tid,meta.pathway.hash,metrics._dd.tracer_kr,meta._dd.parent_id,meta.kafka.cluster_id,meta._dd.git.repository_url,meta._dd.sdk.otlp_export"
+  ],
+  "phases": {
+    "baseline": {
+      "commit": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+      "artifact_id": 15617671260,
+      "artifact_sha256": "8586b5e516284e8abfb4fa48ab215d98db0fa1d50a894b9719c57dce47c7848e",
+      "selection": {
+        "hash": "6f34ecc00ec2",
+        "number": 17,
+        "python_version": "3.12",
+        "packages": "mock, pytest, pytest-mock, coverage, pytest-cov, opentracing, hypothesis<6.45.1, pytest-asyncio==0.21.1, httpx<0.28.0, asgiref, pytest-randomly",
+        "command": "pytest {cmdargs} tests/contrib/asgi",
+        "asgiref": "3.9.1",
+        "lock_sha256": "dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8"
+      },
+      "focused": {
+        "exit_code": 0,
+        "testagent_container": "02b8b265c319bfae24d5ff86ca63677da1adaf115194c1a3f7546f4b03983280",
+        "distinct_junit_cases": 6,
+        "junit_outcomes": {
+          "xfail": 2,
+          "passed": 4
+        },
+        "snapshot_mismatches": {
+          "test_span_attribute_schema_service_name[v0-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          },
+          "test_span_attribute_schema_service_name[None-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          }
+        },
+        "expected_baseline_regression_failure": null
+      },
+      "full": {
+        "exit_code": 1,
+        "testagent_container": "1e7779b29290b1bf120d14606d122adfc8b66c08329e715be568d84c6bee0671",
+        "distinct_junit_cases": 270,
+        "junit_outcomes": {
+          "passed": 267,
+          "xfail": 2,
+          "failure": 1
+        },
+        "snapshot_mismatches": {
+          "test_span_attribute_schema_service_name[v0-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          },
+          "test_span_attribute_schema_service_name[None-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          }
+        },
+        "expected_baseline_regression_failure": "ASGI chain depth was [1, 2, 3, 4, 5] on the baseline."
+      }
+    },
+    "candidate": {
+      "commit": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "artifact_id": 15618370928,
+      "artifact_sha256": "0629e88d6f9e3350790f0e1c81023fb2b26e9ac633f982f7576921f821ab1196",
+      "selection": {
+        "hash": "6f34ecc00ec2",
+        "number": 17,
+        "python_version": "3.12",
+        "packages": "mock, pytest, pytest-mock, coverage, pytest-cov, opentracing, hypothesis<6.45.1, pytest-asyncio==0.21.1, httpx<0.28.0, asgiref, pytest-randomly",
+        "command": "pytest {cmdargs} tests/contrib/asgi",
+        "asgiref": "3.9.1",
+        "lock_sha256": "dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8"
+      },
+      "focused": {
+        "exit_code": 0,
+        "testagent_container": "70f57e2947e12a472134fcd5a08ee8d3eaaf425f53dbd9f7b854aa68bda22675",
+        "distinct_junit_cases": 6,
+        "junit_outcomes": {
+          "xfail": 2,
+          "passed": 4
+        },
+        "snapshot_mismatches": {
+          "test_span_attribute_schema_service_name[v0-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          },
+          "test_span_attribute_schema_service_name[None-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          }
+        },
+        "expected_baseline_regression_failure": null
+      },
+      "full": {
+        "exit_code": 0,
+        "testagent_container": "b53b62634f9878d9464e26670c6a30b82445b5ff52d77a559e88d85cc1eee826",
+        "distinct_junit_cases": 270,
+        "junit_outcomes": {
+          "passed": 268,
+          "xfail": 2
+        },
+        "snapshot_mismatches": {
+          "test_span_attribute_schema_service_name[v0-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          },
+          "test_span_attribute_schema_service_name[None-None][py3.12]": {
+            "outcome": "xfail",
+            "snapshot_ci_mode": 1,
+            "expected": 1,
+            "received": 8,
+            "unmatched_asgi_request": 7
+          }
+        },
+        "expected_baseline_regression_failure": null
+      }
+    }
+  },
+  "changed_case_outcomes": {
+    "focused": {},
+    "full": {
+      "test_asgi_request_does_not_chain_to_previous_request_context[py3.12]": {
+        "baseline": "failure",
+        "candidate": "passed"
+      }
+    }
+  },
+  "preexisting_snapshot_mismatches_reproduced": true,
+  "source_context": "Both compared revisions use the same child test, eight scope variants, and one inherited session token per parent snapshot. Two tracked references have one trace; the other four have eight.",
+  "upstream_main_snapshot_reference": {
+    "None-None": {
+      "count": 1,
+      "blob": "38d77068be19a8bdba954e8befdaee7384e1e6d7"
+    },
+    "v0-None": {
+      "count": 1,
+      "blob": "15bfea9ef64d48a9488447497ff9b1ce447a8bbc"
+    }
+  }
+}

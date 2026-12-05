@@ -1,0 +1,12 @@
+..............................                                           [100%]
+============================== warnings summary ===============================
+tests/test_common.py::test_sync_check_compatibility_forwards_verify
+  E:\zcode-PR\_qdrant_src\qdrant_client\qdrant_remote.py:301: UserWarning: Qdrant client version 1.20.1.dev0 is incompatible with server version 1.2.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+    show_warning(
+
+tests/test_common.py::test_async_check_compatibility_forwards_verify
+  E:\zcode-PR\_qdrant_src\qdrant_client\async_qdrant_remote.py:243: UserWarning: Qdrant client version 1.20.1.dev0 is incompatible with server version 1.2.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+    show_warning(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 2 warnings in 2.07s

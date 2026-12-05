@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "id": "datadog--dd-trace-py--issue-20782",
+  "repo": "DataDog/dd-trace-py",
+  "issue": 20782,
+  "pr": 20873,
+  "title": "Preserve streamed Anthropic cache-creation TTL usage",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "usage-propagation",
+  "created_at": "2026-11-16T10:00:43+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-16T10:10:17+00:00",
+    "labels": [],
+    "assignees": [],
+    "summary": "Current main AGENTS/contribution/test/lint/integration/release-note instructions read; official entry points respected. No autonomous-AI contribution prohibition found; Codex disclosed. Exact signed candidate is GitHub-verified. Original PR signature gate must reevaluate after publication and ml-observability approval remains an external requirement. Fork credentialed shadow CI still requires maintainer review.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-0.txt",
+        "sha256": "681ab4d6d5cf8c99a76bb4c240b2492c22ab85b3a910de7152714df0c7ed1b43"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-1.txt",
+        "sha256": "7e482281c1af9dfdc8c6884574f96df8a107210659522afc8c9ad595a20a83e0"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-2.txt",
+        "sha256": "e69642853098253ab7a7ee2e9506bca31994601c044c3cb3e325d44c0f8b3975"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-3.txt",
+        "sha256": "aabc7a69bb7feabf1a123e63d043d033575e167efb23ae28eafa72c6cd47c7b2"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-4.txt",
+        "sha256": "136d7243d22bf9d929a82caa019eb5852053c60e45fe768213e464ff57d861c9"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-5.txt",
+        "sha256": "a785c0385c54ff419178a0f11d6831ac868c19189809238dd5c89fb320cfb1de"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-6.txt",
+        "sha256": "9a923ffa27857f1328397b2d8eb1a392c1ec6a760d7a24bb5ec6d3d3fe736e96"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-7.txt",
+        "sha256": "04f1d3bed74a1e7582d33d8ae9c390c9a0c39f4d01a6f67bab54e5071f7f3216"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--current-policy-8.txt",
+        "sha256": "1036fb35deaa055f8fc2844769860e7f23da014feb6242bdc5360196761ac224"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--collision-5.json",
+        "sha256": "0bec6beac1a7c565c760034f31a220c8f1b534c825b4ace50dc523176c4146de"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--gate-0.json",
+        "sha256": "5be8cddfa8d439d0023c7cd9f506b504589f0fd0148652a161b0d23c43bcc27c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--gate-1.json",
+        "sha256": "b9d744a39c503ef39e82e343d6b04b0946cca6748fffae1b18cf7a32481cfd52"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--commit-api.json",
+        "sha256": "a9ad91efdd752278ea7b398c563cd36adf1539c177865a6e843eff44b60de9fa"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-check-runs.json",
+        "sha256": "1a476c1673e00c7acab50fd197aed0084e37324573f98608a0ce47e61a5339b6"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-16T10:10:17+00:00",
+    "summary": "Repeated issue-number, title-keyword, issue-timeline, same-file open-work and failure-signature checks. Only #20873 references #20782. #20760 merged the subscriber refactor but still omits cache_creation; #16843 is the original nonstream TTL implementation; #19340 concerns helper tracing. Same-file open #21667/#20061/#21076 address memory retention, Bedrock patching or SDK locks, not the TTL bug. Existing reporter soft claim is historical; the reporter subsequently explicitly verified/endorsed this PR. No duplicate complete fix found.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--search-0.json",
+        "sha256": "a08b2258158704e269279b1beeea4df31e84cccb6dd98b5e5196cdf6ceedb6c8"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--search-1.json",
+        "sha256": "2094bcbbd2c7b0e7e14e4921736e50cc15333d9ddfab3030731ff9c329cef8a7"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--search-2.json",
+        "sha256": "51f5cd9e08f58fd03ac235adec98d7e3f1fa712d2054a4b219dc951269fa6278"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--issue-comments.json",
+        "sha256": "835c1675fc08c273db25ccf5d37d5e776b9095bec743f20c5b4aa14391f7ef00"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--issue-timeline.json",
+        "sha256": "3f05796f37280227339c10daf773e5bf3f002ef4831e89a2713b535d7b84694f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--open-anthropic-title.json",
+        "sha256": "da753ee9b4f157cd37f34b208d2ad1b1beef8b7e4001046ec4ea65390bb341d9"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--collision-0.json",
+        "sha256": "6541fa3887c406167e94bed356bd05527c711f053cbe05c2df33e8d9cec25401"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--collision-1.json",
+        "sha256": "5bbe2be5d11ff8779aa0d65e6354d56c74105b9706c089b1c911d7511d68bc16"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--collision-2.json",
+        "sha256": "edea42f42fc330098beb507aa971fc2440c7574dcbd784abde3ba2bc5e0118a8"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--collision-3.json",
+        "sha256": "3fb6b2790cec19306087de16aff043f1deead4f16bb35335626f00163021ac9e"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--open-files-21076.json",
+        "sha256": "a7da207e5ab6ac381dfbc12dcaaaa108ec69a26aff0094a0a5ea39401984ad6d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--open-files-21458.json",
+        "sha256": "66ce41f1d31b2931d37fa064742ecf5f6ad778df342785065db2a7df7966aef6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--open-files-20061.json",
+        "sha256": "e00af523195a388030bf0b4834f6395c758c39295972aede5ff788798c7adc87"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--open-files-21141.json",
+        "sha256": "f6a51e684f2d48380d9c378f07488f79c46830664bd5e19f6d4d9de81624e762"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--scope.md",
+        "sha256": "30303917f45378652f91cee82f01c4623182ab5a2ffefbd922fd7e68857e760b"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--terminal-issue.json",
+        "sha256": "1caa857e08d22942dd8576dbe844cdd2b77223e4a9e8973dc8655d07539649d4"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+    "base_commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+    "summary": "Fresh exact-signed-SHA official Linux run on real SDKs 0.28.1 and 0.117.0. Identical eight cases: baseline four TTL assertion failures/four passes, candidate eight passes. Full Anthropic suites 108 passed/16 version skips and 124 passed, streaming module coverage 86%/89% with branch measurement. Full official lint, release-note and Reno checks pass. Imports and SDK versions verified; no stubs. This is candidate evidence, not upstream approval.",
+    "before": {
+      "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+      "command": "scripts/run-tests -r --venv 95857972cb3e -- -vv -k streamed_cache_creation_ttl_breakdown --junitxml=.cache/dd20873-evidence/regression.xml",
+      "environment": "Ubuntu 24.04 GitHub-hosted runner; official scripts/run-tests Docker test container; CPython 3.12.15; Anthropic 0.117.0 from official lock 95857972cb3e; project imports under /home/bits/project; no stub dependencies",
+      "test_case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+      "ran_at": "2026-11-16T11:26:00.819705+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--baseline-regression.log",
+        "sha256": "c0a99152e7a498ae178fdd36bd2bda14e8208ffc4a253b979bf25bce663f8ad9"
+      }
+    },
+    "after": {
+      "commit": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+      "command": "scripts/run-tests -r --venv 95857972cb3e -- -vv -k streamed_cache_creation_ttl_breakdown --junitxml=.cache/dd20873-evidence/regression.xml",
+      "environment": "Ubuntu 24.04 GitHub-hosted runner; official scripts/run-tests Docker test container; CPython 3.12.15; Anthropic 0.117.0 from official lock 95857972cb3e; project imports under /home/bits/project; no stub dependencies",
+      "test_case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+      "ran_at": "2026-11-16T11:30:12.039672+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-regression.log",
+        "sha256": "740c31a36ad4a0a2fb1816361f5b24ac29110a41c2153948287d9b40014ac786"
+      }
+    },
+    "sdk_boundary_runs": [
+      {
+        "sdk": "0.28.1",
+        "environment_hash": "65dc301ce378",
+        "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+        "baseline": {
+          "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+          "exit_code": 1,
+          "passed": 4,
+          "failed": 4,
+          "errors": 0,
+          "skipped": 0,
+          "failure_kind": "target TTL AssertionError",
+          "failed_cases": [
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]"
+          ]
+        },
+        "candidate": {
+          "commit": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+          "exit_code": 0,
+          "passed": 8,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "full_affected_suite": {
+          "collected": 124,
+          "passed": 108,
+          "skipped": 16,
+          "failed": 0,
+          "errors": 0,
+          "skip_reasons": {
+            "Anthropic Beta API not available until 0.37.0, skipping.": 10,
+            "Thinking support requires anthropic>=0.47.0": 5,
+            "1h cache TTL not available until 0.66.0, skipping.": 1
+          },
+          "existing_cache_fixtures": {
+            "test_beta_server_tool_use_stream[iterate_stream][py3.12]": "skipped",
+            "test_beta_server_tool_use_stream[next_stream][py3.12]": "skipped",
+            "test_beta_server_tool_use_non_stream[py3.12]": "skipped",
+            "test_completion_prompt_caching[py3.12]": "passed",
+            "test_completion_prompt_caching_1h_ttl[py3.12]": "skipped",
+            "test_completion_stream_prompt_caching[py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]": "passed"
+          }
+        },
+        "streaming_module_coverage": {
+          "statements": 187,
+          "missing_statements": 18,
+          "branches": 98,
+          "partial_branches": 14,
+          "combined_percent": 86,
+          "uncovered_lines_or_arcs": "64->exit, 83-84, 86, 134->158, 137->139, 139->158, 164->190, 170-171, 189, 196, 198->216, 202-204, 207, 235->238, 239->258, 262-268"
+        },
+        "source_imports": {
+          "baseline": {
+            "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+            "sdk": "0.28.1",
+            "sdk_file": "/home/bits/project/.cache/test-environments/65dc301ce378/lib/python3.12/site-packages/anthropic/__init__.py",
+            "source_imports": {
+              "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+              "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+              "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+            }
+          },
+          "candidate": {
+            "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+            "sdk": "0.28.1",
+            "sdk_file": "/home/bits/project/.cache/test-environments/65dc301ce378/lib/python3.12/site-packages/anthropic/__init__.py",
+            "source_imports": {
+              "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+              "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+              "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+            }
+          }
+        },
+        "lock_sha256": "7e15167abbee42fc90d018fa5dcf93760d50622668e680b4819fa26363a4e45b",
+        "tracked_diff_clean": true,
+        "evidence_directory": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-oldest-locked",
+        "coverage_warning": "ddtrace was imported before coverage; the targeted streaming module still has measured coverage. Repository-wide TOTAL is 6% because this is only the Anthropic suite."
+      },
+      {
+        "sdk": "0.117.0",
+        "environment_hash": "95857972cb3e",
+        "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+        "baseline": {
+          "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+          "exit_code": 1,
+          "passed": 4,
+          "failed": 4,
+          "errors": 0,
+          "skipped": 0,
+          "failure_kind": "target TTL AssertionError",
+          "failed_cases": [
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]"
+          ]
+        },
+        "candidate": {
+          "commit": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+          "exit_code": 0,
+          "passed": 8,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "full_affected_suite": {
+          "collected": 124,
+          "passed": 124,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0,
+          "skip_reasons": {},
+          "existing_cache_fixtures": {
+            "test_beta_server_tool_use_stream[iterate_stream][py3.12]": "passed",
+            "test_beta_server_tool_use_stream[next_stream][py3.12]": "passed",
+            "test_beta_server_tool_use_non_stream[py3.12]": "passed",
+            "test_completion_prompt_caching[py3.12]": "passed",
+            "test_completion_prompt_caching_1h_ttl[py3.12]": "passed",
+            "test_completion_stream_prompt_caching[py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]": "passed",
+            "test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]": "passed"
+          }
+        },
+        "streaming_module_coverage": {
+          "statements": 187,
+          "missing_statements": 12,
+          "branches": 98,
+          "partial_branches": 12,
+          "combined_percent": 89,
+          "uncovered_lines_or_arcs": "64->exit, 83-84, 86, 134->158, 137->139, 139->158, 164->190, 189, 196, 198->216, 203->216, 235->238, 239->258, 262-268"
+        },
+        "source_imports": {
+          "baseline": {
+            "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+            "sdk": "0.117.0",
+            "sdk_file": "/home/bits/project/.cache/test-environments/95857972cb3e/lib/python3.12/site-packages/anthropic/__init__.py",
+            "source_imports": {
+              "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+              "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+              "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+            }
+          },
+          "candidate": {
+            "python": "3.12.15 (main, Nov  2 2026, 14:58:20) [GCC 14.2.0]",
+            "sdk": "0.117.0",
+            "sdk_file": "/home/bits/project/.cache/test-environments/95857972cb3e/lib/python3.12/site-packages/anthropic/__init__.py",
+            "source_imports": {
+              "ddtrace": "/home/bits/project/ddtrace/__init__.py",
+              "streaming": "/home/bits/project/ddtrace/contrib/internal/anthropic/_streaming.py",
+              "integration": "/home/bits/project/ddtrace/llmobs/_integrations/anthropic.py"
+            }
+          }
+        },
+        "lock_sha256": "71018c8998221f48f3422f81c730dbfd5fae6c877c0bb56b042b356e7727a8b8",
+        "tracked_diff_clean": true,
+        "evidence_directory": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\dd20873-newer-locked",
+        "coverage_warning": "ddtrace was imported before coverage; the targeted streaming module still has measured coverage. Repository-wide TOTAL is 6% because this is only the Anthropic suite."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--commit-api.json",
+        "sha256": "a9ad91efdd752278ea7b398c563cd36adf1539c177865a6e843eff44b60de9fa"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-pr.json",
+        "sha256": "1d2ed403940451de68c7345eca2b335c609c704e98c430365b5c9e2c8221656d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-reviews.json",
+        "sha256": "ef21a6846be46ba9eada1bf0178e1522f535622d585e2b3228a44345c5392a5b"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-comments.json",
+        "sha256": "982b4fad3952d5f40377428cb64ec343adcea9ba34e79c19920f61876c277463"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-inline.json",
+        "sha256": "cc34d6087b2487eba70f48b3ef3a8f134bf309f49aabc911494c5b4aa47a1a83"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-check-runs.json",
+        "sha256": "1a476c1673e00c7acab50fd197aed0084e37324573f98608a0ce47e61a5339b6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--run-final.json",
+        "sha256": "34203281cfd24046599256d55eb089e0706d5d65fae62cce9348d67f37ff7bd4"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--jobs-final.json",
+        "sha256": "dc07a0a9f0afff032aade05f76b5645a2ae89daad3066d507b2363024f5e4168"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--artifacts-final.json",
+        "sha256": "9c02b064132cf29a878edfa40ccb23b89f6a9b7f630b9188aedd310a621151ca"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--harness-workflow.yml",
+        "sha256": "0a4966a3d70186201160356cec6c795dad8678497c0939d46e006b63f0ce25d0"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--baseline-regression.log",
+        "sha256": "ad3c1d19c21ba6e4665af32f3eb4e622c1d82cb0804d06d719d56a45f24cf5ca"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--candidate-regression.log",
+        "sha256": "7a97129006c001e1413c5892e62821e83e388c4341d171cccd86ee4d884878d8"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--baseline-regression.xml",
+        "sha256": "d37b18c7220b7f4610e970d94645e51325ad222744d5a1c7be83a568f5a2570d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--candidate-regression.xml",
+        "sha256": "0a537d4442ce5e56c2be0d57c688f6eacdda1fe9a27480e9eb4b03dad815f571"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--candidate-affected-suite.log",
+        "sha256": "94ec27998a662a5e4871dde57c048c2dd864f2111e95b4ee02ebb86531d0c2f1"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--candidate-affected-suite.xml",
+        "sha256": "fe0cb134f6a38a3bf7e9bbc4d054a46fde2be0165b9be53e09b41afcb1e79269"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--baseline-source-imports.log",
+        "sha256": "2bb731531c182cffc9d4065ef02e2086c4629d9e8d0f812fb514dcab1effa2ef"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--candidate-source-imports.log",
+        "sha256": "2bb731531c182cffc9d4065ef02e2086c4629d9e8d0f812fb514dcab1effa2ef"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-oldest-locked--selection.json",
+        "sha256": "1666bae8290b327541ece680552c0f7b58e484a13b3dbd74e892d6ca0267e072"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--baseline-regression.log",
+        "sha256": "c0a99152e7a498ae178fdd36bd2bda14e8208ffc4a253b979bf25bce663f8ad9"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-regression.log",
+        "sha256": "740c31a36ad4a0a2fb1816361f5b24ac29110a41c2153948287d9b40014ac786"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--baseline-regression.xml",
+        "sha256": "2e27e99ad043ca204e99518f6b80a77b9bace699f359d35463d24c8dd33d0331"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-regression.xml",
+        "sha256": "f49d08c55619e5291f2ec9e8c062392ec0342954be0f58400a2c961c1fc364d2"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-affected-suite.log",
+        "sha256": "860e66189cc490a16996a89063a88a4bc800dbc93db1a59d9755f330c8a63c20"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-affected-suite.xml",
+        "sha256": "0508b17a06ec9415d066d479765c53d69d64883c5d389b3cbdca38e6f299f966"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--baseline-source-imports.log",
+        "sha256": "73f7f3e8f9178d0d677d29376b74fc2ff7876b6ed8ba0f6bfceefa92835f2a33"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--candidate-source-imports.log",
+        "sha256": "73f7f3e8f9178d0d677d29376b74fc2ff7876b6ed8ba0f6bfceefa92835f2a33"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-newer-locked--selection.json",
+        "sha256": "13ce2a592fab6dd2a57bdc2fdecdfab45398458e1a69815443525513f82a27b8"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-linux-checks--lint-checks.log",
+        "sha256": "10a6327c44458de245ecc97b5a5e51076f836e2f74d5d740d0b5fff495d26243"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-linux-checks--check-exit-codes.txt",
+        "sha256": "1d303a970278357125bdf3f3a90d577ab763a2c9ea1800c14a845f9979a0bcb9"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-linux-checks--check-releasenotes.log",
+        "sha256": "7a5ccb6e1fe185c8c68b68e421d859c8182f9659e21cbddc6caf3a81a8456a88"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--dd20873-linux-checks--reno-lint.log",
+        "sha256": "b5378afbb18fa09fc55e7466208892b0e317a2851049ec1f63f46cccc30e08a7"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--linux-signed-result.json",
+        "sha256": "5e378c26574c4fba73ac10dce57a9671578fbcc1080c63c5a7bed62a170df933"
+      }
+    ]
+  },
+  "feedback": {
+    "checked_at": "2026-11-16T11:33:16+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Review requested pinned Ruff formatting, Conventional Commit title and a Reno fixes note; these landed in 3309440.",
+        "observed_at": "2026-11-16T11:33:16+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5478369255"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-reviews.json",
+            "sha256": "ef21a6846be46ba9eada1bf0178e1522f535622d585e2b3228a44345c5392a5b"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "Reporter verified the three earlier review items in 3309440 and said their review does not satisfy the merge queue.",
+        "observed_at": "2026-11-16T11:33:16+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5580771132"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-reviews.json",
+            "sha256": "ef21a6846be46ba9eada1bf0178e1522f535622d585e2b3228a44345c5392a5b"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "r1viollet formally approved 3309440 after checking the values are Anthropic-reported values; this is not approval of ea97b4a.",
+        "observed_at": "2026-11-16T11:33:16+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/pull/20873#pullrequestreview-5581505013"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-reviews.json",
+            "sha256": "ef21a6846be46ba9eada1bf0178e1522f535622d585e2b3228a44345c5392a5b"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "The original PR head 3309440 mergegate reports two unsigned commits and requires amendment/rebase or maintainer signing. Signed replacement ea97b4a has GitHub verification.verified=true, reason=valid and excludes both old unsigned ancestors.",
+        "observed_at": "2026-11-16T11:33:16+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/runs/116906370036"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-check-runs.json",
+            "sha256": "1a476c1673e00c7acab50fd197aed0084e37324573f98608a0ce47e61a5339b6"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--commit-api.json",
+            "sha256": "a9ad91efdd752278ea7b398c563cd36adf1539c177865a6e843eff44b60de9fa"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "The original PR mergegate still requires approval from Team ml-observability; existing r1viollet approval does not satisfy that team gate.",
+        "observed_at": "2026-11-16T11:33:16+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/runs/116906370036"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--latest-check-runs.json",
+            "sha256": "1a476c1673e00c7acab50fd197aed0084e37324573f98608a0ce47e61a5339b6"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Published signed same-tree commit ea97b4a after exact old-head lease and remote backup; body/remote SHA match, conflicts and old unsigned-commit gate cleared. Waiting for ml-observability team approval, not merged.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/pull/20873"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--published-20261116.json",
+        "sha256": "90cf1bdaf3987caad04584dde07aacdd5fd07a44bd1efa2a63d5894f9798573f"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for the required ml-observability team approval; no approval or merge is inferred."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/DataDog/dd-trace-py/pull/20873"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--terminal-pr.json",
+      "sha256": "7ec5902fa166aa181eebbdc359d86def39dbb4f034ec85439b679c05314a0fe3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--scope.md",
+      "sha256": "30303917f45378652f91cee82f01c4623182ab5a2ffefbd922fd7e68857e760b"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/inchang-ing/dd-trace-py/actions/runs/43856923758"
+    },
+    {
+      "kind": "url",
+      "ref": "https://api.github.com/repos/inchang-ing/dd-trace-py/commits/ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--signed--commit-api.json",
+      "sha256": "a9ad91efdd752278ea7b398c563cd36adf1539c177865a6e843eff44b60de9fa"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--linux-signed-result.json",
+      "sha256": "5e378c26574c4fba73ac10dce57a9671578fbcc1080c63c5a7bed62a170df933"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--published-20261116.json",
+      "sha256": "90cf1bdaf3987caad04584dde07aacdd5fd07a44bd1efa2a63d5894f9798573f"
+    }
+  ],
+  "submission": {
+    "head": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--body-e74c800d62aac926479c36eace68953ff32d045be86959eff1077e31d8f4b8f0.md",
+      "sha256": "e74c800d62aac926479c36eace68953ff32d045be86959eff1077e31d8f4b8f0"
+    },
+    "claims": [
+      {
+        "text": "Both locked SDK environments pass all eight TTL regression cases on this exact candidate.",
+        "run": "after"
+      },
+      {
+        "text": "The complete Anthropic suite reports 108 passed and 16 version-guarded skips with SDK 0.28.1, and 124 passed with SDK 0.117.0.",
+        "run": "after"
+      },
+      {
+        "text": "Official Linux lint, release-note presence and Reno lint checks all pass.",
+        "run": "after"
+      },
+      {
+        "text": "The streaming module reports 86% and 89% coverage with branch measurement enabled, respectively.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Validation covers the two official Python 3.12 Anthropic environments, not the full repository test matrix.",
+      "SDK 0.28.1 skips 16 unsupported beta, thinking and 1h API tests by official version guards; the eight new extraction regressions pass on both SDKs.",
+      "The required ml-observability team approval remains outstanding. The original PR mergegate must reevaluate the published head; this fork validation does not grant approval or establish merge readiness.",
+      "Prepared with OpenAI Codex. No human review of this candidate is claimed."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "a03361f4575be5fecc92aa7c61752442e0cbf97124ff2458135151b043ee3f90",
+        "request": "Review requested pinned Ruff formatting, Conventional Commit title and a Reno fixes note; these landed in 3309440.",
+        "status": "not_actionable",
+        "summary": "Historical review of 3309440 is preserved; current source formatting, release note and regression are verified on ea97b4a. It is not human approval of the new candidate.",
+        "test_case": ""
+      },
+      {
+        "fingerprint": "717f570969759bb85eef99b78b746c6a8f02f285b98d2959b2d0dcb18573d98d",
+        "request": "Reporter verified the three earlier review items in 3309440 and said their review does not satisfy the merge queue.",
+        "status": "not_actionable",
+        "summary": "Historical review of 3309440 is preserved; current source formatting, release note and regression are verified on ea97b4a. It is not human approval of the new candidate.",
+        "test_case": ""
+      },
+      {
+        "fingerprint": "6dfd0e37dc03d5eaafe1f911ce0fdb759ac5ae29c449c46fe0908d448426c084",
+        "request": "r1viollet formally approved 3309440 after checking the values are Anthropic-reported values; this is not approval of ea97b4a.",
+        "status": "not_actionable",
+        "summary": "Historical review of 3309440 is preserved; current source formatting, release note and regression are verified on ea97b4a. It is not human approval of the new candidate.",
+        "test_case": ""
+      },
+      {
+        "fingerprint": "0c4b0ff5116ef6988695f69fe90bf3703583732b6d92a249ec6167d918f1e1da",
+        "request": "The original PR head 3309440 mergegate reports two unsigned commits and requires amendment/rebase or maintainer signing. Signed replacement ea97b4a has GitHub verification.verified=true, reason=valid and excludes both old unsigned ancestors.",
+        "status": "not_actionable",
+        "summary": "Candidate-side signature preparation is verified by GitHub commits API and ancestry/tree checks. The original PR is unchanged at 3309440, so its remote gate must reevaluate after publication; no remote gate success is claimed.",
+        "test_case": ""
+      },
+      {
+        "fingerprint": "0f424db90ea3b3d084373b56c12f2c811d6c7b971fb53145a8ad1fc478c7b2e7",
+        "request": "The original PR mergegate still requires approval from Team ml-observability; existing r1viollet approval does not satisfy that team gate.",
+        "status": "not_actionable",
+        "summary": "Required team approval is an external maintainer decision, not a candidate source change. It remains outstanding, is disclosed in the body, and is not marked granted. Local quality checking covers candidate evidence only.",
+        "test_case": ""
+      }
+    ]
+  },
+  "verification_history": [
+    {
+      "status": "unverified",
+      "method": "regression",
+      "case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+      "summary": "Same official project entry actually attempted on prepared baseline and final SHA; both fail at missing fcntl before collection (environment_error). No real project fail-to-pass evidence, coverage, cassette/snapshot or CI pass. Format succeeds. Full lint stops at 30 Windows typing diagnostics, reproduced identically on the baseline. SDK fixture construction alone succeeds for 0.28.0 and 2.8.0 and is not project validation.",
+      "base_commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+      "before": {
+        "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+        "command": "D:\\python\\python.exe scripts/run-tests tests/contrib/anthropic/test_anthropic_llmobs.py -- -q -k streamed_cache_creation_ttl_breakdown",
+        "environment": "CPython 3.12.4 (D:\\python\\python.exe); Windows-11-10.0.26100-SP0; official scripts/run-tests entry; no fcntl on Windows",
+        "test_case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+        "ran_at": "2026-11-16T10:04:33+00:00",
+        "exit_code": 1,
+        "result": "environment_error",
+        "scope": "project",
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--before-project-entry.log",
+          "sha256": "bd38744ea00ae68b031a1bbb2fc49f0681b9f30d1cee7ed95f468bf010b95816"
+        }
+      },
+      "after": {
+        "commit": "482b189a65a6ca24ab215199f1e8ae78ff5f7dfe",
+        "command": "D:\\python\\python.exe scripts/run-tests tests/contrib/anthropic/test_anthropic_llmobs.py -- -q -k streamed_cache_creation_ttl_breakdown",
+        "environment": "CPython 3.12.4 (D:\\python\\python.exe); Windows-11-10.0.26100-SP0; official scripts/run-tests entry; no fcntl on Windows",
+        "test_case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+        "ran_at": "2026-11-16T10:04:34+00:00",
+        "exit_code": 1,
+        "result": "environment_error",
+        "scope": "project",
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--20261116--after-project-entry.log",
+          "sha256": "b49ef9ef5b22984e6b5ac5b17a26df2a31b0bbb732345cc405b9cc84bdd9b7e0"
+        }
+      }
+    }
+  ],
+  "signature_preparation": {
+    "github_verified": true,
+    "reason": "valid",
+    "verified_at": "2026-11-16T11:20:44Z",
+    "source": "https://api.github.com/repos/inchang-ing/dd-trace-py/commits/ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+    "evidence": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\linux-signed-evidence\\commit-api.json",
+    "parent": "14b932594537dc40c50b791bd55532667941dc33",
+    "whole_tree": "c29079a57fa1628d6272664c9d4c1d6fad5847cf",
+    "same_tree_as_original_candidate": "482b189a65a6ca24ab215199f1e8ae78ff5f7dfe",
+    "two_original_unsigned_commits_are_ancestors": false,
+    "initial_strategy": "Signed merge 482b189 preserved the two original unsigned ancestors and could not cure their signature gate.",
+    "replacement_strategy": "One signed commit on main14b9325 with exactly the same whole tree, preserving original commits in local backup refs and commit trailers. Fresh Linux tests rerun against ea97b4a; old 482 logs were not relabeled.",
+    "original_pr_remote_head_observed": "3309440634c0f448a07fb8202d84499e1df5f255",
+    "formal_remote_gate": "Pending exact-head publication and reevaluation; not claimed passed",
+    "human_reviewed": false
+  },
+  "submission_history": [
+    {
+      "head": "482b189a65a6ca24ab215199f1e8ae78ff5f7dfe",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20782--body-4eac2a898ccc791c6681036ea303b0057e94e490d1813532d67186ac5304c87c.md",
+        "sha256": "4eac2a898ccc791c6681036ea303b0057e94e490d1813532d67186ac5304c87c"
+      },
+      "claims": [],
+      "limitations": [
+        "Project regression validation remains unverified.",
+        "No fresh project fail-to-pass result, cassette/snapshot result, coverage result or CI pass is claimed for this update.",
+        "The new local merge commit is signed; the original two unsigned commits are retained, so their signature gate and the required `ml-observability` approval still need resolution."
+      ],
+      "feedback": [
+        {
+          "fingerprint": "4c5497efa618a5ef5c4b9ab6b56ed2813be286e7acb1d787c3b1c1f2c966144a",
+          "request": "Review requested pinned Ruff formatting, Conventional Commit title and a Reno fixes note; these landed in 3309440.",
+          "status": "not_actionable",
+          "summary": "Historical review of 3309440 is preserved. The title and Reno note remain present; current official formatting succeeds. The old approval is recorded accurately and is not represented as human review of the new merge.",
+          "test_case": ""
+        },
+        {
+          "fingerprint": "7a362091e5095c7402448b34707828490bd377229513f94fce4447fe50fb8f65",
+          "request": "Reporter verified the three earlier review items in 3309440 and said their review does not satisfy the merge queue.",
+          "status": "not_actionable",
+          "summary": "Historical review of 3309440 is preserved. The title and Reno note remain present; current official formatting succeeds. The old approval is recorded accurately and is not represented as human review of the new merge.",
+          "test_case": ""
+        },
+        {
+          "fingerprint": "7ce31cfa407cb5b3c91117ef215a752a4498a135a25039ee0d4dcf712e449a21",
+          "request": "r1viollet formally approved 3309440 after checking the values are Anthropic-reported values.",
+          "status": "not_actionable",
+          "summary": "Historical review of 3309440 is preserved. The title and Reno note remain present; current official formatting succeeds. The old approval is recorded accurately and is not represented as human review of the new merge.",
+          "test_case": ""
+        },
+        {
+          "fingerprint": "97cbe9f77099a5cf5953b120a342d7efad18ed513b21499c24096c7239f86461",
+          "request": "Mergegate reports both original commits unsigned and still requires ml-observability approval. It explicitly says existing unsigned commits need amendment/rebase or the maintainer signing tool.",
+          "status": "unresolved",
+          "summary": "The two existing unsigned commits remain unchanged to preserve history. A signed merge does not cure that gate; maintainer signing/approval and real Linux validation are still required.",
+          "test_case": ""
+        }
+      ]
+    }
+  ]
+}

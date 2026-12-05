@@ -1,0 +1,184 @@
+{
+  "recorded_at": "2026-11-16T11:50:59.111651+00:00",
+  "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "mode": "read-only static source/fixture diagnosis; no Linux reproduction or task stack inspected by this reviewer",
+  "reported_live_observation": {
+    "source": "Sibling CI monitor actual browser observation, communicated through collaboration",
+    "completed_dots": "72 dots [42%], followed by 47 dots, then Timeout (0:05:00)",
+    "threads": "8 direct worker loops idle in selectors/run_forever; main thread in pytest_asyncio Runner.run/select; no awaited coroutine stack in faulthandler",
+    "limitation": "A dot count is not an actual collection list or JUnit result; real logs/artifacts pending."
+  },
+  "static_collection_estimate": {
+    "total": 170,
+    "method": "Read function definitions and manually counted literal parametrizations; no AST extraction, module stub, POSIX emulation or pytest collection. Assumes explicit command file order and no reordering plugin/hook.",
+    "modules": [
+      {
+        "file": "blocks/time_blocks_test.py",
+        "first": 1,
+        "last": 18,
+        "cases": 18
+      },
+      {
+        "file": "api/external/v1/routes_test.py",
+        "first": 19,
+        "last": 50,
+        "cases": 32
+      },
+      {
+        "file": "api/features/blocks/routes_test.py",
+        "first": 51,
+        "last": 72,
+        "cases": 22
+      },
+      {
+        "file": "api/features/graph_executions/review/resume_reads_test.py",
+        "first": 73,
+        "last": 75,
+        "cases": 3
+      },
+      {
+        "file": "executor/run_start_reads_test.py",
+        "first": 76,
+        "last": 78,
+        "cases": 3
+      },
+      {
+        "file": "copilot/tools/helpers_test.py",
+        "first": 79,
+        "last": 170,
+        "cases": 92
+      }
+    ],
+    "near_reported_boundary": [
+      {
+        "ordinal": 117,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_prepare_block_not_found",
+        "parameter_ordinal": 1,
+        "definition_line": 1165
+      },
+      {
+        "ordinal": 118,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_prepare_block_disabled",
+        "parameter_ordinal": 1,
+        "definition_line": 1185
+      },
+      {
+        "ordinal": 119,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_prepare_block_unrecognized_fields",
+        "parameter_ordinal": 1,
+        "definition_line": 1206
+      },
+      {
+        "ordinal": 120,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_prepare_block_missing_credentials",
+        "parameter_ordinal": 1,
+        "definition_line": 1235
+      },
+      {
+        "ordinal": 121,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_prepare_block_success_returns_preparation",
+        "parameter_ordinal": 1,
+        "definition_line": 1264
+      },
+      {
+        "ordinal": 122,
+        "file": "copilot/tools/helpers_test.py",
+        "function": "test_check_hitl_no_review_needed",
+        "parameter_ordinal": 1,
+        "definition_line": 1326
+      }
+    ],
+    "confidence": "First three files expand to exactly 72, matching the reported first progress line. Case 120 is a candidate, not runtime-confirmed identity."
+  },
+  "direct_pool_hypothesis": {
+    "timeout_is_cached_at_initialization": false,
+    "evidence": [
+      "run_block_off_loop reads DIRECT_BLOCK_EXECUTION_TIMEOUT_SECONDS into a local on every call (line 151), then constructs asyncio.timeout(timeout). The worker constructor does not retain that value.",
+      "Before the added real time-block parameter cases, existing paid/free/context HTTP tests already invoke the real worker pool through stub block generators; the addition is not the first pool initializer.",
+      "Timeout cancellation propagates asyncio.wrap_future -> concurrent future cancelled -> _WorkerLoop._start cancel_task callback -> task.cancel on worker loop -> _finish -> on_finish releases slot.",
+      "The never-set asyncio.Event is created inside the worker coroutine. Event.wait is cancellable; no cancellation suppression is present.",
+      "Worker threads are daemon=True; the module contains no atexit registration or join. An idle worker pool by itself cannot account for a process-exit join wait."
+    ],
+    "not_excluded": "Other code could own non-daemon clients/resources. Instrumentation or a runtime race requires actual stacks; no full-suite pass or absolute race exclusion is claimed."
+  },
+  "candidate_missing_boundary": {
+    "test": "backend/copilot/tools/helpers_test.py::test_prepare_block_missing_credentials",
+    "test_line": 1235,
+    "ordinal_if_source_order": 120,
+    "details": [
+      "The test patches resolve_block_credentials and build_missing_credentials_from_field_info only, not credential-scope/store reads.",
+      "_make_prep_session (1115) returns a MagicMock with only session_id set; session.expert_id is therefore a MagicMock, not None.",
+      "prepare_block_for_execution calls ungranted_credential_hint at helpers.py:1347 whenever the mocked missing_credentials list is nonempty.",
+      "provider_slug turns the mocked provider into a nonempty string, so expert_scope.py:366 does not take its no-expert/no-providers return.",
+      "ungranted_credential_hint -> _ungranted_credentials -> resolve_credential_scope (expert_scope.py:84) -> IntegrationCredentialsManager().store.get_all_creds -> IntegrationCredentialsStore._get_persisted_user_creds_unlocked -> self.db_manager.get_user_credentials (credentials_store.py:349).",
+      "With disconnected Prisma, credentials_store.py:330-332 selects the actual DatabaseManager RPC client. The visible tools autouse fixtures patch helpers.user_db, background task store and learning stores, not this credential store.",
+      "Even an explicit expert_id=None would only avoid the first expert-hint read; later credentials_for_gaps at helpers.py:1382 still reads actual credentials. Both are separate from the timezone code."
+    ],
+    "classification": "Statically reachable unmocked service boundary, precisely matching the source-order dot boundary. It is not yet a reproduced root cause of this workflow.",
+    "next_diagnostic": "Run the existing single test unchanged with -vv/--setup-show plus bounded timeout and asyncio task stack capture in the real Linux project environment; compare the same test on test-only dbfe175. Do not skip it or stub production modules to manufacture a pass."
+  },
+  "source_file_hashes": [
+    {
+      "path": "autogpt_platform/backend/backend/blocks/time_blocks_test.py",
+      "sha256": "6bee23dbebb2fc6abc9d7c7da5c69cd1527c9de903bcf969708c3dccb2c9352d"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/api/external/v1/routes_test.py",
+      "sha256": "6da02196fd6fd0d076da967bb4e41a4741f74a21eb67d84d8890df0b5e95b86b"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/api/features/blocks/routes_test.py",
+      "sha256": "ab0f635e9c16a3dc882e7b7687ae74198263989a58f3b3c3cff96fdd1da66543"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/api/features/graph_executions/review/resume_reads_test.py",
+      "sha256": "d0d3d84f04274fa185ecd9b22f0d6010e6645152403a233245bc16a5a622d55e"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/executor/run_start_reads_test.py",
+      "sha256": "ea27d690ac0041dc39a5ab282b9c44ef274832afb236be41051a5f3f86432935"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/helpers_test.py",
+      "sha256": "485bf13c141222da33250fb611822802c687fad5fc614dc0d1271a1deb570eda"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/executor/direct_block_execution.py",
+      "sha256": "d614f3fb66e1d60c7c510fd3885a5f3fc387bb70b67e4bd7d67990584d116c09"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/api/external/v1/routes.py",
+      "sha256": "ee93a6116f3929f1717775f1e1ae3e70cca868aee18a1a1be0cd7629536b9c4b"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/conftest.py",
+      "sha256": "15efb70fb7dad75c5f8d08d6f438c17351ffc3ad45781a1de9dd4faee8c258d0"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/helpers.py",
+      "sha256": "85be10f65fcab9b4d563238482934106d9fe3d12e155e0fb7c2c24afd659131c"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/expert_scope.py",
+      "sha256": "510869383db713b74917cc20c660ec6fdb1749f4b66e2944d99f8ff8f30dfc75"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/credential_gaps.py",
+      "sha256": "4312c5d90d87c81c40638ffa767d1c1f377b81bd65dc64b5bb5fa5949b3accfa"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/copilot/tools/utils.py",
+      "sha256": "7e5b92e2aaa005376f4060fb62d36df112b21d9d2bd8263d27e6b82442f989c6"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/integrations/credentials_store.py",
+      "sha256": "a2a18d879fa7c86726b0b9ab3eccb177ce2037e1ffcef7239dfc370ec6e440fc"
+    }
+  ],
+  "mutations": "Only this independent diagnostic JSON and helper script. No candidate source/test/workflow/PR edits; contribution verification.after remains null."
+}

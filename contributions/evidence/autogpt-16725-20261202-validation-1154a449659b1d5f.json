@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-02T10:19:35.790731+00:00",
+  "candidate": "afb077da785d2cbccd0a95a3fb1bbdf16e945888",
+  "baseline": "bcc3c4bd35e28275980d0e27150820c7a83bbc68",
+  "review_baseline": "6190687e60bb13e10ede7fb75b690e8ff173e4e8",
+  "same_42_ids": true,
+  "same_six_test_blobs": true,
+  "regressions": {
+    "passed": 42,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "mandatory": {
+    "passed": 4467,
+    "skipped": 84,
+    "failed": 0,
+    "errors": 0,
+    "exit_code": 0
+  },
+  "lint_and_pyright": "success; official separate Pyright8192MB mode; .venv config notice retained",
+  "coverage": {
+    "branch_measurement": true,
+    "files": [
+      "backend/api/external/v1/routes.py",
+      "backend/api/features/blocks/routes.py",
+      "backend/api/features/graph_executions/review/service.py",
+      "backend/blocks/time_blocks.py",
+      "backend/copilot/tools/helpers.py",
+      "backend/executor/utils.py"
+    ],
+    "resolver_branches": {
+      "covered_lines": 6,
+      "num_statements": 6,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 2,
+      "num_partial_branches": 0,
+      "covered_branches": 2,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    },
+    "copilot_added_arcs": [
+      [
+        410,
+        411
+      ],
+      [
+        410,
+        415
+      ]
+    ],
+    "route_ternaries": "No independent arcs reported by coverage.py; sentinel/valid/invalid outcomes verified by the real route assertions.",
+    "scope": "six production files, not whole-backend coverage"
+  },
+  "full_backend_and_live_deployment": "not verified"
+}

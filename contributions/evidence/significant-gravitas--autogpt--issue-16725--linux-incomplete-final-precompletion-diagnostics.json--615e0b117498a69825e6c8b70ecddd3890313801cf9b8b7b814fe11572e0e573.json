@@ -1,0 +1,29 @@
+{
+  "target_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "run_id": 43857314218,
+  "actual_observation": {
+    "job_started_at": "2026-11-16T11:23:26Z",
+    "mandatory_finished_at": "2026-11-16T11:28:00Z",
+    "affected_started_at": "2026-11-16T11:28:00Z",
+    "completed_test_progress": 119,
+    "faulthandler_timeout_seconds": 300,
+    "raw_excerpt": "browser-live-log-excerpt.txt",
+    "limit": "The running q log contains no test node IDs and the dump contains no coroutine frames. No database/RPC socket frame was observed."
+  },
+  "static_checks": {
+    "pytest_addopts": "-p no:syrupy",
+    "rendezvous": "backend/util/testing.py:49-50 bounds each arrival with asyncio.timeout; constructor default10.0 seconds.",
+    "forkserver": "CI=true bypasses the backend/conftest.py pytest_itemcollected forkserver preload.",
+    "autouse_fixtures": "Copilot/helpers user lookup and several RPC adapters, API auth/paywall/bans, executor defaults are already stubbed. Full internal upload unit tests already replace scan and GCS; the mandatory block harness remains the real ClamAV proof."
+  },
+  "independent_static_candidate": {
+    "reader": "/root/agentscope_review_1116",
+    "expanded_case_count": 170,
+    "predicted_hanging_ordinal": 120,
+    "nodeid": "backend/copilot/tools/helpers_test.py::test_prepare_block_missing_credentials",
+    "line": 1235,
+    "candidate_path": "_make_prep_session only sets session_id; MagicMock expert_id is non-None; prepare_block_for_execution:1347 -> ungranted_credential_hint -> expert_scope:368 _ungranted_credentials -> resolve_credential_scope:87 -> IntegrationCredentialsManager().store.get_all_creds -> credentials_store:349 -> DatabaseManager.get_user_credentials",
+    "status": "Static candidate matching observed progress; not a runtime-confirmed root cause or observed failure node."
+  },
+  "actions": "Read-only code, official job metadata and isolated browser logs; no test, source, configuration, CI cancellation, assertion, PR or approval changed."
+}

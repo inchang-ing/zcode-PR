@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "id": "unstructured-io--unstructured--issue-4692",
+  "repo": "unstructured-io/unstructured",
+  "issue": 4692,
+  "pr": 4693,
+  "title": "DOCX long vertical merge drops rows from text_as_html",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "iterative-grid-walk",
+  "created_at": "2026-11-12T22:09:44+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-17T18:02:00+00:00",
+    "summary": "Live re-check: AGENTS.md, CONTRIBUTING.md/rst and .github/AI_POLICY.md all 404; .github/PULL_REQUEST_TEMPLATE.md requires lint (`tox -e fix`), tests validating the fix, a changelog fragment or `skip news`, Python 3.11/3.15 runs and keeping the PR in draft until CI passes; docs/development.rst welcomes outside contributions and contains no AI ban; repository_policy.policy_reason is empty. The original PR body discloses AI assistance. The first commit carries a DCO Signed-off-by; the follow-up does as well. Re-checked on revision: no AGENTS.md added at branch base; PR template unchanged; this is a follow-up commit on our own open PR, DCO signed-off, AI disclosed. repository_policy.policy_reason remains empty.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Unstructured-IO/unstructured/blob/main/.github/PULL_REQUEST_TEMPLATE.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Unstructured-IO/unstructured/blob/main/docs/development.rst"
+      }
+    ],
+    "labels": [],
+    "assignees": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-17T18:02:00+00:00",
+    "summary": "Issue #4692 is OPEN with no assignee and no labels; its only timeline cross-referenced PR is our own #4693. A keyword scan of all open PRs in this repo found no competing fix for the long-vMerge/text_as_html defect (#4658 targets the HTML partitioner, the rest target floating text boxes, language classification and content controls). This is a revision to our existing PR, not a second PR on the issue; session_claims atomically claimed the key before editing. Revision pushes to the same fork branch (be95f0e..4c33811, fast-forward, no force); PR head updated. No new competing PR on the issue; review addressed in one consolidated comment.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Unstructured-IO/unstructured/issues/4692"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "test_unstructured/partition/test_docx.py::test_partition_docx_resolved_spanned_continuation_clears_stale_origins",
+    "summary": "Third codex-review revision. New regression: a vMerge=continue spanning several grid columns whose starting column has an origin emits that origin across its span but only the starting column origin was recorded; other covered columns kept a rows-old origin, so a later orphan continuation re-emitted stale text (OLD) into text_as_html. Fix: update vmerge_origins for every covered column to the resolved origin. A/B on repo venv work/bu_venv: before 105ac00 test fails (assert 2==1, OLD twice), after 6296cab passes; full test_docx.py 223 passed; ruff 0.14.14 format/check clean.",
+    "base_commit": "105ac00c1993b17062459c4eee9f1a6b3962e365",
+    "before": {
+      "commit": "105ac00c1993b17062459c4eee9f1a6b3962e365",
+      "command": "../bu_venv/Scripts/python.exe -m pytest test_unstructured/partition/test_docx.py -k resolved_spanned_continuation_clears_stale_origins -q",
+      "environment": "Windows (Git Bash), Python 3.12.4 repo venv work/bu_venv; UNSTRUCTURED_DISABLE_NOTICE=1",
+      "test_case": "test_unstructured/partition/test_docx.py::test_partition_docx_resolved_spanned_continuation_clears_stale_origins",
+      "ran_at": "2026-11-17T22:33:00+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/unstructured-4693-resolved-before.log",
+        "sha256": "a897aa7d09f74c14ca0d1d960dc46aa1d0a072ab6ea2774ba4a627f16838aa3c"
+      }
+    },
+    "after": {
+      "commit": "6296cab96766fea1f5e8fdde923d2b04b538fc1d",
+      "command": "../bu_venv/Scripts/python.exe -m pytest test_unstructured/partition/test_docx.py -q",
+      "environment": "Windows (Git Bash), Python 3.12.4 repo venv work/bu_venv; UNSTRUCTURED_DISABLE_NOTICE=1",
+      "test_case": "test_unstructured/partition/test_docx.py::test_partition_docx_resolved_spanned_continuation_clears_stale_origins",
+      "ran_at": "2026-11-17T22:35:00+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/unstructured-4693-resolved-after.log",
+        "sha256": "7d624d33475177bca88138a30069084a8778052a39f1f4fdcfeaf15507c77074"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-17T22:37:00+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Medium: continuation after omitted column reuses stale vmerge origin; nonpositive gridSpan bypasses HTML grid budget.",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/unstructured-io/unstructured/pull/4693#pullrequestreview-5941738658"
+          }
+        ],
+        "observed_at": "2026-11-17T15:50:27Z"
+      },
+      {
+        "kind": "fact",
+        "summary": "Medium: unresolved multi-column continuation can retain a stale merge origin; tighten gridSpan-by-name test assertion.",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/unstructured-io/unstructured/pull/4693#pullrequestreview-5945027604"
+          }
+        ],
+        "observed_at": "2026-11-17T19:19:52Z"
+      },
+      {
+        "kind": "fact",
+        "summary": "Medium: resolved continuation can preserve a stale origin in another covered column; OLD reappears in a three-row malformed merge.",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/unstructured-io/unstructured/pull/4693#pullrequestreview-5947148890"
+          }
+        ],
+        "observed_at": "2026-11-17T21:47:03Z"
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "Wait for the lint (3.12) check to turn green on the pushed head; respond to any maintainer review."
+  ],
+  "provenance": [],
+  "submission": {
+    "head": "6296cab96766fea1f5e8fdde923d2b04b538fc1d",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/unstructured-io--unstructured--issue-4692--body-cf63d9215379e810660caca0ba397ae3fdc0ba0883f387ede9e2f250dda8793b.md",
+      "sha256": "cf63d9215379e810660caca0ba397ae3fdc0ba0883f387ede9e2f250dda8793b"
+    },
+    "claims": [
+      {
+        "text": "Verification: the new regression test `test_partition_docx_resolved_spanned_continuation_clears_stale_origins` fails on the previous head (OLD appears twice, `assert 2 == 1`) and passes on this head; the full `test_docx.py` is 223 passed on the repo venv (Python 3.12), and ruff 0.14.14 `format --check` and `check` are clean.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "verification ran on Windows with the repository's local venv; the upstream CI matrix covers Linux and additional dependency-extras combinations. The malformed orphan-continuation `text_as_html` compatibility contract is left to maintainers to decide and is not decided here."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "6dbca3938f77ce477421e416ceb14904ba2554cf9dc9bcbc39279fb4d303fdfd",
+        "status": "not_actionable",
+        "summary": "Both items (omitted-column stale vMerge origin, gridSpan<=0 budget mismatch) were fixed on earlier heads 4c33811 and verified then; the current head carries those fixes. No new code change required here."
+      },
+      {
+        "fingerprint": "4b81a401359509bbff8a2ff5c7973fe1950d4700b99a87fa0c154e76141a291b",
+        "status": "not_actionable",
+        "summary": "Unresolved multi-column stale origin was fixed on head 105ac00 (orphan branch clears all covered columns); the gridSpan-by-qualified-name test assertion was also adopted there. Already present on current head."
+      },
+      {
+        "fingerprint": "326d092005c2094a18c34dc5a7ca7a9e86c2902c8330f45d8388f64478850cb3",
+        "status": "addressed",
+        "summary": "Fixed on 6296cab: resolved spanned continuation now records the resolved origin for every covered column, so the three-row malformed merge no longer re-emits OLD. Regression test fails before / passes after.",
+        "test_case": "test_unstructured/partition/test_docx.py::test_partition_docx_resolved_spanned_continuation_clears_stale_origins"
+      }
+    ]
+  },
+  "submission_history": [
+    {
+      "head": "be95f0e85c34ec93ecec701fa6f05aa0a2267d9c",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/unstructured-io--unstructured--issue-4692--body-28e837b32e1b2013b090383bc578b6ff2ef3019e251812a6e28125e6090ccc9e.md",
+        "sha256": "28e837b32e1b2013b090383bc578b6ff2ef3019e251812a6e28125e6090ccc9e"
+      },
+      "claims": [
+        {
+          "text": "- 9 related regression tests in `test_docx.py`, including the long-vertical-merge case, pass on the final commit.",
+          "run": "after"
+        },
+        {
+          "text": "- `ruff format --check .`: before this commit, exit 1 with `1 file would be reformatted`; after, exit 0 with `357 files already formatted`. `ruff check .` also passes.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "Limitation: the full 219-test file was not re-run locally and verification was done on Windows; the upstream CI matrix covers Linux and the full suite."
+      ],
+      "feedback": []
+    },
+    {
+      "head": "4c3381190f3aea82c0b239ce9b622641a96c4a6d",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/unstructured-io--unstructured--issue-4692--body-88dbd0e144df1c0ebaace55af1bb8ebf34e54e966a9c52aa66a391d64c77d972.md",
+        "sha256": "88dbd0e144df1c0ebaace55af1bb8ebf34e54e966a9c52aa66a391d64c77d972"
+      },
+      "claims": [
+        {
+          "text": "Verification: the two new regression tests fail on the previous head (2 failed) and pass after the fix (2 passed); full `test_docx.py` is 221 passed; ruff 0.15.10 `format --check` and `check` are clean. The commit is DCO signed-off and AI assistance is disclosed in its message.",
+          "run": "after"
+        }
+      ],
+      "limitations": [],
+      "feedback": []
+    },
+    {
+      "head": "6296cab96766fea1f5e8fdde923d2b04b538fc1d",
+      "claims": [
+        {
+          "text": "Verification: the new regression test `test_partition_docx_resolved_spanned_continuation_clears_stale_origins` fails on the previous head (OLD appears twice, `assert 2 == 1`) and passes on this head; the full `test_docx.py` is 223 passed on the repo venv (Python 3.12), and ruff 0.14.14 `format --check` and `check` are clean.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "verification ran on Windows with the repository's local venv; the upstream CI matrix covers Linux and additional dependency-extras combinations. The malformed orphan-continuation `text_as_html` compatibility contract is left to maintainers to decide and is not decided here."
+      ],
+      "feedback": [
+        {
+          "fingerprint": "6dbca3938f77ce477421e416ceb14904ba2554cf9dc9bcbc39279fb4d303fdfd",
+          "status": "not_actionable",
+          "summary": "Both items (omitted-column stale vMerge origin, gridSpan<=0 budget mismatch) were fixed on earlier heads 4c33811 and verified then; the current head carries those fixes. No new code change required here."
+        },
+        {
+          "fingerprint": "4b81a401359509bbff8a2ff5c7973fe1950d4700b99a87fa0c154e76141a291b",
+          "status": "not_actionable",
+          "summary": "Unresolved multi-column stale origin was fixed on head 105ac00 (orphan branch clears all covered columns); the gridSpan-by-qualified-name test assertion was also adopted there. Already present on current head."
+        },
+        {
+          "fingerprint": "326d092005c2094a18c34dc5a7ca7a9e86c2902c8330f45d8388f64478850cb3",
+          "status": "addressed",
+          "summary": "Fixed on 6296cab: resolved spanned continuation now records the resolved origin for every covered column, so the three-row malformed merge no longer re-emits OLD. Regression test fails before / passes after.",
+          "test_case": "test_unstructured/partition/test_docx.py::test_partition_docx_resolved_spanned_continuation_clears_stale_origins"
+        }
+      ]
+    }
+  ]
+}

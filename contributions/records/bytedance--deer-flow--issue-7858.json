@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "bytedance--deer-flow--issue-7858",
+  "repo": "bytedance/deer-flow",
+  "issue": 7858,
+  "pr": 7860,
+  "title": "Pair skill reads with their own tool-call occurrence",
+  "kind": "bug",
+  "problem_type": "reused-call-id",
+  "approach": "occurrence-pairing",
+  "created_at": "2026-11-05T04:48:43+00:00",
+  "policy": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "No new implementation or comment published this round. Closure was explicitly authorized by the user; repository submission policy was not certified for a future push.",
+    "sources": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-05T04:48:43.456130+00:00",
+    "summary": "Earlier open #7765 (2026-10-31) addresses the same source file and symptom, including non-skill occurrence placeholders; our #7860 followed on 2026-11-03. Stopped before follow-up coding and closed only after explicit user authorization.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/bytedance/deer-flow/pull/7765"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261105-deer-flow-collision.json",
+        "sha256": "623abd3cbd48561f8dfcca3c13d3754de42cf7aa3f1ae62e414aa107427d2767"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261105-deer-flow-7860-closure.json",
+        "sha256": "6653f8faff96c6581ca3a84d51c3881cbda90a227781e6c866970257031e1059"
+      }
+    ]
+  },
+  "verification": {
+    "status": "unverified",
+    "case": "",
+    "summary": "No before/after test pair was rerun for this closed duplicate. Existing PR diff and final head 5bc25ca retained locally; two review-identified pairing flaws remain in that archived implementation. Closure is not a claim that they were fixed.",
+    "method": "regression",
+    "base_commit": null,
+    "before": null,
+    "after": null
+  },
+  "feedback": {
+    "checked_at": null,
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "duplicate",
+    "summary": "User explicitly approved closure; remote reread confirms CLOSED, unmerged, at 2026-11-05T04:44:47Z. Preserved local ref codex/archive-deer-flow-7860-20261105 and remote patch evidence.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/bytedance/deer-flow/pull/7860"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261105-deer-flow-collision.json",
+        "sha256": "623abd3cbd48561f8dfcca3c13d3754de42cf7aa3f1ae62e414aa107427d2767"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261105-deer-flow-7860-closure.json",
+        "sha256": "6653f8faff96c6581ca3a84d51c3881cbda90a227781e6c866970257031e1059"
+      }
+    ]
+  },
+  "next_actions": [
+    "Closed duplicate. Preserve archived implementation and tests; do not reopen or push follow-ups without a new explicit request."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261105-deer-flow-collision.json",
+      "sha256": "623abd3cbd48561f8dfcca3c13d3754de42cf7aa3f1ae62e414aa107427d2767"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261105-deer-flow-7860-closure.json",
+      "sha256": "6653f8faff96c6581ca3a84d51c3881cbda90a227781e6c866970257031e1059"
+    }
+  ]
+}

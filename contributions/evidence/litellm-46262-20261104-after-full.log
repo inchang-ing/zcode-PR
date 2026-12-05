@@ -1,0 +1,2426 @@
+{"command": ["E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe", "-c", "import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\"pytest\",run_name=\"__main__\")", "E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps", "--basetemp", "E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-after-full", "tests/unit/litellm_core_utils/test_streaming_handler.py", "tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py", "-q"], "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\litellm-46262-checkout", "native_wheel": "litellm 1.106.3, SHA256 27db586d0c13f72fa17906ea8e040226fb8c3a68ca321d936905227c5875749a"}
+...................[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.......
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...........F
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...F....................Logging Details LiteLLM-Async Success Call, cache_hit=True
+Logging Details LiteLLM-Async Success Call, cache_hit=True
+.Logging Details LiteLLM-Async Success Call, cache_hit=False
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+.....[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+. [ 12%]
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+..Logging Details LiteLLM-Async Success Call, cache_hit=False
+.....Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+.Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+F....
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+....
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+.Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+.......
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.....FF.......
+...........................[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...F
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.. [ 25%]
+.....F........
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.......
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...........
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+......
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.............
+.F
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.......
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+............ [ 37%]
+....
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.............
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+........................Logging Details LiteLLM-Async Success Call, cache_hit=True
+Logging Details LiteLLM-Async Success Call, cache_hit=True
+F..........Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+...............Logging Details LiteLLM-Async Success Call, cache_hit=False
+.. [ 50%]
+.....Logging Details LiteLLM-Async Success Call, cache_hit=False
+.............F
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...........[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.....
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.......FF...
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.......
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.....
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+..
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+........... [ 62%]
+...................
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+...................
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+..........
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+..........
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+............. [ 75%]
+F....
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+..
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+......
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+........................................................... [ 87%]
+......................................................................   [100%]
+================================== FAILURES ===================================
+____ test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True] ____
+
+async_stream = True, transport = 'sdk', fingerprint = 'fp_ollama'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+___ test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-sdk-False] ____
+
+async_stream = False, transport = 'sdk', fingerprint = 'fp_openai'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+_ test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-http_handler-False] _
+
+async_stream = False, transport = 'http_handler', fingerprint = 'fp_ollama'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='h', role='assistant', function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-ae544746-d636-4212-be03-cd0b00727715', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='h', role='assistant', function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, citations=None)
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='i', role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-ae544746-d636-4212-be03-cd0b00727715', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='i', role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, citations=None)
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason='stop', index=0, delta=Delta(provider_specific_fields=None, content=None, role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-ae544746-d636-4212-be03-cd0b00727715', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason='stop', index=0, delta=Delta(provider_specific_fields=None, content=None, role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'})
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[], provider_specific_fields=None, usage=Usage(completion_tokens=1, prompt_tokens=5, total_tokens=6, completion_tokens_details=None, prompt_tokens_details=None)); custom_llm_provider: openai
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-ae544746-d636-4212-be03-cd0b00727715', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, usage=Usage(completion_tokens=1, prompt_tokens=5, total_tokens=6, completion_tokens_details=None, prompt_tokens_details=None))
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='h', role='assistant', function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-71bb4d66-8d3f-4c1a-93ba-3896d4225895', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='h', role='assistant', function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, citations=None)[1;31mProvider List: https://docs.litellm.ai/docs/providers[0mLogging Details LiteLLM-Async Success Call, cache_hit=False
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='i', role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-71bb4d66-8d3f-4c1a-93ba-3896d4225895', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason=None, index=0, delta=Delta(provider_specific_fields=None, content='i', role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, citations=None)
+
+Logging Details LiteLLM-Async Success Call, cache_hit=FalseLogging Details LiteLLM-Async Success Call, cache_hit=False
+
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason='stop', index=0, delta=Delta(provider_specific_fields=None, content=None, role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields=None); custom_llm_provider: openai
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0mLogging Details LiteLLM-Async Success Call, cache_hit=False
+PROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-71bb4d66-8d3f-4c1a-93ba-3896d4225895', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[StreamingChoices(finish_reason='stop', index=0, delta=Delta(provider_specific_fields=None, content=None, role=None, function_call=None, tool_calls=None, audio=None), logprobs=None)], provider_specific_fields={'original_response_id': 'chatcmpl-0'})
+
+
+
+PROCESSED CHUNK PRE CHUNK CREATOR: ModelResponseStream(id='chatcmpl-0', created=1, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[], provider_specific_fields=None, usage=Usage(completion_tokens=1, prompt_tokens=5, total_tokens=6, completion_tokens_details=None, prompt_tokens_details=None)); custom_llm_provider: openai
+Logging Details LiteLLM-Async Success Call, cache_hit=FalsePROCESSED CHUNK POST CHUNK CREATOR: ModelResponseStream(id='chatcmpl-71bb4d66-8d3f-4c1a-93ba-3896d4225895', created=1793801627, model='gpt-oss:20b', object='chat.completion.chunk', system_fingerprint='fp_ollama', choices=[], provider_specific_fields={'original_response_id': 'chatcmpl-0'}, usage=Usage(completion_tokens=1, prompt_tokens=5, total_tokens=6, completion_tokens_details=None, prompt_tokens_details=None))
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+Logging Details LiteLLM-Async Success Call, cache_hit=FalseLogging Details LiteLLM-Async Success Call, cache_hit=False
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+______ test_ollama_stream_ids_match_usage_and_spend_logs[None-sdk-False] ______
+
+async_stream = False, transport = 'sdk', fingerprint = None
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+____ test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-sdk-True] ____
+
+async_stream = True, transport = 'sdk', fingerprint = 'fp_openai'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+_ test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-http_handler-False] _
+
+async_stream = False, transport = 'http_handler', fingerprint = 'fp_openai'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+______ test_ollama_stream_ids_match_usage_and_spend_logs[None-sdk-True] _______
+
+async_stream = True, transport = 'sdk', fingerprint = None
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+_ test_stream_with_logprobs_only_on_finish_chunk_serializes_in_a_fresh_process _
+
+    def test_stream_with_logprobs_only_on_finish_chunk_serializes_in_a_fresh_process() -> None:
+        result: Final = subprocess.run(
+            [sys.executable, "-I", "-c", FINISH_ONLY_LOGPROBS_STREAM_SCRIPT, str(Path(litellm.__file__).parent.parent)],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            env={**os.environ, "LITELLM_LOCAL_MODEL_COST_MAP": "True"},
+        )
+    
+>       assert result.returncode == 0, result.stdout + result.stderr
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can only concatenate str (not "NoneType") to str
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:1996: TypeError
+_ test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-http_handler-True] _
+
+async_stream = True, transport = 'http_handler', fingerprint = 'fp_ollama'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Async success callbacks: Got a complete streaming response
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+Logging Details LiteLLM-Async Success Call, cache_hit=False
+Async success callbacks: Got a complete streaming response
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+_ test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-http_handler-True] _
+
+async_stream = True, transport = 'http_handler', fingerprint = 'fp_openai'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+_ test_ollama_stream_ids_match_usage_and_spend_logs[None-http_handler-False] __
+
+async_stream = False, transport = 'http_handler', fingerprint = None
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+__ test_ollama_stream_ids_match_usage_and_spend_logs[None-http_handler-True] __
+
+async_stream = True, transport = 'http_handler', fingerprint = None
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+___ test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-False] ____
+
+async_stream = False, transport = 'sdk', fingerprint = 'fp_ollama'
+
+    @pytest.mark.parametrize("async_stream", [False, True])
+    @pytest.mark.parametrize("transport", ["sdk", "http_handler"])
+    @pytest.mark.parametrize("fingerprint", ["fp_ollama", "fp_openai", None])
+    async def test_ollama_stream_ids_match_usage_and_spend_logs(
+        async_stream: bool,
+        transport: str,
+        fingerprint: str | None,
+    ) -> None:
+        from datetime import datetime
+    
+        from openai.types.chat import ChatCompletionChunk
+    
+        from litellm.litellm_core_utils.llm_response_utils.convert_dict_to_response import convert_to_model_response_object
+        from litellm.llms.openai.chat.gpt_transformation import OpenAIChatCompletionStreamingHandler
+        from litellm.proxy.spend_tracking.spend_tracking_utils import get_logging_payload
+    
+        parser: Final = OpenAIChatCompletionStreamingHandler(streaming_response=None, sync_stream=True)
+        bodies: Final = [
+            {"choices": [{"index": 0, "delta": {"role": "assistant", "content": "h"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {"content": "i"}, "finish_reason": None}]},
+            {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1, "total_tokens": 6}},
+        ]
+        raw_chunks: Final = [
+            {
+                "id": "chatcmpl-0",
+                "object": "chat.completion.chunk",
+                "model": "gpt-oss:20b",
+                "created": 1,
+                "system_fingerprint": fingerprint,
+                **body,
+            }
+            for body in bodies
+        ]
+        chunks: Final = [
+            ChatCompletionChunk(**body) if transport == "sdk" else parser.chunk_parser(body) for body in raw_chunks
+        ]
+        streams: Final = [
+            CustomStreamWrapper(
+                completion_stream=ModelResponseListIterator(model_responses=chunks),
+                model="gpt-oss:20b",
+                custom_llm_provider="openai",
+                stream_options={"include_usage": True},
+                logging_obj=Logging(
+                    model="gpt-oss:20b",
+                    messages=[{"role": "user", "content": "hi"}],
+                    stream=True,
+                    call_type="acompletion",
+                    start_time=1.0,
+                    litellm_call_id="same-client-call-id",
+                    function_id="test",
+                ),
+            )
+            for _ in range(2)
+        ]
+        received_streams: Final = (
+            [chunk async for chunk in streams[0]] if async_stream else list(streams[0]),
+            [chunk async for chunk in streams[1]] if async_stream else list(streams[1]),
+        )
+        for received in received_streams:
+            assembled: Final = litellm.stream_chunk_builder(chunks=received)
+            assert assembled.choices[0].message.content == "hi"
+            assert assembled.usage.total_tokens == 6
+            assert len({chunk.id for chunk in received}) == 1
+            assert received[-1].usage.total_tokens == 6
+            assert assembled.id == received[0].id
+            reparsed: Final = convert_to_model_response_object(
+                response_object=assembled.model_dump(),
+                model_response_object=ModelResponse(),
+            )
+            assert reparsed.id == assembled.id
+>           logged: Final = get_logging_payload(
+                kwargs={"call_type": "acompletion", "litellm_call_id": "same-client-call-id", "response_cost": 0.01},
+                response_obj=assembled,
+                start_time=datetime(2025, 1, 1),
+                end_time=datetime(2025, 1, 1),
+            )
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+litellm\proxy\spend_tracking\spend_tracking_utils.py:773: in get_logging_payload
+    clean_metadata = _get_spend_logs_metadata(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:332: in _get_spend_logs_metadata
+    clean_metadata["vector_store_request_metadata"] = _get_vector_store_request_for_spend_logs_payload(
+litellm\proxy\spend_tracking\spend_tracking_utils.py:1967: in _get_vector_store_request_for_spend_logs_payload
+    if should_store_prompts_and_responses_in_spend_logs():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+litellm\proxy\spend_tracking\spend_tracking_utils.py:2042: in should_store_prompts_and_responses_in_spend_logs
+    from litellm.proxy.proxy_server import general_settings
+litellm\proxy\proxy_server.py:192: in <module>
+    from litellm.repositories import database as database_runtime
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from collections.abc import AsyncGenerator, Coroutine
+    from contextlib import asynccontextmanager
+    from dataclasses import dataclass
+    from typing import TYPE_CHECKING, Final
+    
+>   from litellm.rust_bridge._native import NativeDatabase
+E   ImportError: cannot import name 'NativeDatabase' from 'litellm.rust_bridge._native' (E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\rust_bridge\_native.pyd)
+
+litellm\repositories\database.py:7: ImportError
+---------------------------- Captured stdout call -----------------------------
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+============================== warnings summary ===============================
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_generic_chunks_share_one_id
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_generic_chunks_share_one_id
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_creator_pins_id_from_first_chunk
+tests/unit/litellm_core_utils/test_streaming_handler.py::TestStableStreamingResponseId::test_generic_chunks_share_one_id
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:837
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\tests\unit\litellm_core_utils\test_streaming_handler.py:837: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=3)
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:8047
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\tests\unit\litellm_core_utils\test_streaming_handler.py:8047: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(retries=3, delay=1)
+
+tests/unit/litellm_core_utils/test_streaming_handler.py: 82 warnings
+tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py: 4 warnings
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\litellm_core_utils\model_response_utils.py:18: PydanticDeprecatedSince211: Accessing the 'model_computed_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    attribute: Final[_AttributeView] = {"value": getattr(source, name)}
+
+tests/unit/litellm_core_utils/test_streaming_handler.py: 82 warnings
+tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py: 4 warnings
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\litellm\litellm_core_utils\model_response_utils.py:18: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    attribute: Final[_AttributeView] = {"value": getattr(source, name)}
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'device_code', 'user_code', 'verification_uri' on TypedDict class '_DeviceCode' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'access_token', 'error' on TypedDict class '_AccessTokenPoll' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'token', 'expires_at', 'endpoints' on TypedDict class '_CopilotTokenPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'device_code', 'user_code', 'verification_uri', 'expires_in', 'interval' on TypedDict class '_DeviceCodePayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'access_token', 'error', 'error_description', 'interval' on TypedDict class '_AccessTokenPollPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'login' on TypedDict class '_GithubUserPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_abandoned_sync_stream_cannot_contaminate_a_later_call_on_the_same_thread
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'api' on TypedDict class '_CopilotEndpointsPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'model', 'region', 'litellm_provider' on TypedDict class 'TokenCountModelInfo' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'hours_utc', 'weekdays' on TypedDict class 'OffPeakWindow' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'hours_utc', 'windows', 'weekday_timezone', 'input_cost_per_token', 'output_cost_per_token', 'output_cost_per_reasoning_token', 'cache_read_input_token_cost', 'explicit_cache_read_input_token_cost', 'cache_creation_input_token_cost' on TypedDict class 'OffPeakPricing' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'count', 'period', 'shared_group' on TypedDict class 'SearchFreeRequests' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'supports_prompt_cache_breakpoint', 'supports_thinking_cache_preservation', 'supports_video_input', 'supports_box_questions', 'supports_bedrock_native_structured_output', 'supports_sampling_params', 'supports_legacy_thinking', 'thinking_always_on', 'supports_continuation', 'reasoning_effort_levels', 'reasoning_modes', 'reasoning_contexts', 'default_reasoning_effort', 'supports_anthropic_thinking_payload', 'supports_anthropic_compaction', 'supported_audio_formats', 'vertex_ai_audio_api', 'supports_regex_lookaround', 'token_count_framing', 'token_count_tool_framing', 'token_count_responses_framing', 'token_count_responses_tool_framing', 'token_count_model', 'token_count_tokenizer', 'input_cost_per_token_balanced', 'input_cost_per_token_ultrafast', 'cache_creation_input_token_cost_above_100k_tokens', 'cache_creation_input_token_cost_above_1hr_above_100k_tokens', 'cache_creation_input_token_cost_above_272k_tokens_ultrafast', 'cache_creation_input_token_cost_above_12hr', 'cache_creation_input_token_cost_above_12hr_flex', 'cache_creation_input_token_cost_above_12hr_priority', 'cache_creation_input_token_cost_above_12hr_above_272k_tokens', 'cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex', 'cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority', 'cache_creation_input_token_cost_above_12hr_batches', 'cache_creation_input_token_cost_above_12hr_ultrafast', 'cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches', 'cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast', 'cache_creation_input_token_cost_ultrafast', 'cache_read_input_audio_token_cost', 'cache_read_input_audio_token_cost_flex', 'cache_read_input_audio_token_cost_priority', 'cache_read_input_image_token_cost', 'explicit_cache_read_input_token_cost', 'cache_read_input_token_cost_balanced', 'cache_read_input_token_cost_ultrafast', 'cache_read_input_token_cost_above_100k_tokens', 'cache_read_input_token_cost_above_272k_tokens_ultrafast', 'cache_read_input_token_cost_batches', 'cache_read_input_audio_token_cost_batches', 'cache_read_input_token_cost_above_200k_tokens_batches', 'cache_read_input_token_cost_above_100k_tokens_batches', 'cache_read_input_token_cost_above_272k_tokens_batches', 'cache_creation_input_token_cost_batches', 'cache_creation_input_token_cost_above_200k_tokens_batches', 'cache_creation_input_token_cost_above_100k_tokens_batches', 'cache_creation_input_token_cost_above_272k_tokens_batches', 'off_peak_pricing', 'input_cost_per_audio_token_flex', 'input_cost_per_audio_token_above_200k_tokens', 'input_cost_per_audio_token_above_200k_tokens_flex', 'input_cost_per_audio_token_above_200k_tokens_priority', 'input_cost_per_audio_token_above_200k_tokens_batches', 'input_cost_per_audio_token_priority', 'input_cost_per_token_above_100k_tokens', 'input_cost_per_token_above_272k_tokens_ultrafast', 'input_cost_per_audio_token_batches', 'input_cost_per_image_token_batches', 'cost_per_second', 'input_cost_per_text_message', 'input_cost_per_video_token_batches', 'input_cost_per_token_above_200k_tokens_batches', 'input_cost_per_token_above_200k_tokens_flex', 'input_cost_per_token_above_100k_tokens_batches', 'input_cost_per_token_above_272k_tokens_batches', 'output_cost_per_token_above_200k_tokens_batches', 'output_cost_per_token_above_200k_tokens_flex', 'output_cost_per_token_above_100k_tokens_batches', 'output_cost_per_token_above_272k_tokens_batches', 'output_cost_per_token_balanced', 'output_cost_per_token_ultrafast', 'regional_endpoint_uplift_multiplier', 'output_cost_per_token_above_100k_tokens', 'output_cost_per_token_above_272k_tokens_ultrafast', 'output_cost_per_pixel', 'output_cost_per_image_token_batches', 'output_cost_per_image_token_priority', 'output_cost_per_second_480p', 'output_cost_per_second_720p', 'output_cost_per_second_768p', 'output_cost_per_second_2k', 'output_cost_per_second_4k', 'output_cost_per_image_512', 'output_cost_per_image_1024', 'output_cost_per_image_1536', 'ocr_cost_per_page_batches', 'annotation_cost_per_page_batches', 'search_queries_cost_per_query', 'search_free_requests', 'google_maps_grounding_cost_per_query' on TypedDict class 'ModelInfo' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'code' on TypedDict class '_CodeExecutionToolArgs' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'name', 'mime_type', 'content_base64' on TypedDict class '_GeneratedFileEntry' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'langfuse_environment', 'langfuse_span_scope', 'arize_success_sampling_rate', 'arize_error_sampling_rate', 'arize_otlp_protocol' on TypedDict class 'StandardCallbackDynamicParams' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_completion_gemini_stream_accumulated_json[True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'displayName', 'name', 'expireTime' on TypedDict class '_CachedContentItem' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_completion_gemini_stream_accumulated_json[True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'cachedContents', 'nextPageToken' on TypedDict class '_CachedContentListBody' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_completion_gemini_stream_accumulated_json[True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'totalTokenCount' on TypedDict class '_CachedContentUsageMetadata' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_completion_gemini_stream_accumulated_json[True]
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'name', 'expireTime', 'usageMetadata' on TypedDict class '_CreatedCachedContent' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_stream_with_logprobs_only_on_finish_chunk_serializes_in_a_fresh_process
+  D:\python\Lib\site-packages\_pytest\threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-20 (_readerthread)
+  
+  Traceback (most recent call last):
+    File "D:\python\Lib\threading.py", line 1073, in _bootstrap_inner
+      self.run()
+    File "D:\python\Lib\threading.py", line 1010, in run
+      self._target(*self._args, **self._kwargs)
+    File "D:\python\Lib\subprocess.py", line 1599, in _readerthread
+      buffer.append(fh.read())
+                    ^^^^^^^^^
+    File "<frozen codecs>", line 322, in decode
+  UnicodeDecodeError: 'utf-8' codec can't decode byte 0xce in position 1075: invalid continuation byte
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_unit_test_custom_stream_wrapper_function_call
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-checkout\tests\unit\litellm_core_utils\test_streaming_handler.py:8828: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    obj_dict = initial_model_response.dict()
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'vertex_location', 'total_cost', 'guardrail_cost' on TypedDict class 'CostBreakdown' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'reason', 'pricing_model', 'missing_pricing_keys' on TypedDict class 'StandardLoggingZeroCostDiagnostic' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'probabilities', 'threshold', 'predicted_tier', 'request_type' on TypedDict class 'StandardLoggingHeuristicV2Forecast' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'router_type', 'router_config_id', 'router_config_updated_at', 'router_config_fingerprint', 'classifier_failure_reason', 'classifier_error_type', 'classifier_input_budget_tokens', 'classifier_input_tokens', 'classifier_input_count_method', 'classifier_input_truncated', 'classifier_input_budget_status', 'classifier_probabilities', 'classifier_confidence', 'heuristic_v2_forecast', 'classifier_calibrated_p_solve', 'classifier_calibration_version', 'classifier_efficient_p_solve', 'classifier_capable_p_solve', 'classifier_calibrated_efficient_p_solve', 'classifier_calibrated_capable_p_solve', 'classifier_max_quality_gap', 'classifier_prompt_version' on TypedDict class 'StandardLoggingRoutingDecision' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'service_host', 'pod_ip', 'pod_count', 'selection' on TypedDict class 'StandardLoggingKubernetesPodRouting' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'kubernetes_pod_routing', 'used_client_oauth_token', 'is_silent_experiment' on TypedDict class 'StandardLoggingMetadata' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'model_id', 'api_base' on TypedDict class 'CooldownDeploymentInfo' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'error_provider_request_id', 'error_cooldown_deployments', 'normalized_error' on TypedDict class 'StandardLoggingPayloadErrorInformation' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'batch_successful_requests', 'batch_failed_requests', 'upstream_provider' on TypedDict class 'StandardLoggingHiddenParams' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'guardrail_usage', 'guardrail_cost', 'guardrail_cost_by_unit', 'guardrail_cost_in_spend' on TypedDict class 'StandardLoggingGuardrailInformation' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/unit/litellm_core_utils/test_streaming_handler.py::test_log_stream_failure_bills_the_dropped_attempt_even_after_the_router_discards_its_usage
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Items 'classifier_input', 'originating_request_masked', 'cost_finalized', 'autorouter_savings', 'autorouter_savings_estimate', 'autorouter_baseline_observation', 'zero_cost_diagnostic', 'request_model_access_groups' on TypedDict class 'StandardLoggingPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-sdk-False]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-http_handler-False]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[None-sdk-False]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-sdk-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-http_handler-False]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[None-sdk-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_stream_with_logprobs_only_on_finish_chunk_serializes_in_a_fresh_process
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-http_handler-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_openai-http_handler-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[None-http_handler-False]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[None-http_handler-True]
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_ollama_stream_ids_match_usage_and_spend_logs[fp_ollama-sdk-False]
+13 failed, 561 passed, 223 warnings in 89.28s (0:01:29)

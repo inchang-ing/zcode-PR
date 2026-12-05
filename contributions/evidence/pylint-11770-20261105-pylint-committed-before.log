@@ -1,0 +1,28 @@
+3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]
+pylint 4.2.0-dev0 E:\zcode-PR\work\backlog-20261105\ci\pylint-11770-publish\pylint\__init__.py
+astroid 4.3.4 E:\zcode-PR\work\backlog-20261105\ci\pylint-deps\astroid\__init__.py
+pytest 9.1.1 coverage 7.16.1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_functional[used_before_assignment_ternary] _______________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0x00000205925B0140>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "used_before_assignment_ternary.py":
+E       
+E       Expected in testdata:
+E         78: used-before-assignment (times 1)
+E         85: used-before-assignment (times 1)
+E         93: used-before-assignment (times 1)
+E         99: used-before-assignment (times 1)
+E        105: used-before-assignment (times 1)
+E        125: used-before-assignment (times 1)
+E        146: used-before-assignment (times 1)
+
+pylint\testutils\lint_module_test.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_functional.py::test_functional[used_before_assignment_ternary]
+1 failed, 992 deselected in 2.03s

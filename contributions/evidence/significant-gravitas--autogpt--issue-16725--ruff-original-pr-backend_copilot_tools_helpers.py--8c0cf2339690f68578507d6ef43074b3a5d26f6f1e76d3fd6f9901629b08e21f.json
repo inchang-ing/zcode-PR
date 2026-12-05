@@ -1,0 +1,240 @@
+[
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 296
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 296
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 296,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "G201",
+    "end_location": {
+      "column": 25,
+      "row": 380
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 380
+    },
+    "message": "Logging `.exception(...)` should be used instead of `.error(..., exc_info=True)`",
+    "name": "logging-exc-info",
+    "noqa_row": 380,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/logging-exc-info"
+  },
+  {
+    "cell": null,
+    "code": "UP041",
+    "end_location": {
+      "column": 40,
+      "row": 640
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "TimeoutError",
+          "end_location": {
+            "column": 40,
+            "row": 640
+          },
+          "location": {
+            "column": 20,
+            "row": 640
+          }
+        }
+      ],
+      "message": "Replace `asyncio.TimeoutError` with builtin `TimeoutError`"
+    },
+    "location": {
+      "column": 20,
+      "row": 640
+    },
+    "message": "Replace aliased errors with `TimeoutError`",
+    "name": "timeout-error-alias",
+    "noqa_row": 640,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/timeout-error-alias"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 33,
+      "row": 672
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 672
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 672,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "G201",
+    "end_location": {
+      "column": 21,
+      "row": 705
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 705
+    },
+    "message": "Logging `.exception(...)` should be used instead of `.error(..., exc_info=True)`",
+    "name": "logging-exc-info",
+    "noqa_row": 705,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/logging-exc-info"
+  },
+  {
+    "cell": null,
+    "code": "RUF010",
+    "end_location": {
+      "column": 55,
+      "row": 707
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "f\"Failed to execute block: {e!s}\"",
+          "end_location": {
+            "column": 57,
+            "row": 707
+          },
+          "location": {
+            "column": 21,
+            "row": 707
+          }
+        }
+      ],
+      "message": "Replace with conversion flag"
+    },
+    "location": {
+      "column": 49,
+      "row": 707
+    },
+    "message": "Use explicit conversion flag",
+    "name": "explicit-f-string-type-conversion",
+    "noqa_row": 707,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/explicit-f-string-type-conversion"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 809
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 809
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 809,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 988
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 988
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 988,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 1292
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 1292
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 1292,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "RUF100",
+    "end_location": {
+      "column": 55,
+      "row": 1944
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 79,
+            "row": 1944
+          },
+          "location": {
+            "column": 38,
+            "row": 1944
+          }
+        }
+      ],
+      "message": "Remove unused `noqa` directive"
+    },
+    "location": {
+      "column": 40,
+      "row": 1944
+    },
+    "message": "Unused `noqa` directive (non-enabled: `PLC0415`)",
+    "name": "unused-noqa",
+    "noqa_row": 1944,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-noqa"
+  }
+]

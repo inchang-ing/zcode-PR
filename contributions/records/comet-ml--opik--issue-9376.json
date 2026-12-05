@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "comet-ml--opik--issue-9376",
+  "repo": "comet-ml/opik",
+  "issue": 9376,
+  "pr": 9427,
+  "title": "Invalidate dataset deduplication cache when worker uploads fail",
+  "kind": "bug",
+  "problem_type": "data-loss",
+  "approach": "failure-recovery",
+  "created_at": "2026-11-04T05:54:53+00:00",
+  "policy": {
+    "status": "unverified",
+    "checked_at": "2026-11-04T14:08:29+00:00",
+    "summary": "CONTRIBUTING允许AI协助但禁止提交未审阅AI输出；本轮无真实人工审阅，因此修复仅保留本地。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/comet-ml/opik/blob/552983ec9729b20ed851fc31e8984b5032aba841/CONTRIBUTING.md#ai-assisted-contributions"
+      }
+    ]
+  },
+  "collision": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "本轮核对原PR与相关评审；发布前仍需完整实时五查，未以本地测试代替该核验。",
+    "sources": []
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/unit/api_objects/dataset/test_dataset_client.py::test_insert__upload_failure_retry_resends_expected_items",
+    "summary": "Test-only基线8例中2失败/6通过；最终提交相关两个测试文件96通过/1跳过，覆盖串行/并行、空/部分后端和dedup开关。",
+    "method": "regression",
+    "base_commit": null,
+    "before": {
+      "commit": "73cf162603ada40b8aeaff0c8e548042cee58976",
+      "command": "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe -m pytest tests/unit/api_objects/dataset/test_dataset_client.py -q -k upload_failure_retry --basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-before-committed",
+      "environment": "Windows; Python 3.13.14; pytest9.1.1/httpx0.28.1/pydantic2.14.1; real project Dataset, BoundedSendPool and generated REST seam; no live backend",
+      "test_case": "tests/unit/api_objects/dataset/test_dataset_client.py::test_insert__upload_failure_retry_resends_expected_items",
+      "ran_at": "2026-11-04T14:02:39.444022+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/opik-9427-20261104-before.log",
+        "sha256": "4ae0e5e6f52664d341b98eb37298efb44cd535062c9934633021248d67419c6a"
+      }
+    },
+    "after": {
+      "commit": "15a4bacc08a45f7e91ecacb6dcd16c879380f217",
+      "command": "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe -m pytest tests/unit/api_objects/dataset/test_dataset_client.py tests/unit/api_objects/dataset/test_dataset_streaming.py -q --basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-after-final-commit",
+      "environment": "Windows; Python 3.13.14; pytest9.1.1/httpx0.28.1/pydantic2.14.1; real project Dataset, BoundedSendPool and generated REST seam; no live backend",
+      "test_case": "tests/unit/api_objects/dataset/test_dataset_client.py::test_insert__upload_failure_retry_resends_expected_items",
+      "ran_at": "2026-11-04T14:03:01.602455+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/opik-9427-20261104-after.log",
+        "sha256": "470eef22bd6b8e953ae67d591f27843f8d86b5f1373045e932321a2912da3c5c"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": null,
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "需要真实人工审阅本地15a4bacc补丁；不得以agent代码审查冒充human review。",
+    "人工审阅后刷新政策、撞车和评审，准备准确正文，再执行quality_check。",
+    "未运行真实后端；pandas缺失的1例与远端CI仍待验证。"
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/opik-9427-20261104-result.json",
+      "sha256": "c2616489011f149da745155b8af68da74509ad4c7f602003d0c9f7e12d763995"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/opik-9427-20261104-quality.log",
+      "sha256": "345b0f79b6e7f988359924f5248a064ef09152931f0735783c1397abeb869464"
+    }
+  ]
+}

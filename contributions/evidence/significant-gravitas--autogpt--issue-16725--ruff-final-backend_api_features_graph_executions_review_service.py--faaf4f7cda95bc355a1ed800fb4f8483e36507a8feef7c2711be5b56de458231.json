@@ -1,0 +1,581 @@
+[
+  {
+    "cell": null,
+    "code": "UP035",
+    "end_location": {
+      "column": 43,
+      "row": 9
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import Any, Optional\nfrom collections.abc import Sequence",
+          "end_location": {
+            "column": 43,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Import from `collections.abc`"
+    },
+    "location": {
+      "column": 1,
+      "row": 9
+    },
+    "message": "Import from `collections.abc` instead: `Sequence`",
+    "name": "deprecated-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 33,
+      "row": 51
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 33,
+            "row": 51
+          },
+          "location": {
+            "column": 20,
+            "row": 51
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 51
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 51,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 33,
+      "row": 69
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 33,
+            "row": 69
+          },
+          "location": {
+            "column": 20,
+            "row": 69
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 69
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 69,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 35,
+      "row": 70
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 35,
+            "row": 70
+          },
+          "location": {
+            "column": 22,
+            "row": 70
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 22,
+      "row": 70
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 27,
+      "row": 71
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 27,
+            "row": 71
+          },
+          "location": {
+            "column": 14,
+            "row": 71
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 14,
+      "row": 71
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 71,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 42,
+      "row": 211
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 42,
+            "row": 211
+          },
+          "location": {
+            "column": 29,
+            "row": 211
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 29,
+      "row": 211
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 211,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 25,
+      "row": 212
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 25,
+            "row": 212
+          },
+          "location": {
+            "column": 12,
+            "row": 212
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 12,
+      "row": 212
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 212,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 40,
+      "row": 212
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 40,
+            "row": 212
+          },
+          "location": {
+            "column": 27,
+            "row": 212
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 27,
+      "row": 212
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 212,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 33,
+      "row": 257
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 33,
+            "row": 257
+          },
+          "location": {
+            "column": 20,
+            "row": 257
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 257
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 257,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 59,
+      "row": 304
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 59,
+            "row": 304
+          },
+          "location": {
+            "column": 46,
+            "row": 304
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 46,
+      "row": 304
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 304,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 35,
+      "row": 329
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 35,
+            "row": 329
+          },
+          "location": {
+            "column": 22,
+            "row": 329
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 22,
+      "row": 329
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 329,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 27,
+      "row": 330
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 27,
+            "row": 330
+          },
+          "location": {
+            "column": 14,
+            "row": 330
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 14,
+      "row": 330
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 330,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 28,
+      "row": 349
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 28,
+            "row": 349
+          },
+          "location": {
+            "column": 15,
+            "row": 349
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 15,
+      "row": 349
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 349,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 33,
+      "row": 350
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "int | None",
+          "end_location": {
+            "column": 33,
+            "row": 350
+          },
+          "location": {
+            "column": 20,
+            "row": 350
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 350
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 350,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 35,
+      "row": 352
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 35,
+            "row": 352
+          },
+          "location": {
+            "column": 22,
+            "row": 352
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 22,
+      "row": 352
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 352,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 27,
+      "row": 353
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 27,
+            "row": 353
+          },
+          "location": {
+            "column": 14,
+            "row": 353
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 14,
+      "row": 353
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 353,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 381
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\features\\graph_executions\\review\\service.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 381
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 381,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  }
+]

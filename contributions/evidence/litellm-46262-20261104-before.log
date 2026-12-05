@@ -1,0 +1,98 @@
+{"command": ["E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe", "-c", "import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\"pytest\",run_name=\"__main__\")", "E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps", "--basetemp", "E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-before-commit", "tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_delta_content_list_accumulates_as_str", "tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta", "-q"], "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\litellm-46262-baseline", "native_wheel": "litellm 1.106.3, SHA256 27db586d0c13f72fa17906ea8e040226fb8c3a68ca321d936905227c5875749a"}
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_stream_chunk_builder_joins_content_part_list_delta ___________
+
+    def test_stream_chunk_builder_joins_content_part_list_delta():
+        """A provider streaming delta.content as a content-part list must aggregate as text."""
+        chunks = [
+            ModelResponseStream(
+                id="chatcmpl-123",
+                created=1,
+                model="gpt-4.1-mini",
+                object="chat.completion.chunk",
+                choices=[
+                    StreamingChoices(
+                        finish_reason=None,
+                        index=0,
+                        delta=Delta(content=[{"type": "text", "text": "Hello "}], role="assistant"),
+                    )
+                ],
+            ),
+            ModelResponseStream(
+                id="chatcmpl-123",
+                created=2,
+                model="gpt-4.1-mini",
+                object="chat.completion.chunk",
+                choices=[
+                    StreamingChoices(
+                        finish_reason="stop",
+                        index=0,
+                        delta=Delta(content=[{"type": "text", "text": "world"}], role=None),
+                    )
+                ],
+            ),
+        ]
+    
+        response = stream_chunk_builder(chunks=chunks)
+        assert response is not None
+>       assert response.choices[0].message.content == "Hello world"
+E       AssertionError: assert '' == 'Hello world'
+E         
+E         - Hello world
+
+tests\unit\litellm_core_utils\test_streaming_chunk_builder_utils.py:2558: AssertionError
+____________ test_streaming_delta_content_list_accumulates_as_str _____________
+
+    def test_streaming_delta_content_list_accumulates_as_str():
+        """A provider streaming delta.content as a content-part list must still accumulate as text."""
+        chunks: Final = [
+            _chunk_with_list_content("hello ", "chunk1", 1741037890),
+            _chunk_with_list_content("world", "chunk2", 1741037891, finish_reason="stop"),
+        ]
+    
+        response: Final = CustomStreamWrapper(
+            completion_stream=iter(chunks),
+            model="gpt-5.6",
+            logging_obj=MagicMock(),
+            custom_llm_provider="openai",
+        )
+    
+        for _ in response:
+            pass
+    
+>       assert response.response_uptil_now == "hello world"
+E       AssertionError: assert '' == 'hello world'
+E         
+E         - hello world
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:9610: AssertionError
+============================== warnings summary ===============================
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+..\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480
+tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta
+  E:\zcode-PR\work\backlog-20261104\litellm-test-deps\pydantic\_internal\_generate_schema.py:1480: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:837
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-baseline\tests\unit\litellm_core_utils\test_streaming_handler.py:837: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=3)
+
+tests\unit\litellm_core_utils\test_streaming_handler.py:8047
+  E:\zcode-PR\work\backlog-20261104\litellm-46262-baseline\tests\unit\litellm_core_utils\test_streaming_handler.py:8047: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(retries=3, delay=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta
+FAILED tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_delta_content_list_accumulates_as_str
+2 failed, 8 warnings in 4.67s

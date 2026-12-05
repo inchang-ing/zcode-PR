@@ -1,0 +1,64 @@
+commit=31e511dbd0ef8ba818ebd8277b1a7b26173fe0a6
+command=E:\zcode-PR\work\ag_venv\Scripts\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe -q --tb=short -p no:cacheprovider
+ran_at=2026-11-16T09:56:07.195044+00:00
+PYTHONPATH=E:\zcode-PR\work\backlog-20261116\agentscope\baseline\src;E:\zcode-PR\work\backlog-20261116\agentscope\test-deps
+3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]
+Windows-11-10.0.26100-SP0
+E:\zcode-PR\work\backlog-20261116\agentscope\baseline\src\agentscope\__init__.py
+E:\zcode-PR\work\backlog-20261116\agentscope\baseline\src\agentscope\app\_manager\_wakeup_dispatcher.py
+.FFF                                                                     [100%]
+================================== FAILURES ===================================
+_ TestWakeupDispatcherResubscribe.test_retry_backoff_resets_and_cancellation_stops_retries _
+tests\service_wakeup_dispatcher_test.py:3033: in test_retry_backoff_resets_and_cancellation_stops_retries
+    with self.assertRaises(asyncio.CancelledError):
+E   AssertionError: CancelledError not raised
+_ TestWakeupDispatcherResubscribe.test_subscription_ended_cleanly_is_reestablished _
+tests\service_wakeup_dispatcher_test.py:2901: in test_subscription_ended_cleanly_is_reestablished
+    await self._wait_for_calls(chat, 2)
+tests\service_wakeup_dispatcher_test.py:2859: in _wait_for_calls
+    self.fail(
+E   AssertionError: expected 2 dispatched runs, got 1
+_ TestWakeupDispatcherResubscribe.test_subscription_raising_is_reestablished __
+tests\service_wakeup_dispatcher_test.py:2950: in test_subscription_raising_is_reestablished
+    await self._wait_for_calls(chat, 2)
+tests\service_wakeup_dispatcher_test.py:2859: in _wait_for_calls
+    self.fail(
+E   AssertionError: expected 2 dispatched runs, got 1
+---------------------------- Captured stderr call -----------------------------
+2026-11-16 17:56:33,659 | ERROR   | _wakeup_dispatcher:_loop:251 - WakeupDispatcher loop crashed; subscription ended.
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\baseline\src\agentscope\app\_manager\_wakeup_dispatcher.py", line 243, in _loop
+    async for _signal in self._bus.subscribe(
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\baseline\tests\service_wakeup_dispatcher_test.py", line 2929, in subscribe
+    raise ConnectionError("pub/sub connection lost")
+ConnectionError: pub/sub connection lost
+------------------------------ Captured log call ------------------------------
+ERROR    as:_wakeup_dispatcher.py:251 WakeupDispatcher loop crashed; subscription ended.
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\baseline\src\agentscope\app\_manager\_wakeup_dispatcher.py", line 243, in _loop
+    async for _signal in self._bus.subscribe(
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\baseline\tests\service_wakeup_dispatcher_test.py", line 2929, in subscribe
+    raise ConnectionError("pub/sub connection lost")
+ConnectionError: pub/sub connection lost
+=========================== short test summary info ===========================
+FAILED tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe::test_retry_backoff_resets_and_cancellation_stops_retries
+FAILED tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe::test_subscription_ended_cleanly_is_reestablished
+FAILED tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe::test_subscription_raising_is_reestablished
+3 failed, 1 passed in 21.77s
+Name                                                                Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------------------
+src\agentscope\app\_manager\__init__.py                                 6      0      0      0   100%
+src\agentscope\app\_manager\_background_task_manager.py               282    183     72      0    28%   186-188, 207, 228-276, 313-317, 362-416, 424-452, 456-464, 473-498, 506-535, 542-570, 574-583, 595-608, 632-639, 667-672, 694, 715-728, 749-760, 772, 776-838
+src\agentscope\app\_manager\_cancel_dispatcher.py                      87     73     30      0    12%   72-80, 89-109, 113-127, 140-155, 164-190, 208-230, 244-257, 271-278
+src\agentscope\app\_manager\_chat_input_queue.py                      334    227     88     10    28%   84, 94, 104->exit, 136-137, 140, 157-160, 167-170, 189, 198-199, 221-279, 293-297, 331-361, 395-412, 438-651, 672-753, 777-781, 798-815, 829-856, 880-890, 908-916, 941-954, 974, 983-984, 999-1007
+src\agentscope\app\_manager\_chat_run_registry.py                      33     13     10      2    51%   77-78, 92->exit, 110, 118, 127-140
+src\agentscope\app\_manager\_scheduler\__init__.py                      2      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_scheduler_manager.py          177    142     36      0    16%   84-98, 114-137, 141-149, 182-329, 366-441, 454-460, 481-482, 486-507, 523-537, 541-543, 554-569, 584-591, 603, 639
+src\agentscope\app\_manager\_scheduler\_tools\__init__.py               5      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_create.py      47     16      0      0    66%   147-151, 159, 208-240
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_delete.py      40     17      2      0    55%   78-82, 90, 119-152
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_list.py        34     14      4      0    53%   61-63, 71, 84-112
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_view.py        33     12      2      0    60%   65-67, 75, 95-135
+src\agentscope\app\_manager\_wakeup_dispatcher.py                     165     60     42     11    61%   165-166, 178, 209, 211-214, 218, 250, 259-269, 281-283, 290-295, 347-360, 384-406, 415-425, 438-463, 500, 516-523, 572-600
+---------------------------------------------------------------------------------------------------------------
+TOTAL                                                                1245    757    286     23    34%

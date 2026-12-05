@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-11-16T12:21:07.746997+00:00",
+  "source_baseline": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+  "source_final": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "workflow_harness": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f",
+  "run_id": 43864500643,
+  "after_job_id": 133289456789,
+  "same17_ids": [
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+    "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+    "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+    "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+    "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+    "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+    "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]"
+  ],
+  "baseline_counts": {
+    "failed": 3,
+    "passed": 14,
+    "error": 0,
+    "skipped": 0
+  },
+  "after_counts": {
+    "failed": 0,
+    "passed": 17,
+    "error": 0,
+    "skipped": 0
+  },
+  "baseline_started_at_from_junit": "2026-11-16T10:39:29.145784+00:00",
+  "after_started_at_from_junit": "2026-11-16T12:14:48.078288+00:00",
+  "runtime_and_dependencies_byte_identical": true,
+  "all6_test_file_blobs_unchanged": [
+    "autogpt_platform/backend/backend/api/external/v1/routes_test.py",
+    "autogpt_platform/backend/backend/api/features/blocks/routes_test.py",
+    "autogpt_platform/backend/backend/api/features/graph_executions/review/resume_reads_test.py",
+    "autogpt_platform/backend/backend/blocks/time_blocks_test.py",
+    "autogpt_platform/backend/backend/copilot/tools/helpers_test.py",
+    "autogpt_platform/backend/backend/executor/run_start_reads_test.py"
+  ],
+  "extra35_counts": {
+    "passed": 35,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "extra35_started_at_from_junit": "2026-11-16T12:14:43.017321+00:00",
+  "known_failed_commands_retained": [
+    "old35-minute final fullsix run cancelled",
+    "bounded fullsix on all3sources exit137 at existing missing-credentials case",
+    "initial35 broad backend coverage command exit137 after35PASSED stdout, no JUnit/coverage"
+  ],
+  "quantitative_branch_coverage": "unverified; no report pass claimed"
+}

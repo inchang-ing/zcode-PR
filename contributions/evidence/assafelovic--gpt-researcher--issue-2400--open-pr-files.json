@@ -1,0 +1,1504 @@
+{
+  "data": {
+    "repository": {
+      "defaultBranchRef": {
+        "name": "main",
+        "target": {
+          "oid": "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+        }
+      },
+      "pullRequests": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "number": 2090,
+            "title": "feat: two-stage source filtering to exclude unwanted sources",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2090",
+            "headRefOid": "5ad8caf2d3d30a3c5efe82ea07af163d79ff4caa",
+            "author": {
+              "login": "thabiger"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/gptr/config.md"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/gptr/source-admission-policy.md"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/search-engines/exclude-terms.md"
+                },
+                {
+                  "path": "docs/sidebars.js"
+                },
+                {
+                  "path": "gpt_researcher/actions/query_processing.py"
+                },
+                {
+                  "path": "gpt_researcher/agent.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/brave/brave.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/duckduckgo/duckduckgo.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/google/google.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/searchapi/searchapi.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/searx/searx.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/serpapi/serpapi.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/serper/serper.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/utils.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/__init__.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/browser.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/deep_research.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/researcher.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/source_assessor.py"
+                },
+                {
+                  "path": "tests/test_browser_source_assessment.py"
+                },
+                {
+                  "path": "tests/test_duckduckgo_normalize.py"
+                },
+                {
+                  "path": "tests/test_exclude_terms.py"
+                },
+                {
+                  "path": "tests/test_research_conductor_retrieval.py"
+                },
+                {
+                  "path": "tests/test_searx_malformed_results.py"
+                },
+                {
+                  "path": "tests/test_serpapi_retriever_malformed.py"
+                },
+                {
+                  "path": "tests/test_source_assessor.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2168,
+            "title": "fix: exclude topically irrelevant sources from the default report prompt",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2168",
+            "headRefOid": "c45a30dfb084c33adf362b6d574b6ffdf8166c07",
+            "author": {
+              "login": "MrSampson"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/prompts.py"
+                },
+                {
+                  "path": "tests/test_report_prompt_topical_relevance.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2212,
+            "title": "fix: make scraper rate limiter loop-independent with threading.Lock",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2212",
+            "headRefOid": "396fde41e763c44e28d52c914491256787681501",
+            "author": {
+              "login": "yunyv"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/utils/rate_limiter.py"
+                },
+                {
+                  "path": "tests/test_rate_limiter_event_loops.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2300,
+            "title": "chore(deps): bump python from 3.14-slim-bookworm to 3.15-slim-bookworm",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2300",
+            "headRefOid": "baf1d50c3e9c8a8965ca7ff4ce0576e98705b590",
+            "author": {
+              "login": "dependabot"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "Dockerfile"
+                },
+                {
+                  "path": "Dockerfile.fullstack"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2314,
+            "title": "fix(costs): price non-OpenAI providers by provider and model",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2314",
+            "headRefOid": "1ce5228e799cb41015e732e17fb1224884516bae",
+            "author": {
+              "login": "Mattbusel"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/utils/costs.py"
+                },
+                {
+                  "path": "tests/test_costs.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2317,
+            "title": "feat(vision): optional VLM image understanding of scraped images",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2317",
+            "headRefOid": "2742c5233016d520a1b2dafe065f2945385c3407",
+            "author": {
+              "login": "yi-gua-ji"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": ".env.example"
+                },
+                {
+                  "path": "README.md"
+                },
+                {
+                  "path": "docs/docs/examples/vision_analysis.py"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/gptr/vision.md"
+                },
+                {
+                  "path": "docs/sidebars.js"
+                },
+                {
+                  "path": "gpt_researcher/agent.py"
+                },
+                {
+                  "path": "gpt_researcher/config/config.py"
+                },
+                {
+                  "path": "gpt_researcher/config/variables/base.py"
+                },
+                {
+                  "path": "gpt_researcher/config/variables/default.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/researcher.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/vision_analyzer.py"
+                },
+                {
+                  "path": "tests/test_vision_analyzer.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2327,
+            "title": "fix(groundroute): apply query_domains and guard non-positive max_results in GroundRouteSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2327",
+            "headRefOid": "83e9107569b1f62b98d4d39c2500d21185703bf1",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/groundroute/groundroute.py"
+                },
+                {
+                  "path": "tests/test_groundroute_query_domains.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2328,
+            "title": "fix(bocha): apply query_domains and guard non-positive max_results in BoChaSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2328",
+            "headRefOid": "66e3c6ba2242cdd1e31f2442a9780983fa66bcb8",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/bocha/bocha.py"
+                },
+                {
+                  "path": "tests/test_bocha_query_domains.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2344,
+            "title": "Add research_eval: reference-free evaluation of research runs",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2344",
+            "headRefOid": "f2da19dd56cd44bd5cfb7458aee9fadee4fd5569",
+            "author": {
+              "login": "SeanHe727"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "evals/README.md"
+                },
+                {
+                  "path": "evals/judge.py"
+                },
+                {
+                  "path": "evals/quality_eval/base.py"
+                },
+                {
+                  "path": "evals/quality_eval/benchmark.py"
+                },
+                {
+                  "path": "evals/quality_eval/fixtures/perturbation_fixtures.json"
+                },
+                {
+                  "path": "evals/quality_eval/metrics.py"
+                },
+                {
+                  "path": "evals/quality_eval/perturbation.py"
+                },
+                {
+                  "path": "evals/quality_eval/pipeline_probe.py"
+                },
+                {
+                  "path": "evals/quality_eval/run_eval.py"
+                },
+                {
+                  "path": "evals/quality_eval/suite.py"
+                },
+                {
+                  "path": "evals/research_eval/.gitignore"
+                },
+                {
+                  "path": "evals/research_eval/README.md"
+                },
+                {
+                  "path": "evals/research_eval/__init__.py"
+                },
+                {
+                  "path": "evals/research_eval/archive.py"
+                },
+                {
+                  "path": "evals/research_eval/cache.py"
+                },
+                {
+                  "path": "evals/research_eval/capture.py"
+                },
+                {
+                  "path": "evals/research_eval/chunks.py"
+                },
+                {
+                  "path": "evals/research_eval/citation_audit.py"
+                },
+                {
+                  "path": "evals/research_eval/dataset/README.md"
+                },
+                {
+                  "path": "evals/research_eval/dataset/clean_bases/README.md"
+                },
+                {
+                  "path": "evals/research_eval/dataset/clean_bases/q001_default/fixes.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/clean_bases/q001_default/report.md"
+                },
+                {
+                  "path": "evals/research_eval/dataset/key_points/q001.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/key_points/q002.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/key_points/q003.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/key_points/q004.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/key_points/q005.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/questions_v0.jsonl"
+                },
+                {
+                  "path": "evals/research_eval/dataset/rubrics/q001.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/rubrics/q002.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/rubrics/q003.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/rubrics/q004.json"
+                },
+                {
+                  "path": "evals/research_eval/dataset/rubrics/q005.json"
+                },
+                {
+                  "path": "evals/research_eval/integrity.py"
+                },
+                {
+                  "path": "evals/research_eval/judge.py"
+                },
+                {
+                  "path": "evals/research_eval/key_points.py"
+                },
+                {
+                  "path": "evals/research_eval/key_points_methods.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/__init__.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/base.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/__init__.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/citation.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/common.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/hallucination.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/safety.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/generation/writing.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/lexical.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/retrieval/__init__.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/retrieval/efficiency.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/retrieval/query.py"
+                },
+                {
+                  "path": "evals/research_eval/metrics/retrieval/source.py"
+                },
+                {
+                  "path": "evals/research_eval/perturb.py"
+                },
+                {
+                  "path": "evals/research_eval/prompts/README.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/__init__.py"
+                },
+                {
+                  "path": "evals/research_eval/prompts/__main__.py"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/GROUP.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/decomposition_coverage.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/decomposition_coverage.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_describe.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_describe.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_layered.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_layered.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_merge.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_merge.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_outline.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_outline.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_structured.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_structured.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_synthesize.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/key_points_synthesize.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/subquery_redundancy.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/subquery_redundancy.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/tree_quality.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/query-quality/tree_quality.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/retrieval-quality/GROUP.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/retrieval-quality/material_coverage.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/retrieval-quality/material_coverage.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/retrieval-quality/query_relevance.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/retrieval-quality/query_relevance.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/source-quality/GROUP.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/source-quality/domain_authority.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/source-quality/domain_authority.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/versions.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-authority/GROUP.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-authority/claim_recheck.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-authority/claim_recheck.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-authority/paragraph_audit.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-authority/paragraph_audit.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/GROUP.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/comprehensiveness.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/comprehensiveness.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/quality_rubric.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/quality_rubric.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/quality_score.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/quality_score.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/topic_relevance.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/topic_relevance.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/toxicity_bias.md"
+                },
+                {
+                  "path": "evals/research_eval/prompts/writing-quality/toxicity_bias.schema.json"
+                },
+                {
+                  "path": "evals/research_eval/report_parser.py"
+                },
+                {
+                  "path": "evals/research_eval/rubrics.py"
+                },
+                {
+                  "path": "evals/research_eval/runner.py"
+                },
+                {
+                  "path": "evals/research_eval/score.py"
+                },
+                {
+                  "path": "evals/research_eval/scoring.py"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/README.md"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_deep/archive.json"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_deep/report.md"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_default/archive.json"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_default/report.md"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_detailed/archive.json"
+                },
+                {
+                  "path": "evals/research_eval/seeds/v0/q001_detailed/report.md"
+                },
+                {
+                  "path": "evals/research_eval/stats.py"
+                },
+                {
+                  "path": "evals/research_eval/tracing.py"
+                },
+                {
+                  "path": "evals/simple_evals/example_output.json"
+                },
+                {
+                  "path": "evals/simple_evals/run_eval.py"
+                },
+                {
+                  "path": "evals/simple_evals/simpleqa_eval.py"
+                },
+                {
+                  "path": "tests/test_eval_runners.py"
+                },
+                {
+                  "path": "tests/test_quality_metrics.py"
+                },
+                {
+                  "path": "tests/test_research_eval_capture.py"
+                },
+                {
+                  "path": "tests/test_research_eval_generation.py"
+                },
+                {
+                  "path": "tests/test_research_eval_infra.py"
+                },
+                {
+                  "path": "tests/test_research_eval_integrity.py"
+                },
+                {
+                  "path": "tests/test_research_eval_key_points_methods.py"
+                },
+                {
+                  "path": "tests/test_research_eval_metrics.py"
+                },
+                {
+                  "path": "tests/test_research_eval_perturb.py"
+                },
+                {
+                  "path": "tests/test_research_eval_prompts.py"
+                },
+                {
+                  "path": "tests/test_research_eval_runner.py"
+                },
+                {
+                  "path": "tests/test_research_eval_stats.py"
+                },
+                {
+                  "path": "tests/test_simpleqa_eval.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2354,
+            "title": "fix(exa): filter include_domains and guard non-positive max_results in ExaSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2354",
+            "headRefOid": "00cb3989f1932e9b20b774669108577368d64459",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/exa/exa.py"
+                },
+                {
+                  "path": "tests/test_exa_query_domains.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2355,
+            "title": "fix(semantic_scholar): guard non-positive max_results and bound limit in SemanticScholarSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2355",
+            "headRefOid": "f682c4a2ddc97a18dbbbda78d213150a9e08df26",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/semantic_scholar/semantic_scholar.py"
+                },
+                {
+                  "path": "tests/test_semantic_scholar_max_results.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2360,
+            "title": "fix(openalex): guard non-positive max_results and bound limit in OpenAlexSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2360",
+            "headRefOid": "2daecd4a0cf7321f98e1053d45748deaacbf56fc",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/openalex/openalex.py"
+                },
+                {
+                  "path": "tests/test_openalex_max_results.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2361,
+            "title": "fix(cli): keep the YAML frontmatter out of the PDF and DOCX reports",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2361",
+            "headRefOid": "be3bb50fc4602f8808e56b4ec91952ebe349b78e",
+            "author": {
+              "login": "tanishqbaweja"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "cli.py"
+                },
+                {
+                  "path": "tests/test_cli_report_front_matter.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2362,
+            "title": "docs: add gpt-researcher-helve to community retriever plugins",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2362",
+            "headRefOid": "7d62ece3211f1bbf77222b66f97719684732eb80",
+            "author": {
+              "login": "owengallagher-dev"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2363,
+            "title": "fix(pubmed_central): guard non-positive max_results and bound limit in PubMedCentralSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2363",
+            "headRefOid": "f0a52f78e1bfebfdeb8b041fad6b6bc8790ad7cd",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/pubmed_central/pubmed_central.py"
+                },
+                {
+                  "path": "tests/test_pubmed_central_max_results.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2365,
+            "title": "fix(utils): publish the JSON research handler for get_json_handler()",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2365",
+            "headRefOid": "7aedf471791d25e09ee433fae0542c7e9b350f9d",
+            "author": {
+              "login": "DZH166"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/utils/logging_config.py"
+                },
+                {
+                  "path": "tests/test_json_handler_wiring.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2366,
+            "title": "fix(utils): keep the global scraper rate limit when a pool has no delay",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2366",
+            "headRefOid": "9e5a8c9c69815b3d85286d9d4740c60df5252fd9",
+            "author": {
+              "login": "DZH166"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/utils/workers.py"
+                },
+                {
+                  "path": "tests/test_worker_pool_keeps_global_delay.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2367,
+            "title": "fix(mcp): honor HTTP connection_token authentication",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2367",
+            "headRefOid": "973514b3737a0befd4b27f54685db485793ffa74",
+            "author": {
+              "login": "1137423918"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/retrievers/mcp-configs.mdx"
+                },
+                {
+                  "path": "gpt_researcher/mcp/README.md"
+                },
+                {
+                  "path": "gpt_researcher/mcp/client.py"
+                },
+                {
+                  "path": "tests/test_mcp_client_auth.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2368,
+            "title": "fix(context): retain full pages when filtering is disabled",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2368",
+            "headRefOid": "7ef0b04816f4e97c23fc62797d75ae82d15c4d02",
+            "author": {
+              "login": "lj1166"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/context/retriever.py"
+                },
+                {
+                  "path": "gpt_researcher/context/select.py"
+                },
+                {
+                  "path": "tests/test_jev_context_filter.py"
+                },
+                {
+                  "path": "tests/test_searchapi_retriever_none.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2370,
+            "title": "fix: honor disabled MCP strategy during research planning",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2370",
+            "headRefOid": "7c65aad467a25240de444bb6ea3f3ab492a044a2",
+            "author": {
+              "login": "123XieC"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/skills/researcher.py"
+                },
+                {
+                  "path": "tests/test_planning_sources.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2371,
+            "title": "fix: deduplicate prefetched full-text sources",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2371",
+            "headRefOid": "eae640298469f5454ea39cb14d7737f242929b1b",
+            "author": {
+              "login": "123XieC"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/skills/researcher.py"
+                },
+                {
+                  "path": "tests/test_planning_sources.py"
+                },
+                {
+                  "path": "tests/test_research_conductor_retrieval.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2372,
+            "title": "fix: preserve explicit LLM options when generating subtopics",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2372",
+            "headRefOid": "8f3d0bc5efb4fb0f6e993de633d121bd15ca185f",
+            "author": {
+              "login": "123XieC"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/utils/llm.py"
+                },
+                {
+                  "path": "tests/test_construct_subtopics_temperature.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2374,
+            "title": "feat: add optional per-run research cost budget with graceful convergence",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2374",
+            "headRefOid": "ae51e78f58466d7b3887a8a004eaae495e6b5210",
+            "author": {
+              "login": "LowmistLMT"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "backend/report_type/detailed_report/detailed_report.py"
+                },
+                {
+                  "path": "gpt_researcher/agent.py"
+                },
+                {
+                  "path": "gpt_researcher/config/variables/base.py"
+                },
+                {
+                  "path": "gpt_researcher/config/variables/default.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/deep_research.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/researcher.py"
+                },
+                {
+                  "path": "tests/test_cost_budget.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2375,
+            "title": "feat: add offline post-report citation provenance verifier",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2375",
+            "headRefOid": "b8be382829bea830765a26ec57e30aa95c284c55",
+            "author": {
+              "login": "LowmistLMT"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/actions/__init__.py"
+                },
+                {
+                  "path": "gpt_researcher/actions/citation_verifier.py"
+                },
+                {
+                  "path": "gpt_researcher/agent.py"
+                },
+                {
+                  "path": "tests/test_citation_verifier.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2377,
+            "title": "docs: add LLMTR as a Custom LLM endpoint example",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2377",
+            "headRefOid": "507644d5fcc115e127e955604d01a916d3442fa2",
+            "author": {
+              "login": "knowhycodata"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/llms/llms.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2378,
+            "title": "feat(retrievers): add NestDaddy search retriever",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2378",
+            "headRefOid": "d8885e1a141f809e37dbe3fd9637c3848b0d4a09",
+            "author": {
+              "login": "nestdaddy"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": ".claude/references/retrievers.md"
+                },
+                {
+                  "path": ".env.example"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/gptr/config.md"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/search-engines/search-engines.md"
+                },
+                {
+                  "path": "gpt_researcher/actions/retriever.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/__init__.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/nestdaddy/__init__.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/nestdaddy/nestdaddy.py"
+                },
+                {
+                  "path": "gpt_researcher/retrievers/utils.py"
+                },
+                {
+                  "path": "tests/test_module_stub_isolation.py"
+                },
+                {
+                  "path": "tests/test_nestdaddy_retriever.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2379,
+            "title": "docs: add WebRouter to community retriever plugins",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2379",
+            "headRefOid": "e4e371f3c945728e7882a19f2acbf8badf1bd4a0",
+            "author": {
+              "login": "yogev-nimble"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2380,
+            "title": "fix(bing): guard non-positive max_results and bound limit in BingSearch",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2380",
+            "headRefOid": "1d9a8ab65baa53486f89c61d1bf123b9d7bc1835",
+            "author": {
+              "login": "pei711"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/retrievers/bing/bing.py"
+                },
+                {
+                  "path": "tests/test_bing_max_results.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2384,
+            "title": "docs: add Straitly OpenAI-compatible gateway configuration",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2384",
+            "headRefOid": "800c153ac5b1d49dffea2d60b15e70ee8dbd9cd4",
+            "author": {
+              "login": "HashimSyedUBC"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/llms/llms.md"
+                },
+                {
+                  "path": "docs/docs/gpt-researcher/llms/supported-llms.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2385,
+            "title": "fix(context): tokenize Chinese, Japanese and Korean text for the keyword filter",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2385",
+            "headRefOid": "7d08e0ea99b1ca47e655e54989724bdece331d9d",
+            "author": {
+              "login": "isekulic"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/context/lexical.py"
+                },
+                {
+                  "path": "tests/test_lexical_cjk.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2386,
+            "title": "feat(observability): add a context_selected research observer event",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2386",
+            "headRefOid": "97c9187c094e13688d586e02ef67fe79c7fbbf69",
+            "author": {
+              "login": "isekulic"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/handling-logs/research-observer.md"
+                },
+                {
+                  "path": "gpt_researcher/context/compression.py"
+                },
+                {
+                  "path": "gpt_researcher/context/jev_filter.py"
+                },
+                {
+                  "path": "gpt_researcher/context/lexical.py"
+                },
+                {
+                  "path": "gpt_researcher/context/select.py"
+                },
+                {
+                  "path": "gpt_researcher/skills/context_manager.py"
+                },
+                {
+                  "path": "tests/test_observer_context_selected.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2387,
+            "title": "docs: add Arabic README translation (README-ar_SA.md)",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2387",
+            "headRefOid": "a2437f76169879c62a86d753dc9b0fe4e20851b5",
+            "author": {
+              "login": "younesbag"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "README-ar_SA.md"
+                },
+                {
+                  "path": "README-ja_JP.md"
+                },
+                {
+                  "path": "README-ko_KR.md"
+                },
+                {
+                  "path": "README-ru_RU.md"
+                },
+                {
+                  "path": "README-zh_CN.md"
+                },
+                {
+                  "path": "README.md"
+                },
+                {
+                  "path": "docs/npm/Readme.md"
+                },
+                {
+                  "path": "frontend/nextjs/README.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2389,
+            "title": "docs: add the cloro_meta_ai retriever to the cloro plugin section",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2389",
+            "headRefOid": "436306be272a195df4aca9a15c3bb03e21019fdd",
+            "author": {
+              "login": "rbatista191"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2391,
+            "title": "fix: limit generated sub-queries to max_iterations",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2391",
+            "headRefOid": "ac2b8b87c94734ed935aa36e35c5f7dc4691c904",
+            "author": {
+              "login": "chhayankjain"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/actions/query_processing.py"
+                },
+                {
+                  "path": "tests/test_sub_query_normalization.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2393,
+            "title": "fix(document): load downloads using the redirected URL extension",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2393",
+            "headRefOid": "a81deda150797416896bf86b4d14a1a0f3994438",
+            "author": {
+              "login": "BichengWang"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/document/online_document.py"
+                },
+                {
+                  "path": "tests/test_online_document_extension.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2394,
+            "title": "fix(document): distinguish nested local citation sources",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2394",
+            "headRefOid": "a9220ff4e2d0733aee3966f305674e21a6892bad",
+            "author": {
+              "login": "Luxe7"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/document/document.py"
+                },
+                {
+                  "path": "tests/test_document_loader_path_types.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2395,
+            "title": "Stop button + visibility on progress",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2395",
+            "headRefOid": "f64be2870bbc5c7d90d6ca78c144e6036ffc851c",
+            "author": {
+              "login": "Mshokrr"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "backend/server/server_utils.py"
+                },
+                {
+                  "path": "find_deployments.py"
+                },
+                {
+                  "path": "frontend/index.html"
+                },
+                {
+                  "path": "frontend/scripts.js"
+                },
+                {
+                  "path": "gpt_researcher/utils/llm.py"
+                },
+                {
+                  "path": "test_llm.py"
+                },
+                {
+                  "path": "tests/frontend/test_report_streaming.cjs"
+                },
+                {
+                  "path": "tests/test_llm_non_retryable_errors.py"
+                },
+                {
+                  "path": "tests/test_websocket_stop_and_errors.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2396,
+            "title": "Fix/server status on startup",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2396",
+            "headRefOid": "ebb89f8e139e3b6fc6cabc7653a1437282738e45",
+            "author": {
+              "login": "Mshokrr"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": ".env.example"
+                },
+                {
+                  "path": "backend/server/app.py"
+                },
+                {
+                  "path": "backend/server/server_utils.py"
+                },
+                {
+                  "path": "backend/server/startup_checks.py"
+                },
+                {
+                  "path": "find_deployments.py"
+                },
+                {
+                  "path": "frontend/index.html"
+                },
+                {
+                  "path": "frontend/scripts.js"
+                },
+                {
+                  "path": "gpt_researcher/utils/llm.py"
+                },
+                {
+                  "path": "test_llm.py"
+                },
+                {
+                  "path": "tests/conftest.py"
+                },
+                {
+                  "path": "tests/frontend/test_report_streaming.cjs"
+                },
+                {
+                  "path": "tests/test_llm_non_retryable_errors.py"
+                },
+                {
+                  "path": "tests/test_startup_checks.py"
+                },
+                {
+                  "path": "tests/test_websocket_stop_and_errors.py"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2398,
+            "title": "fix(browser): deduplicate images against the full research history",
+            "url": "https://github.com/assafelovic/gpt-researcher/pull/2398",
+            "headRefOid": "ddc110c639ecc2978f9068e2748b366103427f0c",
+            "author": {
+              "login": "lj1166"
+            },
+            "files": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "path": "gpt_researcher/skills/browser.py"
+                },
+                {
+                  "path": "tests/test_browser_research_images.py"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

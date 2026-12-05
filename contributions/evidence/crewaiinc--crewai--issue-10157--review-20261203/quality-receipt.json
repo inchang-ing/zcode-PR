@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-03T01:46:26.038770+00:00",
+  "head": "d92a519356791d2dff31e8426c4b53520883fe4c",
+  "body_sha256": "c041e43ada25dcb02f20395bcff1ecc46f65cb490a700ae7d67d7c675723e050",
+  "exit_code": 0,
+  "native_output_chunk": "49bcca",
+  "result": "EVIDENCE_OK",
+  "command": "python -S tools/quality_check.py check crewaiinc--crewai--issue-10157 --checkout E:/zcode-PR/work/mail-pr-20261203-b/crewai10157/checkout --body E:/zcode-PR/work/mail-pr-20261203-t/crewai10181/pr-body.md"
+}

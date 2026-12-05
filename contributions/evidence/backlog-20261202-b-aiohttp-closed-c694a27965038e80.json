@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-02T14:07:24.629421+00:00",
+  "url": "https://github.com/aio-libs/aiohttp/pull/14017",
+  "state": "closed",
+  "merged": false,
+  "closed_at": "2026-12-02T14:07:17Z",
+  "head": "dd07ac39e9e77398e2cf499d5d91985a4538f4c8",
+  "branch": "refs/heads/fix/request-factory-after-conn-lost-14000",
+  "branch_preserved": true,
+  "evidence_preserved": true,
+  "reason": "Duplicate of earlier open PR14001 and14013 for issue14000, explicitly approved by user.",
+  "channel": "existing gh after connector403; exact closure explicitly authorized",
+  "public_comment_added": false,
+  "upstream_issue_closed": false
+}

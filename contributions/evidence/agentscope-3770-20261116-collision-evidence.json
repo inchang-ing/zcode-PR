@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-16T10:03:59.479318+00:00",
+  "number_search": "3753 search returns only existing PR #3770.",
+  "title_search": "wakeup search inspected; #3100, #3674 and #3766 handle per-entry dispatch exceptions, not failed signal subscriptions.",
+  "timeline": "Issue #3753 timeline cross-reference points only to #3770. Issue author and bot comments contain no competing claimant; inchang-ing remains sole assignee.",
+  "same_file_open_prs": "#3766 changes the same two files but the per-entry _drain_and_dispatch failure boundary. #3674/#3100 are similar batch-dispatch proposals. They are not equivalent to _loop resubscription. Upstream #3632/#3634 startup behavior retained.",
+  "signature_search": "subscription+dispatcher and open subscription searches found no equivalent wakeup reconnect implementation beyond #3770; cancel/index/scheduler reconnect PRs cover other consumers.",
+  "main_equivalence": "Current main still subscribes once in WakeupDispatcher._loop; git history shows startup fixes and client capabilities, no reconnect fix.",
+  "limitations": "gh CLI all-PR pagination hit IP HTTP 403 rate limit and was stopped; no credential change was attempted. Connected GitHub searches and candidate PR reads supplied collision evidence. Search results are evidence, not a proof that no unindexed PR exists."
+}

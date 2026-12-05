@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-02 13:25:36 UTC",
+  "url": "https://github.com/wandb/wandb/pull/13336",
+  "head": "00099ed605b5a111912d73c2874481da44c8044e",
+  "base_ref": "main",
+  "base_sha": "64d671476d46f9dee0d83bd579bcd9bddb5cecc9",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "body_exact_match": true,
+  "changed_files": 3,
+  "checks": [
+    {
+      "id": 143491335806,
+      "name": "Socket Security: Pull Request Alerts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/wandb/wandb/runs/143491335806"
+    },
+    {
+      "id": 143491144693,
+      "name": "Socket Security: Project Report",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/wandb/wandb/runs/143491144693"
+    },
+    {
+      "id": 143491082511,
+      "name": "mergeability",
+      "status": "completed",
+      "conclusion": "neutral",
+      "url": "https://github.com/wandb/wandb/runs/143491082511"
+    }
+  ]
+}

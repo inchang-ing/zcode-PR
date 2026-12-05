@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-03T01:16:40.368382+00:00",
+  "pr": 5952,
+  "url": "https://github.com/Aider-AI/aider/pull/5952",
+  "state": "closed",
+  "merged": false,
+  "head": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+  "fork": "inchang-ing/aider",
+  "branch": "fix/assistant-output-ascii-fallback",
+  "branch_retained": true,
+  "body_sha256": "b0fb9eaa47065ae429fd12d351ed8cd1ab9ce85294998dde8a31a054718c3b1a",
+  "closed_at": "2026-12-03T01:16:37Z",
+  "channel": "explicitly authorized existing gh login",
+  "public_comment_posted": false,
+  "code_pushed": false,
+  "source_bundle_retained": true,
+  "local_candidate_retained": true
+}

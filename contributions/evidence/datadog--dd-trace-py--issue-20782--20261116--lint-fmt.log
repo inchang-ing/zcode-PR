@@ -1,0 +1,28 @@
+Using CPython 3.10.0rc2 interpreter at: E:\python3.10\python.exe
+Creating virtual environment at: .venv-lint
+Downloading grpcio (4.7MiB)
+Downloading cython (2.7MiB)
+Downloading mypy (8.8MiB)
+Downloading ruff (14.0MiB)
+Downloading pygments (1.1MiB)
+Downloading pywin32 (6.6MiB)
+Downloading clang-format (1.3MiB)
+Downloading ast-grep-cli (6.7MiB)
+ Downloaded pygments
+ Downloaded clang-format
+ Downloaded cython
+ Downloaded grpcio
+ Downloaded pywin32
+ Downloaded ast-grep-cli
+ Downloaded mypy
+ Downloaded ruff
+Installed 60 packages in 1.43s
+2 files left unchanged
+Found 1 error (1 fixed, 0 remaining).
+clang-format version 18.1.5
+warning: unable to access 'C:\Users\ROG/.config/git/ignore': Permission denied
+warning: exhaustive rename detection was skipped due to too many files.
+warning: you may want to set your diff.renameLimit variable to at least 2918 and retry the command.
+warning: unable to access 'C:\Users\ROG/.config/git/ignore': Permission denied
+warning: exhaustive rename detection was skipped due to too many files.
+warning: you may want to set your diff.renameLimit variable to at least 2917 and retry the command.

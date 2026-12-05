@@ -1,0 +1,846 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T12:20:20+00:00",
+  "status": "regression_runs_passed_coverage_mode_failed",
+  "regression_validation_passed": true,
+  "coverage_validation_passed": false,
+  "run": {
+    "id": 43864500643,
+    "html_url": "https://github.com/inchang-ing/AutoGPT/actions/runs/43864500643",
+    "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+    "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-16T12:12:43Z",
+    "updated_at": "2026-11-16T12:16:27Z"
+  },
+  "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "harness_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f",
+  "modes": {
+    "final17-no-cov": {
+      "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "job_id": 133289456789,
+      "job_conclusion": "success",
+      "command_exit": 0,
+      "tee_exit": 0,
+      "configured_timeout_seconds": 180,
+      "kill_after_seconds": 15,
+      "faulthandler_repeat_seconds": 30,
+      "dump_count": 1,
+      "dump_top_frames": [
+        [
+          {
+            "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py",
+            "line": 468,
+            "function": "select"
+          },
+          {
+            "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+            "line": 1961,
+            "function": "_run_once"
+          },
+          {
+            "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py",
+            "line": 645,
+            "function": "run_forever"
+          },
+          {
+            "file": "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py",
+            "line": 244,
+            "function": "_serve"
+          },
+          {
+            "file": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py",
+            "line": 1012,
+            "function": "run"
+          }
+        ]
+      ],
+      "raw_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\exit-diagnostic.log",
+      "full_job_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov-job.log",
+      "runtime": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43\n3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python\nbackend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py\nautogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py\nprisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\n",
+      "artifact": {
+        "id": 14224928172,
+        "name": "autogpt-16726-exit-diagnose-final17-no-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+        "size_in_bytes": 6565,
+        "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224928172",
+        "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224928172/zip",
+        "expired": false,
+        "created_at": "2026-11-16T12:15:04Z",
+        "expires_at": "2026-11-23T12:15:03Z",
+        "updated_at": "2026-11-16T12:15:04Z",
+        "digest": "sha256:3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978",
+        "workflow_run": {
+          "id": 43864500643,
+          "repository_id": 1452960903,
+          "head_repository_id": 1452960903,
+          "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+          "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+        }
+      },
+      "junit_exists": true,
+      "coverage_json_exists": false,
+      "result": "passed",
+      "scope": "project",
+      "junit": {
+        "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\exit-diagnostic.xml",
+        "case_count": 17,
+        "counts": {
+          "passed": 17
+        },
+        "cases": [
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+            "status": "passed"
+          }
+        ]
+      },
+      "original_17_passed": true,
+      "time_block_case_count": 0,
+      "pytest_summary": "======================== 17 passed, 3 warnings in 5.69s ========================",
+      "coverage_status": "not requested in this mode"
+    },
+    "final35-no-cov": {
+      "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "job_id": 133289457109,
+      "job_conclusion": "success",
+      "command_exit": 0,
+      "tee_exit": 0,
+      "configured_timeout_seconds": 180,
+      "kill_after_seconds": 15,
+      "faulthandler_repeat_seconds": 30,
+      "dump_count": 0,
+      "dump_top_frames": [],
+      "raw_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\exit-diagnostic.log",
+      "full_job_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov-job.log",
+      "runtime": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43\n3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python\nbackend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py\nautogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py\nprisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\n",
+      "artifact": {
+        "id": 14224976418,
+        "name": "autogpt-16726-exit-diagnose-final35-no-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+        "size_in_bytes": 6723,
+        "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224976418",
+        "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224976418/zip",
+        "expired": false,
+        "created_at": "2026-11-16T12:15:04Z",
+        "expires_at": "2026-11-23T12:15:03Z",
+        "updated_at": "2026-11-16T12:15:04Z",
+        "digest": "sha256:e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a",
+        "workflow_run": {
+          "id": 43864500643,
+          "repository_id": 1452960903,
+          "head_repository_id": 1452960903,
+          "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+          "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+        }
+      },
+      "junit_exists": true,
+      "coverage_json_exists": false,
+      "result": "passed",
+      "scope": "project",
+      "junit": {
+        "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\exit-diagnostic.xml",
+        "case_count": 35,
+        "counts": {
+          "passed": 35
+        },
+        "cases": [
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_excessive_duration",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_cumulative_duration_over_cap",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_negative_duration",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_zero_at_schema",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_over_max_at_schema",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_allows_duration_at_cap",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_execution_timeout_covers_max_duration",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_reports_per_field_bound_violations",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_clean_when_within_bounds",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_non_numeric_string_duration",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_countdown_timer_emits_one_message_per_repeat",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_validate_graph_surfaces_bound_violation_inline_on_field",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_validate_graph_skips_bound_check_when_field_is_linked",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_get_timezone_prefers_user_timezone_when_set",
+            "status": "passed"
+          },
+          {
+            "nodeid": "backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_when_user_timezone_missing",
+            "status": "passed"
+          }
+        ]
+      },
+      "original_17_passed": true,
+      "time_block_case_count": 18,
+      "pytest_summary": "======================= 35 passed, 3 warnings in 11.20s ========================",
+      "coverage_status": "not requested in this mode"
+    },
+    "final35-focused-cov": {
+      "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "job_id": 133289457250,
+      "job_conclusion": "failure",
+      "command_exit": 4,
+      "tee_exit": 0,
+      "configured_timeout_seconds": 180,
+      "kill_after_seconds": 15,
+      "faulthandler_repeat_seconds": 30,
+      "dump_count": 3,
+      "dump_top_frames": [
+        [
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_typing_extra.py",
+            "line": 682,
+            "function": "safe_get_annotations"
+          },
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_fields.py",
+            "line": 287,
+            "function": "collect_model_fields"
+          },
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+            "line": 579,
+            "function": "set_model_fields"
+          },
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py",
+            "line": 243,
+            "function": "__new__"
+          },
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/openai/types/image_edit_completed_event.py",
+            "line": 18,
+            "function": "<module>"
+          }
+        ],
+        [
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+            "line": 120988,
+            "function": "<module>"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 488,
+            "function": "_call_with_frames_removed"
+          },
+          {
+            "file": "<frozen importlib._bootstrap_external>",
+            "line": 999,
+            "function": "exec_module"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 935,
+            "function": "_load_unlocked"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 1331,
+            "function": "_find_and_load_unlocked"
+          }
+        ],
+        [
+          {
+            "file": "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py",
+            "line": 320041,
+            "function": "<module>"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 488,
+            "function": "_call_with_frames_removed"
+          },
+          {
+            "file": "<frozen importlib._bootstrap_external>",
+            "line": 999,
+            "function": "exec_module"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 935,
+            "function": "_load_unlocked"
+          },
+          {
+            "file": "<frozen importlib._bootstrap>",
+            "line": 1331,
+            "function": "_find_and_load_unlocked"
+          }
+        ]
+      ],
+      "raw_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov\\exit-diagnostic.log",
+      "full_job_log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov-job.log",
+      "runtime": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43\n3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python\nbackend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py\nautogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py\nprisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py\n",
+      "artifact": {
+        "id": 14225615151,
+        "name": "autogpt-16726-exit-diagnose-final35-focused-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+        "size_in_bytes": 5876,
+        "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14225615151",
+        "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14225615151/zip",
+        "expired": false,
+        "created_at": "2026-11-16T12:16:23Z",
+        "expires_at": "2026-11-23T12:16:22Z",
+        "updated_at": "2026-11-16T12:16:23Z",
+        "digest": "sha256:02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571",
+        "workflow_run": {
+          "id": 43864500643,
+          "repository_id": 1452960903,
+          "head_repository_id": 1452960903,
+          "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+          "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+        }
+      },
+      "junit_exists": false,
+      "coverage_json_exists": false,
+      "result": "environment_error",
+      "scope": "project",
+      "failure_phase": "Initial conftest import before test collection",
+      "collected_cases": 0,
+      "tests_executed": 0,
+      "error": "ImportError: cannot load module more than once per process",
+      "import_chain": [
+        "backend/api/external/v1/conftest.py",
+        "backend/api/external/fastapi_app.py",
+        "backend/api/external/v1/routes.py",
+        "backend/api/features/store/db.py",
+        "backend/api/features/search/hybrid_search.py",
+        "rank_bm25",
+        "numpy._core._multiarray_umath"
+      ],
+      "dump_observation": "The repeating watchdog records the main thread importing generated prisma/types.py at different lines through backend/conftest.py; no case or teardown success is implied.",
+      "timed_out": false,
+      "coverage_status": "unavailable: command failed before collection and emitted no coverage report",
+      "error_trace": " '/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/external/v1/conftest.py'.\nbackend/api/external/v1/conftest.py:12: in <module>\n    from backend.api.external.fastapi_app import external_api\nbackend/api/external/fastapi_app.py:14: in <module>\n    from .v1.app import v1_app\nbackend/api/external/v1/app.py:14: in <module>\n    from .routes import v1_router\nbackend/api/external/v1/routes.py:10: in <module>\n    import backend.api.features.store.cache as store_cache\nbackend/api/features/store/cache.py:8: in <module>\n    from . import db as store_db\nbackend/api/features/store/db.py:38: in <module>\n    from .hybrid_search import hybrid_search\nbackend/api/features/store/hybrid_search.py:22: in <module>\n    from backend.api.features.search.hybrid_search import (\nbackend/api/features/search/hybrid_search.py:22: in <module>\n    from rank_bm25 import BM25Okapi\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/rank_bm25.py:4: in <module>\n    import numpy as np\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/numpy/__init__.py:112: in <module>\n    from numpy.__config__ import show_config\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/numpy/__config__.py:4: in <module>\n    from numpy._core._multiarray_umath import (\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/numpy/_core/__init__.py:24: in <module>\n    from . import multiarray\n/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/numpy/_core/multiarray.py:11: in <module>\n    from . import _multiarray_umath, overrides\nE   ImportError: cannot load module more than once per process\n2026-11-16 12:14:45,270 \u001b[34mINFO\u001b[0m  Patched graphiti_core.label_propagation with bounded variant (max 50 iterations).\n"
+    }
+  },
+  "conclusion": "The exact original17 regression cases and the35-case combination with the complete time-block file pass with exit0 and complete JUnit on the real locked project environment. The focused coverage mode fails with a NumPy import error before collection; this is not a failing timezone assertion and does not turn either successful no-coverage mode into failure.",
+  "coverage": {
+    "status": "unavailable",
+    "scope_requested": [
+      "--cov=backend.api.external.v1.routes",
+      "--cov=backend.api.features.blocks.routes",
+      "--cov=backend.api.features.graph_executions.review.service",
+      "--cov=backend.blocks.time_blocks",
+      "--cov=backend.copilot.tools.helpers",
+      "--cov=backend.executor.utils"
+    ],
+    "requested_branch_measurement": true,
+    "actual_branch_coverage_meta": null,
+    "executed_lines": null,
+    "executed_branches": null,
+    "missing_branches": null,
+    "three_hunk_targets_not_measured": [
+      {
+        "file": "backend/api/external/v1/routes.py",
+        "new_import_lines": [
+          26
+        ],
+        "changed_expression_lines": [
+          182,
+          183,
+          184,
+          185,
+          186
+        ],
+        "condition_line": 184,
+        "condition": "user_timezone == USER_TIMEZONE_NOT_SET",
+        "true_outcome": {
+          "line": 183,
+          "value": "not-set preserved",
+          "case": "test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+          "assertion": "real block output time=[+0900]"
+        },
+        "false_outcome": {
+          "line": 185,
+          "value": "get_user_timezone_or_utc called",
+          "cases": [
+            "UTC-True-+0000",
+            "Invalid/Timezone-True-+0000",
+            "None-True-+0000",
+            "UTC-False-+0900"
+          ]
+        },
+        "required": "The actual report must establish both alternatives executed: preserve sentinel and normalize every other value. Line 183 and line 185 should be executed; inspect the real executed/missing branch arcs associated with line 184 if coverage.py reports this conditional expression as a branch."
+      },
+      {
+        "file": "backend/api/features/graph_executions/review/service.py",
+        "removed_import": "USER_TIMEZONE_NOT_SET (old line 39)",
+        "changed_line": 374,
+        "change": "Removed the sentinel-to-UTC ternary; now unconditionally forwards user.timezone.",
+        "required_values": [
+          "not-set",
+          "Europe/Paris"
+        ],
+        "cases": [
+          "test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+          "test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]"
+        ],
+        "required": "Line 374 must execute and both context assertions must pass. This change removes a conditional; do not demand two new arcs at line 374 or mistakenly interpret surrounding call/error arcs as added timezone branches."
+      },
+      {
+        "file": "backend/copilot/tools/helpers.py",
+        "changed_import_lines": [
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "changed_executable_lines": [
+          396,
+          397,
+          398
+        ],
+        "context_sink_line": 415,
+        "condition_line": 397,
+        "condition": "user_timezone != USER_TIMEZONE_NOT_SET",
+        "false_outcome": {
+          "value": "not-set bypasses normalization, reaches context sink unchanged",
+          "case": "test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+          "assertion": "real block output time=[+0900]"
+        },
+        "true_outcome": {
+          "line": 398,
+          "value": "normalizes valid/invalid/None as before",
+          "cases": [
+            "Asia/Kolkata-True-+0530",
+            "UTC-True-+0000",
+            "Invalid/Timezone-True-+0000",
+            "None-True-+0000",
+            "UTC-False-+0900"
+          ]
+        },
+        "required": "Lines 396-398 and context sink 415 must execute, with both outgoing outcomes of condition 397 observed. The non-normalizing false branch is essential; line 398 alone only proves the pre-existing UTC/valid path.",
+        "unchanged_exception_path": "except ValueError at 399 -> UTC at 400 remains unchanged. Record whether it ran if available; absence is not an uncovered newly added timezone branch."
+      }
+    ],
+    "reason": "The coverage mode emits no JUnit or JSON/XML coverage. No actual arc hits or percentages can be asserted from this run."
+  },
+  "previous_diagnostic_relation": "The previous full-backend coverage35-case run produced stdout PASS but exited137 without reports. This run establishes genuine normal completion for no-coverage17/35; its focused coverage failure occurs during imports and does not establish the mechanism of the previous late hang.",
+  "mandatory": {
+    "rerun_in_this_diagnostic": false,
+    "evidence_boundary": "Parent retains the separate exact-SHA architecture/block-harness success; this monitor does not modify that evidence."
+  },
+  "thread_dumps": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\thread-dumps.json",
+  "artifacts": [
+    {
+      "id": 14225615151,
+      "name": "autogpt-16726-exit-diagnose-final35-focused-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "size_in_bytes": 5876,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14225615151",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14225615151/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:16:23Z",
+      "expires_at": "2026-11-23T12:16:22Z",
+      "updated_at": "2026-11-16T12:16:23Z",
+      "digest": "sha256:02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571",
+      "workflow_run": {
+        "id": 43864500643,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+      }
+    },
+    {
+      "id": 14224976418,
+      "name": "autogpt-16726-exit-diagnose-final35-no-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "size_in_bytes": 6723,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224976418",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224976418/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:15:04Z",
+      "expires_at": "2026-11-23T12:15:03Z",
+      "updated_at": "2026-11-16T12:15:04Z",
+      "digest": "sha256:e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a",
+      "workflow_run": {
+        "id": 43864500643,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+      }
+    },
+    {
+      "id": 14224928172,
+      "name": "autogpt-16726-exit-diagnose-final17-no-cov-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "size_in_bytes": 6565,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224928172",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224928172/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:15:04Z",
+      "expires_at": "2026-11-23T12:15:03Z",
+      "updated_at": "2026-11-16T12:15:04Z",
+      "digest": "sha256:3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978",
+      "workflow_run": {
+        "id": 43864500643,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f"
+      }
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\artifacts-final.json",
+      "bytes": 2710,
+      "sha256": "ba9a75c9749a94554f2b88a2425ba37f0af9113d1f3bf62300a2aac80db8995e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\exit-diagnostic-exit-codes.txt",
+      "bytes": 26,
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\exit-diagnostic.log",
+      "bytes": 13154,
+      "sha256": "20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\exit-diagnostic.xml",
+      "bytes": 3058,
+      "sha256": "832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov\\runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov-job.log",
+      "bytes": 110461,
+      "sha256": "eaa8cf1d13d3b64ca01354c4a111eede6dc396cb2cb1e6d9224bd89e76756f94"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov-manifest.json",
+      "bytes": 995,
+      "sha256": "3345552b8893e35f6bae2cc72aff803520f37a2f6ce4a918623a69e0db3e36a2"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov.zip",
+      "bytes": 6565,
+      "sha256": "3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov\\dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov\\exit-diagnostic-exit-codes.txt",
+      "bytes": 26,
+      "sha256": "6f864dea592935a239f2e5c340e9f898ba5cb3e18d2358b37ab64fcbfdc4df54"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov\\exit-diagnostic.log",
+      "bytes": 22442,
+      "sha256": "bff06610d1b08bf7abd2293fbab0f0272f92f321f6fc158239a7815ebe948b2b"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov\\runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov-job.log",
+      "bytes": 121550,
+      "sha256": "4a03ec4c0c7785de2d51b8e3563b49e190cfbbc779c3ba05f3295cea6bac41ae"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov-manifest.json",
+      "bytes": 846,
+      "sha256": "8f13cbbb9e1165b94f0c0fe84b3837ae5205ec4a41072ae56ea8ae0584b3bc26"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-focused-cov.zip",
+      "bytes": 5876,
+      "sha256": "02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\exit-diagnostic-exit-codes.txt",
+      "bytes": 26,
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\exit-diagnostic.log",
+      "bytes": 6684,
+      "sha256": "781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\exit-diagnostic.xml",
+      "bytes": 5453,
+      "sha256": "bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov\\runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov-job.log",
+      "bytes": 102167,
+      "sha256": "c30af2296a3299dbd11c613ef428cedce6f2162ae8e537a162e3a0b4fae7ad52"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov-manifest.json",
+      "bytes": 994,
+      "sha256": "d0d89cef88bf1adb8b239475900f1a014a58c92c19ee9a14dfbd7296905dd3a3"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final35-no-cov.zip",
+      "bytes": 6723,
+      "sha256": "e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\jobs-final.json",
+      "bytes": 9758,
+      "sha256": "382afd2b468bcca3104e8aecdbdcfcbe0264133456895c5fc248bc26094c051e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\jobs-initial.json",
+      "bytes": 8574,
+      "sha256": "ef8feee4a30fa1a4703af6f69dae77bd62d2ba89ca4d37dfcd956f6df3ba0763"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\run-final.json",
+      "bytes": 27270,
+      "sha256": "306b4f2c1e5cd10cc4e52ba4fc91d858d2c0f27bafa50cd810daf8b6a8af51da"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\runs-initial.json",
+      "bytes": 27469,
+      "sha256": "06af4873fe107d2609098cfe0d9035370578b446e373f5f8079df9c7dee831f2"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\thread-dumps.json",
+      "bytes": 79510,
+      "sha256": "5b1a1beb1b666ff8079825394d0b59a575ee2af1b2a6eda15fe4717380ce3b1e"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\workflow.yml",
+      "bytes": 9075,
+      "sha256": "1e173837954f961c1b16ac2fc3ad283fb5823c4ffbcb1835b40c56995065dc15"
+    }
+  ],
+  "formal_source_body_record_modified": false,
+  "next_actions": [
+    "Use the exact successful no-coverage17/35 logs and JUnit as project validation for this source SHA.",
+    "Disclose that coverage modes did not produce measured new-branch evidence; do not claim full backend coverage or a successful coverage run.",
+    "Parent independently reviews evidence and decides formal publication; no additional CI or source changes were triggered by this monitor."
+  ],
+  "previously_failing_three_nodes": [
+    {
+      "nodeid": "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+      "passed_in_successful_modes": [
+        "final17-no-cov",
+        "final35-no-cov"
+      ]
+    },
+    {
+      "nodeid": "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+      "passed_in_successful_modes": [
+        "final17-no-cov",
+        "final35-no-cov"
+      ]
+    },
+    {
+      "nodeid": "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+      "passed_in_successful_modes": [
+        "final17-no-cov",
+        "final35-no-cov"
+      ]
+    }
+  ]
+}

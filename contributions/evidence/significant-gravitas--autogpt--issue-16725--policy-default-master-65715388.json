@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-16T11:37:33+00:00",
+  "default_branch": "master",
+  "default_ref": {
+    "ref": "refs/heads/master",
+    "node_id": "REF_kwDOJKSTjLFyZWZzL2hlYWRzL21hc3Rlcg",
+    "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/git/refs/heads/master",
+    "object": {
+      "sha": "657153887ea25aca92014ee713f9ceb344378e74",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/git/commits/657153887ea25aca92014ee713f9ceb344378e74"
+    }
+  },
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha": "6355ec5679fd7f4d92624af519166c7418c99ba5",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/AGENTS.md"
+    },
+    {
+      "path": "autogpt_platform/AGENTS.md",
+      "sha": "b5a0ed5da5e34b556d7a42381ec483c5e5f9e6dd",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/autogpt_platform/AGENTS.md"
+    },
+    {
+      "path": "autogpt_platform/backend/AGENTS.md",
+      "sha": "071b2ebec05f70ca0b303095d9ded0bd7dff48be",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/autogpt_platform/backend/AGENTS.md"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha": "dedc6a8f3a7b4757d21af3e3fa8f105f3eb0c510",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/.github/PULL_REQUEST_TEMPLATE.md"
+    }
+  ],
+  "comparison": "All four returned Git blob SHAs equal local git ls-tree 0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5 results; archived full text therefore remains exact for current default branch as well."
+}

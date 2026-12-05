@@ -1,0 +1,274 @@
+{
+  "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726",
+  "observed_head": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "behind",
+  "commits": 4,
+  "changed_files": 12,
+  "old_head": "ba7417993c987db84301a8c8898d81cfd7057f25",
+  "publication": "ordinary fast-forward",
+  "body_exact_match": true,
+  "body_sha256": "b9c7ccd9792dab4ed02759b3b00556373e625435cd39dc5453c65af72fa6685c",
+  "statuses": [
+    {
+      "context": "Vercel",
+      "state": "failure",
+      "description": "Authorization required to deploy.",
+      "target_url": "https://vercel.com/git/authorize?team=Significant%20Gravitas&slug=significant-gravitas&teamId=team_iEEflZloqMvrr0XIDfb2B3tA&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%22623b2cac752f85ff4e79e7b202a9e969d5291da7%22%7D%2C%22id%22%3A%22QmVZfx1SyX56bUBnup26bUsMzTiAmhY8D85TgQ7b4N56p3%22%2C%22org%22%3A%22Significant-Gravitas%22%2C%22prId%22%3A16726%2C%22repo%22%3A%22AutoGPT%22%7D"
+    },
+    {
+      "context": "license/cla",
+      "state": "success",
+      "description": "Contributor License Agreement is signed.",
+      "target_url": "https://cla-assistant.io/Significant-Gravitas/AutoGPT?pullRequest=16726"
+    },
+    {
+      "context": "security/snyk (significant-gravitas)",
+      "state": "success",
+      "description": "No manifest changes detected in 4 projects",
+      "target_url": "https://app.snyk.io/org/significant-gravitas/pr-checks/9a680744-20ce-47f4-91a8-4fa33bffbc47"
+    }
+  ],
+  "checks": [
+    {
+      "id": 133296054972,
+      "name": "CodeRabbit",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/runs/133296054972"
+    },
+    {
+      "id": 133295897645,
+      "name": "test (3.13, util-executor)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897645"
+    },
+    {
+      "id": 133295897634,
+      "name": "test (3.12, util-executor)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897634"
+    },
+    {
+      "id": 133295897574,
+      "name": "test (3.11, data)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897574"
+    },
+    {
+      "id": 133295897565,
+      "name": "test (3.11, util-executor)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897565"
+    },
+    {
+      "id": 133295897560,
+      "name": "Test workflow scripts (PR head)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384845/job/133295897560"
+    },
+    {
+      "id": 133295897558,
+      "name": "test (3.13, data)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897558"
+    },
+    {
+      "id": 133295897543,
+      "name": "test (3.13, remainder)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897543"
+    },
+    {
+      "id": 133295897529,
+      "name": "test (3.13, copilot)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897529"
+    },
+    {
+      "id": 133295897515,
+      "name": "test (3.12, data)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897515"
+    },
+    {
+      "id": 133295897496,
+      "name": "test (3.11, copilot)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897496"
+    },
+    {
+      "id": 133295897495,
+      "name": "test (3.12, copilot)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897495"
+    },
+    {
+      "id": 133295897406,
+      "name": "test (3.12, remainder)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897406"
+    },
+    {
+      "id": 133295897389,
+      "name": "type-check (3.12)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897389"
+    },
+    {
+      "id": 133295897342,
+      "name": "type-check (3.11)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897342"
+    },
+    {
+      "id": 133295897319,
+      "name": "type-check (3.13)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897319"
+    },
+    {
+      "id": 133295897109,
+      "name": "autogpt-libs-test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897109"
+    },
+    {
+      "id": 133295897084,
+      "name": "Check PR Status",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384845/job/133295897084"
+    },
+    {
+      "id": 133295897082,
+      "name": "test (3.11, remainder)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295897082"
+    },
+    {
+      "id": 133295896791,
+      "name": "Analyze (python)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384607/job/133295896791"
+    },
+    {
+      "id": 133295896748,
+      "name": "lint",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384487/job/133295896748"
+    },
+    {
+      "id": 133295896564,
+      "name": "dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384629/job/133295896564"
+    },
+    {
+      "id": 133295896522,
+      "name": "Analyze (typescript)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384607/job/133295896522"
+    },
+    {
+      "id": 133295896123,
+      "name": "check API types",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384423/job/133295896123"
+    },
+    {
+      "id": 133295896083,
+      "name": "native server journeys",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384532/job/133295896083"
+    },
+    {
+      "id": 133295895987,
+      "name": "end-to-end tests (journeys)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384423/job/133295895987"
+    },
+    {
+      "id": 133295895686,
+      "name": "end-to-end tests (smoke)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384423/job/133295895686"
+    },
+    {
+      "id": 133295895366,
+      "name": "check-overlaps",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384469/job/133295895366"
+    },
+    {
+      "id": 133295895036,
+      "name": "check-docs-sync",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866384447/job/133295895036"
+    },
+    {
+      "id": 133295869198,
+      "name": "sync-labels",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866369602/job/133295869198"
+    },
+    {
+      "id": 133295856726,
+      "name": "scope",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866369811/job/133295856726"
+    },
+    {
+      "id": 133295856670,
+      "name": "conflicts",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866369811/job/133295856670"
+    },
+    {
+      "id": 133295856310,
+      "name": "size",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/43866369811/job/133295856310"
+    },
+    {
+      "id": 133295845159,
+      "name": "Vercel Agent Review",
+      "status": "completed",
+      "conclusion": "neutral",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/runs/133295845159"
+    }
+  ],
+  "recorded_at": "2026-11-16 12:26:54 UTC"
+}

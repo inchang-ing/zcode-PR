@@ -1,0 +1,11 @@
+WARN `--no-project` was provided, but no project was found
+Downloading hf-xet (3.7MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading tokenizers (2.7MiB)
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+Installed 28 packages in 178ms
+scope=sdk_compatibility_only; ddtrace is not imported
+anthropic 0.28.0 E:\zcode-PR\work\backlog-20261116\datadog\uv-cache\archive-v0\Ck8ClgEAXpGFp183\Lib\site-packages\anthropic\__init__.py
+SDK_SHAPES_OK: 8 parameter combinations constructed with the real SDK

@@ -1,0 +1,63 @@
+commit=54535b4c185d0555bf2fbc89c8593b4389f7bc6e
+command=E:\zcode-PR\work\ag_venv\Scripts\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe -q --tb=short -p no:cacheprovider
+ran_at=2026-11-16T10:08:38.592535+00:00
+PYTHONPATH=E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src;E:\zcode-PR\work\backlog-20261116\agentscope\test-deps
+3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]
+Windows-11-10.0.26100-SP0
+E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\__init__.py
+E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\app\_manager\_wakeup_dispatcher.py
+...FF..                                                                  [100%]
+================================== FAILURES ===================================
+_ TestWakeupDispatcherResubscribe.test_reused_startup_rejects_subscription_ending_after_ready _
+tests\service_wakeup_dispatcher_test.py:3080: in test_reused_startup_rejects_subscription_ending_after_ready
+    await self._assert_reused_startup_fails(None)
+tests\service_wakeup_dispatcher_test.py:3068: in _assert_reused_startup_fails
+    with self.assertRaisesRegex(RuntimeError, "subscription"):
+E   AssertionError: RuntimeError not raised
+---------------------------- Captured stderr call -----------------------------
+2026-11-16 18:08:57,147 | WARNING | _wakeup_dispatcher:_loop:289 - WakeupDispatcher subscription ended; resubscribing.
+------------------------------ Captured log call ------------------------------
+WARNING  as:_wakeup_dispatcher.py:289 WakeupDispatcher subscription ended; resubscribing.
+_ TestWakeupDispatcherResubscribe.test_reused_startup_rejects_subscription_error_after_ready _
+tests\service_wakeup_dispatcher_test.py:3086: in test_reused_startup_rejects_subscription_error_after_ready
+    await self._assert_reused_startup_fails(ConnectionError("lost"))
+tests\service_wakeup_dispatcher_test.py:3068: in _assert_reused_startup_fails
+    with self.assertRaisesRegex(RuntimeError, "subscription"):
+E   AssertionError: RuntimeError not raised
+---------------------------- Captured stderr call -----------------------------
+2026-11-16 18:08:57,712 | ERROR   | _wakeup_dispatcher:_loop:285 - WakeupDispatcher loop crashed; resubscribing.
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\app\_manager\_wakeup_dispatcher.py", line 277, in _loop
+    async for _signal in self._bus.subscribe(
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_wakeup_dispatcher_test.py", line 3063, in subscribe
+    raise error
+ConnectionError: lost
+------------------------------ Captured log call ------------------------------
+ERROR    as:_wakeup_dispatcher.py:285 WakeupDispatcher loop crashed; resubscribing.
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\checkout\src\agentscope\app\_manager\_wakeup_dispatcher.py", line 277, in _loop
+    async for _signal in self._bus.subscribe(
+  File "E:\zcode-PR\work\backlog-20261116\agentscope\checkout\tests\service_wakeup_dispatcher_test.py", line 3063, in subscribe
+    raise error
+ConnectionError: lost
+=========================== short test summary info ===========================
+FAILED tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe::test_reused_startup_rejects_subscription_ending_after_ready
+FAILED tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe::test_reused_startup_rejects_subscription_error_after_ready
+2 failed, 5 passed in 12.20s
+Name                                                                Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------------------
+src\agentscope\app\_manager\__init__.py                                 6      0      0      0   100%
+src\agentscope\app\_manager\_background_task_manager.py               282    183     72      0    28%   186-188, 207, 228-276, 313-317, 362-416, 424-452, 456-464, 473-498, 506-535, 542-570, 574-583, 595-608, 632-639, 667-672, 694, 715-728, 749-760, 772, 776-838
+src\agentscope\app\_manager\_cancel_dispatcher.py                      87     73     30      0    12%   72-80, 89-109, 113-127, 140-155, 164-190, 208-230, 244-257, 271-278
+src\agentscope\app\_manager\_chat_input_queue.py                      334    226     88      9    29%   84, 94, 104->exit, 136-137, 140, 157-160, 167-170, 189, 198-199, 221-279, 293-297, 331-361, 395-412, 438-651, 672-753, 777-781, 798-815, 829-856, 880-890, 908-916, 941-954, 983-984, 999-1007
+src\agentscope\app\_manager\_chat_run_registry.py                      33     13     10      2    51%   77-78, 92->exit, 110, 118, 127-140
+src\agentscope\app\_manager\_scheduler\__init__.py                      2      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_scheduler_manager.py          177    142     36      0    16%   84-98, 114-137, 141-149, 182-329, 366-441, 454-460, 481-482, 486-507, 523-537, 541-543, 554-569, 584-591, 603, 639
+src\agentscope\app\_manager\_scheduler\_tools\__init__.py               5      0      0      0   100%
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_create.py      47     16      0      0    66%   147-151, 159, 208-240
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_delete.py      40     17      2      0    55%   78-82, 90, 119-152
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_list.py        34     14      4      0    53%   61-63, 71, 84-112
+src\agentscope\app\_manager\_scheduler\_tools\_schedule_view.py        33     12      2      0    60%   65-67, 75, 95-135
+src\agentscope\app\_manager\_wakeup_dispatcher.py                     179     60     44     11    64%   175-176, 188, 220, 222-225, 229, 284, 304-314, 326-328, 335-340, 392-405, 429-451, 460-470, 483-508, 545, 561-568, 617-645
+---------------------------------------------------------------------------------------------------------------
+TOTAL                                                                1259    756    288     22    35%

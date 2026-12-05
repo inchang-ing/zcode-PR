@@ -1,0 +1,94 @@
+{
+  "pr": "https://github.com/pylint-dev/pylint/pull/11770",
+  "review_role": "Independent read-only agent review; no project edits, claims, commits, pushes or GitHub writes",
+  "original_remote_commit": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+  "base_commit": "278fc1bec30e8dba13b073e2b43dbb98daacc8cd",
+  "final_commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+  "final_checkout": "E:/zcode-PR/work/backlog-20261105/ci/pylint-11770-publish",
+  "final_checkout_clean": true,
+  "decision": "No remaining concrete blocking finding within the final limited nested-literal scope; real-source regression verification, tool-visible patch coverage and supplemental native guard measurement completed",
+  "source_review": {
+    "helper_call_chain": "_check_consumer -> _is_variable_violation -> _maybe_used_and_assigned_at_once -> new recursive Dict value helper",
+    "consumption_side_effect": "_check_consumer returns definition nodes; mark_as_consumed causes later reads of the same name to skip used-before-assignment analysis",
+    "visit_order": "Real astroid IfExp fields are test, body, orelse; test self-reads are visited before safe branch reads",
+    "original_defect": "A statement-wide recursive any-IfExp exemption suppressed unrelated, self-referencing, wrong-target and short-circuit unbound reads",
+    "intermediate_defect_found": "Unrestricted nodes_of_class(IfExp) could exempt a read under an unexecuted outer IfExp/BoolOp/Compare and consume the name before a later genuine unbound read",
+    "final_constraint": "Require actual read to belong to the matched IfExp branch, a direct NamedExpr test assigning the same name in the same scope, and only eager Dict/BaseContainer ancestors between the IfExp and the helper value root",
+    "scope": "Existing shallow helper cases and global NamesConsumer behavior are unchanged",
+    "earlier_pr_11661": "Earlier PR still misses the nested-dict positive reproduced by this PR; overlap alone is not a reason to close this PR"
+  },
+  "evidence": {
+    "original_boundary_cases": "E:/zcode-PR/work/backlog-20261105/ci/pylint-boundaries-results.json",
+    "additional_original_cases": "additional-current.json",
+    "intermediate_consumption_counterexamples": "ast-consumption-current.json",
+    "local_design_probe_not_final_source": "eager-helper-probe.json",
+    "final_source": "final-source-verification.json",
+    "final_runner": "verify_final_source.py",
+    "native_guard_measurement": "final-monitoring-guard-trace.json",
+    "baseline_environment_note": "Independent initial additional/AST probes used installed astroid 4.3.2; final verification explicitly imports the official astroid 4.3.4 overlay matching implementation-owner tests"
+  },
+  "independent_final_verification": {
+    "ran_at": "2026-11-05T05:30:22.841089+00:00",
+    "command": "E:/zcode-PR/workspaces/pylint-venv/Scripts/python.exe E:/zcode-PR/work/backlog-20261105/ci/pylint-review/verify_final_source.py E:/zcode-PR/work/backlog-20261105/ci/pylint-11770-publish 4d6c810e235fbbc9cc760021cf911a8d880b722e",
+    "runner_exit_code": 0,
+    "real_entry": "Pylint CLI with used-before-assignment enabled, actual clean final source and official astroid dependency overlay; no monkeypatches",
+    "python": "3.12.4",
+    "pylint": "4.2.0-dev0",
+    "astroid": "4.3.4",
+    "functions_executed_at_runtime_and_linted": 21,
+    "expected_diagnostic_sets_match": true,
+    "target_unbound_read_regressions_reported": 9,
+    "supported_positive_functions_without_e0601": 4,
+    "known_existing_missed_diagnostic_functions": 6,
+    "known_existing_false_positive_functions": 2,
+    "target_negative_coverage": [
+      "Short-circuited direct test with or and with and/else",
+      "Self-referencing assignment test",
+      "Wrong walrus target",
+      "Unbound read in an earlier dictionary item",
+      "Outer conditional skips the candidate assignment in either branch",
+      "Outer Boolean expression skips the candidate assignment",
+      "Chained comparison skips the candidate assignment"
+    ],
+    "positive_coverage": [
+      "Direct branch read",
+      "Else branch read",
+      "Nested dictionary key expression",
+      "Subsequent dictionary item following an executed binding"
+    ]
+  },
+  "implementation_owner_evidence_inspected": {
+    "test_only_before_commit": "4a1841fac4d30bd68d6225cb92c6b6fc0a136137",
+    "same_complete_fixture_blob": "420b4363f3baab770272d64cd4b13cc0710025ab",
+    "final_run": "E:/zcode-PR/work/backlog-20261105/ci/pylint-final-run.json",
+    "final_log": "E:/zcode-PR/work/backlog-20261105/ci/pylint-final.log",
+    "result": "42 passed, 2 skipped, 962 deselected in 25.61s; exit code 0",
+    "scope": "Variables checker unit tests plus used_before_assignment functional selection",
+    "ruff": "All checks passed, E:/zcode-PR/work/backlog-20261105/ci/pylint-ruff-final.log",
+    "patch_branch_coverage": "pylint-coverage-summary.json on the same final commit reports empty missing executable-line and tool-visible missing-branch intersections for both full PR and follow-up diff; coverage.py does not expose generator short-circuit arcs",
+    "patch_branch_coverage_evidence": "E:/zcode-PR/work/backlog-20261105/ci/pylint-coverage-summary.json"
+  },
+  "supplemental_native_guard_measurement": {
+    "ran_at": "2026-11-05T05:30:23.853700+00:00",
+    "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+    "runner": "monitor_final_guards.py",
+    "evidence": "final-monitoring-guard-trace.json",
+    "real_entry": "Actual Pylint Run on committed functional fixture and the two independent real-source probe files, using official astroid 4.3.4",
+    "instrumentation": "CPython 3.12 sys.monitoring.BRANCH/PY_RETURN/PY_YIELD enabled only on actual helper and nested code objects; no source edits or monkeypatches",
+    "conditional_jump_points": 9,
+    "conditional_directions_required": 18,
+    "conditional_directions_observed": 18,
+    "missing_conditional_directions": 0,
+    "helper_and_two_generators_and_takewhile_lambda": "False and True returns/yields observed for every code object",
+    "meaningful_added_case": "An outer unbound read followed by a same-name walrus inside a deferred lambda exercises the real different-scope rejection",
+    "measurement_limit": "Supplemental CPython bytecode branch evidence, not a claim that coverage.py measured every generator arc or that Ubuntu CI was run",
+    "superseded_artifact": "final-guard-trace.json uses sys.settrace and has generator opcode event gaps; it must not be used to infer source coverage"
+  },
+  "explicit_limits": [
+    "The helper deliberately does not generalize to arbitrary Compare/Boolean test expressions or conditional/lazy/Call wrappers",
+    "A wrapped Compare test and a valid outer conditional retain pre-existing false positives in the independent probe",
+    "Lambda default reads, empty comprehensions, unevaluated generators, statement if/loop cases have existing missing diagnostics",
+    "The try/except example is precisely a pre-existing consumption gap exposed by removing a false positive: base reports the safe branch read, and never correctly reports the actual unbound return; original PR already has no diagnostic",
+    "No global consumer/control-flow refactor or claim of general used-before-assignment correctness is made"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "qdrant--qdrant-client--issue-1693",
+  "repo": "qdrant/qdrant-client",
+  "issue": 1693,
+  "pr": 1694,
+  "title": "Bug: _check_compatibility ignores verify parameter, causing SSL warnings with custom certificates",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "input-validation",
+  "created_at": "2026-11-13T08:28:57+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-13T08:10:00+00:00",
+    "summary": "Live re-check this round: no CONTRIBUTING.md and no AGENTS.md at the repo root (contents listing) and none in .github/ (only CODEOWNERS, PULL_REQUEST_TEMPLATE.md, dependabot.yml, workflows). The PR template requires branching from `dev`, checking for duplicate PRs, running tests and pre-commit hooks; it contains no AI ban and no claim-first/assign gate. README's contribution note only asks for `pre-commit install`. repository_policy.policy_reason returns empty. The repository is an admitted official client repo in the fresh pool (1378 stars).",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/blob/master/.github/PULL_REQUEST_TEMPLATE.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client"
+      }
+    ],
+    "labels": [],
+    "assignees": []
+  },
+  "collision": {
+    "status": "unverified",
+    "checked_at": "2026-12-02T20:58:19.915048+00:00",
+    "summary": "Retrospective correction: earlier PR #1674 (created 2026-11-05) implements this same verify-forwarding scope and merged 2026-12-02T18:40:15Z. Original 2026-11-13 clear statement is preserved in provenance and must not authorize further publication; this PR is superseded, not awaiting conflict-resolution code.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/pull/1674"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/pull/1694#issuecomment-6848111220"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/test_common.py verify-forwarding regression suite (7 new tests)",
+    "summary": "Discriminating A/B: the 7 new tests in tests/test_common.py cover verify forwarding from the QdrantRemote/AsyncQdrantRemote constructors through _check_compatibility into get_server_version's httpx.get call. Before (sources at base commit ff8a8db, new tests applied): 7 failed / 23 passed, exit 1 - TypeError on the old get_server_version signature and missing verify kwarg captured from httpx.get. After (commit 120c781): 30 passed (23 pre-existing + 7 new), exit 0. Raw logs: contributions/evidence/qdrant--1693--before-pytest.log (sha256 843659a739917f63b0299ad8c30d82639a4c4b76daf2fe90dde56f8213fe3d58) and contributions/evidence/qdrant--1693--after-pytest.log (sha256 986ab55a070cf9472f04f96567d7d980ef74d2af8361dc162dea4965f64b1e9d). Also mypy (repo mypy.ini) clean on the three changed source files and ruff format --line-length=99 clean on all four changed files.",
+    "base_commit": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+    "before": {
+      "commit": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+      "command": "python -m pytest tests/test_common.py -q",
+      "environment": "Windows (Git Bash), Python 3.13.14 venv _qdrant_venv (pip install -e . pytest), checkout E:/zcode-PR/_qdrant_src; source tree for the run taken from the listed commit with the new tests/test_common.py applied",
+      "test_case": "tests/test_common.py verify-forwarding regression suite (7 new tests)",
+      "ran_at": "2026-11-13T08:27:00+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/qdrant--1693--before-pytest.log",
+        "sha256": "843659a739917f63b0299ad8c30d82639a4c4b76daf2fe90dde56f8213fe3d58"
+      }
+    },
+    "after": {
+      "commit": "120c7813fe0c142dc44b72538480375920aae86a",
+      "command": "python -m pytest tests/test_common.py -q",
+      "environment": "Windows (Git Bash), Python 3.13.14 venv _qdrant_venv (pip install -e . pytest), checkout E:/zcode-PR/_qdrant_src; source tree for the run taken from the listed commit with the new tests/test_common.py applied",
+      "test_case": "tests/test_common.py verify-forwarding regression suite (7 new tests)",
+      "ran_at": "2026-11-13T08:28:00+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/qdrant--1693--after-pytest.log",
+        "sha256": "986ab55a070cf9472f04f96567d7d980ef74d2af8361dc162dea4965f64b1e9d"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T20:58:19.915048+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "duplicate",
+    "summary": "Still OPEN. Superseded by merged upstream #1674; independent real-HTTPS comparison passes this PR and current dev. Explicit user approval to close and publish the prepared note is pending. This is not a merge of our PR.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/pull/1674"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/qdrant--1693--supersession-20261203.json",
+        "sha256": "05243b9054108ba2024d10ad69d042ed829fcb9daf2696b5e0165bb101b33a73"
+      }
+    ]
+  },
+  "next_actions": [
+    "Await specific approval to close PR1694 and publish work/mail-pr-20261203-k/qdrant1694/closure-note.md; do not push a duplicate conflict resolution.",
+    "Keep the original remote branch, complete patch, verified range bundle and all test evidence."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/qdrant--1693--record-before-supersession-20261203.json",
+      "sha256": "f04b305ee58ff67a41e5627eaa0c20863854355b559f2b51b2609327a18c63c6"
+    }
+  ],
+  "submission": {
+    "head": "120c7813fe0c142dc44b72538480375920aae86a",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/qdrant--qdrant-client--issue-1693--body-33aaa5244a8a02a0d41e27efec051283e2d29114c01247fc9c91062e26d7cd96.md",
+      "sha256": "33aaa5244a8a02a0d41e27efec051283e2d29114c01247fc9c91062e26d7cd96"
+    },
+    "claims": [
+      {
+        "text": "- `python -m pytest tests/test_common.py -q`: 7 new regression tests fail on the base commit (`7 failed, 23 passed`, exit 1) and all 30 tests pass on the final commit (`30 passed`, exit 0). The new tests cover verify forwarding at the `get_server_version` level (custom CA path, `False`, `True`, default), both `_check_compatibility` implementations, and the constructor-to-version-check wiring.",
+        "run": "after"
+      },
+      {
+        "text": "- `mypy` (repository `mypy.ini`) reports no issues in the three changed source files; `ruff format --line-length=99 --check` passes on all four changed files.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Limitation: only the `verify` setting is forwarded to the version probe (per the issue's proposed solution); other httpx TLS options such as `cert` are still not passed. The TLS handshake against a live private-CA server was not reproduced locally; verification is unit-level on Windows and the upstream CI matrix covers the full suite."
+    ],
+    "feedback": []
+  }
+}

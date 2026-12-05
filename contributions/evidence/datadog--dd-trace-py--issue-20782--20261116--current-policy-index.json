@@ -1,0 +1,11 @@
+{
+  "AGENTS.md": "681ab4d6d5cf8c99a76bb4c240b2492c22ab85b3a910de7152714df0c7ed1b43",
+  "docs/contributing.rst": "7e482281c1af9dfdc8c6884574f96df8a107210659522afc8c9ad595a20a83e0",
+  "docs/contributing-testing.rst": "e69642853098253ab7a7ee2e9506bca31994601c044c3cb3e325d44c0f8b3975",
+  ".github/PULL_REQUEST_TEMPLATE.md": "aabc7a69bb7feabf1a123e63d043d033575e167efb23ae28eafa72c6cd47c7b2",
+  ".agents/skills/run-tests/SKILL.md": "136d7243d22bf9d929a82caa019eb5852053c60e45fe768213e464ff57d861c9",
+  ".agents/skills/lint/SKILL.md": "a785c0385c54ff419178a0f11d6831ac868c19189809238dd5c89fb320cfb1de",
+  ".agents/skills/apm-integrations/SKILL.md": "9a923ffa27857f1328397b2d8eb1a392c1ec6a760d7a24bb5ec6d3d3fe736e96",
+  ".agents/skills/llmobs-integrations/SKILL.md": "04f1d3bed74a1e7582d33d8ae9c390c9a0c39f4d01a6f67bab54e5071f7f3216",
+  ".agents/skills/releasenote/SKILL.md": "1036fb35deaa055f8fc2844769860e7f23da014feb6242bdc5360196761ac224"
+}

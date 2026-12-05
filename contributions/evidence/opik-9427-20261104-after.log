@@ -1,0 +1,4 @@
+{"ran_at": "2026-11-04T14:03:01.602455+00:00", "commit": "15a4bacc08a45f7e91ecacb6dcd16c879380f217", "cwd": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python", "command": ["E:\\zcode-PR\\opik-venv\\Scripts\\python.exe", "-m", "pytest", "tests/unit/api_objects/dataset/test_dataset_client.py", "tests/unit/api_objects/dataset/test_dataset_streaming.py", "-q", "--basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-after-final-commit"], "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python\\src;E:\\zcode-PR\\work\\backlog-20261104\\opik-test-deps"}
+..........................................................s............. [ 74%]
+.........................                                                [100%]
+96 passed, 1 skipped in 2.71s

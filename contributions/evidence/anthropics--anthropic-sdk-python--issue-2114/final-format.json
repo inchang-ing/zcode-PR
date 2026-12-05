@@ -1,0 +1,15 @@
+{
+  "started": "2026-12-03T02:46:55.815840+00:00",
+  "finished": "2026-12-03T02:46:59.223946+00:00",
+  "commit": "8fe4286c2bc1b7c608c298a0a435081a4ba8f4e4",
+  "command": [
+    "E:/git/Git/bin/bash.exe",
+    "./scripts/format"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 0,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "==> Running ruff\n2 files reformatted, 3684 files left unchanged\nAll checks passed!\n3686 files left unchanged\n==> Formatting docs\n",
+  "stderr_tail": ""
+}

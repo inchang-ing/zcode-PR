@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/DataDog/dd-trace-py/pull/20877",
+  "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+  "body_sha256": "99cb316652cf958dfbb20dccbdd3d5ceafdf0fc9993f796d180d1cace0d734f7",
+  "body_exact_match": true,
+  "updated_at": "2026-12-02T14:47:42Z",
+  "no_code_changes": true,
+  "channel": "GitHub connector",
+  "check_runs": [
+    {
+      "name": "devflow/mergegate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DataDog/dd-trace-py/runs/143521324415"
+    },
+    {
+      "name": "Team freeze guard",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DataDog/dd-trace-py/actions/runs/46898482591/job/143521263719"
+    }
+  ]
+}

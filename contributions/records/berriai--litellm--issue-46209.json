@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "berriai--litellm--issue-46209",
+  "repo": "BerriAI/litellm",
+  "issue": 46209,
+  "pr": 46262,
+  "title": "Preserve streamed list content in accumulated and final text",
+  "kind": "bug",
+  "problem_type": "streaming-content-loss",
+  "approach": "content-normalization",
+  "created_at": "2026-10-13T19:00:29Z",
+  "policy": {
+    "status": "unverified",
+    "checked_at": "2026-12-03T02:13:30.727815+00:00",
+    "summary": "已读当前.github/CONTRIBUTING及AGENTS，LLM translation必须真实proxy/provider前后证明，shared代码列全受影响route，mock与替代模型不能证明报告中的Azure部署。当前缺此证明，不能发布本地未验证代码或登记无我方待办等待。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/blob/main/.github/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/blob/main/AGENTS.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "issue#46209有旧认领评论，尚需澄清；编号搜索仅见我方PR不等于无认领。未把本地合并当成投稿许可。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/BerriAI/litellm/issues/46209"
+      }
+    ]
+  },
+  "verification": {
+    "status": "unverified",
+    "case": "streamed-list-content-wrapper-and-builder",
+    "summary": "保留Nov4本地6a18b73前后测试作为历史，不能归到当前公开021c260。当前tip只有CLA状态、无CheckRuns，未有真实proxy/provider前后证明；正文已撤销当前测试/全CI/全部自动评审通过勾选，并标历史提交及未验证reasoning保留。没有代码推送。",
+    "method": "regression",
+    "base_commit": null,
+    "before": {
+      "commit": "9c581fa57f7b7481629dea49c2c713676510dd9a",
+      "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-before-commit tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_delta_content_list_accumulates_as_str tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta -q",
+      "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+      "test_case": "streamed-list-content-wrapper-and-builder",
+      "ran_at": "2026-11-04T14:13:05.840365+00:00",
+      "exit_code": 1,
+      "scope": "project",
+      "result": "regression_failed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/litellm-46262-20261104-before.log",
+        "sha256": "11ca33e85a321e7418d7e9dfca0ecbb71fb6374f9589986433222d28642c2a4b"
+      }
+    },
+    "after": {
+      "commit": "6a18b73e8ab8be1c71a50a14ac4c26ac6dc891c2",
+      "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-after-commit tests/unit/litellm_core_utils/test_streaming_handler.py tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py -k \"delta_content_list or content_part_list or delta_content_as_str or content_part_with_null_text\" -q",
+      "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+      "test_case": "streamed-list-content-wrapper-and-builder",
+      "ran_at": "2026-11-04T14:13:06.601265+00:00",
+      "exit_code": 0,
+      "scope": "project",
+      "result": "passed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/litellm-46262-20261104-after.log",
+        "sha256": "b9d469740b16c4910a2c87cbe33fe0dad21233d1e3d0259363a91c9c229daf7b"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-03T02:13:30.727815+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "ggbdpq在2026-10-13T14:01:39Z先声明接手流式list content问题，我方PR在19:00:29Z创建；所读issue评论/时间线未见撤回或转交。未发现该作者同号PR不等于已释放认领。",
+        "observed_at": "2026-12-03T02:13:30.727815+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/BerriAI/litellm/issues/46209#issuecomment-6147309874"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "emerzon在原issue要求覆盖mixed thinking/text块的reasoning保留；当前未建立该项验证。",
+        "observed_at": "2026-12-03T02:13:30.727815+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/BerriAI/litellm/issues/46209#issuecomment-6888255084"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "先解决先前认领/协调边界，再考虑继续实现；不宣称对方已放弃。",
+    "需要实际受影响Azure AI Foundry mistral-medium-3-5部署、完整工具续接输入及当前tip真实proxy/provider前后证明，覆盖reasoning与全部受影响路由；有限.env/环境变量查找未发现相关项，不代表所有位置均无凭证。",
+    "当前公开021c260需要重新验证，旧6a18b73与正文历史4cb55382不作当前通过证据；不发催评或发布本地未完成补丁。"
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-result.json",
+      "sha256": "609cf5aac1de00f52544f1542ca4d3d34cc7c1911aabd37541304e5bcbfd6f03"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-baseline-full.log",
+      "sha256": "d90d4f9e1e865be8626580c42a53ca69ea729521d8a0fdb8fbf738961b5b11e5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-20261104-after-full.log",
+      "sha256": "48b2aa319e333fc5e7374207cef9523db3e2c06e501eca7f8b08022d34ea465d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/litellm-46262-body-audit-20261203/publication.json",
+      "sha256": "65b0f0e27f4a16227bd6de72df1cdd8d18f92b5eb5857abf993191d0c9eed479"
+    }
+  ],
+  "verification_history": [
+    {
+      "status": "recorded",
+      "case": "streamed-list-content-wrapper-and-builder",
+      "summary": "提交绑定的test-only基线两例失败；本地合并后新增5例通过。完整574例基线17失败/557通过，合并后13失败/561通过，无新增失败，非全绿。",
+      "method": "regression",
+      "base_commit": null,
+      "before": {
+        "commit": "9c581fa57f7b7481629dea49c2c713676510dd9a",
+        "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-before-commit tests/unit/litellm_core_utils/test_streaming_handler.py::test_streaming_delta_content_list_accumulates_as_str tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py::test_stream_chunk_builder_joins_content_part_list_delta -q",
+        "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+        "test_case": "streamed-list-content-wrapper-and-builder",
+        "ran_at": "2026-11-04T14:13:05.840365+00:00",
+        "exit_code": 1,
+        "scope": "project",
+        "result": "regression_failed",
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/litellm-46262-20261104-before.log",
+          "sha256": "11ca33e85a321e7418d7e9dfca0ecbb71fb6374f9589986433222d28642c2a4b"
+        }
+      },
+      "after": {
+        "commit": "6a18b73e8ab8be1c71a50a14ac4c26ac6dc891c2",
+        "command": "E:\\zcode-PR\\.venv-litellm\\Scripts\\python.exe -c \"import runpy,site,sys;site.addsitedir(sys.argv.pop(1));runpy.run_module(\\\"pytest\\\",run_name=\\\"__main__\\\")\" E:\\zcode-PR\\work\\backlog-20261104\\litellm-test-deps --basetemp E:\\zcode-PR\\work\\backlog-20261104\\pytest-tmp-after-commit tests/unit/litellm_core_utils/test_streaming_handler.py tests/unit/litellm_core_utils/test_streaming_chunk_builder_utils.py -k \"delta_content_list or content_part_list or delta_content_as_str or content_part_with_null_text\" -q",
+        "environment": "Windows/Python3.12.4; real LiteLLM checkout with identical isolated dependencies and release native wheel; no live provider calls; native NativeDatabase missing in broad suite",
+        "test_case": "streamed-list-content-wrapper-and-builder",
+        "ran_at": "2026-11-04T14:13:06.601265+00:00",
+        "exit_code": 0,
+        "scope": "project",
+        "result": "passed",
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/litellm-46262-20261104-after.log",
+          "sha256": "b9d469740b16c4910a2c87cbe33fe0dad21233d1e3d0259363a91c9c229daf7b"
+        }
+      }
+    }
+  ]
+}

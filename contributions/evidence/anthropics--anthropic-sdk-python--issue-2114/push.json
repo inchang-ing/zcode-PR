@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-03T02:51:06.163082+00:00",
+  "finished": "2026-12-03T02:51:10.931589+00:00",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "command": [
+    "E:/git/Git/cmd/git.exe",
+    "push",
+    "fork",
+    "HEAD:refs/heads/codex/fix-2114-bedrock-beta-default-headers"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 0,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "",
+  "stderr_tail": "remote: \nremote: Create a pull request for 'codex/fix-2114-bedrock-beta-default-headers' on GitHub by visiting:        \nremote:      https://github.com/inchang-ing/anthropic-sdk-python/pull/new/codex/fix-2114-bedrock-beta-default-headers        \nremote: \nTo github.com:inchang-ing/anthropic-sdk-python.git\n * [new branch]        HEAD -> codex/fix-2114-bedrock-beta-default-headers\n"
+}

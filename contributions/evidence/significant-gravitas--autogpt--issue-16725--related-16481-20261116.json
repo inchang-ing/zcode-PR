@@ -1,0 +1,108 @@
+{
+  "checked_at_utc": "2026-11-16 12:35:42 UTC",
+  "repository": "Significant-Gravitas/AutoGPT",
+  "scope": "Read-only bounded check of PR #16481 metadata, complete changed-file list, both direct-route patches and external-route test patch. No source, record, body or remote mutation.",
+  "metadata": {
+    "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16481",
+    "number": 16481,
+    "state": "closed",
+    "merged": true,
+    "draft": false,
+    "title": "fix(blocks): run direct block execution off the server loop and bound block work",
+    "base": "dev",
+    "base_sha": "58220dffd2d75734764faaae1dd1676326632fe7",
+    "head": "bently/secrt-3309-run-direct-block-executions-on-a-bounded-worker-pool-and-cap",
+    "head_sha": "63562696c1f601df4363ae65778e67afdcd2e044",
+    "merge_commit_sha": "36fef815e068d4e97a9328837cfe349cc6fdf83f",
+    "created_at": "2026-11-01T00:18:01Z",
+    "merged_at": "2026-11-01T20:18:20Z",
+    "closed_at": "2026-11-01T20:18:20Z",
+    "updated_at": "2026-11-01T20:18:22Z",
+    "changed_files": 18,
+    "additions": 2108,
+    "deletions": 80
+  },
+  "changed_filenames": [
+    "autogpt_platform/backend/backend/api/external/v1/routes.py",
+    "autogpt_platform/backend/backend/api/external/v1/routes_test.py",
+    "autogpt_platform/backend/backend/api/features/blocks/routes.py",
+    "autogpt_platform/backend/backend/api/features/blocks/routes_execution_budget_test.py",
+    "autogpt_platform/backend/backend/blocks/autopilot.py",
+    "autogpt_platform/backend/backend/blocks/autopilot_permissions_test.py",
+    "autogpt_platform/backend/backend/blocks/data_manipulation.py",
+    "autogpt_platform/backend/backend/blocks/data_manipulation_test.py",
+    "autogpt_platform/backend/backend/blocks/sampling.py",
+    "autogpt_platform/backend/backend/blocks/sampling_test.py",
+    "autogpt_platform/backend/backend/blocks/xml_parser.py",
+    "autogpt_platform/backend/backend/blocks/xml_parser_test.py",
+    "autogpt_platform/backend/backend/copilot/permissions.py",
+    "autogpt_platform/backend/backend/copilot/permissions_test.py",
+    "autogpt_platform/backend/backend/data/db.py",
+    "autogpt_platform/backend/backend/executor/direct_block_execution.py",
+    "autogpt_platform/backend/backend/executor/direct_block_execution_test.py",
+    "autogpt_platform/backend/backend/util/architecture_test.py"
+  ],
+  "conclusion": {
+    "classification": "already_merged_related_direct_execution_implementation_not_duplicate_not_set_fix",
+    "summary": "PR #16481 merged into dev on 2026-11-01. It moved direct block execution to bounded worker loops and retained unconditional timezone normalization in both execute-block routes. It does not implement the current USER_TIMEZONE_NOT_SET preservation fix.",
+    "related_behavior": "Same external/internal route execution context is refactored to _run_direct_block, then run_block_off_loop; worker limits and time budgets are the purpose of the merged PR.",
+    "timezone_evidence": [
+      "Both route patches change get_user_timezone_or_utc(user.timezone) to get_user_timezone_or_utc(user_timezone); normalization remains unconditional.",
+      "The external route test patch adds off-loop timeout, per-user-cap and retired-worker-cap cases; existing Europe/Amsterdam forwarding assertion is context. No not-set sentinel regression is added there.",
+      "Neither review/service.py nor copilot/tools/helpers.py is in the complete 18-file list."
+    ],
+    "equivalent_fix_present": false,
+    "current_open_competing_pr": false,
+    "attribution_limit": "The unconditional normalizer was already present before #16481; this check does not attribute the sentinel bug's introduction to #16481.",
+    "ancestry_limit": "Local checkout is shallow. Merge commit exists locally, but local ancestry is not asserted from this bounded check."
+  },
+  "current_fix_comparison": {
+    "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+    "baseline_sha": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+    "current_fix": "Preserves USER_TIMEZONE_NOT_SET in external direct-block and Copilot context construction and raw-forwards the profile timezone through review resume.",
+    "previously_observed_evidence": "autogpt-review/final-regression-independent.json",
+    "no_new_runtime_claim": true
+  },
+  "sources": [
+    {
+      "tool": "GitHub.fetch_pr",
+      "repository": "Significant-Gravitas/AutoGPT",
+      "pr_number": 16481
+    },
+    {
+      "tool": "GitHub.list_pr_changed_filenames",
+      "repository": "Significant-Gravitas/AutoGPT",
+      "pr_number": 16481,
+      "pagination": "tool returns all pages"
+    },
+    {
+      "tool": "GitHub.fetch_pr_file_patch",
+      "path": "autogpt_platform/backend/backend/api/external/v1/routes.py",
+      "validated_against_changed_file_list": true
+    },
+    {
+      "tool": "GitHub.fetch_pr_file_patch",
+      "path": "autogpt_platform/backend/backend/api/features/blocks/routes.py",
+      "validated_against_changed_file_list": true
+    },
+    {
+      "tool": "GitHub.fetch_pr_file_patch",
+      "path": "autogpt_platform/backend/backend/api/external/v1/routes_test.py",
+      "validated_against_changed_file_list": true
+    }
+  ],
+  "file_patches": [
+    {
+      "filename": "autogpt_platform/backend/backend/api/external/v1/routes.py",
+      "patch": "@@ -1,6 +1,5 @@\n import logging\n import urllib.parse\n-from collections import defaultdict\n from typing import Annotated, Any, Optional, Sequence\n \n from fastapi import APIRouter, Body, HTTPException, Security, status\n@@ -13,6 +12,7 @@\n import backend.api.features.store.model as store_model\n import backend.blocks\n from backend.api.external.middleware import require_auth, require_permission\n+from backend.blocks._base import AnyBlockSchema\n from backend.copilot.capabilities.block_meta import is_graph_only_block\n from backend.copilot.rate_limit import UserPaywalledError, enforce_payment_paywall\n from backend.data import execution as execution_db\n@@ -22,6 +22,14 @@\n from backend.data.auth.base import APIAuthorizationInfo\n from backend.data.block import BlockInput, CompletedBlockOutput\n from backend.data.execution import ExecutionContext, ExecutionTrigger\n+from backend.executor.direct_block_execution import (\n+    DirectBlockExecutionBusyError,\n+    DirectBlockExecutionLimitError,\n+    DirectBlockExecutionSlot,\n+    DirectBlockExecutionTimeoutError,\n+    claim_direct_block_execution_slot,\n+    run_block_off_loop,\n+)\n from backend.executor.utils import (\n     add_graph_execution,\n     charge_for_direct_block_execution,\n@@ -118,6 +126,28 @@ async def execute_graph_block(\n     if not user:\n         raise HTTPException(status_code=404, detail=\"User not found.\")\n \n+    try:\n+        slot = claim_direct_block_execution_slot(auth.user_id)\n+    except DirectBlockExecutionBusyError as e:\n+        raise HTTPException(\n+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e)\n+        ) from e\n+    except DirectBlockExecutionLimitError as e:\n+        raise HTTPException(\n+            status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e)\n+        ) from e\n+\n+    with slot:\n+        return await _run_direct_block(obj, data, auth, user.timezone, slot)\n+\n+\n+async def _run_direct_block(\n+    obj: AnyBlockSchema,\n+    data: BlockInput,\n+    auth: APIAuthorizationInfo,\n+    user_timezone: str,\n+    slot: DirectBlockExecutionSlot,\n+) -> CompletedBlockOutput:\n     try:\n         await charge_for_direct_block_execution(\n             user_id=auth.user_id, block=obj, input_data=data, source=\"external\"\n@@ -132,15 +162,19 @@ async def execute_graph_block(\n     # timezone, so blocks that depend on those get correct data.\n     execution_context = ExecutionContext(\n         user_id=auth.user_id,\n-        user_timezone=get_user_timezone_or_utc(user.timezone),\n+        user_timezone=get_user_timezone_or_utc(user_timezone),\n         organization_id=auth.organization_id,\n         team_id=auth.team_id_restriction,\n     )\n \n-    output = defaultdict(list)\n-    async for name, data in obj.execute(data, execution_context=execution_context):\n-        output[name].append(data)\n-    return output\n+    try:\n+        return await run_block_off_loop(\n+            obj.execute(data, execution_context=execution_context), slot\n+        )\n+    except DirectBlockExecutionTimeoutError as e:\n+        raise HTTPException(\n+            status_code=status.HTTP_504_GATEWAY_TIMEOUT, detail=str(e)\n+        ) from e\n \n \n @v1_router.post("
+    },
+    {
+      "filename": "autogpt_platform/backend/backend/api/features/blocks/routes.py",
+      "patch": "@@ -1,6 +1,5 @@\n import base64\n import time\n-from collections import defaultdict\n from typing import Annotated\n \n from autogpt_libs.auth import get_request_context, get_user_id, requires_user\n@@ -16,15 +15,29 @@\n )\n from fastapi.concurrency import run_in_threadpool\n from pydantic import BaseModel\n-from starlette.status import HTTP_402_PAYMENT_REQUIRED\n+from starlette.status import (\n+    HTTP_402_PAYMENT_REQUIRED,\n+    HTTP_429_TOO_MANY_REQUESTS,\n+    HTTP_503_SERVICE_UNAVAILABLE,\n+    HTTP_504_GATEWAY_TIMEOUT,\n+)\n \n from backend.api.model import CloudStorageUploadResponse\n from backend.blocks import get_block, get_blocks\n+from backend.blocks._base import AnyBlockSchema\n from backend.copilot.rate_limit import enforce_payment_paywall\n from backend.data.block import BlockInput, CompletedBlockOutput\n from backend.data.execution import ExecutionContext\n from backend.data.user import get_user_by_id\n from backend.executor import utils as execution_utils\n+from backend.executor.direct_block_execution import (\n+    DirectBlockExecutionBusyError,\n+    DirectBlockExecutionLimitError,\n+    DirectBlockExecutionSlot,\n+    DirectBlockExecutionTimeoutError,\n+    claim_direct_block_execution_slot,\n+    run_block_off_loop,\n+)\n from backend.monitoring.instrumentation import record_block_execution\n from backend.util.cache import cached\n from backend.util.cloud_storage import get_cloud_storage_handler\n@@ -130,6 +143,28 @@ async def execute_graph_block(\n     if not user:\n         raise HTTPException(status_code=404, detail=\"User not found.\")\n \n+    try:\n+        slot = claim_direct_block_execution_slot(user_id)\n+    except DirectBlockExecutionBusyError as e:\n+        raise HTTPException(\n+            status_code=HTTP_503_SERVICE_UNAVAILABLE, detail=str(e)\n+        ) from e\n+    except DirectBlockExecutionLimitError as e:\n+        raise HTTPException(\n+            status_code=HTTP_429_TOO_MANY_REQUESTS, detail=str(e)\n+        ) from e\n+\n+    with slot:\n+        return await _run_direct_block(obj, data, user_id, user.timezone, slot)\n+\n+\n+async def _run_direct_block(\n+    obj: AnyBlockSchema,\n+    data: BlockInput,\n+    user_id: str,\n+    user_timezone: str,\n+    slot: DirectBlockExecutionSlot,\n+) -> CompletedBlockOutput:\n     try:\n         await execution_utils.charge_for_direct_block_execution(\n             user_id=user_id, block=obj, input_data=data, source=\"internal\"\n@@ -142,18 +177,15 @@ async def execute_graph_block(\n     # those (e.g. time blocks) get correct data.\n     execution_context = ExecutionContext(\n         user_id=user_id,\n-        user_timezone=get_user_timezone_or_utc(user.timezone),\n+        user_timezone=get_user_timezone_or_utc(user_timezone),\n     )\n \n     start_time = time.time()\n     try:\n-        output = defaultdict(list)\n-        async for name, data in obj.execute(\n-            data,\n-            user_id=user_id,\n-            execution_context=execution_context,\n-        ):\n-            output[name].append(data)\n+        output = await run_block_off_loop(\n+            obj.execute(data, user_id=user_id, execution_context=execution_context),\n+            slot,\n+        )\n \n         # Record successful block execution with duration\n         duration = time.time() - start_time\n@@ -163,6 +195,11 @@ async def execute_graph_block(\n         )\n \n         return output\n+    except DirectBlockExecutionTimeoutError as e:\n+        duration = time.time() - start_time\n+        block_type = obj.__class__.__name__\n+        record_block_execution(block_type=block_type, status=\"error\", duration=duration)\n+        raise HTTPException(status_code=HTTP_504_GATEWAY_TIMEOUT, detail=str(e)) from e\n     except Exception:\n         # Record failed block execution\n         duration = time.time() - start_time"
+    },
+    {
+      "filename": "autogpt_platform/backend/backend/api/external/v1/routes_test.py",
+      "patch": "@@ -1,3 +1,5 @@\n+import asyncio\n+import threading\n from datetime import datetime, timezone\n from unittest.mock import AsyncMock, MagicMock\n \n@@ -186,6 +188,77 @@ def test_execute_block_forwards_execution_context(\n     assert ctx.user_timezone == \"Europe/Amsterdam\"\n \n \n+def test_execute_block_runs_off_the_server_loop_under_the_time_budget(\n+    monkeypatch: pytest.MonkeyPatch,\n+):\n+    monkeypatch.setattr(\n+        \"backend.executor.direct_block_execution.DIRECT_BLOCK_EXECUTION_TIMEOUT_SECONDS\",\n+        0.5,\n+    )\n+    thread_names: list[str] = []\n+    block = _stub_block(name=\"SlowBlock\")\n+\n+    async def _never_finishes(_data, **kwargs):\n+        thread_names.append(threading.current_thread().name)\n+        await asyncio.Event().wait()\n+        yield \"result\", \"unreachable\"\n+\n+    block.execute = _never_finishes\n+    monkeypatch.setattr(\"backend.blocks.get_block\", lambda _: block)\n+    monkeypatch.setattr(\n+        \"backend.executor.utils.block_usage_cost\", lambda *_a, **_k: (0, {})\n+    )\n+\n+    response = client.post(f\"/blocks/{block.id}/execute\", json={})\n+\n+    assert response.status_code == 504, f\"got {response.status_code}: {response.text}\"\n+    assert \"did not finish within 0.5 seconds\" in response.json()[\"detail\"]\n+    assert len(thread_names) == 1\n+    assert thread_names[0].startswith(\"direct-block-execution\")\n+\n+\n+def test_execute_block_over_the_run_cap_returns_429_before_charging(\n+    monkeypatch: pytest.MonkeyPatch,\n+):\n+    monkeypatch.setattr(\n+        \"backend.executor.direct_block_execution.DIRECT_BLOCK_EXECUTION_MAX_RUNS_PER_USER\",\n+        0,\n+    )\n+    block = _stub_block(name=\"CappedBlock\")\n+    monkeypatch.setattr(\"backend.blocks.get_block\", lambda _: block)\n+    charge = AsyncMock()\n+    monkeypatch.setattr(\n+        \"backend.api.external.v1.routes.charge_for_direct_block_execution\", charge\n+    )\n+\n+    response = client.post(f\"/blocks/{block.id}/execute\", json={})\n+\n+    assert response.status_code == 429, f\"got {response.status_code}: {response.text}\"\n+    assert \"Wait for one to finish\" in response.json()[\"detail\"]\n+    charge.assert_not_awaited()\n+\n+\n+def test_execute_block_at_the_retired_worker_cap_returns_503_before_charging(\n+    monkeypatch: pytest.MonkeyPatch,\n+):\n+    monkeypatch.setattr(\n+        \"backend.executor.direct_block_execution.DIRECT_BLOCK_EXECUTION_MAX_RETIRED_WORKERS\",\n+        0,\n+    )\n+    block = _stub_block(name=\"UnavailableBlock\")\n+    monkeypatch.setattr(\"backend.blocks.get_block\", lambda _: block)\n+    charge = AsyncMock()\n+    monkeypatch.setattr(\n+        \"backend.api.external.v1.routes.charge_for_direct_block_execution\", charge\n+    )\n+\n+    response = client.post(f\"/blocks/{block.id}/execute\", json={})\n+\n+    assert response.status_code == 503, f\"got {response.status_code}: {response.text}\"\n+    assert \"temporarily unavailable\" in response.json()[\"detail\"]\n+    charge.assert_not_awaited()\n+\n+\n def test_disabled_block_still_403(monkeypatch: pytest.MonkeyPatch):\n     \"\"\"Pre-existing behavior: disabled blocks return 403, not bypassed by new gates.\"\"\"\n     block = _stub_block(name=\"DisabledBlock\", disabled=True)"
+    }
+  ]
+}

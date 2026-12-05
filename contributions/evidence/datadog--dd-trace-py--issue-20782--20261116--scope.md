@@ -1,0 +1,11 @@
+The affected user behavior is an Anthropic streamed 1h prompt-cache write being recorded under the 5m metric. The provider reports two TTL counters in message_start. The existing non-streamed extractor already consumes them; the stream builder omits them.
+
+Call chain: AnthropicStreamHandler and AnthropicAsyncStreamHandler retain chunks; BaseAnthropicStreamHandler.finalize_stream calls _construct_message; _extract_from_chunk dispatches message_start to _on_message_start_chunk and message_delta to _on_message_delta_chunk. Final extraction in AnthropicIntegration._extract_usage reads the reconstructed usage. Both handlers share this reconstruction code.
+
+Inputs are typed SDK events/Usage models or dictionaries accepted by _get_attr. The changed branch copies only the optional cache_creation mapping and its two counters. Missing/None breakdowns retain the existing legacy all-5m fallback. Explicit zero counters are preserved. Message-delta output/input/read/write counts update the same per-message usage dictionary, preserving the nested breakdown. There is no new shared state, resource ownership or exception cleanup path.
+
+The regression uses real SDK models and compares streamed and non-streamed extraction, with literal TTL and inclusive input-token expectations. Four breakdown cases (1h, 5m, mixed, absent) cross two final-delta shapes (output-only or updated input/read/write counts). The direct imports use only SDK types available in 0.28.0; CacheCreation is intentionally not imported. Real SDK construction was executed on both 0.28.0 and 2.8.0, but the project regression could not collect on Windows.
+
+Current main's subscriber lifecycle tests are preserved in full. Existing sync/async, nonstreaming and cassette/snapshot tests still need the official Linux runner. No performance-sensitive native code or public API is changed. No benchmark claim is made.
+
+Same-file open work includes #21667 (stream-helper memory retention), #20061 (Bedrock beta patching), and #21076 (dependency locks/tests). None carries the cache_creation TTL fix. #20760's merged subscriber refactor changes plumbing but still omits the breakdown. #16843 already implements non-streamed TTL extraction, and #19340 fixes stream-helper final-response tracing. These are related context, not duplicate fixes for #20782.

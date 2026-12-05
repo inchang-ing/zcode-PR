@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "id": "crewaiinc--crewai--issue-10157",
+  "repo": "crewAIInc/crewAI",
+  "issue": 10157,
+  "pr": 10181,
+  "title": "Return a failing exit status for Flow memory reset errors",
+  "kind": "bug",
+  "problem_type": "cli-error-reporting",
+  "approach": "preserve-exception-propagation",
+  "created_at": "2026-12-02T17:52:41+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T17:52:41.426570+00:00",
+    "summary": "Read pinned AGENTS and .github/CONTRIBUTING. Scoped tested bugfixes are welcome; Codex authorship disclosed with required llm-generated label and explicit maintainer-label fallback request in body. No personal-human-review attestation is made. Label application will be attempted at publication and any permission denial retained without retrying another write channel.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/blob/ae7e4dc6f9607f254cc75d6aa2900e6121be4755/.github/CONTRIBUTING.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--initial-audit.json",
+        "sha256": "1dd26be17a6ac224993b59d5a98ee5c127cf4bf248181b4645976b2475090354"
+      }
+    ],
+    "labels": [],
+    "assignees": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T17:52:41.426570+00:00",
+    "summary": "Current issue has no assignee or implementation claim. Number/keyword/error searches plus full991 openPR/file census show no Flow reset fix. Timeline #10161 is a disjoint cache-only patch, manually scoped rather than treated as a whole-issue fix; this PR says Part of #10157. Current upstream head equals the original base; fork branch did not already exist. Existing own PR #7981 is crewai-tools/MDX, a different subsystem.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--initial-audit.json",
+        "sha256": "1dd26be17a6ac224993b59d5a98ee5c127cf4bf248181b4645976b2475090354"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--final-source.json",
+        "sha256": "35a510b986670ad74ed615bf18759b49a966df3e030d6ec40eeedd2dd991fc98"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--open-pr-files.json",
+        "sha256": "f6788768856a0915d876b9ae4dfb24ea5d65f1d6309aa05c57a35f26d2731faa"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--scope-review.json",
+        "sha256": "828a707fb6c54a2755268ce681a53c3e2d0acf14c4675e5c82671d99d7d5e065"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--branch-preflight.json",
+        "sha256": "a32870775b8ee9cab060002e0398a09b75f9cf55be0263a485833a4fbf9fb0cb"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "lib/crewai/tests/cli/test_cli.py -k \"flow_memory_failure or flow_memory_missing_storage or flow_unbound_memory_scope\"",
+    "summary": "Same committed real Click/Flow/Memory regression: baseline14 fail6 pass (all target failures exit0 instead of1), final20 pass. Core reset CLI file41 pass with coverage; separate standalone reset flag test1 pass. Changed helper statements12/12 covered, branch7/8; the missing branch is the pre-existing unbound-slice no-op. Ruff/mypy/diff checks and independent12-probe review pass.",
+    "method": "regression",
+    "base_commit": null,
+    "before": {
+      "commit": "053c4dbcd9feadca3723f62bd43325db192c4995",
+      "ran_at": "2026-12-02T17:40:47.713426+00:00",
+      "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m pytest lib/crewai/tests/cli/test_cli.py -k \"flow_memory_failure or flow_memory_missing_storage or flow_unbound_memory_scope\" -n 0 -q --allowed-hosts=127\\.0\\.0\\.1,localhost,::1 --randomly-seed=10157 --junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\before.xml",
+      "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+      "test_case": "lib/crewai/tests/cli/test_cli.py -k \"flow_memory_failure or flow_memory_missing_storage or flow_unbound_memory_scope\"",
+      "scope": "project",
+      "exit_code": 1,
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--before.log",
+        "sha256": "80d481cc88adaa3711a7ca95fd2e3e565179af76d7df811e20264abeafd97a67"
+      },
+      "result": "regression_failed"
+    },
+    "after": {
+      "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+      "ran_at": "2026-12-02T17:41:47.348497+00:00",
+      "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m pytest lib/crewai/tests/cli/test_cli.py -k \"flow_memory_failure or flow_memory_missing_storage or flow_unbound_memory_scope\" -n 0 -q --allowed-hosts=127\\.0\\.0\\.1,localhost,::1 --randomly-seed=10157 --junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\after.xml",
+      "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+      "test_case": "lib/crewai/tests/cli/test_cli.py -k \"flow_memory_failure or flow_memory_missing_storage or flow_unbound_memory_scope\"",
+      "scope": "project",
+      "exit_code": 0,
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--after.log",
+        "sha256": "a28c910bd6dce6569ac17c01f96eac4bc52e313a0be4ef5062dc4162b006b923"
+      },
+      "result": "passed"
+    },
+    "related_runs": [
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:48:52.939737+00:00",
+        "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m coverage run --branch --source=lib/crewai/src/crewai/utilities -m pytest lib/crewai/tests/cli/test_cli.py -n 0 -q --allowed-hosts=127\\.0\\.0\\.1,localhost,::1 --randomly-seed=10157 --junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\cli-scoped.xml",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "cli-scoped",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--cli.log",
+          "sha256": "352f87bc56b48d0f0728eaa7f355ae7553d7f21047a4d1acc55dcd7dc659a006"
+        }
+      },
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:48:52.943254+00:00",
+        "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m pytest lib/cli/tests/test_cli.py -k reset -n 0 -q --allowed-hosts=127\\.0\\.0\\.1,localhost,::1 --randomly-seed=10157 --junitxml=E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\cli-wrapper.xml",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "cli-wrapper",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--cli-wrapper.log",
+          "sha256": "2c5348ae7cd39112d52e5ca65d9896e8707068b0bb3dd4d2fd814fca10e5caf0"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:42:16.185362+00:00",
+        "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m ruff check --no-fix lib/crewai/src/crewai/utilities/reset_memories.py",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "checks",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-1.log",
+          "sha256": "63358e1f2e66e0c243fc1fc552384f752d13796c5e1e85d119e015876bc7c7c0"
+        }
+      },
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:42:16.402336+00:00",
+        "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m ruff format --check lib/crewai/src/crewai/utilities/reset_memories.py",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "checks",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-2.log",
+          "sha256": "6a71c8b3b2e388c85c3e700d0cae921f15c6d317f8ef342541aed67cd07d2fe4"
+        }
+      },
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:42:16.603978+00:00",
+        "command": "E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\.venv\\Scripts\\python.exe -m mypy --follow-imports=silent lib/crewai/src/crewai/utilities/reset_memories.py",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "checks",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-3.log",
+          "sha256": "a9275c2d4564682df9042df08b365596a4d4f543e2050c56d3c83dd2d4a4583e"
+        }
+      },
+      {
+        "commit": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+        "ran_at": "2026-12-02T17:44:45.657554+00:00",
+        "command": "E:/git/Git/cmd/git.exe -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check origin/main...HEAD",
+        "environment": "Python 3.12.4 / Windows AMD64 / current uv.lock; E:\\zcode-PR\\work\\mail-pr-20261203-b\\crewai10157\\environment.json",
+        "test_case": "checks",
+        "scope": "project",
+        "exit_code": 0,
+        "log": {
+          "kind": "local",
+          "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-4.log",
+          "sha256": "88214ec2ce634873dbbde5dd10f1af5bd1166897361b0f21ab25fbe3898b3118"
+        }
+      }
+    ],
+    "coverage": {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--coverage.json",
+      "sha256": "b4ba7653e42d39d7caf1b17253cfce8d1a0a4525d0fc3b6a6b8ac9ed038b8796"
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T18:20:55.379548+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Strix security bot reported that its review could not be completed for9701466; the check is neutral and no concrete finding or human request is present.",
+        "observed_at": "2026-12-02T18:20:55.379548+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/crewAIInc/crewAI/pull/10181#issuecomment-7354101101"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--first-checks-20261203.json",
+            "sha256": "dbd0568fce5096f5c33e726d8dfc2b7bd11a107e05e1dd04c3f55352ae5baf4a"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "OPEN at exact reviewed9701466;3 initial checks succeeded, Strix security review is neutral/incomplete, no Actions workflow run or human review yet. Exact original body/head/files preserved. Required llm-generated label pending maintainer after integration403; no alternate-channel retry.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/pull/10181"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/crewAIInc/crewAI/pull/10181#issuecomment-7354101101"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--first-checks-20261203.json",
+        "sha256": "dbd0568fce5096f5c33e726d8dfc2b7bd11a107e05e1dd04c3f55352ae5baf4a"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for upstream testing and maintainer review; Strix neutral outcome says the security review did not complete and is not a finding requiring a code change. No all-CI-green or completed-security-review claim.",
+    "Required llm-generated label pending maintainer after integration403; original body discloses Codex authorship and requests maintainer labeling. Do not retry that write through another channel without authorization."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/crewAIInc/crewAI/issues/10157"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--before.log",
+      "sha256": "80d481cc88adaa3711a7ca95fd2e3e565179af76d7df811e20264abeafd97a67"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--after.log",
+      "sha256": "a28c910bd6dce6569ac17c01f96eac4bc52e313a0be4ef5062dc4162b006b923"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--cli.log",
+      "sha256": "352f87bc56b48d0f0728eaa7f355ae7553d7f21047a4d1acc55dcd7dc659a006"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--cli-wrapper.log",
+      "sha256": "2c5348ae7cd39112d52e5ca65d9896e8707068b0bb3dd4d2fd814fca10e5caf0"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--environment.json",
+      "sha256": "2efe23f0b9e35a48676a9ed3ff33ddf219005ecc7c8460a7410acc98e1f80713"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--coverage.json",
+      "sha256": "b4ba7653e42d39d7caf1b17253cfce8d1a0a4525d0fc3b6a6b8ac9ed038b8796"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--independent-review.json",
+      "sha256": "a62da6915ba7a1376d35f6a0fffa9ba34f64759c7fe90a5770125f0a275d0e06"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--initial-audit.json",
+      "sha256": "1dd26be17a6ac224993b59d5a98ee5c127cf4bf248181b4645976b2475090354"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--final-source.json",
+      "sha256": "35a510b986670ad74ed615bf18759b49a966df3e030d6ec40eeedd2dd991fc98"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--open-pr-files.json",
+      "sha256": "f6788768856a0915d876b9ae4dfb24ea5d65f1d6309aa05c57a35f26d2731faa"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--scope-review.json",
+      "sha256": "828a707fb6c54a2755268ce681a53c3e2d0acf14c4675e5c82671d99d7d5e065"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--branch-preflight.json",
+      "sha256": "a32870775b8ee9cab060002e0398a09b75f9cf55be0263a485833a4fbf9fb0cb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-1.log",
+      "sha256": "63358e1f2e66e0c243fc1fc552384f752d13796c5e1e85d119e015876bc7c7c0"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-2.log",
+      "sha256": "6a71c8b3b2e388c85c3e700d0cae921f15c6d317f8ef342541aed67cd07d2fe4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-3.log",
+      "sha256": "a9275c2d4564682df9042df08b365596a4d4f543e2050c56d3c83dd2d4a4583e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--check-4.log",
+      "sha256": "88214ec2ce634873dbbde5dd10f1af5bd1166897361b0f21ab25fbe3898b3118"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/crewAIInc/crewAI/pull/10181"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--published-verified.json",
+      "sha256": "58bac477bf3f501a4971630d65b07bba2ea2f96692e37189c08927d10f2a2da8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--first-checks-20261203.json",
+      "sha256": "dbd0568fce5096f5c33e726d8dfc2b7bd11a107e05e1dd04c3f55352ae5baf4a"
+    }
+  ],
+  "submission": {
+    "head": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--body-a37dc53490fb3e519617610fec7d39c3792749c05f0fed2525800d0698d0c080.md",
+      "sha256": "a37dc53490fb3e519617610fec7d39c3792749c05f0fed2525800d0698d0c080"
+    },
+    "claims": [
+      {
+        "text": "The same 20 regression cases produce 14 failures and 6 passes before the fix, then all 20 pass with the fix.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "The full test suite and Linux matrix were not run; no real provider calls were made."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "6c1faa6e329dd0e0b4914bff67e70b50b7c2042f25cd8a7bd58eed452937278e",
+        "request": "Strix security bot reported that its review could not be completed for9701466; the check is neutral and no concrete finding or human request is present.",
+        "status": "not_actionable",
+        "summary": "The automated service says the security review could not complete, reports no defect, and supplies no code-change request. Keep its neutral/incomplete status visible and wait upstream review/testing; do not claim a passed security review or rerun an external service without a concrete reason.",
+        "test_case": ""
+      }
+    ]
+  },
+  "submission_history": [
+    {
+      "head": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/crewaiinc--crewai--issue-10157--body-a37dc53490fb3e519617610fec7d39c3792749c05f0fed2525800d0698d0c080.md",
+        "sha256": "a37dc53490fb3e519617610fec7d39c3792749c05f0fed2525800d0698d0c080"
+      },
+      "claims": [
+        {
+          "text": "The same 20 regression cases produce 14 failures and 6 passes before the fix, then all 20 pass with the fix.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The full test suite and Linux matrix were not run; no real provider calls were made."
+      ],
+      "feedback": []
+    }
+  ]
+}

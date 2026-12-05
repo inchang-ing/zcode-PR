@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 14224701623,
+      "name": "autogpt-16726-diagnose-final-623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "size_in_bytes": 8708,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224701623",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14224701623/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:04:34Z",
+      "expires_at": "2026-11-23T12:04:33Z",
+      "updated_at": "2026-11-16T12:04:34Z",
+      "digest": "sha256:71074b3da032b6ffba6b5cfe50525c96759bfd9ce08d156be5e5e71590fbafae",
+      "workflow_run": {
+        "id": 43862152493,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "87cbb974653a0e68e5276a03b3e8b17ac18653f3"
+      }
+    },
+    {
+      "id": 14223927405,
+      "name": "autogpt-16726-diagnose-original-pr-ba7417993c987db84301a8c8898d81cfd7057f25",
+      "size_in_bytes": 7114,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14223927405",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14223927405/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:02:22Z",
+      "expires_at": "2026-11-23T12:02:21Z",
+      "updated_at": "2026-11-16T12:02:22Z",
+      "digest": "sha256:b090d23fea36e2e60a26bc81126b2c12db35be68dd293cc45af3f53c005e8b20",
+      "workflow_run": {
+        "id": 43862152493,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "87cbb974653a0e68e5276a03b3e8b17ac18653f3"
+      }
+    },
+    {
+      "id": 14223852605,
+      "name": "autogpt-16726-diagnose-test-only-dbfe17569532353448e9577b2f62d1150ac79ee8",
+      "size_in_bytes": 7305,
+      "url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14223852605",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/AutoGPT/actions/artifacts/14223852605/zip",
+      "expired": false,
+      "created_at": "2026-11-16T12:02:15Z",
+      "expires_at": "2026-11-23T12:02:13Z",
+      "updated_at": "2026-11-16T12:02:15Z",
+      "digest": "sha256:3b8d91c67a52caec9a7ee5e66dc8ee2d385f9065d956e6d611d41d3867534b66",
+      "workflow_run": {
+        "id": 43862152493,
+        "repository_id": 1452960903,
+        "head_repository_id": 1452960903,
+        "head_branch": "codex/ci-autogpt-16726-diagnose-20261116",
+        "head_sha": "87cbb974653a0e68e5276a03b3e8b17ac18653f3"
+      }
+    }
+  ]
+}

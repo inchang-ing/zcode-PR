@@ -1,0 +1,106 @@
+ Network ddtracepy-33d4eda7_default  Creating
+ Network ddtracepy-33d4eda7_default  Created
+ Container ddtracepy-33d4eda7-testagent-1  Creating
+ Container ddtracepy-33d4eda7-testagent-1  Created
+ Container ddtracepy-33d4eda7-testagent-1  Starting
+ Container ddtracepy-33d4eda7-testagent-1  Started
+🎯 Using directly specified venvs (skipping file/suite analysis)
+📌 Using 1 unique environment hash(es): 6f34ecc00ec2
+
+🧪 Running 1 environment(s) across 1 suite(s):
+   • Suite 'contrib::asgi': 1 environment(s)
+
+================================================================================
+🎯 Suite: contrib::asgi
+================================================================================
+
+🐳 Starting required services: testagent
+🔍 Discovered testagent at http://localhost:9126
+🔧 Setting DD_TRACE_AGENT_URL=http://localhost:9126 for snapshot tests
+
+🔨 Rebuilding the local test environment (-r)
+Running test environment: 6f34ecc00ec2
+ Volume "ddtracepy-33d4eda7_ddagent"  Creating
+ Volume "ddtracepy-33d4eda7_ddagent"  Created
+Using CPython 3.12.15 interpreter at: /home/bits/.pyenv/versions/3.12.15/bin/python3.12
+Creating virtual environment at: .cache/test-environments/6f34ecc00ec2
+Using Python 3.12.15 environment at: .cache/test-environments/6f34ecc00ec2
+Resolved 30 packages in 726ms
+   Building opentracing==2.4.0
+   Building ddtrace @ file:///home/bits/project
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+      Built opentracing==2.4.0
+      Built ddtrace @ file:///home/bits/project
+Prepared 30 packages in 4m 11s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 30 packages in 36ms
+ + anyio==4.10.0
+ + asgiref==3.9.1
+ + attrs==25.3.0
+ + bytecode==0.19.2
+ + certifi==2026.10.19
+ + coverage==7.10.6
+ + ddtrace==4.17.0rc1 (from file:///home/bits/project)
+ + ddtrace-internal==0.1.0
+ + envier==0.6.1
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.27.2
+ + hypothesis==6.45.0
+ + idna==3.10
+ + iniconfig==2.1.0
+ + mock==5.2.0
+ + opentelemetry-api==1.45.3
+ + opentracing==2.4.0
+ + packaging==25.0
+ + pluggy==1.6.0
+ + pygments==2.19.2
+ + pytest==8.4.2
+ + pytest-asyncio==0.21.1
+ + pytest-cov==7.0.0
+ + pytest-mock==3.15.0
+ + pytest-randomly==4.0.1
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + typing-extensions==4.15.0
+ + wrapt==2.5.2
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.6.0 -- /home/bits/project/.cache/test-environments/6f34ecc00ec2/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=122061723
+hypothesis profile 'default' -> suppress_health_check=[HealthCheck.too_slow], database=DirectoryBasedExampleDatabase('/home/bits/project/.hypothesis/examples')
+rootdir: /home/bits/project
+configfile: setup.cfg
+plugins: anyio-4.10.0, ddtrace-4.17.0rc1, randomly-4.0.1, mock-3.15.0, asyncio-0.21.1, hypothesis-6.45.0, cov-7.0.0
+asyncio: mode=Mode.AUTO
+collecting ... collected 270 items / 269 deselected / 1 selected
+
+tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context[py3.12] PASSED [100%]
+
+- generated xml file: /home/bits/project/.cache/dd20877-evidence/regression.xml -
+============================= slowest 10 durations =============================
+0.03s call     tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context[py3.12]
+0.02s teardown tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context[py3.12]
+0.01s setup    tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context[py3.12]
+====================== 1 passed, 269 deselected in 0.39s =======================
+ Container ddtracepy-33d4eda7-testagent-1  Stopping
+ Container ddtracepy-33d4eda7-testagent-1  Stopped
+ Container ddtracepy-33d4eda7-testagent-1  Removing
+ Container ddtracepy-33d4eda7-testagent-1  Removed
+ Network ddtracepy-33d4eda7_default  Removing
+ Network ddtracepy-33d4eda7_default  Removed
+
+🔨 Preparing test environment 6f34ecc00ec2 (Python 3.12)
+   ✅ Test environment synchronized successfully
+
+▶️  Executing 6f34ecc00ec2: /home/runner/work/dd-trace-py/dd-trace-py/candidate/scripts/ddtest env CARGO_BUILD_JOBS=12 CMAKE_BUILD_PARALLEL_LEVEL=12 DD_CIVISIBILITY_BACKEND_API_TIMEOUT_MILLIS=2000 DD_CODE_ORIGIN_FOR_SPANS_ENABLED=false DD_INJECTION_ENABLED=1 DD_INJECT_FORCE=1 DD_PATCH_MODULES=unittest:false DD_REMOTE_CONFIGURATION_ENABLED=false DD_TESTING_RAISE=1 DD_TRACE_AGENT_URL=http://localhost:9126 DD_TRACE_COMPUTE_STATS=false PATH=/home/bits/project/.cache/test-environments/6f34ecc00ec2/bin:/home/bits/.cargo/bin:/home/bits/.local/bin:/home/bits/.pyenv/shims:/home/bits/.pyenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TEST_SUITE=asgi VIRTUAL_ENV=/home/bits/project/.cache/test-environments/6f34ecc00ec2 _DD_CIVISIBILITY_OUT_OF_SESSION_RETRIES_ENABLED=1 _DD_CIVISIBILITY_USE_CI_CONTEXT_PROVIDER=1 bash -c pytest -vv -k test_asgi_request_does_not_chain_to_previous_request_context --junitxml=.cache/dd20877-evidence/regression.xml tests/contrib/asgi
+✅ 6f34ecc00ec2 completed successfully
+
+🛑 Stopping services: testagent
+
+✅ Suite 'contrib::asgi' completed successfully!
+
+🎉 All selected suites completed successfully!

@@ -1,0 +1,61 @@
+{
+  "base_sha": "04734bacc43aa4b3b1f12a225722e2525dd82bcb",
+  "previous_reviewed_sha": "e1f57c2f4047eecab64a40bd0b77af0ff6dc310b",
+  "candidate_sha": "53a3263264b69c8cc8477d39915a0260815e2f93",
+  "test_only_sha": "7e770d00f7d2ee43c6a6973cf5e93c63403f9a4b",
+  "production_blob": "6821d11dee53222a4dbdfec8f2e26ecb8079ab40",
+  "baseline_production_blob": "b78cd72a438613f0c129e29b6e77354b26d5b560",
+  "shared_test_blob": "862f2a20f671cdc6780b14af355f462ed749a51d",
+  "previous_review": "independent-review.json",
+  "inspected_files": [
+    "test/core/pipeline/test_async_pipeline_stream.py",
+    "red.log",
+    "red.xml",
+    "green.log",
+    "green.xml",
+    "baseline.log",
+    "baseline.xml",
+    "pipeline.log",
+    "pipeline.xml",
+    "pipeline.coverage",
+    "lint.log",
+    "edge.log",
+    "quality-gate.log",
+    "linked_issue_review.yml"
+  ],
+  "findings": [],
+  "resolved_previous_finding": {
+    "path": "test/core/pipeline/test_async_pipeline_stream.py",
+    "line": 535,
+    "pending_assertion_line": 555,
+    "reason": "The first cancellation enters cleanup. The cleanup body catches the second CancelledError and waits again for release. Both test variants assert the producer is pending after the aclose caller returns or raises cancellation, before releasing the producer so it fails."
+  },
+  "assessment": {
+    "verdict": "no_blocking_findings",
+    "notes": [
+      "The incremental change edits only the regression file. The previously reviewed production blob is identical.",
+      "The separate request-timeout regression still requires TimeoutError, an independently issued second cancellation, and a cancelled pipeline task."
+    ]
+  },
+  "verification": {
+    "git_diff_check": "exit 0 from prior reviewed SHA and from original remote SHA to final candidate",
+    "red": "3 expected failures at test-only SHA, exit 1. The request-timeout test caught the missing second cancellation and both late-failure variants recorded the unretrieved error.",
+    "green": "3 regressions passed at candidate SHA, exit 0",
+    "baseline": "462 selected pipeline unit tests passed at test-only SHA, excluding the 3 regression cases, exit 0",
+    "pipeline": "465 selected pipeline unit tests passed at candidate SHA, 155 deselected by the integration marker, exit 0",
+    "coverage": "Fresh read-only Hatch report from final pipeline.coverage showed 7/7 lines and 2/2 branches in aclose, and 3/3 lines and 2/2 branches in its cleanup callback.",
+    "lint": "Both affected files passed formatting and lint checks at candidate SHA, exit 0",
+    "edge": "Candidate edge probe passed for early failure, timer cleanup, repeated close, result failure identity and cleanup resistant to second cancellation."
+  },
+  "separate_integration_issue": {
+    "local_gate_observed_exit_code": 1,
+    "local_gate_observed_reason": "BLOCKED: 共享政策门禁：已被 assign 给其他贡献者",
+    "workflow_evidence": "The upstream linked-issue-review workflow documents that it assigns a PR's requested reviewer(s) to the issue it fixes. The parent owns the separate local gate assessment and any publication work."
+  },
+  "scope_limits": [
+    "Test and lint outcomes were checked against saved exact-source artifacts. The final coverage report was generated from the existing data in this review without rewriting it.",
+    "Integration tests, repository-wide verification, the remainder of upstream CI and authorization to publish are outside this code review.",
+    "This is an AI-agent review."
+  ],
+  "recorded_at_utc": "2026-12-02T13:44:50.145671+00:00"
+}

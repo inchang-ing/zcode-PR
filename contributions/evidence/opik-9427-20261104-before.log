@@ -1,0 +1,149 @@
+{"ran_at": "2026-11-04T14:02:39.444022+00:00", "commit": "73cf162603ada40b8aeaff0c8e548042cee58976", "cwd": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427-test-baseline\\sdks\\python", "command": ["E:\\zcode-PR\\opik-venv\\Scripts\\python.exe", "-m", "pytest", "tests/unit/api_objects/dataset/test_dataset_client.py", "-q", "-k", "upload_failure_retry", "--basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-before-committed"], "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427-test-baseline\\sdks\\python\\src;E:\\zcode-PR\\work\\backlog-20261104\\opik-test-deps"}
+.....F.F                                                                 [100%]
+================================== FAILURES ===================================
+___ test_insert__upload_failure_retry_resends_expected_items[True-False-2] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002609DFB6450>
+num_threads = 2, partial_upload = False, deduplication = True
+
+    @pytest.mark.parametrize("num_threads", [1, 2])
+    @pytest.mark.parametrize("partial_upload", [False, True])
+    @pytest.mark.parametrize("deduplication", [False, True])
+    def test_insert__upload_failure_retry_resends_expected_items(
+        monkeypatch, num_threads, partial_upload, deduplication
+    ):
+        _small_batches(monkeypatch, size=2)
+        mock_rest_client = _mock_rest_client()
+        capture = UploadCapture(
+            responses=[204, 403] if partial_upload else [403] * num_threads
+        )
+        dataset = make_dataset(Dataset, mock_rest_client, capture)
+        items = _make_items(3)
+    
+        with pytest.raises(api_error.ApiError) as error:
+            dataset.insert(items, num_threads=num_threads, deduplication=deduplication)
+        assert error.value.status_code == 403
+    
+        # Only the first batch landed in the partial-upload case. Let the production
+        # hash sync read those records through the REST stream, rather than resetting
+        # the cache in the test.
+        persisted = capture.batches[0] if partial_upload else []
+        mock_rest_client.datasets.stream_dataset_items.return_value = [
+            json.dumps({"id": item["id"], "source": "sdk", "data": item["data"]}).encode()
+            + b"\n"
+            for item in persisted
+        ]
+        capture.bodies.clear()
+    
+        dataset.insert(items, num_threads=num_threads, deduplication=deduplication)
+    
+        if deduplication:
+>           mock_rest_client.datasets.stream_dataset_items.assert_called_once_with(
+                dataset_name="test_dataset",
+                project_name="Test project",
+                last_retrieved_id=None,
+                steam_limit=constants.DATASET_STREAM_BATCH_SIZE,
+                filters=None,
+                dataset_version=None,
+            )
+
+tests\unit\api_objects\dataset\test_dataset_client.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Mock name='mock.datasets.stream_dataset_items' id='2613987913280'>
+args = ()
+kwargs = {'dataset_name': 'test_dataset', 'project_name': 'Test project', 'last_retrieved_id': None, 'steam_limit': 2000, ...}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'stream_dataset_items' to be called once. Called 0 times.
+
+C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\unittest\mock.py:990: AssertionError
+---------------------------- Captured stderr call -----------------------------
+OPIK: Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re5\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+OPIK: Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re5\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+------------------------------ Captured log call ------------------------------
+WARNING  opik.config:config.py:62 Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re5\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+WARNING  opik.config:config.py:62 Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re5\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+____ test_insert__upload_failure_retry_resends_expected_items[True-True-2] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002609DD0C230>
+num_threads = 2, partial_upload = True, deduplication = True
+
+    @pytest.mark.parametrize("num_threads", [1, 2])
+    @pytest.mark.parametrize("partial_upload", [False, True])
+    @pytest.mark.parametrize("deduplication", [False, True])
+    def test_insert__upload_failure_retry_resends_expected_items(
+        monkeypatch, num_threads, partial_upload, deduplication
+    ):
+        _small_batches(monkeypatch, size=2)
+        mock_rest_client = _mock_rest_client()
+        capture = UploadCapture(
+            responses=[204, 403] if partial_upload else [403] * num_threads
+        )
+        dataset = make_dataset(Dataset, mock_rest_client, capture)
+        items = _make_items(3)
+    
+        with pytest.raises(api_error.ApiError) as error:
+            dataset.insert(items, num_threads=num_threads, deduplication=deduplication)
+        assert error.value.status_code == 403
+    
+        # Only the first batch landed in the partial-upload case. Let the production
+        # hash sync read those records through the REST stream, rather than resetting
+        # the cache in the test.
+        persisted = capture.batches[0] if partial_upload else []
+        mock_rest_client.datasets.stream_dataset_items.return_value = [
+            json.dumps({"id": item["id"], "source": "sdk", "data": item["data"]}).encode()
+            + b"\n"
+            for item in persisted
+        ]
+        capture.bodies.clear()
+    
+        dataset.insert(items, num_threads=num_threads, deduplication=deduplication)
+    
+        if deduplication:
+>           mock_rest_client.datasets.stream_dataset_items.assert_called_once_with(
+                dataset_name="test_dataset",
+                project_name="Test project",
+                last_retrieved_id=None,
+                steam_limit=constants.DATASET_STREAM_BATCH_SIZE,
+                filters=None,
+                dataset_version=None,
+            )
+
+tests\unit\api_objects\dataset\test_dataset_client.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Mock name='mock.datasets.stream_dataset_items' id='2613987911264'>
+args = ()
+kwargs = {'dataset_name': 'test_dataset', 'project_name': 'Test project', 'last_retrieved_id': None, 'steam_limit': 2000, ...}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'stream_dataset_items' to be called once. Called 0 times.
+
+C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\unittest\mock.py:990: AssertionError
+---------------------------- Captured stderr call -----------------------------
+OPIK: Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re7\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+OPIK: Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re7\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+------------------------------ Captured log call ------------------------------
+WARNING  opik.config:config.py:62 Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re7\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+WARNING  opik.config:config.py:62 Config file not found at the path 'E:\zcode-PR\work\backlog-20261104\opik-pytest-before-committed\test_insert__upload_failure_re7\nonexistent_opik.config' provided by the `OPIK_CONFIG_PATH` environment variable.
+=========================== short test summary info ===========================
+FAILED tests/unit/api_objects/dataset/test_dataset_client.py::test_insert__upload_failure_retry_resends_expected_items[True-False-2]
+FAILED tests/unit/api_objects/dataset/test_dataset_client.py::test_insert__upload_failure_retry_resends_expected_items[True-True-2]
+2 failed, 6 passed, 47 deselected in 0.94s

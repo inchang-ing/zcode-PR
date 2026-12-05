@@ -1,0 +1,17 @@
+2026-12-02T14:29:47.6365077Z Helm v4.3.1 helm lint baseline/helm/dagster --with-subcharts --strict
+==> Linting E:\zcode-PR\work\backlog-20261202-c\dagster34406/baseline/helm/dagster
+Error: 5 chart(s) linted, 2 chart(s) failed
+
+==> Linting E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster\charts\dagster-user-deployments
+
+==> Linting E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster\charts\postgresql-8.1.0.tgz
+[WARNING] Chart.yaml: failed to strictly parse chart metadata file
+	error unmarshaling JSON: while decoding JSON: json: unknown field "engine"
+
+==> Linting E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster\charts\rabbitmq-6.16.3.tgz
+[WARNING] Chart.yaml: failed to strictly parse chart metadata file
+	error unmarshaling JSON: while decoding JSON: json: unknown field "engine"
+
+==> Linting E:\zcode-PR\work\backlog-20261202-c\dagster34406\baseline\helm\dagster\charts\redis-12.7.4.tgz
+
+exit_code=1

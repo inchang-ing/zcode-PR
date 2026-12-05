@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "id": "datadog--dd-trace-py--issue-20858",
+  "repo": "DataDog/dd-trace-py",
+  "issue": 20858,
+  "pr": 20877,
+  "title": "Reset ASGI ExecutionContext between keep-alive requests",
+  "kind": "bug",
+  "problem_type": "memory retention",
+  "approach": "ASGI request context lifecycle",
+  "created_at": "2026-12-02T13:52:27+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:52:27.555602+00:00",
+    "summary": "No applicable restriction on rewriting this contributor-owned fork branch was found in the inspected documents. GitHub reports the fork branch as unprotected with no rulesets. The exact old-head mergegate explicitly calls for amending or rebasing the two unsigned commits.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/blob/91081a80d88edce7480f50ca613637820cec3124/AGENTS.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/blob/91081a80d88edce7480f50ca613637820cec3124/docs/contributing.rst"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/runs/124573179449"
+      },
+      {
+        "kind": "url",
+        "ref": "https://api.github.com/repos/inchang-ing/dd-trace-py/branches/fix-20858"
+      }
+    ],
+    "labels": [],
+    "assignees": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:52:27.555602+00:00",
+    "summary": "Current GitHub PR searches by issue number and ASGI keep-alive ExecutionContext terms both returned this existing PR only.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/pull/20877"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/issues/20858"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/pulls?q=is%3Apr+20858"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/pulls?q=is%3Apr+ASGI+%22keep-alive%22+%22ExecutionContext%22"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context",
+    "summary": "Expected chain-depth assertion failure, 1 failed. Exact signed candidate 1 passed. The ASGI suite command exited 0. Its JUnit report contains 270 distinct cases, including two snapshot mismatches that the runner marked xfail.",
+    "method": "regression",
+    "base_commit": "b2fc81914fd7026cbddba74bc18a70c0aaa695ea",
+    "before": {
+      "command": "scripts/run-tests -r --venv 6f34ecc00ec2 -- -vv -k test_asgi_request_does_not_chain_to_previous_request_context",
+      "environment": "GitHub Actions ubuntu-24.04, official dd-trace-py Docker test runner, Python 3.12, locked asgiref 3.9.1, environment 6f34ecc00ec2",
+      "test_case": "tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context",
+      "scope": "project",
+      "commit": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+      "ran_at": "2026-12-02T13:41:37.083935+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--baseline-regression.log",
+        "sha256": "130e5ba7cd72cbae6bd9889373b63b1b935f3f779644e0b3c307690e5cf76df6"
+      }
+    },
+    "after": {
+      "command": "scripts/run-tests -r --venv 6f34ecc00ec2 -- -vv -k test_asgi_request_does_not_chain_to_previous_request_context",
+      "environment": "GitHub Actions ubuntu-24.04, official dd-trace-py Docker test runner, Python 3.12, locked asgiref 3.9.1, environment 6f34ecc00ec2",
+      "test_case": "tests/contrib/asgi/test_asgi.py::test_asgi_request_does_not_chain_to_previous_request_context",
+      "scope": "project",
+      "commit": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "ran_at": "2026-12-02T13:46:06.514837+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--candidate-regression.log",
+        "sha256": "05a4ec2dc8f608b4861bd9f77675a12559b1656a45a6d4fe57754e6a2e122706"
+      }
+    },
+    "strict_snapshot_comparison": {
+      "baseline": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+      "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "run": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46902705827",
+      "same_mismatches": true,
+      "only_changed_outcome": "keep-alive request-context regression",
+      "details": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--strict--comparison.json",
+        "sha256": "2d19300d4e1145816ed187a8c981e51b8a78d170c00096298136dd6fca6c0afb"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T13:52:27.555602+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "observed_at": "2026-12-02T13:52:27.555602+00:00",
+        "summary": "The maintainer approved the old head. The latest MergeGate report identified two unsigned commits and passed its other requirements.",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/pull/20877"
+          },
+          {
+            "kind": "url",
+            "ref": "https://github.com/DataDog/dd-trace-py/runs/124573179449"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Exact strict-comparison body saved/read back at unchanged signed89210c34. Separate fresh test-agent containers actually used SNAPSHOT_CI=1. Both frozen baseline and candidate reproduce the same2snapshot mismatches; among270full-suite cases only the target keep-alive regression changes from failure to pass. Current upstream references/fixture differ, so no current-main/internal-GitLab equivalence claim. Official MergeGate and freeze guard SUCCESS.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/DataDog/dd-trace-py/pull/20877"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-b-datadog-published-01c5400a66e2c9f4.json",
+        "sha256": "01c5400a66e2c9f4973a6429db0adc0945416e638e960701d770835bafe728b6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-c-datadog-published-82de8cd9f040295b.json",
+        "sha256": "82de8cd9f040295b540d603900e7937b9f97b9f5e72d8d73361f3cdb1e5b2b20"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-c-datadog-strict-review-a1b6efc85af49a37.json",
+        "sha256": "a1b6efc85af49a374c8f10448d185d81a76686cde2ff92134be300eb2e60aa73"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for upstream merge or new maintainer feedback; current account lacks upstream push/merge permission. Strict comparison covers only the two tested revisions in one locked Linux/Python3.12 ASGI environment."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46893000274"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--linux-result.json",
+      "sha256": "848c429bf8fbbfb35fd3dead5cb2a6c855b40b8a3c06858c770a94929f8b2802"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--local-signatures.json",
+      "sha256": "854954ceadad455b0a1592b1a7a30dadf54ceaf686f99f3d6d10a64a6c0d0276"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--AGENTS.md",
+      "sha256": "a0c1268eefc7bc519c8af1bcb791f43588c995f51199fab09a21fe3c10a6260d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--docs_contributing.rst",
+      "sha256": "8528fff5da1d6df1683f1254d207f459f74c91319d2f9bccc723a883249765db"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--linux-harness-verifier.log",
+      "sha256": "a4ea1b0a5dac49f846f20c2756cb181c97044323f035ae31d342e3517548a138"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--linux-artifact-metadata.json",
+      "sha256": "9f7cfd433e63d606ce6a49af8d22448d15f0d4cecf3beeed97ce59b3e0fcfd3d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--linux-jobs.json",
+      "sha256": "28cae95ebeeed028303290a5e9729e800d9088242b8e3b1ba293e2209dcda741"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--baseline-regression.xml",
+      "sha256": "d087a6ca3e11b96ed72174d6a081ef6eef6503f43500ed1a53a6dfa0c5f27f00"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--candidate-regression.xml",
+      "sha256": "a1280d42d7ffe1bc6e038e07293b6dff9b3bc84eab5b68847544a60717a601a6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--candidate-asgi-suite.log",
+      "sha256": "1a07652abfa84171a009935983cabd5e4956b064da75bf5f6b09fc9e265408aa"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--candidate-asgi-suite.xml",
+      "sha256": "554a0a2907d7884ed4abf7fd23f4e0a81264568dec75626126f9e801822bac05"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-b-datadog-published-01c5400a66e2c9f4.json",
+      "sha256": "01c5400a66e2c9f4973a6429db0adc0945416e638e960701d770835bafe728b6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-b-datadog-final-review-beaf4dac71631c3d.json",
+      "sha256": "beaf4dac71631c3d50a4e1f0b088e820a00edd5c8f471061eaf51875b10ccc15"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46902705827"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--strict--comparison.json",
+      "sha256": "2d19300d4e1145816ed187a8c981e51b8a78d170c00096298136dd6fca6c0afb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--strict--workflow.yml",
+      "sha256": "deaec0da04ebfba5329b44e099e84b5bd0f40ea19afd9277727a0b938a2c65c1"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--strict--baseline.zip",
+      "sha256": "8586b5e516284e8abfb4fa48ab215d98db0fa1d50a894b9719c57dce47c7848e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--20261202--strict--candidate.zip",
+      "sha256": "0629e88d6f9e3350790f0e1c81023fb2b26e9ac633f982f7576921f821ab1196"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-c-datadog-published-82de8cd9f040295b.json",
+      "sha256": "82de8cd9f040295b540d603900e7937b9f97b9f5e72d8d73361f3cdb1e5b2b20"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-c-datadog-strict-review-a1b6efc85af49a37.json",
+      "sha256": "a1b6efc85af49a374c8f10448d185d81a76686cde2ff92134be300eb2e60aa73"
+    }
+  ],
+  "submission": {
+    "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--body-99cb316652cf958dfbb20dccbdd3d5ceafdf0fc9993f796d180d1cace0d734f7.md",
+      "sha256": "99cb316652cf958dfbb20dccbdd3d5ceafdf0fc9993f796d180d1cace0d734f7"
+    },
+    "claims": [
+      {
+        "text": "The signed candidate passed the request-context regression in the same locked environment.",
+        "run": "after"
+      },
+      {
+        "text": "The ASGI suite command exited 0. Its JUnit report contains 270 distinct cases, including two snapshot mismatches that the runner marked xfail.",
+        "run": "after"
+      },
+      {
+        "text": "Both revisions reproduced the same two snapshot mismatches in focused and full ASGI runs. The test agent received eight request traces for each one-trace reference.",
+        "run": "after"
+      },
+      {
+        "text": "The only changed outcome among the 270 full-suite JUnit cases was the keep-alive regression, which failed on the baseline and passed on the signed head.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "The first fork run used local snapshot mode. Its workflow reported failure because the result checker expected the bare test name, while pytest appended the Python version.",
+      "The runs cover one locked Linux ASGI environment with Python 3.12. Datadog’s internal GitLab workflow and other dependency combinations require separate validation."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "ac9b07e10be6600a94b40fb6a9404c22ce3deaf475e2aab45b099a95599a6c5f",
+        "request": "The maintainer approved the old head. The latest MergeGate report identified two unsigned commits and passed its other requirements.",
+        "status": "not_actionable",
+        "summary": "The prior approval applies to the old head and remains recorded as historical feedback. GitHub verified the three candidate signatures on the temporary branch. MergeGate requires a fresh observation after publication.",
+        "test_case": ""
+      }
+    ]
+  },
+  "submission_history": [
+    {
+      "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--body-c86b624ad186cc16bbe9515db36669ba806eccb261ce71cfe9b4573b748e8b3b.md",
+        "sha256": "c86b624ad186cc16bbe9515db36669ba806eccb261ce71cfe9b4573b748e8b3b"
+      },
+      "claims": [
+        {
+          "text": "The signed candidate passed the request-context regression in the same locked environment.",
+          "run": "after"
+        },
+        {
+          "text": "Pytest reported 270 passes and 2 expected snapshot failures.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "Validation covers one locked ASGI environment on Linux with Python 3.12. Other Python and dependency combinations await upstream CI.",
+        "The workflow reported failure because its result checker expected the bare test name. Pytest appended the Python version to the name. The archived JUnit reports validate the test outcomes above.",
+        "MergeGate will reevaluate the signed head after the branch update."
+      ],
+      "feedback": [
+        {
+          "fingerprint": "ac9b07e10be6600a94b40fb6a9404c22ce3deaf475e2aab45b099a95599a6c5f",
+          "request": "The maintainer approved the old head. The latest MergeGate report identified two unsigned commits and passed its other requirements.",
+          "status": "not_actionable",
+          "summary": "The prior approval applies to the old head and remains recorded as historical feedback. GitHub verified the three candidate signatures on the temporary branch. MergeGate requires a fresh observation after publication.",
+          "test_case": ""
+        }
+      ]
+    },
+    {
+      "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/datadog--dd-trace-py--issue-20858--body-8fc21d1a2f2eb95e630b30b31a5b0dd7776d1dab34f34a4a095cb5da9ac4c838.md",
+        "sha256": "8fc21d1a2f2eb95e630b30b31a5b0dd7776d1dab34f34a4a095cb5da9ac4c838"
+      },
+      "claims": [
+        {
+          "text": "The signed candidate passed the request-context regression in the same locked environment.",
+          "run": "after"
+        },
+        {
+          "text": "The ASGI suite command exited 0. Its JUnit report contains 270 distinct cases, including two snapshot mismatches that the runner marked xfail.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "Validation covers one locked ASGI environment on Linux with Python 3.12. Other Python and dependency combinations await upstream CI.",
+        "The snapshot agent ran in local mode. Strict CI snapshot verification remains pending.",
+        "The workflow reported failure because its result checker expected the bare test name. Pytest appended the Python version to the name. The archived JUnit reports validate the test outcomes above.",
+        "MergeGate will reevaluate the signed head after the branch update."
+      ],
+      "feedback": [
+        {
+          "fingerprint": "ac9b07e10be6600a94b40fb6a9404c22ce3deaf475e2aab45b099a95599a6c5f",
+          "request": "The maintainer approved the old head. The latest MergeGate report identified two unsigned commits and passed its other requirements.",
+          "status": "not_actionable",
+          "summary": "The prior approval applies to the old head and remains recorded as historical feedback. GitHub verified the three candidate signatures on the temporary branch. MergeGate requires a fresh observation after publication.",
+          "test_case": ""
+        }
+      ]
+    }
+  ]
+}

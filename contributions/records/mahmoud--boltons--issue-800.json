@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "id": "mahmoud--boltons--issue-800",
+ "repo": "mahmoud/boltons",
+ "issue": 800,
+ "pr": 801,
+ "title": "IndexedSet.pop() on empty set raises KeyError",
+ "kind": "bug",
+ "problem_type": "correctness",
+ "approach": "guard-empty-noarg",
+ "created_at": "2026-11-17T17:46:39+00:00",
+ "policy": {
+  "status": "verified",
+  "checked_at": "2026-11-17T17:48:00+00:00",
+  "summary": "Live check: repo has no AGENTS.md, no CONTRIBUTING* and no DCO/Signed-off-by requirement in .github/. PULL_REQUEST_TEMPLATE.md asks for The change / The backstory / AI assistance (AI-assisted PRs welcome with disclosure of tooling, model and prompts). repository_policy.policy_reason(mahmoud/boltons) is empty. 6948 stars, Python library, default branch master, remote HEAD d31d821. No claim or interaction hold.",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/mahmoud/boltons/blob/master/.github/PULL_REQUEST_TEMPLATE.md"
+   }
+  ],
+  "labels": [],
+  "assignees": []
+ },
+ "collision": {
+  "status": "verified",
+  "checked_at": "2026-11-17T17:48:00+00:00",
+  "summary": "Issue #800 OPEN, reporter newmathphys, no assignee, no labels, 0 comments. claim_check CLEAR. Timeline has no cross-referenced PR; near-number PRs +1/+2/+3 do not exist (404). Full open-PR scan found no fix for empty pop(): #799 is format args, #699/690/681/674 touch IndexedSet but different behaviors. Reporter has no other issues or PRs in this repo. session_claims claimed the key before editing.",
+  "sources": [
+   {
+    "kind": "url",
+    "ref": "https://github.com/mahmoud/boltons/issues/800"
+   }
+  ]
+ },
+ "verification": {
+  "status": "recorded",
+  "method": "regression",
+  "case": "tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror",
+  "summary": "Bug reproduced on unmodified default branch d31d821: IndexedSet().pop() -> IndexError while set().pop() -> KeyError. Regression test added; on base source (test present, fix absent) it fails with IndexError, after the fix it passes. Full suite on fix: 620 passed, 1 skipped, 22 subtests passed, 1 failed (test_jsonutils.py::test_reverse_iter_lines, pre-existing Windows CRLF-vs-LF env failure confirmed identically on stashed baseline); no new failures. ast.parse clean; both files LF-only.",
+  "base_commit": "d31d821d56c8f7756af9c30a864077f2e5855321",
+  "before": {
+   "commit": "d31d821d56c8f7756af9c30a864077f2e5855321",
+   "command": ".venv/Scripts/python.exe -m pytest tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror -q",
+   "environment": "Windows (Git Bash), Python 3.13.12 venv src/boltons/.venv with pytest 9.x; checkout src/boltons at fork branch fix/indexed-set-pop-empty-keyerror.",
+   "test_case": "tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror",
+   "ran_at": "2026-11-17T17:45:00+00:00",
+   "exit_code": 1,
+   "result": "regression_failed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/boltons-800-pop-before.log",
+    "sha256": "36f84513803c6a114eb062a6f10529e89e76917a34df2503daa1b89a5972d9c9"
+   }
+  },
+  "after": {
+   "commit": "b4810f4c8bda846d9ea1275a122815d95057624b",
+   "command": ".venv/Scripts/python.exe -m pytest tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror -q",
+   "environment": "Windows (Git Bash), Python 3.13.12 venv src/boltons/.venv with pytest 9.x; checkout src/boltons at fork branch fix/indexed-set-pop-empty-keyerror.",
+   "test_case": "tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror",
+   "ran_at": "2026-11-17T17:46:00+00:00",
+   "exit_code": 0,
+   "result": "passed",
+   "scope": "project",
+   "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/boltons-800-pop-after.log",
+    "sha256": "6a2cadadee24ba45fd3b15c75d70bcf039db761118695fc33a7217a6977a4076"
+   }
+  }
+ },
+ "feedback": {
+  "checked_at": "2026-11-17T17:47:00+00:00",
+  "items": []
+ },
+ "outcome": {
+  "reason_category": "unknown",
+  "summary": "",
+  "sources": []
+ },
+ "next_actions": [],
+ "provenance": [
+  {
+   "kind": "url",
+   "ref": "https://github.com/mahmoud/boltons/issues/800"
+  }
+ ],
+ "submission": {
+  "head": "b4810f4c8bda846d9ea1275a122815d95057624b",
+  "body": {
+   "kind": "local",
+   "ref": "contributions/evidence/mahmoud--boltons--issue-800--body-86899a7cc8d234dfcca293e8e7c12e6ead6fa4ffef8487b4aa5fe9ec0de1d115.md",
+   "sha256": "86899a7cc8d234dfcca293e8e7c12e6ead6fa4ffef8487b4aa5fe9ec0de1d115"
+  },
+  "claims": [
+   {
+    "text": "- Added regression test `test_indexed_set_pop_empty_raises_keyerror`. On the unmodified code it fails (`1 failed, 28 passed`); after the fix it passes (`29 passed`).",
+    "run": "after"
+   },
+   {
+    "text": "- `ast.parse` clean on both modified files; both files remain LF-only (no CRLF churn).",
+    "run": "after"
+   }
+  ],
+  "limitations": [
+   "The single failure is `test_jsonutils.py::test_reverse_iter_lines`, a pre-existing Windows CRLF-vs-LF environment issue (confirmed failing identically on the untouched baseline via `git stash`). My change introduces no new failures."
+  ],
+  "feedback": []
+ },
+ "submission_history": [
+  {
+   "head": "b4810f4c8bda846d9ea1275a122815d95057624b",
+   "body": {
+    "kind": "local",
+    "ref": "contributions/evidence/mahmoud--boltons--issue-800--body-86899a7cc8d234dfcca293e8e7c12e6ead6fa4ffef8487b4aa5fe9ec0de1d115.md",
+    "sha256": "86899a7cc8d234dfcca293e8e7c12e6ead6fa4ffef8487b4aa5fe9ec0de1d115"
+   },
+   "claims": [],
+   "limitations": [],
+   "feedback": []
+  }
+ ]
+}

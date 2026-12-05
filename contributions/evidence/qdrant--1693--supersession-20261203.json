@@ -1,0 +1,484 @@
+{
+  "at": "2026-12-02T20:58:19.915048+00:00",
+  "repo": "qdrant/qdrant-client",
+  "pr": 1694,
+  "state": "OPEN; closure pending explicit approval",
+  "superseding_pr": 1674,
+  "superseding_merged_at": "2026-12-02T18:40:15Z",
+  "superseding_merge_commit": "48239c130634fe84887194474edef01806c405e3",
+  "merge_is_ancestor_of_tested_dev": true,
+  "commits": {
+    "at": "2026-12-02T20:46:35.288480+00:00",
+    "checkout": "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout",
+    "original_head": "120c7813fe0c142dc44b72538480375920aae86a",
+    "original_base": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+    "latest_dev": "0ae40b04ae0ca587a788701378867c56f53db5c3",
+    "preserved_branch": "codex/preserve-qdrant-1694",
+    "original_remote_branch": "inchang-ing/qdrant-client:fix/version-check-verify",
+    "patch": "original-pr.patch",
+    "patch_sha256": "dd7e763680ae7dde543f6b0bd44f938915c5185bbd9f73ed0149847d2c05228f",
+    "bundle": "original-pr-range.bundle",
+    "bundle_sha256": "befc5a37cc1d9c451c946c75c66322f6a5c6a910ba6fc7701a72f18a14b9fd59",
+    "bundle_prerequisite": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+    "bundle_verified": true,
+    "initial_full_history_bundle": "failed on absent historic blob in cached partial clone; no success claim",
+    "public_writes": 0
+  },
+  "comparison": {
+    "runs": [
+      {
+        "label": "base",
+        "commit": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+        "command": [
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\test_tls_compatibility.py",
+          "-q",
+          "-o",
+          "addopts=",
+          "--junitxml",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\base.xml"
+        ],
+        "started": "2026-12-02T20:49:41.335666+00:00",
+        "finished": "2026-12-02T20:49:49.726005+00:00",
+        "exit_code": 1,
+        "module": {
+          "source": "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout\\qdrant_client\\__init__.py",
+          "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]"
+        },
+        "log": "base.log",
+        "log_sha256": "9bd032dd51a9784ef9d3961ec96a37c2b688ea4e3ca9360c0370553efdfa0bde"
+      },
+      {
+        "label": "our_head",
+        "commit": "120c7813fe0c142dc44b72538480375920aae86a",
+        "command": [
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\test_tls_compatibility.py",
+          "-q",
+          "-o",
+          "addopts=",
+          "--junitxml",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\our_head.xml"
+        ],
+        "started": "2026-12-02T20:49:53.159254+00:00",
+        "finished": "2026-12-02T20:49:58.563235+00:00",
+        "exit_code": 0,
+        "module": {
+          "source": "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout\\qdrant_client\\__init__.py",
+          "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]"
+        },
+        "log": "our_head.log",
+        "log_sha256": "d153403dc0b30dec4bf6d1ca7f36c14cfc24026af1e33b59d35fd201e10da92d"
+      },
+      {
+        "label": "upstream",
+        "commit": "0ae40b04ae0ca587a788701378867c56f53db5c3",
+        "command": [
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\test_tls_compatibility.py",
+          "-q",
+          "-o",
+          "addopts=",
+          "--junitxml",
+          "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\upstream.xml"
+        ],
+        "started": "2026-12-02T20:50:01.975667+00:00",
+        "finished": "2026-12-02T20:50:07.409086+00:00",
+        "exit_code": 0,
+        "module": {
+          "source": "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout\\qdrant_client\\__init__.py",
+          "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]"
+        },
+        "log": "upstream.log",
+        "log_sha256": "80246065f8928d789a0580f9119d4815daba51b3e3377c554adb6995c6903f87"
+      }
+    ],
+    "test_sha256": "7fe2fc066cbcf7dc6312c7bebb953da92632a8416b7e827fbdd4d01dec1b8173",
+    "certificate_sha256": "963b0a3862caa882ed6499da399fd6886561f0353da8f6f2e276a5778b95ec7d",
+    "scope": "Real loopback HTTPS with self-signed certificate and public sync/async Qdrant clients; not a full Qdrant server or proxy/cert matrix",
+    "public_writes": 0
+  },
+  "matrix": {
+    "base": {
+      "cases": [
+        {
+          "client": "sync",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "false",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "false",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "ca_path",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "ca_path",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "context",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "context",
+          "failed": true,
+          "https_requests": 1,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        }
+      ],
+      "failed": 6,
+      "passed": 4
+    },
+    "our_head": {
+      "cases": [
+        {
+          "client": "sync",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "false",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "false",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "sync",
+          "verify": "ca_path",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "ca_path",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "sync",
+          "verify": "context",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "context",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        }
+      ],
+      "failed": 0,
+      "passed": 10
+    },
+    "upstream": {
+      "cases": [
+        {
+          "client": "sync",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "default",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "async",
+          "verify": "true",
+          "failed": false,
+          "https_requests": 0,
+          "probe_warnings": [
+            "Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check."
+          ]
+        },
+        {
+          "client": "sync",
+          "verify": "false",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "false",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "sync",
+          "verify": "ca_path",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "ca_path",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "sync",
+          "verify": "context",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        },
+        {
+          "client": "async",
+          "verify": "context",
+          "failed": false,
+          "https_requests": 2,
+          "probe_warnings": []
+        }
+      ],
+      "failed": 0,
+      "passed": 10
+    }
+  },
+  "review": {
+    "receipt_created_at": "2026-12-02T20:56:06.306893+00:00",
+    "role": "Independent bounded read-only evidence and coverage review",
+    "reviewed_shas": {
+      "original_base": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+      "original_pr_head": "120c7813fe0c142dc44b72538480375920aae86a",
+      "upstream_dev": "0ae40b04ae0ca587a788701378867c56f53db5c3",
+      "upstream_replacement_change": "48239c130634fe84887194474edef01806c405e3"
+    },
+    "findings": {
+      "critical": [],
+      "important": [],
+      "minor": []
+    },
+    "assessment": "Evidence supports recommending closure of PR1694 as superseded by PR1674, contingent on supplied GitHub merge status and within the tested scope. No public closure was performed.",
+    "locally_checked_facts": [
+      "Read original patch, comparison runner, real HTTPS/public-client test, logs/XML, dependency/environment records, and relevant upstream source and git diff.",
+      "Both upstream constructors filter verify into client_options; get_server_version applies it to real httpx.Client. Git history identifies that change as PR1674.",
+      "XML shows original base: 6 failures at target probe-warning assertion, 4 negative-control passes; own head/upstream: 10 passes each. Positive baseline cases each made one regular request, fixed cases made two requests with no probe-failure warning; negative controls made zero successful requests and retained the probe warning.",
+      "Test, certificate, all three run log, original patch and bundle SHA256 values matched parent receipts.",
+      "Independent import check resolved qdrant_remote, async_qdrant_remote, and common.version_check inside the isolated checkout.",
+      "Independent upstream rerun passed all 10 cases without writing checkout bytecode or pytest cache.",
+      "Independent git rev-parse confirmed checkout HEAD upstream_dev and retained codex/preserve-qdrant-1694 branch original_pr_head; independent git bundle verify succeeded."
+    ],
+    "supplied_github_status_not_independently_checked": {
+      "source": "Parent task",
+      "upstream_pr": "qdrant/qdrant-client#1674",
+      "merged_at": "2026-12-02T18:40:15Z",
+      "own_pr": "qdrant/qdrant-client#1694",
+      "note": "No live GitHub status or remote-branch verification was performed by this reviewer."
+    },
+    "independent_rerun": {
+      "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout",
+      "powershell_command": "$env:PYTHONPATH='E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\checkout'; $env:PYTHONDONTWRITEBYTECODE='1'; $env:QDRANT_TLS_CERT_DIR='E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\tls'; & 'E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\venv\\Scripts\\python.exe' -B -m pytest 'E:\\zcode-PR\\work\\mail-pr-20261203-k\\qdrant1694\\test_tls_compatibility.py' -q -o addopts= -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "..........                                                               [100%]\n10 passed in 3.36s\n",
+      "tool_output_chunk_id": "b990d7",
+      "execution_wall_time_seconds": 5.5272035,
+      "saved_raw_log_path": null,
+      "note": "Result copied from existing tool transcript; no rerun was performed to create this receipt and no junit/report file was requested."
+    },
+    "archive": {
+      "patch": "original-pr.patch",
+      "bundle": "original-pr-range.bundle",
+      "bundle_verify_exit_code": 0,
+      "base_prerequisite": "ff8a8dba6f3ae5f7fdba8d1c24ca850802fca260",
+      "retained_local_branch": "codex/preserve-qdrant-1694",
+      "assessment": "Sufficient to preserve the PR change with its explicit base prerequisite; not a self-contained full-history archive.",
+      "full_history_bundle_failure": "Supplied and documented: cached partial clone lacked a historical blob. No successful full-history archive claim."
+    },
+    "declined_scope": [
+      {
+        "behavior": "Full Qdrant server operation",
+        "reason": "Issue concerns TLS on root version endpoint; real HTTPX/TLS and public info() exercise that boundary."
+      },
+      {
+        "behavior": "Linux or other Python/HTTPX versions",
+        "reason": "Only recorded Windows/Python 3.13.14/HTTPX 0.28.1 environment is demonstrated."
+      },
+      {
+        "behavior": "Proxy, client-certificate, HTTP/2 and custom transport combinations",
+        "reason": "Broader upstream networking behavior outside PR1694 verify scope."
+      },
+      {
+        "behavior": "Disabled compatibility check, malformed versions, outages, incompatible server versions",
+        "reason": "Unchanged behavior unrelated to forwarding TLS verification settings."
+      },
+      {
+        "behavior": "Original private-method mock test signatures",
+        "reason": "Upstream changed its implementation interface; behavioral supersession does not require those mocks to remain compatible."
+      },
+      {
+        "behavior": "Certificate usability after evidence run",
+        "reason": "Certificate lasts two days; later reruns require regeneration. Timestamped evidence remains valid."
+      },
+      {
+        "behavior": "Live GitHub PR and remote branch state",
+        "reason": "Supplied by parent; this review checked local source and artifacts only."
+      }
+    ],
+    "checkout_mutations": 0,
+    "public_writes": 0,
+    "receipt_write_scope": "This receipt and its pipeline_state sidecar lock only; outside checkout."
+  },
+  "remote_branch": {
+    "at": "2026-12-02T20:58:19.915048+00:00",
+    "command": [
+      "E:/git/Git/cmd/git.exe",
+      "ls-remote",
+      "https://github.com/inchang-ing/qdrant-client.git",
+      "refs/heads/fix/version-check-verify"
+    ],
+    "exit_code": 0,
+    "stdout": "120c7813fe0c142dc44b72538480375920aae86a\trefs/heads/fix/version-check-verify\n",
+    "stderr": ""
+  },
+  "limitations": "Real loopback HTTPS with self-signed certificate and public sync/async Qdrant clients; not a full Qdrant server or proxy/cert matrix",
+  "artifacts": {
+    "test_tls_compatibility.py": "7fe2fc066cbcf7dc6312c7bebb953da92632a8416b7e827fbdd4d01dec1b8173",
+    "run_comparison.py": "2af6e5110d364807b3d50460a5749662a104ff784a440bb9beb828c51cd80b88",
+    "base.log": "9bd032dd51a9784ef9d3961ec96a37c2b688ea4e3ca9360c0370553efdfa0bde",
+    "our_head.log": "d153403dc0b30dec4bf6d1ca7f36c14cfc24026af1e33b59d35fd201e10da92d",
+    "upstream.log": "80246065f8928d789a0580f9119d4815daba51b3e3377c554adb6995c6903f87",
+    "base.xml": "41d20e4344c34d14e09d4efd5610bdbfa85fc0db8367ffb08715e650685ef97b",
+    "our_head.xml": "0ef5b9acceb7a4fd119c8297d37cae1779292cf4da1ff949a18aacb5e2df3751",
+    "upstream.xml": "5c1f43d0190270396b47f76705d7889deb6858c2414c4f74e8d9f3c3062f4d8a",
+    "independent-review.json": "89eb01203050dee9e2fef863f3a322bff837aea4836b07b4bc5ce9db3fb7bae0",
+    "original-pr.patch": "dd7e763680ae7dde543f6b0bd44f938915c5185bbd9f73ed0149847d2c05228f",
+    "original-pr-range.bundle": "befc5a37cc1d9c451c946c75c66322f6a5c6a910ba6fc7701a72f18a14b9fd59"
+  },
+  "public_writes": 0
+}

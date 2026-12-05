@@ -1,0 +1,3103 @@
+FFFFFFFFFFFFFFFFF.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.         [100%]
+================================== FAILURES ===================================
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-True-mean] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815180>
+name = 'mean', center = True, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-True-sum] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98151D0>
+name = 'sum', center = True, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-True-count] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815220>
+name = 'count', center = True, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-True-reduce] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98152C0>
+name = 'reduce', center = True, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-False-mean] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815310>
+name = 'mean', center = False, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-False-sum] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815360>
+name = 'sum', center = False, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-False-count] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98153B0>
+name = 'count', center = False, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[True-False-reduce] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815400>
+name = 'reduce', center = False, use_bottleneck = True
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-True-mean] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815450>
+name = 'mean', center = True, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-True-sum] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98154A0>
+name = 'sum', center = True, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-True-count] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98154F0>
+name = 'count', center = True, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-True-reduce] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815540>
+name = 'reduce', center = True, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-False-mean] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815590>
+name = 'mean', center = False, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-False-sum] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD98155E0>
+name = 'sum', center = False, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-False-count] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815630>
+name = 'count', center = False, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDataArrayRolling.test_rolling_dask_with_differently_chunked_coord[False-False-reduce] _
+
+self = <xarray.tests.test_rolling.TestDataArrayRolling object at 0x0000024AD9815680>
+name = 'reduce', center = False, use_bottleneck = False
+
+    @requires_dask
+    @pytest.mark.parametrize("name", ("mean", "sum", "count", "reduce"))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    def test_rolling_dask_with_differently_chunked_coord(
+        self, name: str, center: bool, use_bottleneck: bool
+    ) -> None:
+        values = np.arange(20.0)
+        values[7] = np.nan
+        da = DataArray(
+            values,
+            dims="s",
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"units": "m"},
+        )
+        chunked = da.chunk(s=10).assign_coords(aux=da.aux.chunk(s=5))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(da.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (s: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(10,), chu...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(5,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-True-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9412350>
+name = 'mean', use_bottleneck = True, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-True-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9415940>
+name = 'mean', use_bottleneck = True, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-True-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C6A9F0>
+name = 'mean', use_bottleneck = True, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-True-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD940A690>
+name = 'mean', use_bottleneck = True, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:876: in _array_reduce_impl
+    return self._bottleneck_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:765: in _bottleneck_reduce
+    return self._restore_input_chunks(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-False-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD998CB50>
+name = 'mean', use_bottleneck = False, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-False-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD93E1A90>
+name = 'mean', use_bottleneck = False, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-False-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C74AD0>
+name = 'mean', use_bottleneck = False, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[mean-False-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9352D50>
+name = 'mean', use_bottleneck = False, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1030: in _array_reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:881: in _array_reduce_impl
+    return rolling_agg_func(self, keep_attrs=self._get_keep_attrs(keep_attrs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:237: in _mean
+    result = self.sum(keep_attrs=False, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:221: in method
+    return self._array_reduce(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:779: in _array_reduce
+    result = self._array_reduce_impl(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:891: in _array_reduce_impl
+    return self.reduce(array_agg_func, keep_attrs=keep_attrs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-True-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD97EA830>
+name = 'count', use_bottleneck = True, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-True-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C45810>
+name = 'count', use_bottleneck = True, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-True-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C6CC20>
+name = 'count', use_bottleneck = True, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-True-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C7DE50>
+name = 'count', use_bottleneck = True, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-False-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C89390>
+name = 'count', use_bottleneck = False, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-False-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C19610>
+name = 'count', use_bottleneck = False, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-False-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C515E0>
+name = 'count', use_bottleneck = False, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[count-False-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51720>
+name = 'count', use_bottleneck = False, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:271: in count
+    return self._restore_input_chunks(rolling_count.where(enough_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataset.py:2583: in chunksizes
+    return get_chunksizes(self.variables.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = ValuesView(Frozen({'a': <xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, ...20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>}))
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-True-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51860>
+name = 'reduce', use_bottleneck = True, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-True-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C519A0>
+name = 'reduce', use_bottleneck = True, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-True-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51AE0>
+name = 'reduce', use_bottleneck = True, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-True-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51C20>
+name = 'reduce', use_bottleneck = True, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-False-True-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51D60>
+name = 'reduce', use_bottleneck = False, center = True, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-False-True-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51EA0>
+name = 'reduce', use_bottleneck = False, center = True, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-False-False-chunks0-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C51FE0>
+name = 'reduce', use_bottleneck = False, center = False, chunks = (20,)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 20), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+_ TestDatasetRolling.test_rolling_dask_result_keeps_input_chunks[reduce-False-False-chunks1-True] _
+
+self = <xarray.tests.test_rolling.TestDatasetRolling object at 0x0000024AD9C52120>
+name = 'reduce', use_bottleneck = False, center = False, chunks = (10, 10)
+different_chunks = True
+
+    @requires_dask
+    @pytest.mark.parametrize("different_chunks", (True, False))
+    @pytest.mark.parametrize("chunks", ((20,), (10, 10)))
+    @pytest.mark.parametrize("center", (True, False))
+    @pytest.mark.parametrize("use_bottleneck", (True, False))
+    @pytest.mark.parametrize("name", ("mean", "count", "reduce"))
+    def test_rolling_dask_result_keeps_input_chunks(
+        self,
+        name: str,
+        use_bottleneck: bool,
+        center: bool,
+        chunks: tuple[int, ...],
+        different_chunks: bool,
+    ) -> None:
+        values = np.arange(80.0).reshape(4, 20)
+        values[:, 7] = np.nan
+        ds = Dataset(
+            {
+                "a": (("t", "s"), values),
+                "b": ("s", values[0]),
+                "unrolled": ("t", np.arange(4.0)),
+            },
+            coords={"aux": ("s", np.arange(20.0))},
+            attrs={"source": "rolling regression"},
+        )
+        chunked = ds.chunk(t=1, s=chunks)
+        if different_chunks:
+            chunked["b"] = chunked["b"].chunk(s=5)
+            chunked = chunked.assign_coords(aux=ds.aux.chunk(s=4))
+        args = (np.nanmax,) if name == "reduce" else ()
+        with set_options(use_bottleneck=use_bottleneck, use_numbagg=False):
+            expected = getattr(ds.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+>           actual = getattr(chunked.rolling(s=5, center=center, min_periods=1), name)(
+                *args
+            )
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\tests\test_rolling.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:1009: in reduce
+    return self._dataset_implementation(
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:955: in _dataset_implementation
+    reduced[key] = func(self.rollings[key], keep_attrs=keep_attrs, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:644: in reduce
+    return self._restore_input_chunks(result.where(counts >= self.min_periods))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\computation\rolling.py:286: in _restore_input_chunks
+    obj_chunksizes = self.obj.chunksizes  # empty when not chunked
+                     ^^^^^^^^^^^^^^^^^^^
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\dataarray.py:1521: in chunksizes
+    return get_chunksizes(all_variables)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+variables = [<xarray.Variable (t: 4, s: 20)> Size: 640B
+dask.array<xarray-a, shape=(4, 20), dtype=float64, chunksize=(1, 10), chun...: 20)> Size: 160B
+dask.array<xarray-<this-array>, shape=(20,), dtype=float64, chunksize=(4,), chunktype=numpy.ndarray>]
+
+    def get_chunksizes(
+        variables: Iterable[Variable],
+    ) -> Mapping[Any, tuple[int, ...]]:
+        chunks: dict[Any, tuple[int, ...]] = {}
+        for v in variables:
+            if hasattr(v._data, "chunks"):
+                for dim, c in v.chunksizes.items():
+                    if dim in chunks and c != chunks[dim]:
+>                       raise ValueError(
+                            f"Object has inconsistent chunks along dimension {dim}. "
+                            "This can be fixed by calling unify_chunks()."
+                        )
+E                       ValueError: Object has inconsistent chunks along dimension s. This can be fixed by calling unify_chunks().
+
+E:\zcode-PR\work\backlog-20261105\xarray-current-baseline\xarray\core\common.py:2080: ValueError
+============================== warnings summary ===============================
+..\..\..\.venv-dask\Lib\site-packages\_pytest\config\__init__.py:1464
+  E:\zcode-PR\.venv-dask\Lib\site-packages\_pytest\config\__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-True-mean]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-True-sum]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-True-count]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-True-reduce]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-False-mean]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-False-sum]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-False-count]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[True-False-reduce]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-True-mean]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-True-sum]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-True-count]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-True-reduce]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-False-mean]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-False-sum]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-False-count]
+FAILED xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_dask_with_differently_chunked_coord[False-False-reduce]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-True-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-True-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-True-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-True-False-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-False-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-False-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-False-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[mean-False-False-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-True-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-True-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-True-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-True-False-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-False-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-False-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-False-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[count-False-False-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-True-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-True-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-True-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-True-False-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-False-True-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-False-True-chunks1-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-False-False-chunks0-True]
+FAILED xarray/tests/test_rolling.py::TestDatasetRolling::test_rolling_dask_result_keeps_input_chunks[reduce-False-False-chunks1-True]
+40 failed, 24 passed, 3843 deselected, 1 warning in 11.47s

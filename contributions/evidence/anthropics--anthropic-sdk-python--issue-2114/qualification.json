@@ -1,0 +1,3292 @@
+{
+  "checked_at": "2026-12-03 02:25:59 UTC",
+  "issue": {
+    "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114",
+    "repository_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python",
+    "labels_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114/labels{/name}",
+    "comments_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114/comments",
+    "events_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114/events",
+    "html_url": "https://github.com/anthropics/anthropic-sdk-python/issues/2114",
+    "id": 6758938164,
+    "node_id": "I_kwDOIy2NGM8AAAABkt02NA",
+    "number": 2114,
+    "title": "AnthropicBedrock ignores anthropic-beta from default_headers and ANTHROPIC_CUSTOM_HEADERS when building the anthropic_beta body field",
+    "user": {
+      "login": "v0ropaev",
+      "id": 144015565,
+      "node_id": "U_kgDOCJWAzQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/144015565?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/v0ropaev",
+      "html_url": "https://github.com/v0ropaev",
+      "followers_url": "https://api.github.com/users/v0ropaev/followers",
+      "following_url": "https://api.github.com/users/v0ropaev/following{/other_user}",
+      "gists_url": "https://api.github.com/users/v0ropaev/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/v0ropaev/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/v0ropaev/subscriptions",
+      "organizations_url": "https://api.github.com/users/v0ropaev/orgs",
+      "repos_url": "https://api.github.com/users/v0ropaev/repos",
+      "events_url": "https://api.github.com/users/v0ropaev/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/v0ropaev/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-03T02:09:30Z",
+    "updated_at": "2026-12-03T02:09:30Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "**What happens**\n\nBedrock reads betas from the `anthropic_beta` body field, so `AnthropicBedrock` copies the `anthropic-beta` header into the body. It only looks at the per-request headers though. A beta set once on the client, with `default_headers=`, `with_options(default_headers=...)` or `ANTHROPIC_CUSTOM_HEADERS`, still goes out as an HTTP header but never gets into the body, so Bedrock doesn't see it and the beta is silently off. Same for `AsyncAnthropicBedrock`.\n\nSetting the beta header on the client is the natural way to turn on something like `context-1m-2025-08-07` for every call, and it works that way on the first-party client.\n\n```python\nimport os, json, asyncio, httpx2\nfrom anthropic import AnthropicBedrock, AsyncAnthropicBedrock\n\nOK = {\"id\":\"m\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"x\",\"content\":[],\"stop_reason\":\"end_turn\",\"stop_sequence\":None,\"usage\":{\"input_tokens\":1,\"output_tokens\":1}}\nseen = []\ndef handler(req):\n    seen.append((req.headers.get(\"anthropic-beta\"), json.loads(req.content).get(\"anthropic_beta\")))\n    return httpx2.Response(200, json=OK)\nasync def ahandler(req): return handler(req)\n\ndef make(**kw):\n    return AnthropicBedrock(api_key=\"k\", aws_region=\"us-east-1\", http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), **kw)\nargs = dict(model=\"anthropic.claude-sonnet-4-5-20250929-v1:0\", max_tokens=5, messages=[{\"role\": \"user\", \"content\": \"hi\"}])\nBETA = \"context-1m-2025-08-07\"\n\ndef show(label):\n    hdr, body = seen[-1]\n    print(f\"{label:<48} header={hdr!r:<26} body anthropic_beta={body!r}\")\n\nmake().messages.create(**args, extra_headers={\"anthropic-beta\": BETA}); show(\"extra_headers (per request)\")\nmake().beta.messages.create(**args, betas=[BETA]);                       show(\"beta.messages.create(betas=[...])\")\nmake(default_headers={\"anthropic-beta\": BETA}).messages.create(**args);   show(\"default_headers= on the client\")\nmake(default_headers={\"anthropic-beta\": BETA}).beta.messages.create(**args); show(\"default_headers= + beta.messages.create\")\nmake().with_options(default_headers={\"anthropic-beta\": BETA}).messages.create(**args); show(\"with_options(default_headers=...)\")\nos.environ[\"ANTHROPIC_CUSTOM_HEADERS\"] = f\"anthropic-beta: {BETA}\"\nmake().messages.create(**args);                                          show(\"ANTHROPIC_CUSTOM_HEADERS env var\")\ndel os.environ[\"ANTHROPIC_CUSTOM_HEADERS\"]\n\nasync def main():\n    c = AsyncAnthropicBedrock(api_key=\"k\", aws_region=\"us-east-1\", default_headers={\"anthropic-beta\": BETA},\n                              http_client=httpx2.AsyncClient(transport=httpx2.MockTransport(ahandler)))\n    await c.messages.create(**args)\nasyncio.run(main()); show(\"AsyncAnthropicBedrock default_headers=\")\n```\n\nOutput on main (1922395, same as 2.16.0):\n\n```\nextra_headers (per request)                      header='context-1m-2025-08-07'    body anthropic_beta=['context-1m-2025-08-07']\nbeta.messages.create(betas=[...])                header='context-1m-2025-08-07'    body anthropic_beta=['context-1m-2025-08-07']\ndefault_headers= on the client                   header='context-1m-2025-08-07'    body anthropic_beta=None\ndefault_headers= + beta.messages.create          header='context-1m-2025-08-07'    body anthropic_beta=None\nwith_options(default_headers=...)                header='context-1m-2025-08-07'    body anthropic_beta=None\nANTHROPIC_CUSTOM_HEADERS env var                 header='context-1m-2025-08-07'    body anthropic_beta=None\nAsyncAnthropicBedrock default_headers=           header='context-1m-2025-08-07'    body anthropic_beta=None\n```\n\n**What should happen**\n\nA client-level `anthropic-beta` ends up in `anthropic_beta` the same way a per-request one does, with the per-request value winning when both are set.\n\n**Root cause**\n\n`_prepare_options` builds the beta list from `options.headers` only:\n\nhttps://github.com/anthropics/anthropic-sdk-python/blob/1922395ad21c10fe0a259479411901e3a1be1a95/src/anthropic/lib/bedrock/_client.py#L47-L50\n\nClient default headers are merged later when the request is built, so they aren't in `options.headers` at this point. The `user_profile_id` branch a few lines below already handles this with `build_headers(custom_headers, headers)`, and the same call would work for the beta header. #2023 is about the same line (whitespace after splitting on `,`), so both could be fixed together.\n",
+    "closed_by": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/2114/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null
+  },
+  "timeline": [],
+  "policy": {
+    "url": "https://github.com/anthropics/anthropic-sdk-python/blob/main/CONTRIBUTING.md",
+    "text": "## Contributing to documentation\n\nThe documentation for this SDK lives at [platform.claude.com/docs/en/api/sdks/python](https://platform.claude.com/docs/en/api/sdks/python). To suggest changes, open an issue.\n\n## Setting up the environment\n\n### With `uv`\n\nWe use [uv](https://docs.astral.sh/uv/) to manage dependencies because it will automatically provision a Python environment with the expected Python version. To set it up, run:\n\n```sh\n$ ./scripts/bootstrap\n```\n\nOr [install uv manually](https://docs.astral.sh/uv/getting-started/installation/) and run:\n\n```sh\n$ uv sync --all-extras\n```\n\nYou can then run scripts using `uv run python script.py` or by manually activating the virtual environment:\n\n```sh\n# manually activate - https://docs.python.org/3/library/venv.html#how-venvs-work\n$ source .venv/bin/activate\n\n# now you can omit the `uv run` prefix\n$ python script.py\n```\n\n### Without `uv`\n\nAlternatively if you don't want to install `uv`, you can stick with the standard `pip` setup by ensuring you have the Python version specified in `.python-version`, create a virtual environment however you desire and then install dependencies using this command:\n\n```sh\n$ pip install -r requirements-dev.lock\n```\n\n## Modifying/Adding code\n\nMost of the SDK is generated code. Modifications to code will be persisted between generations, but may\nresult in merge conflicts between manual patches and changes from the generator. The generator will never\nmodify the contents of the `src/anthropic/lib/` and `examples/` directories.\n\n## Adding and running examples\n\nAll files in the `examples/` directory are not modified by the generator and can be freely edited or added to.\n\n```py\n# add an example to examples/<your-example>.py\n\n#!/usr/bin/env -S uv run python\n…\n```\n\n```sh\n$ chmod +x examples/<your-example>.py\n# run the example against your api\n$ ./examples/<your-example>.py\n```\n\n## Using the repository from source\n\nIf you’d like to use the repository from source, you can either install from git or link to a cloned repository:\n\nTo install via git:\n\n```sh\n$ pip install git+ssh://git@github.com/anthropics/anthropic-sdk-python.git\n```\n\nAlternatively, you can build from source and install the wheel file:\n\nBuilding this package will create two files in the `dist/` directory, a `.tar.gz` containing the source files and a `.whl` that can be used to install the package efficiently.\n\nTo create a distributable version of the library, all you have to do is run this command:\n\n```sh\n$ uv build\n# or\n$ python -m build\n```\n\nThen to install:\n\n```sh\n$ pip install ./path-to-wheel-file.whl\n```\n\n## Running tests\n\nMost tests require you to [set up a mock server](https://github.com/dgellow/steady) against the OpenAPI spec to run the tests.\n\n```sh\n$ ./scripts/mock\n```\n\n```sh\n$ ./scripts/test\n```\n\n### Snapshots\n\nSome tests use [inline-snapshot](https://15r10nk.github.io/inline-snapshot/latest/). To update them after making changes, rerun the tests with the `--inline-snapshot=fix` and `-n0` options:\n```bash\n./scripts/test --inline-snapshot=fix -n0\n```\n\n> [!NOTE]\n> `inline-snapshot` is incompatible with [pytest-xdist](https://github.com/pytest-dev/pytest-xdist), so you need to disable parallel execution `(-n0)` when using the `--inline-snapshot` option.\n\nIn addition, some tests capture snapshots of the HTTP requests they make.\nTo refresh these snapshots, run the tests with the `--http-record` flag:\n```bash\n./scripts/test --inline-snapshot=fix --http-record -n0\n```\n\n> [!NOTE]\n> Sometimes it makes sense to update only the inline snapshots `(--inline-snapshot=fix)` without refreshing the HTTP snapshots `(--http-record)`.\n> This is useful when the endpoint hasn't changed, but your code handles the response differently and the assertions need updating.\n\n## Linting and formatting\n\nThis repository uses [ruff](https://github.com/astral-sh/ruff) to lint and format the code in the repository.\n\nTo lint:\n\n```sh\n$ ./scripts/lint\n```\n\nTo format and fix all ruff issues automatically:\n\n```sh\n$ ./scripts/format\n```\n\n## Publishing and releases\n\nChanges made to this repository via the automated release PR pipeline should publish to PyPI automatically. If\nthe changes aren't made through the automated pipeline, you may want to make releases manually.\n\n### Publish with a GitHub workflow\n\nYou can release to package managers by using [the `Publish PyPI` GitHub action](https://www.github.com/anthropics/anthropic-sdk-python/actions/workflows/publish-pypi.yml). This requires a setup organization or repository secret to be set up.\n\nDon't publish from your own machine. `bin/publish-pypi` is only for that workflow, even with a `PYPI_TOKEN` set on\nthe environment.\n\n## License\n\nBy contributing to this repository, you agree that your contributions are licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).\n",
+    "root_agents_response": {
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+        "status": "404"
+      }
+    }
+  },
+  "open_pr_census": {
+    "complete": true,
+    "count": 193,
+    "prs": [
+      {
+        "number": 2113,
+        "title": "fix(client): redact credentials in logged request headers",
+        "author": "jackscotti",
+        "created": "2026-12-02T22:38:04Z",
+        "head": "ad2a5f6947c413c61b47273703c27d9f486a2a71"
+      },
+      {
+        "number": 2112,
+        "title": "fix(proxy): support bracketed IPv6 hosts in NO_PROXY (#2109)",
+        "author": "Roxen-AS",
+        "created": "2026-12-02T22:10:07Z",
+        "head": "573c4407bc444db1ea0d1d72d021ed81b66b7d72"
+      },
+      {
+        "number": 2111,
+        "title": "fix(tools): reject an empty old_string in the agent toolset edit tool",
+        "author": "mf9z",
+        "created": "2026-12-02T19:38:24Z",
+        "head": "4c40fecb5947431a6b7ff619040219b0ca2271c8"
+      },
+      {
+        "number": 2108,
+        "title": "fix(streaming): raise RuntimeError when message_start lacks message object",
+        "author": "AadityaBhuree",
+        "created": "2026-12-02T15:47:35Z",
+        "head": "d22db97d5e2fba595b5938d96336fd6b4c8c448f"
+      },
+      {
+        "number": 2107,
+        "title": "fix(streaming): raise a named error when message_start carries no message object",
+        "author": "eliem08",
+        "created": "2026-12-02T15:38:44Z",
+        "head": "d875c565a964bff020795efa7cc234b6629c5736"
+      },
+      {
+        "number": 2106,
+        "title": "fix(bedrock): decode refusal fallback streams correctly",
+        "author": "cysiddiqui",
+        "created": "2026-12-02T11:17:03Z",
+        "head": "b5a5555fbc6b53b6e7334edc4634f5a48f9bbb1b"
+      },
+      {
+        "number": 2102,
+        "title": "fix(tools): send the full history on every tool_runner turn by default",
+        "author": "intertermux-code",
+        "created": "2026-12-02T04:44:18Z",
+        "head": "c744b56598d19859180d1f523a635fdb7176c4f2"
+      },
+      {
+        "number": 2100,
+        "title": "fix(tools): include pydantic field errors in beta_tool invalid-args message",
+        "author": "LeonxLJX",
+        "created": "2026-12-01T16:49:40Z",
+        "head": "a2cee5f5716ee891f3ffb7c33e35cb5d9da4d210"
+      },
+      {
+        "number": 2099,
+        "title": "fix(response): preserve custom parse target types",
+        "author": "UniversePeak",
+        "created": "2026-12-01T12:30:35Z",
+        "head": "14e4b870c915cb4ebd3f99c910b2b96cb29311ca"
+      },
+      {
+        "number": 2098,
+        "title": "fix(models): keep consumed aliases out of extra fields",
+        "author": "UniversePeak",
+        "created": "2026-12-01T11:03:14Z",
+        "head": "f54e09ca169f3c5f4673e0163915b6c611ab4a1d"
+      },
+      {
+        "number": 2095,
+        "title": "fix(session tools): don't let breaking out of SessionToolRunner cancel the caller",
+        "author": "intertermux-code",
+        "created": "2026-12-01T04:20:29Z",
+        "head": "89c7edab532c5dabac02fbf48eb91ca589783da7"
+      },
+      {
+        "number": 2092,
+        "title": "fix(aws): resolve_region falls back to boto3 profile region",
+        "author": "LeonxLJX",
+        "created": "2026-11-30T12:11:33Z",
+        "head": "4d1e5c079c916a25dff53a79878d7d315d027c3f"
+      },
+      {
+        "number": 2091,
+        "title": "fix(_utils): handle empty suffix in removesuffix backport",
+        "author": "LeonxLJX",
+        "created": "2026-11-30T10:31:04Z",
+        "head": "944d2f98b8290024db0ae5f0972454e0c949b977"
+      },
+      {
+        "number": 2090,
+        "title": "fix: handle empty suffix in removesuffix backport",
+        "author": "LeonxLJX",
+        "created": "2026-11-29T17:53:20Z",
+        "head": "972f62db6e337367b3c21441688962c9ca83c3a5"
+      },
+      {
+        "number": 2089,
+        "title": "fix(bedrock,aws): infer the region from the AWS profile like AnthropicBedrock does",
+        "author": "kimnamu",
+        "created": "2026-11-27T13:06:37Z",
+        "head": "9494de121855af3e9e7f5c0402776b21f14b7840"
+      },
+      {
+        "number": 2087,
+        "title": "fix(streaming): reject incomplete streams in final message helpers",
+        "author": "bowenzhu21",
+        "created": "2026-11-26T19:46:44Z",
+        "head": "f29383c91a8545ed05d0ce378e59abc592b082b1"
+      },
+      {
+        "number": 2086,
+        "title": "fix(threads): preserve iterator-backed message content during replay",
+        "author": "bowenzhu21",
+        "created": "2026-11-26T19:45:52Z",
+        "head": "8429e9507d4453efea45872aabab66d2b3624c08"
+      },
+      {
+        "number": 2084,
+        "title": "fix(sessions): reject deltas addressed to another event",
+        "author": "Afloat16",
+        "created": "2026-11-26T06:03:26Z",
+        "head": "50588e260eef2fcf02b5370e59fe73084a3f8918"
+      },
+      {
+        "number": 2083,
+        "title": "fix(tools): preserve skills when directory promotion fails",
+        "author": "Afloat16",
+        "created": "2026-11-26T03:10:41Z",
+        "head": "fca66cf11fd260a26b5c7929f16ea55387ef4e34"
+      },
+      {
+        "number": 2082,
+        "title": "test(tools): cover atomic file-store replacement failures",
+        "author": "PriyansuMaurya",
+        "created": "2026-11-26T01:05:43Z",
+        "head": "1e9ea901a1417728c435c0a0bb7e38242216bec7"
+      },
+      {
+        "number": 2079,
+        "title": "fix(tools): refuse symlinked file store parents",
+        "author": "caiotheodoro",
+        "created": "2026-11-25T07:27:25Z",
+        "head": "1b9b7c1804f6dbc5fbb36d1d1b05bad1766b5f01"
+      },
+      {
+        "number": 2077,
+        "title": "fix: make removesuffix backport handle empty suffix",
+        "author": "feiiiiii5",
+        "created": "2026-11-23T07:53:50Z",
+        "head": "4ff9b9c90c5ccc5ea373022c0aa881a76bf4e62e"
+      },
+      {
+        "number": 2076,
+        "title": "feat(examples): add persistent memory with Loom",
+        "author": "zlareb1",
+        "created": "2026-11-20T00:51:51Z",
+        "head": "4c9c249085a13f4301752c17b43789ada5637300"
+      },
+      {
+        "number": 2073,
+        "title": "fix(tools): stop session runners when history reports termination",
+        "author": "jonxsong",
+        "created": "2026-11-17T22:39:03Z",
+        "head": "2ee783a61c142b81d863892ed7b28dabce64bd9c"
+      },
+      {
+        "number": 2072,
+        "title": "fix(threads): preserve iterator-backed tools across recovery",
+        "author": "jonxsong",
+        "created": "2026-11-17T22:14:08Z",
+        "head": "8421b4e17414534e31c8f6881b73e19ed8f722fb"
+      },
+      {
+        "number": 2071,
+        "title": "fix(environments): finish async poller cleanup during cancellation",
+        "author": "jonxsong",
+        "created": "2026-11-17T22:00:26Z",
+        "head": "e2c7df19a1a13b7ac52a1ec5516563901ee69597"
+      },
+      {
+        "number": 2070,
+        "title": "fix(tools): place tool results after the requesting reply",
+        "author": "jonxsong",
+        "created": "2026-11-17T21:44:15Z",
+        "head": "39d070af1151c276cea93ad9fa373c2f859c0a0b"
+      },
+      {
+        "number": 2069,
+        "title": "fix(threads): make async stream managers reusable",
+        "author": "jonxsong",
+        "created": "2026-11-17T21:24:38Z",
+        "head": "367333e8f4aad6bdfeb3e896a55bba40ef9c0340"
+      },
+      {
+        "number": 2068,
+        "title": "fix(streaming): emit InputJsonEvent for server tool use blocks",
+        "author": "okxint",
+        "created": "2026-11-17T18:28:28Z",
+        "head": "e569c7820b36dc25e3db36c8af7a7a5915d297d2"
+      },
+      {
+        "number": 2067,
+        "title": "cap Retry-After delay to prevent unbounded thread stalls",
+        "author": "tanmaymish",
+        "created": "2026-11-16T18:53:55Z",
+        "head": "bf9a6f84554a128abf4b6c767e11c974ced27ecd"
+      },
+      {
+        "number": 2066,
+        "title": "Support external bearer token callbacks",
+        "author": "naitik-ML-AI",
+        "created": "2026-11-15T02:19:49Z",
+        "head": "86ff0b6380f801968106e9fa080f40c1b1375f73"
+      },
+      {
+        "number": 2065,
+        "title": "fix(parse): handle tuple prefixItems and boolean items in transform_schema",
+        "author": "xgbtxy",
+        "created": "2026-11-15T00:04:31Z",
+        "head": "bab014dd4a2c069f4d2690858116b95895b72448"
+      },
+      {
+        "number": 2063,
+        "title": "fix(bedrock): raise credentials error when auth is missing",
+        "author": "Nandaninaulaa",
+        "created": "2026-11-14T08:22:48Z",
+        "head": "ff7daf302b6c5de74d884ff3371b2b80480d9907"
+      },
+      {
+        "number": 2062,
+        "title": "fix(bedrock): normalize beta header entries",
+        "author": "Nandaninaulaa",
+        "created": "2026-11-14T08:22:26Z",
+        "head": "9d98569a10e3c7b541a8bda4e26b9782161940e3"
+      },
+      {
+        "number": 2061,
+        "title": "Avoid worker-pool waits for fresh async credential cache hits",
+        "author": "itsrayeedscodespace",
+        "created": "2026-11-12T03:56:43Z",
+        "head": "abd8576ff5a8878745260f2b3a755c842b53f7dc"
+      },
+      {
+        "number": 2060,
+        "title": "Avoid quadratic copying when decoding large batch results",
+        "author": "itsrayeedscodespace",
+        "created": "2026-11-11T23:42:12Z",
+        "head": "731d9e782df92b7867c1f1613018d9d43d18d0a2"
+      },
+      {
+        "number": 2059,
+        "title": "fix(aws,bedrock): raise CredentialsError when the session resolves no credentials",
+        "author": "Steve-20-ai",
+        "created": "2026-11-09T11:58:41Z",
+        "head": "053e5c2834f2e9fd98744d46bda7f9329f752994"
+      },
+      {
+        "number": 2058,
+        "title": "fix(credentials): recheck expiry after advisory refresh failure",
+        "author": "Linxiushen",
+        "created": "2026-11-08T00:53:04Z",
+        "head": "c64b2b4cbf86b64e8dccd65da3de4918156b7cd1"
+      },
+      {
+        "number": 2057,
+        "title": "fix(helpers): do not include $schema in description in transform_schema",
+        "author": "reginaldalfret",
+        "created": "2026-11-03T19:19:18Z",
+        "head": "62405dbb0262343701f30cc921561e5e9c1bc92e"
+      },
+      {
+        "number": 2056,
+        "title": "fix(tracing): record finish reasons and leave success status unset",
+        "author": "agustin18",
+        "created": "2026-11-03T16:28:33Z",
+        "head": "52dcc607efb75e190fd2a8941add70da4df13e79"
+      },
+      {
+        "number": 2053,
+        "title": "test(environments): cover non-dict valid JSON secrets in _sessions_token_from_secret",
+        "author": "janmejai2002",
+        "created": "2026-11-03T05:21:58Z",
+        "head": "d675cc2f72b1bb0853befb41f0ac54352c9911dc"
+      },
+      {
+        "number": 2052,
+        "title": "streaming: optional content-idle timeout that keepalives cannot reset (reference implementation for #2051)",
+        "author": "simin-yuan",
+        "created": "2026-11-02T19:56:31Z",
+        "head": "106735ea5280c1b3c39d5eae1c16bf34c32b1fe0"
+      },
+      {
+        "number": 2049,
+        "title": "fix(decoders): close the response when JSONL decoding fails",
+        "author": "Lushiyao5",
+        "created": "2026-10-31T22:19:41Z",
+        "head": "4234c33fcc015bcf37b3c7defb55f8e02b84d9d3"
+      },
+      {
+        "number": 2048,
+        "title": "fix(tools): don't coerce a non-object tool input in the session runner",
+        "author": "Lushiyao5",
+        "created": "2026-10-31T22:13:34Z",
+        "head": "40d9933fe94e3b4e5612cad9cd73d282650de5db"
+      },
+      {
+        "number": 2047,
+        "title": "feat: report MCP connection timeout bug",
+        "author": "Aaditya-Shah",
+        "created": "2026-10-30T11:15:04Z",
+        "head": "9e22486e86492aacdfab8ca786913fffbd96ac9b"
+      },
+      {
+        "number": 2046,
+        "title": "fix(bedrock): raise CredentialsError when AWS credentials cannot be resolved",
+        "author": "Lushiyao5",
+        "created": "2026-10-30T10:32:37Z",
+        "head": "f94e11f3290333ef11afe9981a07ab048b25d4b9"
+      },
+      {
+        "number": 2045,
+        "title": "perf(models): reduce discriminated streaming event validation",
+        "author": "Linxiushen",
+        "created": "2026-10-29T12:02:49Z",
+        "head": "d93e696e36cefea3f0ccda04e2172d8446fcef8e"
+      },
+      {
+        "number": 2043,
+        "title": "fix(vertex): move the region-derived base_url when copy() changes the region",
+        "author": "johnkaram02",
+        "created": "2026-10-28T01:42:58Z",
+        "head": "346e94ef6ba49b2662f263a2bdf27cd0be60f191"
+      },
+      {
+        "number": 2041,
+        "title": "fix(tools): include pydantic field errors in beta_tool invalid-args message",
+        "author": "mangeshraut712",
+        "created": "2026-10-27T08:09:09Z",
+        "head": "0663d59e741a9fa16f1f105d3df1036a25685c66"
+      },
+      {
+        "number": 2039,
+        "title": "fix(bedrock/aws/vertex): raise CredentialsError when credentials missing (#2038)",
+        "author": "mangeshraut712",
+        "created": "2026-10-27T07:19:18Z",
+        "head": "299e296e7dc075689aab733a858b1e6168a7bf87"
+      },
+      {
+        "number": 2037,
+        "title": "fix(streaming): tolerate message_start without usage",
+        "author": "Sanath91009",
+        "created": "2026-10-26T15:11:26Z",
+        "head": "5ee8da3ac78d12316cb46f074d2e421947bb8a4a"
+      },
+      {
+        "number": 2036,
+        "title": "fix(types): preserve falsy parsed_output values",
+        "author": "feiiiiii5",
+        "created": "2026-10-26T06:59:18Z",
+        "head": "ca28c3b702eb4f5fa8742caffad57ab08bb6c44f"
+      },
+      {
+        "number": 2034,
+        "title": "fix(tools): include field details in beta tool argument errors",
+        "author": "vitorcomin33",
+        "created": "2026-10-24T17:48:22Z",
+        "head": "baafb32b1e7ab123b817999fdd7577357df7620c"
+      },
+      {
+        "number": 2032,
+        "title": "fix(bedrock): use the Bedrock Messages API version by default",
+        "author": "charan-rathore",
+        "created": "2026-10-23T02:59:20Z",
+        "head": "070fb63a32366acfe514b43351d989d1e5f75c16"
+      },
+      {
+        "number": 2030,
+        "title": "chore(tests): clear ambient AWS env vars in the Mantle and AWS client tests",
+        "author": "alphasafal",
+        "created": "2026-10-22T03:29:11Z",
+        "head": "6f01639d6c8617b2efa24e2d4d51b417a937c2b8"
+      },
+      {
+        "number": 2028,
+        "title": "fix(tests): resolve test collection and execution failures on Windows",
+        "author": "prasad2512",
+        "created": "2026-10-19T17:24:51Z",
+        "head": "8e68840ed7f3aac7aa0d1d0bd2f1912ad7bc3a75"
+      },
+      {
+        "number": 2025,
+        "title": "fix(models): do not cache a discriminator mapping built from unbuilt schemas",
+        "author": "sushant-me",
+        "created": "2026-10-18T03:06:42Z",
+        "head": "d11d3bb84d284e119d74aa77dddbaca6686b8476"
+      },
+      {
+        "number": 2024,
+        "title": "fix(bedrock): trim beta names when copying anthropic-beta into the body",
+        "author": "sebxt",
+        "created": "2026-10-18T01:09:20Z",
+        "head": "74d05a986d600b159cb67ba17a7e8c0b26d773e0"
+      },
+      {
+        "number": 2022,
+        "title": "perf(streaming): stream tool input up to 24x faster by skipping re-parses inside open strings",
+        "author": "deadstrobe5",
+        "created": "2026-10-16T17:42:21Z",
+        "head": "51f236dce2272e1fed2aa228f13ae18dbf463990"
+      },
+      {
+        "number": 2021,
+        "title": "chore(tests): clear ANTHROPIC_BASE_URL in the credential tests' env isolation",
+        "author": "alphasafal",
+        "created": "2026-10-14T20:58:25Z",
+        "head": "941c0a1026aed28cd1aa727d258acd3170757aa8"
+      },
+      {
+        "number": 2020,
+        "title": "fix(client): propagate Celery cancellation signals",
+        "author": "nightcityblade",
+        "created": "2026-10-12T15:18:10Z",
+        "head": "0de1002b6056da72ec4993f9f822f3083d6c97a6"
+      },
+      {
+        "number": 2019,
+        "title": "fix(transform schema): keep `const` instead of moving it into the description",
+        "author": "chrikrah",
+        "created": "2026-10-12T13:57:01Z",
+        "head": "98fb8f34cdb19ec176bf2a1e0c050f46489a50ea"
+      },
+      {
+        "number": 2017,
+        "title": "fix(lib): keep description and title beside $ref in transform_schema",
+        "author": "Parsiffall1",
+        "created": "2026-10-11T17:03:14Z",
+        "head": "588ca9df3e897f8a9a06b0bafe34c0c8426859c2"
+      },
+      {
+        "number": 2015,
+        "title": "fix(transform schema): keep draft-07 `definitions` alongside `$defs`",
+        "author": "chrikrah",
+        "created": "2026-10-11T09:12:21Z",
+        "head": "f04a53d0d44c10315b8674f03a1a6ff755b520ff"
+      },
+      {
+        "number": 2012,
+        "title": "fix(middleware): preserve serving-hop usage iterations",
+        "author": "Afloat16",
+        "created": "2026-10-09T13:49:30Z",
+        "head": "f5cfb8fcb70578d71d399388d3b1b0b34bcb64b6"
+      },
+      {
+        "number": 2011,
+        "title": "feat: Add/update AGENTS.md for AI agent guidance",
+        "author": "jaykrishna316",
+        "created": "2026-10-09T05:43:56Z",
+        "head": "07327c6eef5a5d55ed5cc11efc22fb3414d87767"
+      },
+      {
+        "number": 2010,
+        "title": "feat(credentials): add AsyncWorkloadIdentityCredentials for #1901",
+        "author": "sanjibani",
+        "created": "2026-10-08T04:18:59Z",
+        "head": "3e061cea8620f840c10652fedfdcdc97a06053b7"
+      },
+      {
+        "number": 2008,
+        "title": "fix(credentials): guard os.fchmod on platforms where it is unavailable (#1868)",
+        "author": "iosayin",
+        "created": "2026-10-07T01:32:18Z",
+        "head": "3682e459368739ed0a59ed468fcee368d1b95d07"
+      },
+      {
+        "number": 2007,
+        "title": "fix(decoders): ensure JSONL decoders close response on parsing or transport errors (#1928)",
+        "author": "iosayin",
+        "created": "2026-10-07T01:25:18Z",
+        "head": "12e9c23b4a9ef4963587d2461437df6e9a545ba0"
+      },
+      {
+        "number": 2006,
+        "title": "feat(tools): make SessionToolRunner tool_timeout configurable on EnvironmentWorker (#1948)",
+        "author": "iosayin",
+        "created": "2026-10-07T01:21:48Z",
+        "head": "e192052efc8f0042a9967f8b6dfd90b71c593690"
+      },
+      {
+        "number": 2005,
+        "title": "fix(runners): synchronize concurrent generate_tool_call_response calls (#1994)",
+        "author": "iosayin",
+        "created": "2026-10-07T01:09:41Z",
+        "head": "cc626a061577dc335d1f0b01496689760875ae16"
+      },
+      {
+        "number": 2004,
+        "title": "fix(runners): preserve caller container configuration when adopting response ID (#1988)",
+        "author": "iosayin",
+        "created": "2026-10-07T01:04:50Z",
+        "head": "74ebc1c5bb8fa5b4a992eb72fb7f4e0131aa5144"
+      },
+      {
+        "number": 2002,
+        "title": "fix(tools): materialize input_examples iterable to retain examples across turns (#1990)",
+        "author": "iosayin",
+        "created": "2026-10-07T00:54:49Z",
+        "head": "2eec94bfd5e25faffd2eb131b7d0485c37a6193e"
+      },
+      {
+        "number": 2001,
+        "title": "fix(tools): exit entered async context manager if callable validation fails (#1977)",
+        "author": "iosayin",
+        "created": "2026-10-07T00:53:25Z",
+        "head": "85d6531232d4ccd38486fe7716cd7df547f29381"
+      },
+      {
+        "number": 2000,
+        "title": "fix(mcp): normalize content and resource MIME types to handle parameters and casing (#1986)",
+        "author": "iosayin",
+        "created": "2026-10-07T00:44:53Z",
+        "head": "25da800e1ddefbf10c8d0bee59d970c2383c386c"
+      },
+      {
+        "number": 1998,
+        "title": "fix(sessions): preserve snapshot on repeated event_start with matching id (#1970)",
+        "author": "iosayin",
+        "created": "2026-10-07T00:32:11Z",
+        "head": "1560345f1166af14b2f2a57ffcc30961fba1eff3"
+      },
+      {
+        "number": 1995,
+        "title": "Serialize concurrent async tool-response generation",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-10-06T23:56:59Z",
+        "head": "44bff8766b6be1e682e591107ee3480a1fce5e32"
+      },
+      {
+        "number": 1993,
+        "title": "fix(lib): name files_from_dir entries from the directory, not from how it was spelled",
+        "author": "v0ropaev",
+        "created": "2026-10-06T18:01:11Z",
+        "head": "568171c02a10bccadf6c6474dd826a128dac2459"
+      },
+      {
+        "number": 1991,
+        "title": "Preserve iterable tool input examples across runner turns",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-10-06T12:16:32Z",
+        "head": "dd56df80791d87b95917b0ce0eb88a787e76ab56"
+      },
+      {
+        "number": 1989,
+        "title": "Preserve explicit container settings across tool-runner turns",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-10-06T07:38:17Z",
+        "head": "913e09593b6728f5fdd6850cae9eaf06004790b8"
+      },
+      {
+        "number": 1978,
+        "title": "Release async tool contexts when callable validation fails",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-10-05T10:57:45Z",
+        "head": "05f9dedb530bdd3bfe19c15680f4cc6b6cf67b87"
+      },
+      {
+        "number": 1976,
+        "title": "fix(bedrock): guard _chunk_bytes_to_sse against None in stream decoder",
+        "author": "chauvuusvn",
+        "created": "2026-10-05T10:24:42Z",
+        "head": "02aa9a197ab1a474bdac27d14f3a0b92022ea1df"
+      },
+      {
+        "number": 1974,
+        "title": "fix(streaming): wrap mid-stream transport errors as APIError subclasses",
+        "author": "intertermux-code",
+        "created": "2026-10-05T05:51:13Z",
+        "head": "dffaba4b2698d74a09d8a212e9417761188603ed"
+      },
+      {
+        "number": 1973,
+        "title": "fix(streaming): return None from parsed_snapshot() for non-JSON text",
+        "author": "intertermux-code",
+        "created": "2026-10-05T05:50:50Z",
+        "head": "30aadc1e8ec1b5693385b33698ba41c8e7888d4d"
+      },
+      {
+        "number": 1972,
+        "title": "fix(streaming): guard stop_* fields from being overwritten by subsequent message_delta events",
+        "author": "iosayin",
+        "created": "2026-10-04T23:14:24Z",
+        "head": "c4808ae3d753215c955f4033957d30d2e43bb17a"
+      },
+      {
+        "number": 1971,
+        "title": "Preserve accumulated session messages on repeated preview starts",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-10-04T20:46:53Z",
+        "head": "c76b38abcdfed38b6705f524abf0c0eab031c9bd"
+      },
+      {
+        "number": 1969,
+        "title": "fix(tools): wait for complete Bash completion frames",
+        "author": "runsonmypc",
+        "created": "2026-10-04T01:09:24Z",
+        "head": "36c53f66e8451987e9dd1feecefe740021408b4c"
+      },
+      {
+        "number": 1968,
+        "title": "fix(tools): preserve exact newline bytes in memory tool writes on Windows",
+        "author": "rioyu123",
+        "created": "2026-10-03T01:31:43Z",
+        "head": "edcf8adab4b4dbb5f7247514f28e89a3eb35463d"
+      },
+      {
+        "number": 1964,
+        "title": "fix(mcp): explain that sync `mcp_tool` needs an AnyIO worker thread",
+        "author": "Linxiushen",
+        "created": "2026-09-30T07:57:41Z",
+        "head": "98ea98471d643b68cbb53916d7bb6bda353d3c99"
+      },
+      {
+        "number": 1963,
+        "title": "fix(tools): propagate FileStore subtree deletion failures",
+        "author": "Afloat16",
+        "created": "2026-09-30T05:49:49Z",
+        "head": "1fcd134a134a81126f3529f4616d11e263e6a832"
+      },
+      {
+        "number": 1962,
+        "title": "fix(credentials): match the loopback exemption on the parsed host",
+        "author": "feiiiiii5",
+        "created": "2026-09-29T20:07:55Z",
+        "head": "51d28dfc139df528f1b763e382ebfb078f1d9fef"
+      },
+      {
+        "number": 1957,
+        "title": "fix(memory-tool): compare resolved path rather than raw string in delete root guard",
+        "author": "agarwal-tanmay-work",
+        "created": "2026-09-28T10:06:39Z",
+        "head": "be8886996e164ff597a49081c16f9e07569db1e9"
+      },
+      {
+        "number": 1956,
+        "title": "feat(tools): make managed-agent tool timeout configurable",
+        "author": "kunwar-vikrant",
+        "created": "2026-09-28T05:02:16Z",
+        "head": "4b0dfee6722fa39f01dd1f206181f7f68d781674"
+      },
+      {
+        "number": 1955,
+        "title": "fix(tools): support partial function metadata and schemas",
+        "author": "Linxiushen",
+        "created": "2026-09-27T16:46:31Z",
+        "head": "d87ffc647d289a0713a01742dce701c4d4c6f9ba"
+      },
+      {
+        "number": 1954,
+        "title": "fix(middleware): close unread fallback stream responses",
+        "author": "Linxiushen",
+        "created": "2026-09-27T14:01:59Z",
+        "head": "b47cad71a99db218e08c670f3a04b2ae0211d7f6"
+      },
+      {
+        "number": 1953,
+        "title": "Preserve one-shot iterable content in ToolError",
+        "author": "jjt998",
+        "created": "2026-09-27T08:03:13Z",
+        "head": "950052d42cd61a78a36c1799cd15fcb5bc13c40c"
+      },
+      {
+        "number": 1952,
+        "title": "fix(streaming): keep accumulated stop_reason/stop_sequence when message_delta omits them",
+        "author": "aniketkrs",
+        "created": "2026-09-25T04:58:00Z",
+        "head": "ede847c693503ac3164cc5bead4e33132febe7cf"
+      },
+      {
+        "number": 1945,
+        "title": "fix(client): drop hyphen in re-using docstrings across 6 files",
+        "author": "haimingZZ",
+        "created": "2026-09-22T06:48:12Z",
+        "head": "364e7ce2d8342ac697fae170b06cdb246d435592"
+      },
+      {
+        "number": 1944,
+        "title": "fix: guard stop_reason/stop_sequence/stop_details against None in accumulate_event",
+        "author": "priyadarshnisundararajan",
+        "created": "2026-09-21T21:50:50Z",
+        "head": "c0f8e125bdcc0589b9735ab6cf00f127798202e1"
+      },
+      {
+        "number": 1941,
+        "title": "fix(streaming): keep stop_* when a later message_delta omits them",
+        "author": "tsumon",
+        "created": "2026-09-19T01:54:14Z",
+        "head": "723f123ed90aead06beb3f3111523ba30d4c4beb"
+      },
+      {
+        "number": 1933,
+        "title": "feat(bedrock): add explicit Mantle auth mode",
+        "author": "00200200",
+        "created": "2026-09-14T13:18:48Z",
+        "head": "b5e1fca6ebf76270e2e1c389e9bd3a3bfbbc710e"
+      },
+      {
+        "number": 1932,
+        "title": "fix(decoders): close the response on a jsonl decode or transport error",
+        "author": "adhavan18",
+        "created": "2026-09-14T12:53:04Z",
+        "head": "aee0eca204638f5838e01a1f91bed23b52f199b8"
+      },
+      {
+        "number": 1930,
+        "title": "fix(streaming): support trailing-strings mode and error handling in non-beta messages",
+        "author": "Christian-Sidak",
+        "created": "2026-09-13T04:44:39Z",
+        "head": "abe59d69045f0566d037881cef25a428fac51e72"
+      },
+      {
+        "number": 1927,
+        "title": "fix(vertex): serialize the body static-fields-first so prompt caching survives routing",
+        "author": "nkato",
+        "created": "2026-09-11T13:56:50Z",
+        "head": "332f20f1d23e3863d780bd5cd2f27a119e06c040"
+      },
+      {
+        "number": 1921,
+        "title": "fix(streaming): raise the exception class matching an in-stream error's type",
+        "author": "HardMax71",
+        "created": "2026-09-07T14:28:17Z",
+        "head": "b130c38d42c96a151eaa16a6c192a5c5a6bd7d51"
+      },
+      {
+        "number": 1920,
+        "title": "fix: wrap mid-stream transport errors",
+        "author": "xianjianlf2",
+        "created": "2026-09-07T12:49:09Z",
+        "head": "d0c348662bdd296d3207bf3780f26e7de696e127"
+      },
+      {
+        "number": 1917,
+        "title": "test(tools): add needs_symlinks marker to three symlink tests",
+        "author": "okxint",
+        "created": "2026-09-07T00:43:08Z",
+        "head": "63165f308b633c69eefa73d1d2ff16bc9c3ccbfe"
+      },
+      {
+        "number": 1914,
+        "title": "fix(memory): require a separator after the /memories prefix",
+        "author": "Kayvan-Zahiri",
+        "created": "2026-09-05T21:58:04Z",
+        "head": "0bd2792b40815b42011b856c00db8585f6ff9700"
+      },
+      {
+        "number": 1913,
+        "title": "fix(tools): preserve an explicitly empty description",
+        "author": "codewithfourtix",
+        "created": "2026-09-05T17:21:16Z",
+        "head": "565ebb899e680620baedd39f7d200d3ffd564e2b"
+      },
+      {
+        "number": 1912,
+        "title": "fix(tools): support positional-only parameters in beta_tool",
+        "author": "azrabano23",
+        "created": "2026-09-04T20:20:39Z",
+        "head": "7a1769b736380ec9657bd90281b1e4467b581377"
+      },
+      {
+        "number": 1910,
+        "title": "fix(docs): update file upload error link",
+        "author": "z0rimo",
+        "created": "2026-09-03T23:56:13Z",
+        "head": "8e4a9912409ee9a733971297bdd26ac874a6ceef"
+      },
+      {
+        "number": 1908,
+        "title": "fix(messages): accept cache_control on Messages.parse",
+        "author": "AlphaFDE",
+        "created": "2026-09-03T03:56:37Z",
+        "head": "5beb4971b6a990542ca67daca1eba4ae0fb3b306"
+      },
+      {
+        "number": 1906,
+        "title": "test(memory): cover alias, symlink and rename cases for the root guards",
+        "author": "Kayvan-Zahiri",
+        "created": "2026-09-02T04:13:46Z",
+        "head": "1b98312d59e1c5ef88de8afe03b7caa7add14da1"
+      },
+      {
+        "number": 1902,
+        "title": "feat(aws): add explicit auth_mode option to Bedrock and AWS clients",
+        "author": "lx3133584",
+        "created": "2026-09-01T04:25:02Z",
+        "head": "ebc97a33225352f8e50723f1c08883b3617357d0"
+      },
+      {
+        "number": 1895,
+        "title": "fix(lib): correct typo 'propes' → 'props' in transform_schema comment",
+        "author": "chenlichao",
+        "created": "2026-08-28T17:17:35Z",
+        "head": "7b1c23a4beebc413cb0e3f06129a9ba01d87f173"
+      },
+      {
+        "number": 1892,
+        "title": "fix(lib): support JSON Schema type arrays in transform_schema (Closes #1876)",
+        "author": "Synxneuos",
+        "created": "2026-08-28T13:59:34Z",
+        "head": "5d5512d4df26448c176d465c632f72fdf2fe423a"
+      },
+      {
+        "number": 1887,
+        "title": "fix(aws): stop ambient bearer credentials leaking under skip_auth",
+        "author": "tokiospeed",
+        "created": "2026-08-26T04:21:54Z",
+        "head": "a139fd4141a4e672e807c29de79821f865b8d3fa"
+      },
+      {
+        "number": 1881,
+        "title": "fix: extract tuple file arrays in multipart uploads",
+        "author": "jstar0",
+        "created": "2026-08-24T12:51:05Z",
+        "head": "ccd20b715fa8d67e0a3bdedefa7e6725842fdcee"
+      },
+      {
+        "number": 1880,
+        "title": "fix(lib): normalise JSON Schema type arrays instead of hitting assert_never (Fixes #1877)",
+        "author": "mukktinaadh",
+        "created": "2026-08-24T08:09:15Z",
+        "head": "194988782ee103ae982f429dc4d3fd6434a057c7"
+      },
+      {
+        "number": 1877,
+        "title": "fix(lib): normalise JSON Schema type arrays instead of hitting assert_never",
+        "author": "cmun2",
+        "created": "2026-08-23T15:30:20Z",
+        "head": "90cf3c1a298c4fbb9f05a45da226c5e4ce4825e9"
+      },
+      {
+        "number": 1875,
+        "title": "fix(streaming): fire InputJsonEvent for server_tool_use blocks",
+        "author": "vjaudir8123-debug",
+        "created": "2026-08-23T03:55:23Z",
+        "head": "b983104bf086c661c42a7a3319e0c011dc950fe3"
+      },
+      {
+        "number": 1874,
+        "title": "fix(skills): download roster members' skills, not just the coordinator's",
+        "author": "Chirag6722",
+        "created": "2026-08-22T13:53:16Z",
+        "head": "a3158b66d30100e64b59366d76a00b651a333a40"
+      },
+      {
+        "number": 1873,
+        "title": "fix(managed-agents): download skills for all agents in a multiagent roster",
+        "author": "SparshM8",
+        "created": "2026-08-22T12:25:21Z",
+        "head": "48661ce6c551c36bde89565dee51214a7746ac03"
+      },
+      {
+        "number": 1872,
+        "title": "fix(skills): make setup_skills idempotent and add keep_skills opt-out",
+        "author": "SparshM8",
+        "created": "2026-08-22T11:24:22Z",
+        "head": "d9bea09e52580b79ae49a6a181ee00904592c0b6"
+      },
+      {
+        "number": 1869,
+        "title": "fix(credentials): guard fchmod on Windows",
+        "author": "OllieinCanada",
+        "created": "2026-08-21T16:14:57Z",
+        "head": "d688e03650cb5601783ccbf021ddfd353963cf8f"
+      },
+      {
+        "number": 1859,
+        "title": "fix(beta): omit compaction encrypted_content on request round-trip",
+        "author": "lllakshit",
+        "created": "2026-08-18T20:12:05Z",
+        "head": "b99719f2a677ae0efef8223b10214ff05f3cd0ca"
+      },
+      {
+        "number": 1854,
+        "title": "Freeze AWS credentials before SigV4 signing",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-17T10:53:12Z",
+        "head": "cb7197b7715e4a836fef8dddd189f608be5fecca"
+      },
+      {
+        "number": 1850,
+        "title": "Preserve structured output stop reasons",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-17T08:49:35Z",
+        "head": "d1f2ed718e78cf1d2c6c3cbba807b5473de6b8f4"
+      },
+      {
+        "number": 1849,
+        "title": "Handle short writes when creating memory files",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-17T08:34:40Z",
+        "head": "af7f1653c8183abfdda00bd745d1539e5644c8a8"
+      },
+      {
+        "number": 1848,
+        "title": "Restrict cleartext credential URLs to loopback hostnames",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-17T08:34:23Z",
+        "head": "e1658b10f12ca407e2a1b2cb083db963d672fefb"
+      },
+      {
+        "number": 1838,
+        "title": "Avoid consuming one-shot helper iterables",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-16T23:11:31Z",
+        "head": "11850b6ed3f5e81a23a37c9549d66cebab7febf2"
+      },
+      {
+        "number": 1835,
+        "title": "Fail clearly on unsupported dynamic object schemas",
+        "author": "sylvesterkaczmarek",
+        "created": "2026-08-16T22:25:00Z",
+        "head": "58c456b19cbd01794ae1b1aba81be16cd54a8121"
+      },
+      {
+        "number": 1834,
+        "title": "fix(parse): demote composition keywords instead of dropping them",
+        "author": "Swastikbhat-lab",
+        "created": "2026-08-15T23:13:00Z",
+        "head": "3262a0ea326d436a8fea6d18511d831a1d40b0c1"
+      },
+      {
+        "number": 1833,
+        "title": "fix(streaming): don't JSON-parse text when output_format=None",
+        "author": "Swastikbhat-lab",
+        "created": "2026-08-15T22:04:19Z",
+        "head": "e64ebd8f3050cc58c74caaee5a3c711e1e7ce5cb"
+      },
+      {
+        "number": 1830,
+        "title": "fix(streaming): accumulate compaction delta content",
+        "author": "devXyi",
+        "created": "2026-08-14T16:04:50Z",
+        "head": "d1fc03eed3e2bfbe9e959ec9e4af08eb111f58e2"
+      },
+      {
+        "number": 1827,
+        "title": "fix: ignore invalid Retry-After dates",
+        "author": "jstar0",
+        "created": "2026-08-14T03:45:18Z",
+        "head": "9affa05608a1b97b6301c25aaf5882e6c472bdcd"
+      },
+      {
+        "number": 1824,
+        "title": "fix(files): skip recursive directory symlinks",
+        "author": "weivwang",
+        "created": "2026-08-12T17:44:01Z",
+        "head": "a9c795e294f92123cec77477dc766e5cf02632cf"
+      },
+      {
+        "number": 1821,
+        "title": "Transform Pydantic output config formats",
+        "author": "uuzzrm",
+        "created": "2026-08-10T16:01:42Z",
+        "head": "a6f0c37cd8cebca97a7e0dfc2b9a1172e5620665"
+      },
+      {
+        "number": 1818,
+        "title": "fix(parse): reject unrepresentable dynamic object schemas",
+        "author": "uuzzrm",
+        "created": "2026-08-10T05:18:39Z",
+        "head": "8c29a66e4026d0071ab87ee4566f8537f8f69602"
+      },
+      {
+        "number": 1815,
+        "title": "fix(streaming): initialize usage when message_start omits it",
+        "author": "chenlichao",
+        "created": "2026-08-09T22:19:22Z",
+        "head": "4cb1b0c8dc0b2c29109c7b4963f742bdb0357c35"
+      },
+      {
+        "number": 1813,
+        "title": "fix: support list-form JSON schema types",
+        "author": "nightcityblade",
+        "created": "2026-08-09T03:56:09Z",
+        "head": "6147091bd96021fd842cf63ce0e7225e80224b3e"
+      },
+      {
+        "number": 1811,
+        "title": "How can I upload a docx file?",
+        "author": "vikasvardhanv",
+        "created": "2026-08-07T19:42:17Z",
+        "head": "d0c15e2c0be24408c631f4e2d69ba6ffd4c030dc"
+      },
+      {
+        "number": 1798,
+        "title": "fix(client): remove unsafe `__del__` method from AsyncHttpxClientWrapper",
+        "author": "vjaudir8123-debug",
+        "created": "2026-08-04T07:26:07Z",
+        "head": "ba4724f341b8622cfcc076f02251ccb046a9fb14"
+      },
+      {
+        "number": 1778,
+        "title": "fix(jsonl): do not treat a lone CR as a line ending",
+        "author": "hsusul",
+        "created": "2026-07-24T05:29:32Z",
+        "head": "a90d7c15a1b7068ad373ee7dbe02662f92d1e3e1"
+      },
+      {
+        "number": 1768,
+        "title": "Accept injected httpx2 clients",
+        "author": "dsfaccini",
+        "created": "2026-07-20T14:27:04Z",
+        "head": "3d3cafefb74f985e8a6a553081fb3ee40eb5419c"
+      },
+      {
+        "number": 1752,
+        "title": "fix(agent_toolset): reject non-regular files in the `write` tool instead of hanging on a FIFO",
+        "author": "roli-lpci",
+        "created": "2026-07-11T16:44:08Z",
+        "head": "748bb5408efe9118e3106afaaff3f979e94850a3"
+      },
+      {
+        "number": 1751,
+        "title": "feat(environments): add defer_ack to work poller to fix dispatch-mode strand (#1746)",
+        "author": "PranavMishra28",
+        "created": "2026-07-11T02:36:08Z",
+        "head": "c4ffab37e70922e615a87656b385f050d1c43d6c"
+      },
+      {
+        "number": 1750,
+        "title": "fix(runner): never re-execute an already-run tool call in SessionToolRunner",
+        "author": "PranavMishra28",
+        "created": "2026-07-11T01:59:15Z",
+        "head": "563415d70f35135c812efd63f28b995ae65d0713"
+      },
+      {
+        "number": 1743,
+        "title": "fix(foundry): don't treat an env-derived resource as conflicting with base_url",
+        "author": "sean-kim05",
+        "created": "2026-07-07T05:00:33Z",
+        "head": "b0a029bca7a5a0352896c0ec98b0503bebc81e69"
+      },
+      {
+        "number": 1742,
+        "title": "fix(vertex): resolve project_id from credentials before building request URL",
+        "author": "sean-kim05",
+        "created": "2026-07-07T04:47:56Z",
+        "head": "dc37f34194f1da075c8d01f05a68c2efc24123dc"
+      },
+      {
+        "number": 1741,
+        "title": "fix(bedrock): don't raise KeyError when signing requests lacking a connection header",
+        "author": "sean-kim05",
+        "created": "2026-07-07T04:09:56Z",
+        "head": "2ea6b2f3b45d2b84f5e54390f00f2c7defa71b1c"
+      },
+      {
+        "number": 1738,
+        "title": "fix(credentials): match parsed host in cleartext-HTTP guard",
+        "author": "sean-kim05",
+        "created": "2026-07-06T06:45:04Z",
+        "head": "f08b66ee1ac59cd2c87f023bf01d9fe0e127184b"
+      },
+      {
+        "number": 1702,
+        "title": "fix(bedrock): drop metrics-only invocation trailer from stream decoder",
+        "author": "camposvinicius",
+        "created": "2026-06-24T05:44:39Z",
+        "head": "4a8281129de7f0e70578ae0b99ffd5ddfa7626b7"
+      },
+      {
+        "number": 1693,
+        "title": "fix(tools): raise a graceful ToolError when a memory file is not valid UTF-8",
+        "author": "WalkingDreams798",
+        "created": "2026-06-19T18:52:40Z",
+        "head": "67448ca9a187ea0c3104c7590e2fd6bacaa00f30"
+      },
+      {
+        "number": 1692,
+        "title": "fix(helpers): honor x-should-retry header in runner-helper retry classifier",
+        "author": "WalkingDreams798",
+        "created": "2026-06-19T18:45:46Z",
+        "head": "790bb887fb618af45e76d8b036f3ae331a697043"
+      },
+      {
+        "number": 1691,
+        "title": "fix(parse): treat empty/typeless schema as \"any\" in transform_schema",
+        "author": "WalkingDreams798",
+        "created": "2026-06-19T18:35:25Z",
+        "head": "0e1e25cc62f3331afd43c20ea0446aafa9e1583d"
+      },
+      {
+        "number": 1677,
+        "title": "fix: resolve x-stainless-timeout when request timeout is NotGiven",
+        "author": "KirtiRamchandani",
+        "created": "2026-06-14T04:32:06Z",
+        "head": "d23144e063a3564a5b952fbc773a98c028279757"
+      },
+      {
+        "number": 1665,
+        "title": "fix(streaming): accumulate compaction_delta content and add JSON parse error context",
+        "author": "yen0304",
+        "created": "2026-06-09T02:35:00Z",
+        "head": "a4d4b197e5a1710afe4ee002579312ee184452c2"
+      },
+      {
+        "number": 1663,
+        "title": "perf(streaming): skip build_events and use O(1) buffers on get_final_message drain path",
+        "author": "buddywhitman",
+        "created": "2026-06-08T10:47:44Z",
+        "head": "16ec04921df6d34e5fb2e40c5b2f91d3a46986ee"
+      },
+      {
+        "number": 1656,
+        "title": "fix: omit empty comma array query params",
+        "author": "ynachiket",
+        "created": "2026-06-06T10:24:49Z",
+        "head": "b21a8b1f51c36a337019dd0077f72e63c0f82352"
+      },
+      {
+        "number": 1652,
+        "title": "fix(bedrock): tolerate a missing Connection header when signing",
+        "author": "EffortlessSteven",
+        "created": "2026-06-05T01:17:12Z",
+        "head": "0ddb7589940895b31a9d6eebf7f4e3b3003a9bb3"
+      },
+      {
+        "number": 1650,
+        "title": "feat(bedrock): support token counting",
+        "author": "aidand-ant",
+        "created": "2026-06-04T22:27:12Z",
+        "head": "e9f9b0fb87c2bac895210d931b2d8cbe93c219cb"
+      },
+      {
+        "number": 1625,
+        "title": "test: cover indexed query array parameters",
+        "author": "ynachiket",
+        "created": "2026-06-01T02:27:07Z",
+        "head": "a492c12752382202664aa2bf89ee4f0823a8a2d2"
+      },
+      {
+        "number": 1595,
+        "title": "ci: migrate claude.yml to Workload Identity Federation auth",
+        "author": "zenexer-ant",
+        "created": "2026-05-23T08:36:27Z",
+        "head": "733587e54f3dac57d369319582480235f64a1101"
+      },
+      {
+        "number": 1594,
+        "title": "fix: allow both append_messages and generate_tool_call_response in tool runner loop",
+        "author": "AliSharjeell",
+        "created": "2026-05-23T06:30:45Z",
+        "head": "6e4a8571641f09a296c49e20863913b4a1eb55de"
+      },
+      {
+        "number": 1557,
+        "title": "fix: let copied credentials replace inherited static auth",
+        "author": "pragnyanramtha",
+        "created": "2026-05-17T01:00:30Z",
+        "head": "499a1f30141e14e32a1a1d319e92b60707b87833"
+      },
+      {
+        "number": 1556,
+        "title": "fix(bedrock): preserve aws_profile in copied clients",
+        "author": "pragnyanramtha",
+        "created": "2026-05-16T20:50:53Z",
+        "head": "e9706634920294e5f5a90624bb00e64ffe608e7a"
+      },
+      {
+        "number": 1554,
+        "title": "fix(qs): preserve empty string query parameter values",
+        "author": "pragnyanramtha",
+        "created": "2026-05-16T14:19:01Z",
+        "head": "b5d3cb31776526361fb58ee22e5d5c6118319a93"
+      },
+      {
+        "number": 1545,
+        "title": "fix(tools): preserve tool flow when caller appends unrelated messages (closes #1536)",
+        "author": "0xdeadd",
+        "created": "2026-05-14T15:05:47Z",
+        "head": "399b4e7aa58204a9c50d1f014ce94d64a465f0c0"
+      },
+      {
+        "number": 1544,
+        "title": "fix(bedrock,vertex): map 413/529 to typed exceptions, matching canonical client",
+        "author": "Zawwarsami16",
+        "created": "2026-05-14T08:06:19Z",
+        "head": "3346ce6a7885fb2879964bd81edc0d50601286fc"
+      },
+      {
+        "number": 1543,
+        "title": "fix(tools): percent-decode filename in mcp_resource_to_file",
+        "author": "Zawwarsami16",
+        "created": "2026-05-14T07:55:39Z",
+        "head": "671158c1bf8f07f2cb6f94ba29b858fda0153459"
+      },
+      {
+        "number": 1538,
+        "title": "fix(tools): append_messages() inside the tool runner loop no longer infinite-loops or drops the assistant turn",
+        "author": "Zelys-DFKH",
+        "created": "2026-05-13T17:59:39Z",
+        "head": "d0a7c59f41cd4e0844bf2076ff16e25c3ed9fc96"
+      },
+      {
+        "number": 1479,
+        "title": "fix(bedrock): unify streaming error handling for in-band and out-of-band errors",
+        "author": "sevakva",
+        "created": "2026-04-30T09:24:06Z",
+        "head": "a0930730097168b0619b7fdb13d6dba01304808d"
+      },
+      {
+        "number": 1443,
+        "title": "fix: repoint outdated long-requests doc link in streaming-required error",
+        "author": "abhicris",
+        "created": "2026-04-25T09:37:12Z",
+        "head": "4a23ea3ebbc65ec7c75c058d8032d4d276fbc006"
+      },
+      {
+        "number": 1352,
+        "title": "fix(bedrock): use safe dict comprehension to remove connection header",
+        "author": "FuturizeRush",
+        "created": "2026-04-09T16:12:30Z",
+        "head": "8bcf4053e055d85d908c4406677d256d30670f2b"
+      },
+      {
+        "number": 1328,
+        "title": "feat(examples): add async tool runner example",
+        "author": "Vansh1811",
+        "created": "2026-04-03T10:58:46Z",
+        "head": "54a872673be9515f9d0ae8dc7ef00efca2051cfd"
+      },
+      {
+        "number": 1321,
+        "title": "docs: add docstrings to MessageStream and AsyncMessageStream",
+        "author": "mastash3ff",
+        "created": "2026-04-01T04:56:09Z",
+        "head": "36f5c193ab2302737418f7de927f545f3e0b6eac"
+      },
+      {
+        "number": 1306,
+        "title": "fix(bedrock,vertex): add missing 413 and 529 status error handling",
+        "author": "4444J99",
+        "created": "2026-03-27T18:33:11Z",
+        "head": "6da33f469a93887dccb10587c58c07bc5ac1c63a"
+      },
+      {
+        "number": 1304,
+        "title": "fix: correct typo \"th\" to \"the\" in StreamAlreadyConsumed error message",
+        "author": "nil957",
+        "created": "2026-03-27T13:40:12Z",
+        "head": "00cb722e69bac34362ce778eca21bd06b73b27f1"
+      },
+      {
+        "number": 1297,
+        "title": "fix: defer async stream transforms for large payloads",
+        "author": "giulio-leone",
+        "created": "2026-03-25T19:21:34Z",
+        "head": "4bd8b34de22c39cd288dbb7ccad9e31754710286"
+      },
+      {
+        "number": 1296,
+        "title": "fix: async transform recursion + type introspection cache perf",
+        "author": "giulio-leone",
+        "created": "2026-03-25T19:14:08Z",
+        "head": "94bee83b6059fccd1562bbc816c676a029010f6f"
+      },
+      {
+        "number": 1291,
+        "title": "fix: update BetaAsyncAbstractMemoryTool docstring for async usage",
+        "author": "mmporong",
+        "created": "2026-03-25T01:36:07Z",
+        "head": "301d11240b207c68fc5c6a5e72e59b46df949898"
+      },
+      {
+        "number": 1255,
+        "title": "fix: remove spurious pass statement in signature_delta handler",
+        "author": "frankgoldfish",
+        "created": "2026-03-18T02:32:12Z",
+        "head": "97bbe782c2a6f969352781dc475dde0bf367b248"
+      },
+      {
+        "number": 1253,
+        "title": "docs: remove outdated single-content-block note from get_final_text",
+        "author": "frankgoldfish",
+        "created": "2026-03-18T02:21:42Z",
+        "head": "724b75ad05ec8c44b439c20d9cd805adc61a1352"
+      },
+      {
+        "number": 1252,
+        "title": "Add arithmetic calculator example using tool use",
+        "author": "omid-ant",
+        "created": "2026-03-17T19:02:52Z",
+        "head": "aec2356eec8251345702b66d1c8d82e6194e3d2d"
+      },
+      {
+        "number": 1247,
+        "title": "perf: skip no-op recursive transform for types without PropertyInfo",
+        "author": "Scottcjn",
+        "created": "2026-03-16T04:09:28Z",
+        "head": "46178dcbca33c6c80bd46f356c14dfef25a9d3e6"
+      },
+      {
+        "number": 1240,
+        "title": "fix: handle empty text and malformed JSON in parse_text for thinking+tools",
+        "author": "gn00295120",
+        "created": "2026-03-12T05:20:00Z",
+        "head": "76f421be53253e11456a78a1bcb60d205b2c1e10"
+      },
+      {
+        "number": 1238,
+        "title": "fix: resolve subscripted generics in _build_discriminated_union_meta (pydantic v1)",
+        "author": "ohxh",
+        "created": "2026-03-11T06:24:30Z",
+        "head": "23e823440dc43a119b967e21b0004fcb21e436e0"
+      },
+      {
+        "number": 1104,
+        "title": "docs: fix typos",
+        "author": "byigitt",
+        "created": "2025-12-18T15:06:25Z",
+        "head": "e9eeffa1d64f987f5b65471b002bb9c4d032acbc"
+      },
+      {
+        "number": 1070,
+        "title": "Accumulate extra pydantic fields from the sample event",
+        "author": "evanmiller-anthropic",
+        "created": "2025-11-13T21:29:26Z",
+        "head": "4a6c3179249ea179e293c808e2fdd67aa478c181"
+      },
+      {
+        "number": 1057,
+        "title": "fix(bedrock): preserve http_client in copy() and with_options() methods",
+        "author": "ljun20160606",
+        "created": "2025-10-31T13:45:12Z",
+        "head": "4434ff24d30f8eecd0e9aa3230ff5eeb1edb5860"
+      },
+      {
+        "number": 1043,
+        "title": "Support count tokens for bedrock client",
+        "author": "ogurash",
+        "created": "2025-10-14T00:56:11Z",
+        "head": "d0ef718e145f9a1fb23f0dc01b1912240b2ad981"
+      },
+      {
+        "number": 1015,
+        "title": "[Fix] Add missing error mappings to Vertex AI client",
+        "author": "david-kunz-myriad",
+        "created": "2025-08-15T09:40:48Z",
+        "head": "a1a46d918a976aa701342eadc96cd32814aaa3d6"
+      }
+    ],
+    "files": [
+      {
+        "number": 2113,
+        "head": "ad2a5f6947c413c61b47273703c27d9f486a2a71",
+        "filenames": [
+          "src/anthropic/_base_client.py",
+          "src/anthropic/_utils/_logs.py",
+          "tests/test_logs.py"
+        ]
+      },
+      {
+        "number": 2112,
+        "head": "573c4407bc444db1ea0d1d72d021ed81b66b7d72",
+        "filenames": [
+          "src/anthropic/_utils/_httpx.py",
+          "tests/test_client.py",
+          "tests/test_utils/test_httpx.py"
+        ]
+      },
+      {
+        "number": 2111,
+        "head": "4c40fecb5947431a6b7ff619040219b0ca2271c8",
+        "filenames": [
+          "src/anthropic/lib/tools/agent_toolset.py",
+          "tests/lib/tools/test_agent_toolset.py"
+        ]
+      },
+      {
+        "number": 2108,
+        "head": "d22db97d5e2fba595b5938d96336fd6b4c8c448f",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 2107,
+        "head": "d875c565a964bff020795efa7cc234b6629c5736",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 2106,
+        "head": "b5a5555fbc6b53b6e7334edc4634f5a48f9bbb1b",
+        "filenames": [
+          "src/anthropic/_streaming.py",
+          "src/anthropic/lib/middleware/_fallbacks.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2102,
+        "head": "c744b56598d19859180d1f523a635fdb7176c4f2",
+        "filenames": [
+          "src/anthropic/lib/threads/_beta_threads.py",
+          "src/anthropic/resources/beta/messages/messages.py",
+          "tests/lib/threads/helpers.py",
+          "tests/lib/threads/test_async_beta_threads.py",
+          "tests/lib/threads/test_thread_tool_runner.py",
+          "tests/lib/threads/test_tool_runner_threading.py",
+          "tests/lib/tools/test_runners.py",
+          "tests/lib/tools/toolsets/test_browser_runner.py"
+        ]
+      },
+      {
+        "number": 2100,
+        "head": "a2cee5f5716ee891f3ffb7c33e35cb5d9da4d210",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py"
+        ]
+      },
+      {
+        "number": 2099,
+        "head": "14e4b870c915cb4ebd3f99c910b2b96cb29311ca",
+        "filenames": [
+          "src/anthropic/_response.py",
+          "tests/lib/_parse/test_beta_messages.py"
+        ]
+      },
+      {
+        "number": 2098,
+        "head": "f54e09ca169f3c5f4673e0163915b6c611ab4a1d",
+        "filenames": [
+          "src/anthropic/_models.py",
+          "tests/test_models.py"
+        ]
+      },
+      {
+        "number": 2095,
+        "head": "89c7edab532c5dabac02fbf48eb91ca589783da7",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 2092,
+        "head": "4d1e5c079c916a25dff53a79878d7d315d027c3f",
+        "filenames": [
+          "src/anthropic/lib/aws/_client.py",
+          "src/anthropic/lib/aws/_credentials.py",
+          "src/anthropic/lib/bedrock/_mantle.py"
+        ]
+      },
+      {
+        "number": 2091,
+        "head": "944d2f98b8290024db0ae5f0972454e0c949b977",
+        "filenames": [
+          "src/anthropic/_utils/_utils.py"
+        ]
+      },
+      {
+        "number": 2090,
+        "head": "972f62db6e337367b3c21441688962c9ca83c3a5",
+        "filenames": [
+          "src/anthropic/_utils/_utils.py"
+        ]
+      },
+      {
+        "number": 2089,
+        "head": "9494de121855af3e9e7f5c0402776b21f14b7840",
+        "filenames": [
+          ".changelog/aws-region-from-profile.md",
+          "src/anthropic/lib/aws/_client.py",
+          "src/anthropic/lib/aws/_credentials.py",
+          "src/anthropic/lib/bedrock/_mantle.py",
+          "tests/lib/test_aws.py",
+          "tests/lib/test_aws_auth.py",
+          "tests/lib/test_bedrock_mantle.py"
+        ]
+      },
+      {
+        "number": 2087,
+        "head": "f29383c91a8545ed05d0ce378e59abc592b082b1",
+        "filenames": [
+          "helpers.md",
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/helpers.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 2086,
+        "head": "8429e9507d4453efea45872aabab66d2b3624c08",
+        "filenames": [
+          "src/anthropic/lib/threads/_thread_state.py",
+          "tests/lib/threads/test_async_beta_threads.py",
+          "tests/lib/threads/test_beta_threads.py"
+        ]
+      },
+      {
+        "number": 2084,
+        "head": "50588e260eef2fcf02b5370e59fe73084a3f8918",
+        "filenames": [
+          "src/anthropic/lib/sessions/_accumulate.py",
+          "tests/lib/sessions/test_accumulate.py"
+        ]
+      },
+      {
+        "number": 2083,
+        "head": "fca66cf11fd260a26b5c7929f16ea55387ef4e34",
+        "filenames": [
+          "src/anthropic/lib/tools/_skills.py",
+          "tests/lib/tools/test_skills.py"
+        ]
+      },
+      {
+        "number": 2082,
+        "head": "1e9ea901a1417728c435c0a0bb7e38242216bec7",
+        "filenames": [
+          "tests/lib/tools/test_file_store.py"
+        ]
+      },
+      {
+        "number": 2079,
+        "head": "1b9b7c1804f6dbc5fbb36d1d1b05bad1766b5f01",
+        "filenames": [
+          "src/anthropic/lib/tools/_file_store.py",
+          "tests/lib/tools/test_file_store.py"
+        ]
+      },
+      {
+        "number": 2077,
+        "head": "4ff9b9c90c5ccc5ea373022c0aa881a76bf4e62e",
+        "filenames": [
+          "src/anthropic/_utils/_utils.py",
+          "tests/test_utils.py"
+        ]
+      },
+      {
+        "number": 2076,
+        "head": "4c9c249085a13f4301752c17b43789ada5637300",
+        "filenames": [
+          "examples/memory/loom.md",
+          "examples/memory/loom_memory.py"
+        ]
+      },
+      {
+        "number": 2073,
+        "head": "2ee783a61c142b81d863892ed7b28dabce64bd9c",
+        "filenames": [
+          ".changelog/session-runner-terminal-history.md",
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 2072,
+        "head": "8421b4e17414534e31c8f6881b73e19ed8f722fb",
+        "filenames": [
+          ".changelog/thread-recovery-tool-iterators.md",
+          "src/anthropic/lib/threads/_beta_threads.py",
+          "src/anthropic/lib/threads/_params.py",
+          "tests/lib/threads/test_async_beta_threads.py",
+          "tests/lib/threads/test_beta_threads.py"
+        ]
+      },
+      {
+        "number": 2071,
+        "head": "e2c7df19a1a13b7ac52a1ec5516563901ee69597",
+        "filenames": [
+          ".changelog/work-poller-cancellation-cleanup.md",
+          "src/anthropic/lib/environments/_poller.py",
+          "tests/lib/environments/test_poller_method.py"
+        ]
+      },
+      {
+        "number": 2070,
+        "head": "39d070af1151c276cea93ad9fa373c2f859c0a0b",
+        "filenames": [
+          ".changelog/thread-tool-result-order.md",
+          "src/anthropic/lib/threads/_thread_state.py",
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/threads/test_async_beta_threads.py",
+          "tests/lib/threads/test_thread_tool_runner.py"
+        ]
+      },
+      {
+        "number": 2069,
+        "head": "367333e8f4aad6bdfeb3e896a55bba40ef9c0340",
+        "filenames": [
+          ".changelog/async-thread-stream-manager-reuse.md",
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/threads/_stream_managers.py",
+          "tests/lib/threads/test_async_beta_threads.py"
+        ]
+      },
+      {
+        "number": 2068,
+        "head": "e569c7820b36dc25e3db36c8af7a7a5915d297d2",
+        "filenames": [
+          "src/anthropic/_client.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/tools/test_agent_toolset.py",
+          "tests/test_client.py"
+        ]
+      },
+      {
+        "number": 2067,
+        "head": "bf9a6f84554a128abf4b6c767e11c974ced27ecd",
+        "filenames": [
+          "src/anthropic/_base_client.py"
+        ]
+      },
+      {
+        "number": 2066,
+        "head": "86ff0b6380f801968106e9fa080f40c1b1375f73",
+        "filenames": [
+          "src/anthropic/_client.py",
+          "src/anthropic/lib/credentials/_auth.py",
+          "tests/test_bearer_auth.py"
+        ]
+      },
+      {
+        "number": 2065,
+        "head": "bab014dd4a2c069f4d2690858116b95895b72448",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 2063,
+        "head": "ff7daf302b6c5de74d884ff3371b2b80480d9907",
+        "filenames": [
+          "src/anthropic/lib/aws/_auth.py",
+          "tests/lib/test_aws_auth.py"
+        ]
+      },
+      {
+        "number": 2062,
+        "head": "9d98569a10e3c7b541a8bda4e26b9782161940e3",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2061,
+        "head": "abd8576ff5a8878745260f2b3a755c842b53f7dc",
+        "filenames": [
+          "src/anthropic/lib/credentials/_cache.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 2060,
+        "head": "731d9e782df92b7867c1f1613018d9d43d18d0a2",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "tests/decoders/test_jsonl.py"
+        ]
+      },
+      {
+        "number": 2059,
+        "head": "053e5c2834f2e9fd98744d46bda7f9329f752994",
+        "filenames": [
+          "src/anthropic/lib/aws/_auth.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2058,
+        "head": "c64b2b4cbf86b64e8dccd65da3de4918156b7cd1",
+        "filenames": [
+          "src/anthropic/lib/credentials/_cache.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 2057,
+        "head": "62405dbb0262343701f30cc921561e5e9c1bc92e",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 2056,
+        "head": "52dcc607efb75e190fd2a8941add70da4df13e79",
+        "filenames": [
+          "src/anthropic/_tracing.py",
+          "src/anthropic/lib/_tracing/_api_call.py",
+          "src/anthropic/lib/_tracing/_attributes.py",
+          "src/anthropic/lib/_tracing/_response.py",
+          "src/anthropic/lib/_tracing/_streaming.py",
+          "src/anthropic/lib/_tracing/_tools.py",
+          "src/anthropic/lib/_tracing/_work.py",
+          "src/anthropic/lib/environments/_worker.py",
+          "tests/lib/environments/test_poller_method.py",
+          "tests/lib/environments/test_worker.py",
+          "tests/lib/tools/test_open_telemetry.py",
+          "tests/test_open_telemetry.py"
+        ]
+      },
+      {
+        "number": 2053,
+        "head": "d675cc2f72b1bb0853befb41f0ac54352c9911dc",
+        "filenames": [
+          "tests/lib/environments/test_worker.py"
+        ]
+      },
+      {
+        "number": 2052,
+        "head": "106735ea5280c1b3c39d5eae1c16bf34c32b1fe0",
+        "filenames": [
+          "examples/streaming_idle_timeout.py",
+          "src/anthropic/lib/streaming/_idle_timeout.py",
+          "tests/lib/streaming/test_idle_timeout.py"
+        ]
+      },
+      {
+        "number": 2049,
+        "head": "4234c33fcc015bcf37b3c7defb55f8e02b84d9d3",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "tests/decoders/test_jsonl.py"
+        ]
+      },
+      {
+        "number": 2048,
+        "head": "40d9933fe94e3b4e5612cad9cd73d282650de5db",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "src/anthropic/lib/tools/_tool_dispatch.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 2047,
+        "head": "9e22486e86492aacdfab8ca786913fffbd96ac9b",
+        "filenames": [
+          "proposals/mcp-connection-timeout-bug.md"
+        ]
+      },
+      {
+        "number": 2046,
+        "head": "f94e11f3290333ef11afe9981a07ab048b25d4b9",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_auth.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2045,
+        "head": "d93e696e36cefea3f0ccda04e2172d8446fcef8e",
+        "filenames": [
+          "src/anthropic/_models.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py",
+          "tests/test_models.py"
+        ]
+      },
+      {
+        "number": 2043,
+        "head": "346e94ef6ba49b2662f263a2bdf27cd0be60f191",
+        "filenames": [
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 2041,
+        "head": "0663d59e741a9fa16f1f105d3df1036a25685c66",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 2039,
+        "head": "299e296e7dc075689aab733a858b1e6168a7bf87",
+        "filenames": [
+          "src/anthropic/lib/aws/_auth.py",
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_aws_auth.py",
+          "tests/lib/test_bedrock.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 2037,
+        "head": "5ee8da3ac78d12316cb46f074d2e421947bb8a4a",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/fixtures/message_start_omitted_usage_delta_usage_response.txt",
+          "tests/lib/streaming/fixtures/message_start_omitted_usage_no_usage_response.txt",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 2036,
+        "head": "ca28c3b702eb4f5fa8742caffad57ab08bb6c44f",
+        "filenames": [
+          "src/anthropic/types/beta/parsed_beta_message.py",
+          "src/anthropic/types/parsed_message.py",
+          "tests/lib/streaming/fixtures/falsy_parsed_output_response.txt",
+          "tests/lib/streaming/test_messages.py",
+          "tests/lib/streaming/test_parsed_content_blocks.py"
+        ]
+      },
+      {
+        "number": 2034,
+        "head": "baafb32b1e7ab123b817999fdd7577357df7620c",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 2032,
+        "head": "070fb63a32366acfe514b43351d989d1e5f75c16",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2030,
+        "head": "6f01639d6c8617b2efa24e2d4d51b417a937c2b8",
+        "filenames": [
+          "tests/lib/test_aws.py",
+          "tests/lib/test_aws_auth.py",
+          "tests/lib/test_bedrock_mantle.py"
+        ]
+      },
+      {
+        "number": 2028,
+        "head": "8e68840ed7f3aac7aa0d1d0bd2f1912ad7bc3a75",
+        "filenames": [
+          "tests/lib/test_bedrock.py",
+          "tests/lib/tools/memory_sync/test_delete_discipline.py",
+          "tests/lib/tools/memory_sync/test_memory_sync.py",
+          "tests/lib/tools/test_agent_toolset.py",
+          "tests/lib/tools/test_file_store.py"
+        ]
+      },
+      {
+        "number": 2025,
+        "head": "d11d3bb84d284e119d74aa77dddbaca6686b8476",
+        "filenames": [
+          "src/anthropic/_models.py",
+          "tests/test_models.py"
+        ]
+      },
+      {
+        "number": 2024,
+        "head": "74d05a986d600b159cb67ba17a7e8c0b26d773e0",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 2022,
+        "head": "51f236dce2272e1fed2aa228f13ae18dbf463990",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "src/anthropic/lib/streaming/_partial_json.py",
+          "tests/lib/streaming/helpers.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 2021,
+        "head": "941c0a1026aed28cd1aa727d258acd3170757aa8",
+        "filenames": [
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 2020,
+        "head": "0de1002b6056da72ec4993f9f822f3083d6c97a6",
+        "filenames": [
+          "src/anthropic/_base_client.py",
+          "tests/test_client.py"
+        ]
+      },
+      {
+        "number": 2019,
+        "head": "98fb8f34cdb19ec176bf2a1e0c050f46489a50ea",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 2017,
+        "head": "588ca9df3e897f8a9a06b0bafe34c0c8426859c2",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 2015,
+        "head": "f04a53d0d44c10315b8674f03a1a6ff755b520ff",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 2012,
+        "head": "f5cfb8fcb70578d71d399388d3b1b0b34bcb64b6",
+        "filenames": [
+          ".changelog/serving-hop-usage-iterations.md",
+          "src/anthropic/lib/middleware/_fallbacks.py",
+          "tests/lib/streaming/test_beta_messages.py"
+        ]
+      },
+      {
+        "number": 2011,
+        "head": "07327c6eef5a5d55ed5cc11efc22fb3414d87767",
+        "filenames": [
+          ".agentic-config.json",
+          ".cursorrules",
+          "AGENTS.md",
+          "CLAUDE.md"
+        ]
+      },
+      {
+        "number": 2010,
+        "head": "3e061cea8620f840c10652fedfdcdc97a06053b7",
+        "filenames": [
+          "src/anthropic/lib/credentials/__init__.py",
+          "src/anthropic/lib/credentials/_types.py",
+          "src/anthropic/lib/credentials/_workload.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 2008,
+        "head": "3682e459368739ed0a59ed468fcee368d1b95d07",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "src/anthropic/lib/credentials/_providers.py",
+          "src/anthropic/lib/environments/_worker.py",
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "tests/decoders/test_jsonl.py",
+          "tests/lib/environments/test_worker.py",
+          "tests/lib/test_credentials.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 2007,
+        "head": "12e9c23b4a9ef4963587d2461437df6e9a545ba0",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "tests/decoders/test_jsonl.py"
+        ]
+      },
+      {
+        "number": 2006,
+        "head": "e192052efc8f0042a9967f8b6dfd90b71c593690",
+        "filenames": [
+          "src/anthropic/lib/environments/_worker.py",
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "tests/lib/environments/test_worker.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 2005,
+        "head": "cc626a061577dc335d1f0b01496689760875ae16",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 2004,
+        "head": "74ebc1c5bb8fa5b4a992eb72fb7f4e0131aa5144",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 2002,
+        "head": "2eec94bfd5e25faffd2eb131b7d0485c37a6193e",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 2001,
+        "head": "85d6531232d4ccd38486fe7716cd7df547f29381",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 2000,
+        "head": "25da800e1ddefbf10c8d0bee59d970c2383c386c",
+        "filenames": [
+          "src/anthropic/lib/tools/mcp.py",
+          "tests/lib/tools/test_mcp_tool.py"
+        ]
+      },
+      {
+        "number": 1998,
+        "head": "1560345f1166af14b2f2a57ffcc30961fba1eff3",
+        "filenames": [
+          "src/anthropic/lib/sessions/_accumulate.py",
+          "tests/lib/sessions/test_accumulate.py"
+        ]
+      },
+      {
+        "number": 1995,
+        "head": "44bff8766b6be1e682e591107ee3480a1fce5e32",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 1993,
+        "head": "568171c02a10bccadf6c6474dd826a128dac2459",
+        "filenames": [
+          "src/anthropic/lib/_files.py",
+          "tests/lib/test_files.py"
+        ]
+      },
+      {
+        "number": 1991,
+        "head": "dd56df80791d87b95917b0ce0eb88a787e76ab56",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_input_example_iterables.py"
+        ]
+      },
+      {
+        "number": 1989,
+        "head": "913e09593b6728f5fdd6850cae9eaf06004790b8",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 1978,
+        "head": "05f9dedb530bdd3bfe19c15680f4cc6b6cf67b87",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 1976,
+        "head": "02aa9a197ab1a474bdac27d14f3a0b92022ea1df",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_stream_decoder.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1974,
+        "head": "dffaba4b2698d74a09d8a212e9417761188603ed",
+        "filenames": [
+          "src/anthropic/_streaming.py",
+          "tests/test_streaming.py"
+        ]
+      },
+      {
+        "number": 1973,
+        "head": "30aadc1e8ec1b5693385b33698ba41c8e7888d4d",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_types.py",
+          "src/anthropic/lib/streaming/_types.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1972,
+        "head": "c4808ae3d753215c955f4033957d30d2e43bb17a",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1971,
+        "head": "c76b38abcdfed38b6705f524abf0c0eab031c9bd",
+        "filenames": [
+          "src/anthropic/lib/sessions/_accumulate.py",
+          "tests/lib/sessions/test_accumulate.py"
+        ]
+      },
+      {
+        "number": 1969,
+        "head": "36c53f66e8451987e9dd1feecefe740021408b4c",
+        "filenames": [
+          "src/anthropic/lib/tools/agent_toolset.py",
+          "tests/lib/tools/test_agent_toolset.py"
+        ]
+      },
+      {
+        "number": 1968,
+        "head": "edcf8adab4b4dbb5f7247514f28e89a3eb35463d",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py",
+          "tests/lib/tools/memory_tools/test_filesystem.py"
+        ]
+      },
+      {
+        "number": 1964,
+        "head": "98ea98471d643b68cbb53916d7bb6bda353d3c99",
+        "filenames": [
+          "helpers.md",
+          "src/anthropic/lib/tools/mcp.py",
+          "tests/lib/tools/test_mcp_tool.py"
+        ]
+      },
+      {
+        "number": 1963,
+        "head": "1fcd134a134a81126f3529f4616d11e263e6a832",
+        "filenames": [
+          "src/anthropic/lib/tools/_file_store.py",
+          "tests/lib/tools/test_file_store_remove_errors.py"
+        ]
+      },
+      {
+        "number": 1962,
+        "head": "51d28dfc139df528f1b763e382ebfb078f1d9fef",
+        "filenames": [
+          "src/anthropic/lib/credentials/_constants.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 1957,
+        "head": "be8886996e164ff597a49081c16f9e07569db1e9",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py",
+          "tests/lib/tools/memory_tools/test_filesystem.py"
+        ]
+      },
+      {
+        "number": 1956,
+        "head": "4b0dfee6722fa39f01dd1f206181f7f68d781674",
+        "filenames": [
+          "src/anthropic/lib/environments/_worker.py",
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "src/anthropic/resources/beta/environments/work.py",
+          "src/anthropic/resources/beta/sessions/events.py",
+          "tests/lib/environments/test_worker.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 1955,
+        "head": "d87ffc647d289a0713a01742dce701c4d4c6f9ba",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 1954,
+        "head": "b47cad71a99db218e08c670f3a04b2ae0211d7f6",
+        "filenames": [
+          "src/anthropic/lib/middleware/_fallbacks.py",
+          "tests/lib/test_refusal_fallback_streaming.py"
+        ]
+      },
+      {
+        "number": 1953,
+        "head": "950052d42cd61a78a36c1799cd15fcb5bc13c40c",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 1952,
+        "head": "ede847c693503ac3164cc5bead4e33132febe7cf",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1945,
+        "head": "364e7ce2d8342ac697fae170b06cdb246d435592",
+        "filenames": [
+          "src/anthropic/_client.py",
+          "src/anthropic/lib/bedrock/_client.py",
+          "src/anthropic/lib/bedrock/_mantle.py",
+          "src/anthropic/lib/foundry.py",
+          "src/anthropic/lib/google_cloud/_client.py",
+          "src/anthropic/lib/vertex/_client.py"
+        ]
+      },
+      {
+        "number": 1944,
+        "head": "c0f8e125bdcc0589b9735ab6cf00f127798202e1",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1941,
+        "head": "723f123ed90aead06beb3f3111523ba30d4c4beb",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1933,
+        "head": "b5e1fca6ebf76270e2e1c389e9bd3a3bfbbc710e",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_mantle.py",
+          "tests/lib/test_bedrock_mantle.py"
+        ]
+      },
+      {
+        "number": 1932,
+        "head": "aee0eca204638f5838e01a1f91bed23b52f199b8",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "tests/decoders/test_jsonl.py"
+        ]
+      },
+      {
+        "number": 1930,
+        "head": "abe59d69045f0566d037881cef25a428fac51e72",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1927,
+        "head": "332f20f1d23e3863d780bd5cd2f27a119e06c040",
+        "filenames": [
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 1921,
+        "head": "b130c38d42c96a151eaa16a6c192a5c5a6bd7d51",
+        "filenames": [
+          "src/anthropic/_streaming.py",
+          "tests/test_streaming.py"
+        ]
+      },
+      {
+        "number": 1920,
+        "head": "d0c348662bdd296d3207bf3780f26e7de696e127",
+        "filenames": [
+          "src/anthropic/_streaming.py",
+          "tests/test_streaming.py"
+        ]
+      },
+      {
+        "number": 1917,
+        "head": "63165f308b633c69eefa73d1d2ff16bc9c3ccbfe",
+        "filenames": [
+          "src/anthropic/_client.py",
+          "tests/lib/tools/test_agent_toolset.py",
+          "tests/test_client.py"
+        ]
+      },
+      {
+        "number": 1914,
+        "head": "0bd2792b40815b42011b856c00db8585f6ff9700",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py",
+          "tests/lib/tools/memory_tools/test_filesystem.py"
+        ]
+      },
+      {
+        "number": 1913,
+        "head": "565ebb899e680620baedd39f7d200d3ffd564e2b",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 1912,
+        "head": "7a1769b736380ec9657bd90281b1e4467b581377",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_functions.py",
+          "tests/lib/tools/test_functions.py"
+        ]
+      },
+      {
+        "number": 1910,
+        "head": "8e4a9912409ee9a733971297bdd26ac874a6ceef",
+        "filenames": [
+          "src/anthropic/_files.py"
+        ]
+      },
+      {
+        "number": 1908,
+        "head": "5beb4971b6a990542ca67daca1eba4ae0fb3b306",
+        "filenames": [
+          "src/anthropic/resources/messages/messages.py",
+          "tests/api_resources/test_messages_parse_cache_control.py"
+        ]
+      },
+      {
+        "number": 1906,
+        "head": "1b98312d59e1c5ef88de8afe03b7caa7add14da1",
+        "filenames": [
+          "tests/lib/tools/memory_tools/test_filesystem.py"
+        ]
+      },
+      {
+        "number": 1902,
+        "head": "ebc97a33225352f8e50723f1c08883b3617357d0",
+        "filenames": [
+          "src/anthropic/lib/aws/_client.py",
+          "src/anthropic/lib/aws/_credentials.py",
+          "src/anthropic/lib/bedrock/_mantle.py",
+          "tests/lib/test_aws.py",
+          "tests/lib/test_aws_auth.py",
+          "tests/lib/test_bedrock_mantle.py"
+        ]
+      },
+      {
+        "number": 1895,
+        "head": "7b1c23a4beebc413cb0e3f06129a9ba01d87f173",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py"
+        ]
+      },
+      {
+        "number": 1892,
+        "head": "5d5512d4df26448c176d465c632f72fdf2fe423a",
+        "filenames": [
+          ".inline-snapshot/external/.gitignore",
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1887,
+        "head": "a139fd4141a4e672e807c29de79821f865b8d3fa",
+        "filenames": [
+          "src/anthropic/lib/aws/_client.py"
+        ]
+      },
+      {
+        "number": 1881,
+        "head": "ccd20b715fa8d67e0a3bdedefa7e6725842fdcee",
+        "filenames": [
+          "src/anthropic/_files.py",
+          "src/anthropic/_utils/_utils.py",
+          "tests/test_extract_files.py",
+          "tests/test_files.py"
+        ]
+      },
+      {
+        "number": 1880,
+        "head": "194988782ee103ae982f429dc4d3fd6434a057c7",
+        "filenames": [
+          ".inline-snapshot/files_using_external.txt",
+          "src/anthropic/lib/_parse/_transform.py"
+        ]
+      },
+      {
+        "number": 1877,
+        "head": "90cf3c1a298c4fbb9f05a45da226c5e4ce4825e9",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1875,
+        "head": "b983104bf086c661c42a7a3319e0c011dc950fe3",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1874,
+        "head": "a3158b66d30100e64b59366d76a00b651a333a40",
+        "filenames": [
+          "src/anthropic/lib/tools/_skills.py",
+          "tests/lib/tools/test_skills.py"
+        ]
+      },
+      {
+        "number": 1873,
+        "head": "48661ce6c551c36bde89565dee51214a7746ac03",
+        "filenames": [
+          "src/anthropic/lib/tools/_skills.py",
+          "src/anthropic/lib/tools/agent_toolset.py"
+        ]
+      },
+      {
+        "number": 1872,
+        "head": "d9bea09e52580b79ae49a6a181ee00904592c0b6",
+        "filenames": [
+          "src/anthropic/lib/environments/_worker.py",
+          "src/anthropic/lib/tools/_skills.py",
+          "src/anthropic/lib/tools/agent_toolset.py",
+          "src/anthropic/resources/beta/environments/work.py",
+          "tests/lib/environments/test_worker.py",
+          "tests/lib/tools/test_skills.py"
+        ]
+      },
+      {
+        "number": 1869,
+        "head": "d688e03650cb5601783ccbf021ddfd353963cf8f",
+        "filenames": [
+          "src/anthropic/lib/credentials/_providers.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 1859,
+        "head": "b99719f2a677ae0efef8223b10214ff05f3cd0ca",
+        "filenames": [
+          "src/anthropic/_utils/_transform.py",
+          "src/anthropic/lib/_compaction.py",
+          "src/anthropic/types/beta/beta_compaction_block.py",
+          "src/anthropic/types/beta/beta_compaction_block_param.py",
+          "tests/lib/test_compaction_request.py"
+        ]
+      },
+      {
+        "number": 1854,
+        "head": "cb7197b7715e4a836fef8dddd189f608be5fecca",
+        "filenames": [
+          "src/anthropic/lib/aws/_auth.py",
+          "tests/lib/test_aws_frozen_credentials.py"
+        ]
+      },
+      {
+        "number": 1850,
+        "head": "d1f2ed718e78cf1d2c6c3cbba807b5473de6b8f4",
+        "filenames": [
+          "src/anthropic/lib/_parse/_response.py",
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/_parse/test_stop_reason_parsing.py",
+          "tests/lib/streaming/test_stop_reason_parsing.py"
+        ]
+      },
+      {
+        "number": 1849,
+        "head": "af7f1653c8183abfdda00bd745d1539e5644c8a8",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py",
+          "tests/lib/tools/memory_tools/test_create_short_writes.py"
+        ]
+      },
+      {
+        "number": 1848,
+        "head": "e1658b10f12ca407e2a1b2cb083db963d672fefb",
+        "filenames": [
+          "src/anthropic/lib/credentials/_constants.py",
+          "tests/lib/test_credentials_https_validation.py"
+        ]
+      },
+      {
+        "number": 1838,
+        "head": "11850b6ed3f5e81a23a37c9549d66cebab7febf2",
+        "filenames": [
+          "src/anthropic/lib/_stainless_helpers.py",
+          "tests/lib/test_stainless_helper_iterables.py",
+          "tests/lib/test_stainless_helpers.py"
+        ]
+      },
+      {
+        "number": 1835,
+        "head": "58c456b19cbd01794ae1b1aba81be16cd54a8121",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_dynamic_object_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1834,
+        "head": "3262a0ea326d436a8fea6d18511d831a1d40b0c1",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py",
+          "tests/lib/_parse/test_transform_properties.py"
+        ]
+      },
+      {
+        "number": 1833,
+        "head": "e64ebd8f3050cc58c74caaee5a3c711e1e7ce5cb",
+        "filenames": [
+          "src/anthropic/lib/_parse/_response.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1830,
+        "head": "d1fc03eed3e2bfbe9e959ec9e4af08eb111f58e2",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "tests/lib/streaming/fixtures/compaction_multi_delta_response.txt",
+          "tests/lib/streaming/test_beta_messages.py"
+        ]
+      },
+      {
+        "number": 1827,
+        "head": "9affa05608a1b97b6301c25aaf5882e6c472bdcd",
+        "filenames": [
+          "src/anthropic/_base_client.py",
+          "tests/test_client.py"
+        ]
+      },
+      {
+        "number": 1824,
+        "head": "a9c795e294f92123cec77477dc766e5cf02632cf",
+        "filenames": [
+          "src/anthropic/lib/_files.py",
+          "tests/lib/test_files.py"
+        ]
+      },
+      {
+        "number": 1821,
+        "head": "a6f0c37cd8cebca97a7e0dfc2b9a1172e5620665",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "src/anthropic/resources/beta/messages/messages.py",
+          "src/anthropic/resources/messages/messages.py",
+          "src/anthropic/types/beta/beta_output_config_param.py",
+          "src/anthropic/types/output_config_param.py",
+          "tests/api_resources/test_output_config_format_conversion.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1818,
+        "head": "8c29a66e4026d0071ab87ee4566f8537f8f69602",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1815,
+        "head": "4cb1b0c8dc0b2c29109c7b4963f742bdb0357c35",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/fixtures/beta_usage_omitted_input_tokens_response.txt",
+          "tests/lib/streaming/fixtures/beta_usage_omitted_with_optional_fields_response.txt",
+          "tests/lib/streaming/fixtures/usage_omitted_input_tokens_response.txt",
+          "tests/lib/streaming/fixtures/usage_omitted_response.txt",
+          "tests/lib/streaming/fixtures/usage_omitted_with_optional_fields_response.txt",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1813,
+        "head": "6147091bd96021fd842cf63ce0e7225e80224b3e",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1811,
+        "head": "d0c15e2c0be24408c631f4e2d69ba6ffd4c030dc",
+        "filenames": [
+          "README.md",
+          "examples/docx_upload.py"
+        ]
+      },
+      {
+        "number": 1798,
+        "head": "ba4724f341b8622cfcc076f02251ccb046a9fb14",
+        "filenames": [
+          "src/anthropic/_base_client.py"
+        ]
+      },
+      {
+        "number": 1778,
+        "head": "a90d7c15a1b7068ad373ee7dbe02662f92d1e3e1",
+        "filenames": [
+          "src/anthropic/_decoders/jsonl.py",
+          "tests/decoders/test_jsonl.py"
+        ]
+      },
+      {
+        "number": 1768,
+        "head": "3d3cafefb74f985e8a6a553081fb3ee40eb5419c",
+        "filenames": [
+          "pyproject.toml",
+          "requirements-dev.lock",
+          "src/anthropic/_base_client.py",
+          "src/anthropic/_response.py",
+          "tests/test_httpx2_client.py",
+          "uv.lock"
+        ]
+      },
+      {
+        "number": 1752,
+        "head": "748bb5408efe9118e3106afaaff3f979e94850a3",
+        "filenames": [
+          "src/anthropic/lib/tools/agent_toolset.py",
+          "tests/lib/tools/test_agent_toolset.py"
+        ]
+      },
+      {
+        "number": 1751,
+        "head": "c4ffab37e70922e615a87656b385f050d1c43d6c",
+        "filenames": [
+          "src/anthropic/lib/environments/_poller.py",
+          "src/anthropic/resources/beta/environments/work.py",
+          "tests/lib/environments/test_poller_method.py"
+        ]
+      },
+      {
+        "number": 1750,
+        "head": "563415d70f35135c812efd63f28b995ae65d0713",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_session_runner.py",
+          "tests/lib/tools/test_session_runner.py"
+        ]
+      },
+      {
+        "number": 1743,
+        "head": "b0a029bca7a5a0352896c0ec98b0503bebc81e69",
+        "filenames": [
+          "src/anthropic/lib/foundry.py",
+          "tests/lib/test_azure.py"
+        ]
+      },
+      {
+        "number": 1742,
+        "head": "dc37f34194f1da075c8d01f05a68c2efc24123dc",
+        "filenames": [
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 1741,
+        "head": "2ea6b2f3b45d2b84f5e54390f00f2c7defa71b1c",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_auth.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1738,
+        "head": "f08b66ee1ac59cd2c87f023bf01d9fe0e127184b",
+        "filenames": [
+          "src/anthropic/lib/credentials/_constants.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 1702,
+        "head": "4a8281129de7f0e70578ae0b99ffd5ddfa7626b7",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_stream_decoder.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1693,
+        "head": "67448ca9a187ea0c3104c7590e2fd6bacaa00f30",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py",
+          "tests/lib/tools/memory_tools/test_filesystem.py"
+        ]
+      },
+      {
+        "number": 1692,
+        "head": "790bb887fb618af45e76d8b036f3ae331a697043",
+        "filenames": [
+          "src/anthropic/lib/_retry.py",
+          "tests/lib/test_retry.py"
+        ]
+      },
+      {
+        "number": 1691,
+        "head": "0e1e25cc62f3331afd43c20ea0446aafa9e1583d",
+        "filenames": [
+          "src/anthropic/lib/_parse/_transform.py",
+          "tests/lib/_parse/test_transform.py"
+        ]
+      },
+      {
+        "number": 1677,
+        "head": "d23144e063a3564a5b952fbc773a98c028279757",
+        "filenames": [
+          "src/anthropic/_base_client.py",
+          "tests/test_client.py"
+        ]
+      },
+      {
+        "number": 1665,
+        "head": "a4d4b197e5a1710afe4ee002579312ee184452c2",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1663,
+        "head": "16ec04921df6d34e5fb2e40c5b2f91d3a46986ee",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_messages.py"
+        ]
+      },
+      {
+        "number": 1656,
+        "head": "b21a8b1f51c36a337019dd0077f72e63c0f82352",
+        "filenames": [
+          "src/anthropic/_qs.py",
+          "tests/test_qs.py"
+        ]
+      },
+      {
+        "number": 1652,
+        "head": "0ddb7589940895b31a9d6eebf7f4e3b3003a9bb3",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_auth.py",
+          "tests/lib/test_bedrock_auth.py"
+        ]
+      },
+      {
+        "number": 1650,
+        "head": "e9f9b0fb87c2bac895210d931b2d8cbe93c219cb",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_beta_messages.py",
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1625,
+        "head": "a492c12752382202664aa2bf89ee4f0823a8a2d2",
+        "filenames": [
+          "tests/test_qs.py"
+        ]
+      },
+      {
+        "number": 1595,
+        "head": "733587e54f3dac57d369319582480235f64a1101",
+        "filenames": [
+          ".github/workflows/claude.yml"
+        ]
+      },
+      {
+        "number": 1594,
+        "head": "6e4a8571641f09a296c49e20863913b4a1eb55de",
+        "filenames": [
+          ".github/workflows/publish-pypi.yml",
+          "src/anthropic/lib/tools/_beta_runner.py"
+        ]
+      },
+      {
+        "number": 1557,
+        "head": "499a1f30141e14e32a1a1d319e92b60707b87833",
+        "filenames": [
+          "src/anthropic/_client.py",
+          "tests/lib/test_credentials.py"
+        ]
+      },
+      {
+        "number": 1556,
+        "head": "e9706634920294e5f5a90624bb00e64ffe608e7a",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1554,
+        "head": "b5d3cb31776526361fb58ee22e5d5c6118319a93",
+        "filenames": [
+          "src/anthropic/_qs.py",
+          "tests/test_qs.py"
+        ]
+      },
+      {
+        "number": 1545,
+        "head": "399b4e7aa58204a9c50d1f014ce94d64a465f0c0",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 1544,
+        "head": "3346ce6a7885fb2879964bd81edc0d50601286fc",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_bedrock.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 1543,
+        "head": "671158c1bf8f07f2cb6f94ba29b858fda0153459",
+        "filenames": [
+          "src/anthropic/lib/tools/mcp.py",
+          "tests/lib/tools/test_mcp_tool.py"
+        ]
+      },
+      {
+        "number": 1538,
+        "head": "d0a7c59f41cd4e0844bf2076ff16e25c3ed9fc96",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_runner.py",
+          "tests/lib/tools/__inline_snapshot__/test_runners/TestSyncRunTools/f59a9391-643b-422c-96dc-1f28bc7ea4d7.json",
+          "tests/lib/tools/test_runners.py"
+        ]
+      },
+      {
+        "number": 1479,
+        "head": "a0930730097168b0619b7fdb13d6dba01304808d",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "src/anthropic/lib/bedrock/_stream_decoder.py",
+          "tests/lib/streaming/test_bedrock_stream_errors.py",
+          "tests/lib/test_bedrock_stream_decoder.py"
+        ]
+      },
+      {
+        "number": 1443,
+        "head": "4a23ea3ebbc65ec7c75c058d8032d4d276fbc006",
+        "filenames": [
+          "src/anthropic/_base_client.py"
+        ]
+      },
+      {
+        "number": 1352,
+        "head": "8bcf4053e055d85d908c4406677d256d30670f2b",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_auth.py"
+        ]
+      },
+      {
+        "number": 1328,
+        "head": "54a872673be9515f9d0ae8dc7ef00efca2051cfd",
+        "filenames": [
+          "examples/tools_runner_async.py"
+        ]
+      },
+      {
+        "number": 1321,
+        "head": "36f5c193ab2302737418f7de927f545f3e0b6eac",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1306,
+        "head": "6da33f469a93887dccb10587c58c07bc5ac1c63a",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "src/anthropic/lib/vertex/_client.py",
+          "tests/lib/test_bedrock.py",
+          "tests/lib/test_vertex.py"
+        ]
+      },
+      {
+        "number": 1304,
+        "head": "00cb722e69bac34362ce778eca21bd06b73b27f1",
+        "filenames": [
+          "src/anthropic/_response.py"
+        ]
+      },
+      {
+        "number": 1297,
+        "head": "4bd8b34de22c39cd288dbb7ccad9e31754710286",
+        "filenames": [
+          "src/anthropic/_utils/_transform.py",
+          "src/anthropic/resources/beta/messages/messages.py",
+          "src/anthropic/resources/messages/messages.py",
+          "tests/lib/streaming/test_beta_messages.py",
+          "tests/lib/streaming/test_messages.py",
+          "tests/test_transform.py"
+        ]
+      },
+      {
+        "number": 1296,
+        "head": "94bee83b6059fccd1562bbc816c676a029010f6f",
+        "filenames": [
+          "src/anthropic/_utils/_transform.py",
+          "tests/test_transform.py"
+        ]
+      },
+      {
+        "number": 1291,
+        "head": "301d11240b207c68fc5c6a5e72e59b46df949898",
+        "filenames": [
+          "src/anthropic/lib/tools/_beta_builtin_memory_tool.py"
+        ]
+      },
+      {
+        "number": 1255,
+        "head": "97bbe782c2a6f969352781dc475dde0bf367b248",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1253,
+        "head": "724b75ad05ec8c44b439c20d9cd805adc61a1352",
+        "filenames": [
+          "src/anthropic/lib/streaming/_beta_messages.py",
+          "src/anthropic/lib/streaming/_messages.py"
+        ]
+      },
+      {
+        "number": 1252,
+        "head": "aec2356eec8251345702b66d1c8d82e6194e3d2d",
+        "filenames": [
+          "examples/arithmetic_calc.py"
+        ]
+      },
+      {
+        "number": 1247,
+        "head": "46178dcbca33c6c80bd46f356c14dfef25a9d3e6",
+        "filenames": [
+          "src/anthropic/_utils/_transform.py"
+        ]
+      },
+      {
+        "number": 1240,
+        "head": "76f421be53253e11456a78a1bcb60d205b2c1e10",
+        "filenames": [
+          "src/anthropic/lib/_parse/_response.py",
+          "tests/lib/_parse/test_parse_text.py"
+        ]
+      },
+      {
+        "number": 1238,
+        "head": "23e823440dc43a119b967e21b0004fcb21e436e0",
+        "filenames": [
+          "src/anthropic/_models.py"
+        ]
+      },
+      {
+        "number": 1104,
+        "head": "e9eeffa1d64f987f5b65471b002bb9c4d032acbc",
+        "filenames": [
+          "README.md",
+          "tools.md"
+        ]
+      },
+      {
+        "number": 1070,
+        "head": "4a6c3179249ea179e293c808e2fdd67aa478c181",
+        "filenames": [
+          "src/anthropic/lib/streaming/_messages.py",
+          "tests/lib/streaming/test_extra_fields.py"
+        ]
+      },
+      {
+        "number": 1057,
+        "head": "4434ff24d30f8eecd0e9aa3230ff5eeb1edb5860",
+        "filenames": [
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1043,
+        "head": "d0ef718e145f9a1fb23f0dc01b1912240b2ad981",
+        "filenames": [
+          "examples/bedrock.py",
+          "src/anthropic/lib/bedrock/_client.py",
+          "tests/lib/test_bedrock.py"
+        ]
+      },
+      {
+        "number": 1015,
+        "head": "a1a46d918a976aa701342eadc96cd32814aaa3d6",
+        "filenames": [
+          "src/anthropic/lib/vertex/_client.py"
+        ]
+      }
+    ]
+  },
+  "same_file_production_patches": [
+    {
+      "number": 2062,
+      "head": "9d98569a10e3c7b541a8bda4e26b9782161940e3",
+      "patch": "@@ -44,7 +44,9 @@ def _prepare_options(input_options: FinalRequestOptions) -> FinalRequestOptions:\n         if is_given(options.headers):\n             betas = build_headers(options.headers)[0].get(\"anthropic-beta\")\n             if betas:\n-                options.json_data.setdefault(\"anthropic_beta\", betas.split(\",\"))\n+                options.json_data.setdefault(\n+                    \"anthropic_beta\", [beta.strip() for beta in betas.split(\",\") if beta.strip()]\n+                )\n \n     if options.url in {\"/v1/messages\", \"/v1/messages?beta=true\"} and options.method == \"post\":\n         if not is_dict(options.json_data):"
+    },
+    {
+      "number": 2032,
+      "head": "070fb63a32366acfe514b43351d989d1e5f75c16",
+      "patch": "@@ -14,7 +14,6 @@\n from ..._client import _keep_client_header_params\n from ..._compat import model_copy\n from ..._version import __version__\n-from ..._constants import ANTHROPIC_API_VERSION\n from ..._streaming import Stream, AsyncStream\n from ..._exceptions import AnthropicError, APIStatusError\n from ..._middleware import MiddlewareInput\n@@ -32,13 +31,14 @@\n \n _HttpxClientT = TypeVar(\"_HttpxClientT\", bound=Union[httpx2.Client, httpx2.AsyncClient])\n _DefaultStreamT = TypeVar(\"_DefaultStreamT\", bound=Union[Stream[Any], AsyncStream[Any]])\n+DEFAULT_VERSION = \"bedrock-2023-05-31\"\n \n \n def _prepare_options(input_options: FinalRequestOptions) -> FinalRequestOptions:\n     options = model_copy(_keep_client_header_params(input_options), deep=True)\n \n     if is_dict(options.json_data):\n-        options.json_data.setdefault(\"anthropic_version\", ANTHROPIC_API_VERSION)\n+        options.json_data.setdefault(\"anthropic_version\", DEFAULT_VERSION)\n \n         if is_given(options.headers):\n             betas = build_headers(options.headers)[0].get(\"anthropic-beta\")"
+    },
+    {
+      "number": 2024,
+      "head": "74d05a986d600b159cb67ba17a7e8c0b26d773e0",
+      "patch": "@@ -41,9 +41,10 @@ def _prepare_options(input_options: FinalRequestOptions) -> FinalRequestOptions:\n         options.json_data.setdefault(\"anthropic_version\", DEFAULT_VERSION)\n \n         if is_given(options.headers):\n-            betas = build_headers(options.headers)[0].get(\"anthropic-beta\")\n+            beta_header = build_headers(options.headers)[0].get(\"anthropic-beta\") or \"\"\n+            betas = [beta.strip() for beta in beta_header.split(\",\") if beta.strip()]\n             if betas:\n-                options.json_data.setdefault(\"anthropic_beta\", betas.split(\",\"))\n+                options.json_data.setdefault(\"anthropic_beta\", betas)\n \n     if options.url in {\"/v1/complete\", \"/v1/messages\", \"/v1/messages?beta=true\"} and options.method == \"post\":\n         if not is_dict(options.json_data):"
+    },
+    {
+      "number": 1945,
+      "head": "364e7ce2d8342ac697fae170b06cdb246d435592",
+      "patch": "@@ -255,7 +255,7 @@ def copy(\n         _extra_kwargs: Mapping[str, Any] = {},\n     ) -> Self:\n         \"\"\"\n-        Create a new client instance re-using the same options given to the current client with optional overriding.\n+        Create a new client instance reusing the same options given to the current client with optional overriding.\n         \"\"\"\n         if default_headers is not None and set_default_headers is not None:\n             raise ValueError(\"The `default_headers` and `set_default_headers` arguments are mutually exclusive\")\n@@ -433,7 +433,7 @@ def copy(\n         _extra_kwargs: Mapping[str, Any] = {},\n     ) -> Self:\n         \"\"\"\n-        Create a new client instance re-using the same options given to the current client with optional overriding.\n+        Create a new client instance reusing the same options given to the current client with optional overriding.\n         \"\"\"\n         if default_headers is not None and set_default_headers is not None:\n             raise ValueError(\"The `default_headers` and `set_default_headers` arguments are mutually exclusive\")"
+    },
+    {
+      "number": 1650,
+      "head": "e9f9b0fb87c2bac895210d931b2d8cbe93c219cb",
+      "patch": "@@ -1,6 +1,8 @@\n from __future__ import annotations\n \n import os\n+import json\n+import base64\n import logging\n import urllib.parse\n from typing import Any, Union, Mapping, TypeVar\n@@ -10,7 +12,7 @@\n \n from ... import _exceptions\n from ._beta import Beta, AsyncBeta\n-from ..._types import NOT_GIVEN, Timeout, NotGiven\n+from ..._types import NOT_GIVEN, Timeout, NotGiven, ResponseT\n from ..._utils import is_dict, is_given\n from ..._compat import model_copy\n from ..._version import __version__\n@@ -61,8 +63,20 @@ def _prepare_options(input_options: FinalRequestOptions) -> FinalRequestOptions:\n     if options.url.startswith(\"/v1/messages/batches\"):\n         raise AnthropicError(\"The Batch API is not supported in Bedrock yet\")\n \n-    if options.url == \"/v1/messages/count_tokens\":\n-        raise AnthropicError(\"Token counting is not supported in Bedrock yet\")\n+    if options.url in {\"/v1/messages/count_tokens\", \"/v1/messages/count_tokens?beta=true\"} and options.method == \"post\":\n+        if not is_dict(options.json_data):\n+            raise RuntimeError(\"Expected dictionary json_data for post /v1/messages/count_tokens endpoint\")\n+\n+        model = options.json_data.pop(\"model\", None)\n+        model = urllib.parse.quote(str(model), safe=\":\")\n+        options.url = f\"/model/{model}/count-tokens\"\n+        options.json_data = {\n+            \"input\": {\n+                \"invokeModel\": {\n+                    \"body\": base64.b64encode(json.dumps(options.json_data).encode(\"utf-8\")).decode(\"ascii\"),\n+                }\n+            }\n+        }\n \n     return options\n \n@@ -91,6 +105,20 @@ def _infer_region() -> str:\n \n \n class BaseBedrockClient(BaseClient[_HttpxClientT, _DefaultStreamT]):\n+    @override\n+    def _process_response_data(\n+        self,\n+        *,\n+        data: object,\n+        cast_to: type[ResponseT],\n+        response: httpx.Response,\n+    ) -> ResponseT:\n+        # the Bedrock CountTokens API returns `inputTokens` instead of `input_tokens`\n+        if response.request.url.path.endswith(\"/count-tokens\") and is_dict(data) and \"inputTokens\" in data:\n+            data = {\"input_tokens\": data[\"inputTokens\"]}\n+\n+        return super()._process_response_data(data=data, cast_to=cast_to, response=response)\n+\n     @override\n     def _make_status_error(\n         self,"
+    },
+    {
+      "number": 1556,
+      "head": "e9706634920294e5f5a90624bb00e64ffe608e7a",
+      "patch": "@@ -240,6 +240,7 @@ def copy(\n         aws_secret_key: str | None = None,\n         aws_access_key: str | None = None,\n         aws_region: str | None = None,\n+        aws_profile: str | None = None,\n         aws_session_token: str | None = None,\n         api_key: str | None = None,\n         base_url: str | httpx.URL | None = None,\n@@ -277,6 +278,7 @@ def copy(\n             aws_secret_key=aws_secret_key or self.aws_secret_key,\n             aws_access_key=aws_access_key or self.aws_access_key,\n             aws_region=aws_region or self.aws_region,\n+            aws_profile=aws_profile or self.aws_profile,\n             aws_session_token=aws_session_token or self.aws_session_token,\n             api_key=api_key or self.api_key,\n             base_url=base_url or self.base_url,\n@@ -405,6 +407,7 @@ def copy(\n         aws_secret_key: str | None = None,\n         aws_access_key: str | None = None,\n         aws_region: str | None = None,\n+        aws_profile: str | None = None,\n         aws_session_token: str | None = None,\n         api_key: str | None = None,\n         base_url: str | httpx.URL | None = None,\n@@ -442,6 +445,7 @@ def copy(\n             aws_secret_key=aws_secret_key or self.aws_secret_key,\n             aws_access_key=aws_access_key or self.aws_access_key,\n             aws_region=aws_region or self.aws_region,\n+            aws_profile=aws_profile or self.aws_profile,\n             aws_session_token=aws_session_token or self.aws_session_token,\n             api_key=api_key or self.api_key,\n             base_url=base_url or self.base_url,"
+    },
+    {
+      "number": 1544,
+      "head": "3346ce6a7885fb2879964bd81edc0d50601286fc",
+      "patch": "@@ -114,6 +114,9 @@ def _make_status_error(\n         if response.status_code == 409:\n             return _exceptions.ConflictError(err_msg, response=response, body=body)\n \n+        if response.status_code == 413:\n+            return _exceptions.RequestTooLargeError(err_msg, response=response, body=body)\n+\n         if response.status_code == 422:\n             return _exceptions.UnprocessableEntityError(err_msg, response=response, body=body)\n \n@@ -123,6 +126,9 @@ def _make_status_error(\n         if response.status_code == 503:\n             return _exceptions.ServiceUnavailableError(err_msg, response=response, body=body)\n \n+        if response.status_code == 529:\n+            return _exceptions.OverloadedError(err_msg, response=response, body=body)\n+\n         if response.status_code >= 500:\n             return _exceptions.InternalServerError(err_msg, response=response, body=body)\n         return APIStatusError(err_msg, response=response, body=body)"
+    },
+    {
+      "number": 1479,
+      "head": "a0930730097168b0619b7fdb13d6dba01304808d",
+      "patch": "@@ -29,6 +29,20 @@\n \n log: logging.Logger = logging.getLogger(__name__)\n \n+\n+# Keys are values of `anthropic.types.shared.error_type.ErrorType`. `timeout_error`\n+# and `billing_error` have no dedicated subclass and fall through to the\n+# HTTP status-code chain below.\n+_BODY_ERROR_TYPE_TO_EXCEPTION: Mapping[str, type[APIStatusError]] = {\n+    \"rate_limit_error\": _exceptions.RateLimitError,\n+    \"overloaded_error\": _exceptions.OverloadedError,\n+    \"authentication_error\": _exceptions.AuthenticationError,\n+    \"permission_error\": _exceptions.PermissionDeniedError,\n+    \"not_found_error\": _exceptions.NotFoundError,\n+    \"invalid_request_error\": _exceptions.BadRequestError,\n+    \"api_error\": _exceptions.InternalServerError,\n+}\n+\n DEFAULT_VERSION = \"bedrock-2023-05-31\"\n \n _HttpxClientT = TypeVar(\"_HttpxClientT\", bound=Union[httpx.Client, httpx.AsyncClient])\n@@ -99,6 +113,12 @@ def _make_status_error(\n         body: object,\n         response: httpx.Response,\n     ) -> APIStatusError:\n+        # In-band stream errors come on HTTP 200, so status-code dispatch alone\n+        # misclassifies them as success. Route on `body.error.type` first.\n+        cls = _BODY_ERROR_TYPE_TO_EXCEPTION.get(_extract_error_type(body) or \"\")\n+        if cls is not None:\n+            return cls(err_msg, response=response, body=body)\n+\n         if response.status_code == 400:\n             return _exceptions.BadRequestError(err_msg, response=response, body=body)\n \n@@ -123,11 +143,24 @@ def _make_status_error(\n         if response.status_code == 503:\n             return _exceptions.ServiceUnavailableError(err_msg, response=response, body=body)\n \n+        if response.status_code == 529:\n+            return _exceptions.OverloadedError(err_msg, response=response, body=body)\n+\n         if response.status_code >= 500:\n             return _exceptions.InternalServerError(err_msg, response=response, body=body)\n         return APIStatusError(err_msg, response=response, body=body)\n \n \n+def _extract_error_type(body: object) -> str | None:\n+    if not is_dict(body):\n+        return None\n+    inner = body.get(\"error\")\n+    if not is_dict(inner):\n+        return None\n+    inner_type = inner.get(\"type\")\n+    return inner_type if isinstance(inner_type, str) else None\n+\n+\n class AnthropicBedrock(BaseBedrockClient[httpx.Client, Stream[Any]], SyncAPIClient):\n     messages: Messages\n     completions: Completions"
+    },
+    {
+      "number": 1306,
+      "head": "6da33f469a93887dccb10587c58c07bc5ac1c63a",
+      "patch": "@@ -114,6 +114,9 @@ def _make_status_error(\n         if response.status_code == 409:\n             return _exceptions.ConflictError(err_msg, response=response, body=body)\n \n+        if response.status_code == 413:\n+            return _exceptions.RequestTooLargeError(err_msg, response=response, body=body)\n+\n         if response.status_code == 422:\n             return _exceptions.UnprocessableEntityError(err_msg, response=response, body=body)\n \n@@ -123,6 +126,9 @@ def _make_status_error(\n         if response.status_code == 503:\n             return _exceptions.ServiceUnavailableError(err_msg, response=response, body=body)\n \n+        if response.status_code == 529:\n+            return _exceptions.OverloadedError(err_msg, response=response, body=body)\n+\n         if response.status_code >= 500:\n             return _exceptions.InternalServerError(err_msg, response=response, body=body)\n         return APIStatusError(err_msg, response=response, body=body)"
+    },
+    {
+      "number": 1057,
+      "head": "4434ff24d30f8eecd0e9aa3230ff5eeb1edb5860",
+      "patch": "@@ -251,6 +251,7 @@ def copy(\n         elif set_default_query is not None:\n             params = set_default_query\n \n+        http_client = http_client or self._client\n         return self.__class__(\n             aws_secret_key=aws_secret_key or self.aws_secret_key,\n             aws_access_key=aws_access_key or self.aws_access_key,\n@@ -393,6 +394,7 @@ def copy(\n         elif set_default_query is not None:\n             params = set_default_query\n \n+        http_client = http_client or self._client\n         return self.__class__(\n             aws_secret_key=aws_secret_key or self.aws_secret_key,\n             aws_access_key=aws_access_key or self.aws_access_key,"
+    },
+    {
+      "number": 1043,
+      "head": "d0ef718e145f9a1fb23f0dc01b1912240b2ad981",
+      "patch": "@@ -1,6 +1,8 @@\n from __future__ import annotations\n \n import os\n+import json\n+import base64\n import logging\n import urllib.parse\n from typing import Any, Union, Mapping, TypeVar\n@@ -62,7 +64,23 @@ def _prepare_options(input_options: FinalRequestOptions) -> FinalRequestOptions:\n         raise AnthropicError(\"The Batch API is not supported in Bedrock yet\")\n \n     if options.url == \"/v1/messages/count_tokens\":\n-        raise AnthropicError(\"Token counting is not supported in Bedrock yet\")\n+        if not is_dict(options.json_data):\n+            raise RuntimeError(\"Expected dictionary json_data for /v1/messages/count_tokens endpoint\")\n+\n+        model = options.json_data.pop(\"model\", None)\n+        model = urllib.parse.quote(str(model), safe=\":\")\n+\n+        # max_tokens is required for the request to be valid.\n+        # Use 500 which is enough to get a response.\n+        options.json_data[\"max_tokens\"] = 500\n+\n+        # body element of the request is base64 encoded.\n+        # See https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelTokensRequest.html\n+        input_to_count = json.dumps(options.json_data)\n+        encoded_bytes = base64.b64encode(input_to_count.encode(\"utf-8\")).decode(\"utf-8\")\n+        options.json_data = {\"input\": {\"invokeModel\": {\"body\": encoded_bytes}}}\n+\n+        options.url = f\"/model/{model}/count-tokens\"\n \n     return options\n "
+    }
+  ],
+  "searches": {
+    "issue_number": {
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical"
+    },
+    "header_terms": {
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical"
+    },
+    "default_headers": {
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514",
+          "repository_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python",
+          "labels_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514/labels{/name}",
+          "comments_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514/comments",
+          "events_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514/events",
+          "html_url": "https://github.com/anthropics/anthropic-sdk-python/pull/1514",
+          "id": 4402857361,
+          "node_id": "PR_kwDOIy2NGM7ZWby9",
+          "number": 1514,
+          "title": "feat(bedrock): support performance latency config",
+          "user": {
+            "login": "wilyan09007",
+            "id": 77467499,
+            "node_id": "MDQ6VXNlcjc3NDY3NDk5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/77467499?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/wilyan09007",
+            "html_url": "https://github.com/wilyan09007",
+            "followers_url": "https://api.github.com/users/wilyan09007/followers",
+            "following_url": "https://api.github.com/users/wilyan09007/following{/other_user}",
+            "gists_url": "https://api.github.com/users/wilyan09007/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/wilyan09007/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/wilyan09007/subscriptions",
+            "organizations_url": "https://api.github.com/users/wilyan09007/orgs",
+            "repos_url": "https://api.github.com/users/wilyan09007/repos",
+            "events_url": "https://api.github.com/users/wilyan09007/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/wilyan09007/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "closed",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 1,
+          "created_at": "2026-05-08T00:30:51Z",
+          "updated_at": "2026-08-07T18:51:13Z",
+          "closed_at": "2026-08-07T18:51:13Z",
+          "assignee": null,
+          "author_association": "NONE",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/pulls/1514",
+            "html_url": "https://github.com/anthropics/anthropic-sdk-python/pull/1514",
+            "diff_url": "https://github.com/anthropics/anthropic-sdk-python/pull/1514.diff",
+            "patch_url": "https://github.com/anthropics/anthropic-sdk-python/pull/1514.patch",
+            "merged_at": null
+          },
+          "body": "Summary:\nFixes #971 by adding Bedrock low-latency configuration support to the sync and async Bedrock clients. The option maps to the Bedrock performance latency request header for standard and streaming invocations.\n\nChanges:\n- [ ] Add `performance_config_latency` to sync and async Bedrock clients.\n- [ ] Apply the Bedrock performance latency header during request preparation.\n- [ ] Preserve, override, or clear the latency option through `copy()`.\n- [ ] Add focused tests for default, sync, async, streaming, and copy behavior.\n\nTesting instructions:\n- [ ] Run `uv run ruff check src\\anthropic\\lib\\bedrock\\_client.py tests\\lib\\test_bedrock.py`.\n- [ ] Run `uv run pyright src\\anthropic\\lib\\bedrock\\_client.py`.\n- [ ] Run `uv run --extra bedrock pytest tests\\lib\\test_bedrock.py -k \"performance_config_latency or messages_retries or application_inference_profile or api_key_auth\"`.\n- [ ] Confirm optimized clients send `X-Amzn-Bedrock-PerformanceConfig-Latency`.",
+          "reactions": {
+            "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/issues/1514/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null,
+          "score": 1
+        }
+      ],
+      "search_type": "lexical"
+    },
+    "signature": {
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical"
+    },
+    "keyword_result_count": 141,
+    "keyword_pages_received": 141
+  },
+  "capacity": {
+    "status": "ALLOW",
+    "own_open_count": 0,
+    "complete_live_census": true,
+    "receipt_output_chunk": "091bc5",
+    "must_recheck_immediately_before_create": true
+  },
+  "conclusion": "No current owner/claim or same-behavior PR found. #2024/#2062 only trim per-request beta names; do not combine that separate whitespace fix. Handwritten lib changes permitted, no stated AI ban/DCO in read guide. Preserve default/per-request/body/omit precedence, sync+async and stable+beta paths through actual SDK/HTTP transport; no real AWS call required by this regression test boundary."
+}

@@ -1,0 +1,73 @@
+{
+  "repository": "docling-project/docling",
+  "pr": 4849,
+  "head": "f5ceec5c8b70447d2630d533ffd39408f169f8c3",
+  "checked_at": "2026-10-26T09:43:52.709637+00:00",
+  "checkout": "E:\\zcode-PR\\docling-src",
+  "worktree_clean": true,
+  "environment": {
+    "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "source": "E:\\zcode-PR\\docling-src\\docling\\utils\\text_decoding.py",
+    "versions": {
+      "pytest": "9.1.1",
+      "docling-core": "2.101.1",
+      "langcodes": "3.5.1",
+      "ruff": "0.17.0"
+    }
+  },
+  "command": [
+    "E:\\zcode-PR\\workspaces\\docling-venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_text_decoding.py",
+    "tests/test_backend_boxnote.py",
+    "tests/test_backend_text_encoding.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=E:/zcode-PR/work/docling4849-evidence-20261026-61c083",
+    "--tb=short"
+  ],
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+  },
+  "exit_code": 0,
+  "scope": "project",
+  "result_summary": "76 passed in 4.00s",
+  "log": {
+    "kind": "local",
+    "ref": "contributions/evidence/docling-4849-20261026-targeted.log",
+    "sha256": "7055bcd114c9ed2f32eb57635631b423a9ebbbcfa97998b45628398eff273285"
+  },
+  "feedback": {
+    "last_maintainer_request": "https://github.com/docling-project/docling/pull/4849#pullrequestreview-5573114641",
+    "latest_author_reply": "https://github.com/docling-project/docling/pull/4849#issuecomment-6340823750",
+    "summary": "The requested post-decode BOM stripping and cleanups are implemented at the reviewed head. No newer maintainer request was present."
+  },
+  "ci": {
+    "head": "f5ceec5c8b70447d2630d533ffd39408f169f8c3",
+    "successful_check_runs": 9,
+    "skipped_check_runs": 2,
+    "failed_check_runs": 0,
+    "pending_workflows": [
+      {
+        "name": "Run CI",
+        "run_id": 39645245554,
+        "conclusion": "action_required"
+      },
+      {
+        "name": "Run Docs CI",
+        "run_id": 39645245364,
+        "conclusion": "action_required"
+      }
+    ],
+    "summary": "Executed checks passed. Full CI and Docs workflows require maintainer approval."
+  },
+  "limitations": [
+    "No source changes, push, or comment in this follow-up.",
+    "The original fail-to-pass comparison and full make check were not rerun.",
+    "Ruff read-only checks passed earlier this round with version 0.17.0; no raw Ruff log was saved."
+  ],
+  "recommendation": "Await maintainer re-review. No new patch or repeated ping is justified by the current feedback."
+}

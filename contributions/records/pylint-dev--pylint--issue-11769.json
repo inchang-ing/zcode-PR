@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "id": "pylint-dev--pylint--issue-11769",
+  "repo": "pylint-dev/pylint",
+  "issue": 11769,
+  "pr": 11770,
+  "title": "Keep real unbound-name diagnostics when fixing nested dictionary walrus false positives",
+  "kind": "bug",
+  "problem_type": "false-positive-and-negative",
+  "approach": "name-and-eager-literal-guard",
+  "created_at": "2026-11-05T05:32:52+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-05T05:32:52.891820+00:00",
+    "labels": [],
+    "assignees": [],
+    "summary": "Root reread current default-branch AGENTS.md, linked CONTRIBUTING and complete contribute.rst. No AI prohibition or actual-human-review gate was found in these sources. Existing PR maintenance only; Codex scope is disclosed without personal-review claims. All changed executable lines/tool-visible arcs are covered; supplemental real-source native CPython branch trace confirms every new helper conditional edge in both directions despite coverage.py generator limitations.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pylint-dev/pylint/blob/main/AGENTS.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-result.json",
+        "sha256": "6befd1a41d8d85be1ab71057cecc45b862cf5356ccf9bc38f2894e469a7974bf"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-final-monitoring-guard-trace.json",
+        "sha256": "6f7152e3f52415a5aa69cde0e9110a66d8839e0e20205070df22b1f773c16a3d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-result.json",
+        "sha256": "ad93354cf1c5e5353995f59222f6a26086686e553e71aa49886f60d13c8b3939"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-current-policy.json",
+        "sha256": "a5a93fc24fc8365851338973dfd730f0585d2d31d175d63d19425cc14950d2b6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-preflight.json",
+        "sha256": "43c793586f2283150cf730fa5af487caccfb160a15b248a775ee95d37b7846cf"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-05T05:32:52.891820+00:00",
+    "summary": "Five checks refreshed. #11769 has no assignees/comments and only existing #11770 references it. Earlier open #11661 partially overlaps, but its exact source still fails the original complete fixture on the nested dictionary example; #11645 concerns decorators. Not described as competitor-free, and no new PR created. Real three-way source/fixture evidence is retained.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pylint-dev/pylint/pull/11661"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/pylint-dev/pylint/issues/11769"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-result.json",
+        "sha256": "6befd1a41d8d85be1ab71057cecc45b862cf5356ccf9bc38f2894e469a7974bf"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-final-monitoring-guard-trace.json",
+        "sha256": "6f7152e3f52415a5aa69cde0e9110a66d8839e0e20205070df22b1f773c16a3d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-result.json",
+        "sha256": "ad93354cf1c5e5353995f59222f6a26086686e553e71aa49886f60d13c8b3939"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-current-policy.json",
+        "sha256": "a5a93fc24fc8365851338973dfd730f0585d2d31d175d63d19425cc14950d2b6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-preflight.json",
+        "sha256": "43c793586f2283150cf730fa5af487caccfb160a15b248a775ee95d37b7846cf"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/test_functional.py::test_functional[used_before_assignment_ternary]",
+    "summary": "Final test/expected blobs exactly match the committed current-remote production baseline. Before fails because real E0601 diagnostics are missing; final passes the complete same fixture plus related functional and all variables-checker unit tests (42 passed/2 skipped). Existing nested dictionary/list positives stay accepted. New checks require the same name/scope, direct walrus test, own branch read and eager literal ancestors. Full repository/Ubuntu CI not run; wrapped comparisons and prior statement-flow limitations remain. Coverage.py cannot enumerate generator short-circuit arcs, so all 18 helper conditional directions were separately observed with CPython sys.monitoring.BRANCH on real Pylint Run without source changes.",
+    "before": {
+      "commit": "4a1841fac4d30bd68d6225cb92c6b6fc0a136137",
+      "command": "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe -m pytest tests/test_functional.py -k used_before_assignment_ternary -q -o addopts=",
+      "environment": "Windows; CPython3.12.4; actual Pylint checkout4.2.0-dev0; official astroid4.3.4; pytest9.1.1; coverage7.16.1. Exact source imports and private dependency overlay are logged; no AST extraction/stub/monkeypatch.",
+      "test_case": "tests/test_functional.py::test_functional[used_before_assignment_ternary]",
+      "ran_at": "2026-11-05T05:28:24Z",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-committed-before.log",
+        "sha256": "7de1ecd196b461ecd95ebe83e283dc6a3f7271eb5ef7cf999ed26612050023f6"
+      }
+    },
+    "after": {
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "command": "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe -m pytest tests/test_functional.py tests/checkers/unittest_variables.py -k \"used_before_assignment or unittest_variables\" --cov=pylint --cov-branch --cov-report=json:E:/zcode-PR/work/backlog-20261105/ci/pylint-final-coverage.json --cov-report=term -q -o addopts=",
+      "environment": "Windows; CPython3.12.4; actual Pylint checkout4.2.0-dev0; official astroid4.3.4; pytest9.1.1; coverage7.16.1. Exact source imports and private dependency overlay are logged; no AST extraction/stub/monkeypatch.",
+      "test_case": "tests/test_functional.py::test_functional[used_before_assignment_ternary]",
+      "ran_at": "2026-11-05T05:29:21Z",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-final.log",
+        "sha256": "9b22039049b4d8093ce661c5bbe0f1dd7c00070b21fb2a8ebad27b1f0b8ba94c"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-05T05:32:52.891820+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "Codecov reported 73.33% patch coverage versus100%, with two missing and two partial changed lines.",
+        "observed_at": "2026-11-01T11:37:27Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/pylint-dev/pylint/pull/11770#issuecomment-6544661259"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Existing PR updated by ordinary fast-forward to 4d6c810e235fbbc9cc760021cf911a8d880b722e. User explicitly authorized existing gh body save after connector403. Remote reread matches exact body and all four local final blobs. New CI is running; merge remains blocked pending required checks. No full-CI green or human-review claim.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/pylint-dev/pylint/pull/11770"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-pylint-result.json",
+        "sha256": "6befd1a41d8d85be1ab71057cecc45b862cf5356ccf9bc38f2894e469a7974bf"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-publication.json",
+        "sha256": "afea4a8f90a7127bba3c093310bf4e04c9ad88315664e80bc878bfefc4cb6be8"
+      }
+    ]
+  },
+  "next_actions": [
+    "Await checks/review on final 4d6c810; investigate concrete new failures if they appear. Do not claim Codecov green before remote result."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-pylint-result.json",
+      "sha256": "6befd1a41d8d85be1ab71057cecc45b862cf5356ccf9bc38f2894e469a7974bf"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-final-monitoring-guard-trace.json",
+      "sha256": "6f7152e3f52415a5aa69cde0e9110a66d8839e0e20205070df22b1f773c16a3d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-result.json",
+      "sha256": "ad93354cf1c5e5353995f59222f6a26086686e553e71aa49886f60d13c8b3939"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-current-policy.json",
+      "sha256": "a5a93fc24fc8365851338973dfd730f0585d2d31d175d63d19425cc14950d2b6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-pylint-root-preflight.json",
+      "sha256": "43c793586f2283150cf730fa5af487caccfb160a15b248a775ee95d37b7846cf"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-11770-20261105-publication.json",
+      "sha256": "afea4a8f90a7127bba3c093310bf4e04c9ad88315664e80bc878bfefc4cb6be8"
+    }
+  ],
+  "submission": {
+    "head": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/pylint-dev--pylint--issue-11769--body-53b3bb65899c9fd25f5c69108682d3903b8b11737bd930afbedac709c36d9587.md",
+      "sha256": "53b3bb65899c9fd25f5c69108682d3903b8b11737bd930afbedac709c36d9587"
+    },
+    "claims": [
+      {
+        "text": "42 passed, 2 skipped.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "GitHub/Codecov results will still need to run on the updated head.",
+      "Wrapped comparison tests and reads outside the conditional's own branches can retain earlier false positives; it does not add general conditional-flow analysis.",
+      "Black's format check used `--fast` because this interpreter is older than the configured Python 3.15 target."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "fc5be69245241f4ec9729ef7e8155656dfd78ffad2bbbfd261fc3a41ac8a953c",
+        "request": "Codecov reported 73.33% patch coverage versus100%, with two missing and two partial changed lines.",
+        "status": "addressed",
+        "summary": "Seven real missed-diagnostic regressions now fail on the exact remote production baseline and pass on final same-fixture source. Coverage.py reports no missing changed executable lines/tool-visible arcs; native CPython sys.monitoring.BRANCH observes all 18 new helper conditional directions plus both boolean outcomes in nested callbacks. New remote Codecov must still run; no remote green claim.",
+        "test_case": "tests/test_functional.py::test_functional[used_before_assignment_ternary]"
+      }
+    ]
+  },
+  "followup_history": [
+    {
+      "action": "ordinary fast-forward and exact body saved with explicit user authorization",
+      "at": "2026-11-05T05:37:17.491Z",
+      "head": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "evidence": {
+        "kind": "local",
+        "ref": "contributions/evidence/pylint-11770-20261105-publication.json",
+        "sha256": "afea4a8f90a7127bba3c093310bf4e04c9ad88315664e80bc878bfefc4cb6be8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+Provisional read-only browser observation; manually transcribed excerpt, not a substitute for the final raw job log.
+Observed around 2026-11-16 11:45 UTC using a new isolated Edge tab.
+Source URL: https://github.com/inchang-ing/AutoGPT/actions/runs/43857314218/job/133264787286
+Harness: 3e36e15fba7c8f04672bce8d0724519313964740
+Target: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+Step: Run affected timezone entry point suites with branch coverage (started 11:28:00Z)
+
+UI log line37:
+........................................................................ [ 42%]
+UI log line38:
+...............................................Timeout (0:05:00)!
+
+The first line contains72 periods and the next47 periods, for119 completed tests before the faulthandler dump.
+Do not infer exact test IDs or final JUnit results from this progress output.
+
+UI log lines39-43:
+Thread 0x0000742537fff6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Eight direct-block-execution worker thread stacks show the same idle-loop pattern, including:
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+
+Main thread final stack excerpt, UI lines108 onward:
+Thread 0x00007425802efbc0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 678 in run_until_complete
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118 in run
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py", line 905 in inner
+
+No async task/test frame or database/RPC socket stack was exposed by this faulthandler dump.
+All interactions were read-only: creating a separate tab and expanding/reading this step. No login/OAuth, configuration, source, workflow, cancellation or PR action was performed.
+IAB was unavailable. One getState inventory revealed an enabled Edge surface; the preexisting user tab was left untouched.
+
+Additional real browser observation around11:52 UTC:
+The completed mandatory step was expanded and the transient log Search field set to "passed".
+UI step12 log line97:
+- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/mandatory.xml -
+UI step12 log line98:
+4175 passed, 84 skipped, 26 warnings in 158.25s (0:02:38)
+This is the completed mandatory test summary. The exact12 prior failing block node IDs must still be verified in the downloaded XML when the final job publishes artifacts.

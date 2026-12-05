@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-02T14:05:25.967875+00:00",
+  "url": "https://github.com/mozilla-ai/any-agent/pull/969",
+  "head": "12cc1c865b1d1b9332bf0ac77fc85520f97b36c7",
+  "body_exact_match": true,
+  "body_sha256": "28595890e1f90ecef839aab55ae5be5b47a22837d14acc8d7d8b510f9d811eb7",
+  "channel": "existing gh, explicitly authorized by user",
+  "state": "open",
+  "no_code_changes": true
+}

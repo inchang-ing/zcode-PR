@@ -1,0 +1,1997 @@
+﻿2026-11-16T10:33:15.5432523Z Current runner version: '2.338.2'
+2026-11-16T10:33:15.5456678Z ##[group]Runner Image Provisioner
+2026-11-16T10:33:15.5457540Z Hosted Compute Agent
+2026-11-16T10:33:15.5458107Z Version: 20261103.629
+2026-11-16T10:33:15.5459251Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-16T10:33:15.5460455Z Build Date: 2026-11-03T17:26:59Z
+2026-11-16T10:33:15.5461275Z Worker ID: {65968629-9324-4a3b-832e-d5b40a66c7ca}
+2026-11-16T10:33:15.5462023Z Region: centralus
+2026-11-16T10:33:15.5462569Z Cloud: Azure
+2026-11-16T10:33:15.5463145Z ##[endgroup]
+2026-11-16T10:33:15.5464863Z ##[group]Operating System
+2026-11-16T10:33:15.5465569Z Ubuntu
+2026-11-16T10:33:15.5466145Z 26.04.1
+2026-11-16T10:33:15.5466654Z LTS
+2026-11-16T10:33:15.5467206Z ##[endgroup]
+2026-11-16T10:33:15.5467757Z ##[group]Runner Image
+2026-11-16T10:33:15.5468337Z Image: ubuntu-26.04
+2026-11-16T10:33:15.5469283Z Version: 20261111.196.1
+2026-11-16T10:33:15.5470541Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261111.196/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-16T10:33:15.5472170Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261111.196
+2026-11-16T10:33:15.5473134Z ##[endgroup]
+2026-11-16T10:33:15.5474350Z ##[group]GITHUB_TOKEN Permissions
+2026-11-16T10:33:15.5476171Z Contents: read
+2026-11-16T10:33:15.5476895Z Metadata: read
+2026-11-16T10:33:15.5477447Z ##[endgroup]
+2026-11-16T10:33:15.5480043Z Secret source: Actions
+2026-11-16T10:33:15.5480976Z Cache mode: write
+2026-11-16T10:33:15.5481828Z Prepare workflow directory
+2026-11-16T10:33:15.5894871Z Prepare all required actions
+2026-11-16T10:33:15.5943883Z Getting action download info
+2026-11-16T10:33:15.8444801Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-11-16T10:33:15.9716883Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-16T10:33:16.0372558Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-16T10:33:16.1974318Z Complete job name: focused-linux
+2026-11-16T10:33:16.2982261Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-11-16T10:33:16.2983622Z with:
+2026-11-16T10:33:16.2984475Z   ref: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:16.2985555Z   persist-credentials: false
+2026-11-16T10:33:16.2986511Z   repository: inchang-ing/AutoGPT
+2026-11-16T10:33:16.2993991Z   token: ***
+2026-11-16T10:33:16.2994784Z   ssh-strict: true
+2026-11-16T10:33:16.2995535Z   ssh-user: git
+2026-11-16T10:33:16.2996287Z   clean: true
+2026-11-16T10:33:16.2997123Z   sparse-checkout-cone-mode: true
+2026-11-16T10:33:16.2998037Z   fetch-depth: 1
+2026-11-16T10:33:16.2998879Z   fetch-tags: false
+2026-11-16T10:33:16.2999376Z   show-progress: true
+2026-11-16T10:33:16.2999840Z   lfs: false
+2026-11-16T10:33:16.3000256Z   submodules: false
+2026-11-16T10:33:16.3000739Z   set-safe-directory: true
+2026-11-16T10:33:16.3001249Z   allow-unsafe-pr-checkout: false
+2026-11-16T10:33:16.3002173Z env:
+2026-11-16T10:33:16.3002703Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:16.3003338Z   VALIDATION_MODE: baseline
+2026-11-16T10:33:16.3003811Z   CI: true
+2026-11-16T10:33:16.3004215Z   PLAIN_OUTPUT: true
+2026-11-16T10:33:16.3004670Z   RUN_ENV: local
+2026-11-16T10:33:16.3005181Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:33:16.3005792Z ##[endgroup]
+2026-11-16T10:33:16.5713176Z Syncing repository: inchang-ing/AutoGPT
+2026-11-16T10:33:16.5716455Z ##[group]Getting Git version info
+2026-11-16T10:33:16.5717988Z Working directory is '/home/runner/work/AutoGPT/AutoGPT'
+2026-11-16T10:33:16.5720515Z [command]/usr/bin/git version
+2026-11-16T10:33:16.5721745Z git version 2.56.1
+2026-11-16T10:33:16.5748219Z ##[endgroup]
+2026-11-16T10:33:16.5756278Z Temporarily overriding HOME='/home/runner/work/_temp/486854a3-b748-4075-8ac2-7662a6dd91d3' before making global git config changes
+2026-11-16T10:33:16.5759416Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-16T10:33:16.5764855Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T10:33:16.5832136Z Deleting the contents of '/home/runner/work/AutoGPT/AutoGPT'
+2026-11-16T10:33:16.5836419Z ##[group]Determining repository object format
+2026-11-16T10:33:16.5838989Z ##[endgroup]
+2026-11-16T10:33:16.5840562Z ##[group]Initializing the repository
+2026-11-16T10:33:16.5843627Z [command]/usr/bin/git init /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T10:33:16.5972448Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-16T10:33:16.5974921Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-16T10:33:16.5976960Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-16T10:33:16.5978457Z hint: call:
+2026-11-16T10:33:16.5979604Z hint:
+2026-11-16T10:33:16.5980652Z hint: 	git config --global init.defaultBranch <name>
+2026-11-16T10:33:16.5981891Z hint:
+2026-11-16T10:33:16.5983116Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-16T10:33:16.5985075Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-16T10:33:16.5986877Z hint:
+2026-11-16T10:33:16.5987848Z hint: 	git branch -m <name>
+2026-11-16T10:33:16.5989098Z hint:
+2026-11-16T10:33:16.5990448Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-16T10:33:16.5992731Z Initialized empty Git repository in /home/runner/work/AutoGPT/AutoGPT/.git/
+2026-11-16T10:33:16.6003036Z [command]/usr/bin/git remote add origin https://github.com/inchang-ing/AutoGPT
+2026-11-16T10:33:16.6067118Z ##[endgroup]
+2026-11-16T10:33:16.6069185Z ##[group]Disabling automatic garbage collection
+2026-11-16T10:33:16.6072920Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-16T10:33:16.6118293Z ##[endgroup]
+2026-11-16T10:33:16.6120322Z ##[group]Setting up auth
+2026-11-16T10:33:16.6121792Z Removing SSH command configuration
+2026-11-16T10:33:16.6130223Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T10:33:16.6176386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T10:33:16.6760151Z Removing HTTP extra header
+2026-11-16T10:33:16.6767805Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T10:33:16.6811121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T10:33:16.7079911Z Removing includeIf entries pointing to credentials config files
+2026-11-16T10:33:16.7087169Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T10:33:16.7125280Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T10:33:16.7403452Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-16T10:33:16.7448020Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:16.7482710Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:16.7522089Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:16.7557504Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:16.7585536Z ##[endgroup]
+2026-11-16T10:33:16.7593405Z ##[group]Fetching the repository
+2026-11-16T10:33:16.7594778Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:22.3072830Z From https://github.com/inchang-ing/AutoGPT
+2026-11-16T10:33:22.3075590Z  * branch            dbfe17569532353448e9577b2f62d1150ac79ee8 -> FETCH_HEAD
+2026-11-16T10:33:22.3085018Z [command]/usr/bin/git rev-parse --verify --quiet dbfe17569532353448e9577b2f62d1150ac79ee8^{object}
+2026-11-16T10:33:22.3113221Z dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:22.3119376Z ##[endgroup]
+2026-11-16T10:33:22.3120806Z ##[group]Determining the checkout info
+2026-11-16T10:33:22.3122452Z ##[endgroup]
+2026-11-16T10:33:22.3124351Z [command]/usr/bin/git sparse-checkout disable
+2026-11-16T10:33:22.3179941Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-16T10:33:22.3211036Z ##[group]Checking out the ref
+2026-11-16T10:33:22.3213599Z [command]/usr/bin/git checkout --progress --force dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.4567602Z Updating files:  99% (10956/11051)
+2026-11-16T10:33:23.4568171Z Updating files: 100% (11051/11051)
+2026-11-16T10:33:23.4568855Z Updating files: 100% (11051/11051), done.
+2026-11-16T10:33:23.4692687Z Note: switching to 'dbfe17569532353448e9577b2f62d1150ac79ee8'.
+2026-11-16T10:33:23.4693302Z 
+2026-11-16T10:33:23.4694057Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-16T10:33:23.4695127Z changes and commit them, and you can discard any commits you make in this
+2026-11-16T10:33:23.4696304Z state without impacting any branches by switching back to a branch.
+2026-11-16T10:33:23.4697076Z 
+2026-11-16T10:33:23.4697525Z If you want to create a new branch to retain commits you create, you may
+2026-11-16T10:33:23.4699386Z do so (now or later) by using -c with the switch command. Example:
+2026-11-16T10:33:23.4700042Z 
+2026-11-16T10:33:23.4700277Z   git switch -c <new-branch-name>
+2026-11-16T10:33:23.4700610Z 
+2026-11-16T10:33:23.4791719Z Or undo this operation with:
+2026-11-16T10:33:23.4792157Z 
+2026-11-16T10:33:23.4792335Z   git switch -
+2026-11-16T10:33:23.4792579Z 
+2026-11-16T10:33:23.4793000Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-16T10:33:23.4793559Z 
+2026-11-16T10:33:23.4793893Z HEAD is now at dbfe175 test: cover Copilot time block timezone fallback
+2026-11-16T10:33:23.4796359Z ##[endgroup]
+2026-11-16T10:33:23.4824494Z [command]/usr/bin/git log -1 --format=%H
+2026-11-16T10:33:23.4850624Z dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.4860182Z ##[group]Removing auth
+2026-11-16T10:33:23.4860665Z Removing SSH command configuration
+2026-11-16T10:33:23.4864285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T10:33:23.4895326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T10:33:23.5187822Z Removing HTTP extra header
+2026-11-16T10:33:23.5192877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T10:33:23.5226677Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T10:33:23.5510917Z Removing includeIf entries pointing to credentials config files
+2026-11-16T10:33:23.5515095Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T10:33:23.5539885Z includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path
+2026-11-16T10:33:23.5541128Z includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path
+2026-11-16T10:33:23.5541924Z includeif.gitdir:/github/workspace/.git.path
+2026-11-16T10:33:23.5542461Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-16T10:33:23.5553820Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path
+2026-11-16T10:33:23.5579838Z /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5590747Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5628298Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path
+2026-11-16T10:33:23.5652206Z /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5662946Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5702394Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-16T10:33:23.5726016Z /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5742417Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5776705Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-16T10:33:23.5800037Z /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5807545Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config
+2026-11-16T10:33:23.5843182Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T10:33:23.6126270Z Removing credentials config '/home/runner/work/_temp/git-credentials-8237256e-f1c0-4f98-a683-20afcda98267.config'
+2026-11-16T10:33:23.6135882Z ##[endgroup]
+2026-11-16T10:33:23.6349364Z ##[group]Run test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+2026-11-16T10:33:23.6349877Z [36;1mtest "$(git rev-parse HEAD)" = "$TARGET_SHA"[0m
+2026-11-16T10:33:23.6350325Z [36;1mcase "$VALIDATION_MODE" in baseline|final) ;; *) exit 1 ;; esac[0m
+2026-11-16T10:33:23.6350811Z [36;1mprintf 'source=%s\nmode=%s\n' "$TARGET_SHA" "$VALIDATION_MODE"[0m
+2026-11-16T10:33:23.6406071Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:33:23.6406453Z env:
+2026-11-16T10:33:23.6406705Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.6407054Z   VALIDATION_MODE: baseline
+2026-11-16T10:33:23.6407287Z   CI: true
+2026-11-16T10:33:23.6407485Z   PLAIN_OUTPUT: true
+2026-11-16T10:33:23.6407703Z   RUN_ENV: local
+2026-11-16T10:33:23.6408000Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:33:23.6408313Z ##[endgroup]
+2026-11-16T10:33:23.6518696Z source=dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.6519117Z mode=baseline
+2026-11-16T10:33:23.6621813Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-11-16T10:33:23.6622267Z with:
+2026-11-16T10:33:23.6622489Z   python-version: 3.12
+2026-11-16T10:33:23.6622722Z   check-latest: false
+2026-11-16T10:33:23.6625080Z   token: ***
+2026-11-16T10:33:23.6625304Z   update-environment: true
+2026-11-16T10:33:23.6625554Z   allow-prereleases: false
+2026-11-16T10:33:23.6625787Z   freethreaded: false
+2026-11-16T10:33:23.6625994Z env:
+2026-11-16T10:33:23.6626229Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.6626767Z   VALIDATION_MODE: baseline
+2026-11-16T10:33:23.6627002Z   CI: true
+2026-11-16T10:33:23.6627199Z   PLAIN_OUTPUT: true
+2026-11-16T10:33:23.6627410Z   RUN_ENV: local
+2026-11-16T10:33:23.6627662Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:33:23.6628036Z ##[endgroup]
+2026-11-16T10:33:23.7986340Z ##[group]Installed versions
+2026-11-16T10:33:23.8122859Z (node:2482) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-16T10:33:23.8123626Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-16T10:33:23.8124426Z Successfully set up CPython (3.12.16)
+2026-11-16T10:33:23.8125190Z ##[endgroup]
+2026-11-16T10:33:23.8240348Z ##[group]Run POETRY_VERSION=$(python ../../.github/workflows/scripts/get_package_version_from_lockfile.py poetry)
+2026-11-16T10:33:23.8241219Z [36;1mPOETRY_VERSION=$(python ../../.github/workflows/scripts/get_package_version_from_lockfile.py poetry)[0m
+2026-11-16T10:33:23.8242131Z [36;1mcurl --fail --silent --show-error --location https://install.python-poetry.org | POETRY_VERSION="$POETRY_VERSION" python3 -[0m
+2026-11-16T10:33:23.8242842Z [36;1mecho "$HOME/.local/bin" >> "$GITHUB_PATH"[0m
+2026-11-16T10:33:23.8311718Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:33:23.8312080Z env:
+2026-11-16T10:33:23.8312326Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:23.8312648Z   VALIDATION_MODE: baseline
+2026-11-16T10:33:23.8312879Z   CI: true
+2026-11-16T10:33:23.8313075Z   PLAIN_OUTPUT: true
+2026-11-16T10:33:23.8313289Z   RUN_ENV: local
+2026-11-16T10:33:23.8313546Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:33:23.8313972Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:23.8314424Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:33:23.8314858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:23.8315246Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:23.8315663Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:23.8316068Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:33:23.8316415Z ##[endgroup]
+2026-11-16T10:33:35.5073497Z Retrieving Poetry metadata
+2026-11-16T10:33:35.5073789Z 
+2026-11-16T10:33:35.5073937Z # Welcome to Poetry!
+2026-11-16T10:33:35.5074108Z 
+2026-11-16T10:33:35.5074300Z This will download and install the latest version of Poetry,
+2026-11-16T10:33:35.5074753Z a dependency and package manager for Python.
+2026-11-16T10:33:35.5074997Z 
+2026-11-16T10:33:35.5075281Z It will add the `poetry` command to Poetry's bin directory, located at:
+2026-11-16T10:33:35.5075618Z 
+2026-11-16T10:33:35.5075730Z /home/runner/.local/bin
+2026-11-16T10:33:35.5075892Z 
+2026-11-16T10:33:35.5076167Z You can uninstall at any time by executing this script with the --uninstall option,
+2026-11-16T10:33:35.5076671Z and these changes will be reverted.
+2026-11-16T10:33:35.5076896Z 
+2026-11-16T10:33:35.5077006Z Installing Poetry (2.2.1)
+2026-11-16T10:33:35.5077317Z Installing Poetry (2.2.1): Creating environment
+2026-11-16T10:33:35.5077706Z Installing Poetry (2.2.1): Installing Poetry
+2026-11-16T10:33:35.5078061Z Installing Poetry (2.2.1): Creating script
+2026-11-16T10:33:35.5078396Z Installing Poetry (2.2.1): Done
+2026-11-16T10:33:35.5078811Z 
+2026-11-16T10:33:35.5078941Z Poetry (2.2.1) is installed now. Great!
+2026-11-16T10:33:35.5079156Z 
+2026-11-16T10:33:35.5079315Z You can test that everything is set up by executing:
+2026-11-16T10:33:35.5079585Z 
+2026-11-16T10:33:35.5079686Z `poetry --version`
+2026-11-16T10:33:35.5079842Z 
+2026-11-16T10:33:35.5246607Z ##[group]Run poetry install --no-interaction
+2026-11-16T10:33:35.5246986Z [36;1mpoetry install --no-interaction[0m
+2026-11-16T10:33:35.5299989Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:33:35.5300333Z env:
+2026-11-16T10:33:35.5300573Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:33:35.5301081Z   VALIDATION_MODE: baseline
+2026-11-16T10:33:35.5301306Z   CI: true
+2026-11-16T10:33:35.5301491Z   PLAIN_OUTPUT: true
+2026-11-16T10:33:35.5301703Z   RUN_ENV: local
+2026-11-16T10:33:35.5301965Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:33:35.5302347Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:35.5302774Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:33:35.5303190Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:35.5303563Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:35.5303980Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:33:35.5304372Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:33:35.5304698Z ##[endgroup]
+2026-11-16T10:33:36.1052784Z Creating virtualenv autogpt-platform-backend-Ajv4iu2i-py3.12 in /home/runner/.cache/pypoetry/virtualenvs
+2026-11-16T10:33:36.6091816Z Installing dependencies from lock file
+2026-11-16T10:33:38.3094041Z 
+2026-11-16T10:33:38.3095165Z Package operations: 283 installs, 0 updates, 0 removals
+2026-11-16T10:33:38.3095667Z 
+2026-11-16T10:33:38.3103578Z   - Installing pycparser (3.0)
+2026-11-16T10:33:38.4260339Z   - Installing cffi (2.0.0)
+2026-11-16T10:33:38.4266999Z   - Installing protobuf (5.29.6)
+2026-11-16T10:33:38.4272542Z   - Installing pyasn1 (0.6.4)
+2026-11-16T10:33:38.4290361Z   - Installing typing-extensions (4.16.0)
+2026-11-16T10:33:38.4295829Z   - Installing zipp (3.23.0)
+2026-11-16T10:33:38.5872947Z   - Installing attrs (25.4.0)
+2026-11-16T10:33:38.5880421Z   - Installing certifi (2026.10.19)
+2026-11-16T10:33:38.5891613Z   - Installing charset-normalizer (3.4.4)
+2026-11-16T10:33:38.5901233Z   - Installing cryptography (50.0.2)
+2026-11-16T10:33:38.5906551Z   - Installing googleapis-common-protos (1.72.0)
+2026-11-16T10:33:38.5912853Z   - Installing grpcio (1.78.0)
+2026-11-16T10:33:38.5923583Z   - Installing idna (3.20)
+2026-11-16T10:33:38.5933276Z   - Installing importlib-metadata (8.7.1)
+2026-11-16T10:33:38.7076911Z   - Installing pyasn1-modules (0.4.2)
+2026-11-16T10:33:38.7467026Z   - Installing rpds-py (0.30.0)
+2026-11-16T10:33:38.7638693Z   - Installing rsa (4.9.1)
+2026-11-16T10:33:38.8083694Z   - Installing urllib3 (2.8.0)
+2026-11-16T10:33:39.2205748Z   - Installing annotated-types (0.7.0)
+2026-11-16T10:33:39.2207193Z   - Installing anyio (4.15.1)
+2026-11-16T10:33:39.2214448Z   - Installing frozenlist (1.8.0)
+2026-11-16T10:33:39.2226513Z   - Installing google-auth (2.48.0)
+2026-11-16T10:33:39.2231786Z   - Installing grpcio-status (1.71.2)
+2026-11-16T10:33:39.2239734Z   - Installing h11 (0.16.0)
+2026-11-16T10:33:39.2249886Z   - Installing hpack (4.2.0)
+2026-11-16T10:33:39.2263011Z   - Installing hyperframe (6.1.0)
+2026-11-16T10:33:39.3192100Z   - Installing mdurl (0.1.2)
+2026-11-16T10:33:39.3223051Z   - Installing multidict (6.9.1)
+2026-11-16T10:33:39.3361655Z   - Installing opentelemetry-api (1.39.1)
+2026-11-16T10:33:39.3409249Z   - Installing propcache (0.4.1)
+2026-11-16T10:33:39.4145926Z   - Installing proto-plus (1.27.1)
+2026-11-16T10:33:39.4425813Z   - Installing protobuf-py-ext (0.1.1)
+2026-11-16T10:33:39.4820569Z   - Installing pydantic-core (2.46.5)
+2026-11-16T10:33:39.4992154Z   - Installing referencing (0.37.0)
+2026-11-16T10:33:39.5514880Z   - Installing requests (2.34.2)
+2026-11-16T10:33:39.5629892Z   - Installing typing-inspection (0.4.2)
+2026-11-16T10:33:39.6617000Z   - Installing aiohappyeyeballs (2.7.1)
+2026-11-16T10:33:39.6623414Z   - Installing aiosignal (1.4.0)
+2026-11-16T10:33:39.6628132Z   - Installing bracex (2.6)
+2026-11-16T10:33:39.6642577Z   - Installing click (8.5.0)
+2026-11-16T10:33:39.6647791Z   - Installing google-api-core (2.29.0)
+2026-11-16T10:33:39.6659766Z   - Installing filelock (3.32.7)
+2026-11-16T10:33:39.6664503Z   - Installing httpcore (1.0.9)
+2026-11-16T10:33:39.6674555Z   - Installing h2 (4.4.1)
+2026-11-16T10:33:39.7432179Z   - Installing jeepney (0.9.0)
+2026-11-16T10:33:39.7482474Z   - Installing jsonschema-specifications (2025.9.1)
+2026-11-16T10:33:39.7588403Z   - Installing markdown-it-py (4.0.0)
+2026-11-16T10:33:39.8086772Z   - Installing more-itertools (10.8.0)
+2026-11-16T10:33:39.8246655Z   - Installing opentelemetry-proto (1.39.1)
+2026-11-16T10:33:39.8255659Z   - Installing opentelemetry-semantic-conventions (0.60b1)
+2026-11-16T10:33:39.8340300Z   - Installing protobuf-py (0.1.1)
+2026-11-16T10:33:39.8706228Z   - Installing pydantic (2.13.5)
+2026-11-16T10:33:39.8878665Z   - Installing pygments (2.19.2)
+2026-11-16T10:33:39.9255033Z   - Installing pyparsing (3.3.2)
+2026-11-16T10:33:39.9522624Z   - Installing pyqwest (0.10.0)
+2026-11-16T10:33:40.0015249Z   - Installing python-dotenv (1.2.3)
+2026-11-16T10:33:40.0056606Z   - Installing six (1.17.0)
+2026-11-16T10:33:40.0884624Z   - Installing starlette (0.52.1)
+2026-11-16T10:33:40.0930238Z   - Installing truststore (0.10.4)
+2026-11-16T10:33:40.1046990Z   - Installing yarl (1.25.1)
+2026-11-16T10:33:40.4340268Z   - Installing aiohttp (3.14.5)
+2026-11-16T10:33:40.4346980Z   - Installing annotated-doc (0.0.4)
+2026-11-16T10:33:40.4353402Z   - Installing backoff (2.2.1)
+2026-11-16T10:33:40.4364268Z   - Installing chardet (5.2.0)
+2026-11-16T10:33:40.4373637Z   - Installing connectrpc (0.11.1)
+2026-11-16T10:33:40.4383234Z   - Installing crashtest (0.4.1)
+2026-11-16T10:33:40.4390967Z   - Installing distro (1.9.0)
+2026-11-16T10:33:40.4396010Z   - Installing distlib (0.4.0)
+2026-11-16T10:33:40.5473194Z   - Installing dnspython (2.8.0)
+2026-11-16T10:33:40.5489379Z   - Installing dockerfile-parse (2.0.1)
+2026-11-16T10:33:40.5577759Z   - Installing docstring-parser (0.17.0)
+2026-11-16T10:33:40.5587717Z   - Installing google-cloud-appengine-logging (1.8.0)
+2026-11-16T10:33:40.6018872Z   - Installing google-cloud-audit-log (0.4.0)
+2026-11-16T10:33:40.6446637Z   - Installing google-cloud-core (2.5.0)
+2026-11-16T10:33:40.6537521Z   - Installing google-crc32c (1.8.0)
+2026-11-16T10:33:40.6660496Z   - Installing greenlet (3.3.1)
+2026-11-16T10:33:40.7114767Z   - Installing grpc-google-iam-v1 (0.14.3)
+2026-11-16T10:33:40.7170773Z   - Installing httpcore2 (2.12.0)
+2026-11-16T10:33:40.7418073Z   - Installing httplib2 (0.31.2)
+2026-11-16T10:33:40.7652480Z   - Installing httpx (0.28.1)
+2026-11-16T10:33:40.7740336Z   - Installing httpx-sse (0.4.3)
+2026-11-16T10:33:40.8247210Z   - Installing iniconfig (2.3.0)
+2026-11-16T10:33:40.8589502Z   - Installing jaraco-classes (3.4.0)
+2026-11-16T10:33:40.8617112Z   - Installing jaraco-context (6.1.0)
+2026-11-16T10:33:40.8797458Z   - Installing jaraco-functools (4.4.0)
+2026-11-16T10:33:40.9006547Z   - Installing jiter (0.13.0)
+2026-11-16T10:33:40.9093394Z   - Installing jsonschema (4.26.0)
+2026-11-16T10:33:40.9496116Z   - Installing markupsafe (3.0.3)
+2026-11-16T10:33:40.9508384Z   - Installing msgpack (1.1.2)
+2026-11-16T10:33:40.9688315Z   - Installing mypy-extensions (1.1.0)
+2026-11-16T10:33:41.0456789Z   - Installing numpy (2.4.2)
+2026-11-16T10:33:41.0548098Z   - Installing oauthlib (3.3.1)
+2026-11-16T10:33:41.0650880Z   - Installing opentelemetry-exporter-otlp-proto-common (1.39.1)
+2026-11-16T10:33:41.1230454Z   - Installing opentelemetry-sdk (1.39.1)
+2026-11-16T10:33:41.1300986Z   - Installing packaging (24.2)
+2026-11-16T10:33:41.1311841Z   - Installing pamqp (3.3.0)
+2026-11-16T10:33:41.1653582Z   - Installing pathspec (1.0.4)
+2026-11-16T10:33:41.1877151Z   - Installing pillow (13.0.0)
+2026-11-16T10:33:41.2545048Z   - Installing platformdirs (4.5.1)
+2026-11-16T10:33:41.2549627Z   - Installing pluggy (1.6.0)
+2026-11-16T10:33:41.2670504Z   - Installing portalocker (3.2.0)
+2026-11-16T10:33:41.3325450Z   - Installing pydantic-settings (2.15.0)
+2026-11-16T10:33:41.3451650Z   - Installing pyjwt (2.15.1)
+2026-11-16T10:33:41.3522203Z   - Installing pyproject-hooks (1.2.0)
+2026-11-16T10:33:41.3622130Z   - Installing python-dateutil (2.9.0.post0)
+2026-11-16T10:33:41.3641171Z   - Installing python-discovery (1.6.1)
+2026-11-16T10:33:41.3693778Z   - Installing python-multipart (0.0.32)
+2026-11-16T10:33:41.4354793Z   - Installing pytz (2025.2)
+2026-11-16T10:33:41.4544674Z   - Installing rapidfuzz (3.14.3)
+2026-11-16T10:33:41.4607568Z   - Installing regex (2026.9.10)
+2026-11-16T10:33:41.4681045Z   - Installing rich (14.3.2)
+2026-11-16T10:33:41.4710083Z   - Installing secretstorage (3.5.0)
+2026-11-16T10:33:41.5532811Z   - Installing sniffio (1.3.1)
+2026-11-16T10:33:41.5761429Z   - Installing sse-starlette (3.2.0)
+2026-11-16T10:33:41.6548277Z   - Installing tenacity (9.1.4)
+2026-11-16T10:33:41.6697984Z   - Installing tqdm (4.67.3)
+2026-11-16T10:33:41.7617048Z   - Installing uvicorn (0.53.0)
+2026-11-16T10:33:41.8097292Z   - Installing wcmatch (10.1)
+2026-11-16T10:33:41.8279185Z   - Installing webencodings (0.5.1)
+2026-11-16T10:33:41.8438403Z   - Installing zstandard (0.25.0)
+2026-11-16T10:33:43.0093172Z   - Installing aiofiles (25.1.0)
+2026-11-16T10:33:43.0093634Z   - Installing aiormq (6.9.2)
+2026-11-16T10:33:43.0094046Z   - Installing anthropic (0.79.0)
+2026-11-16T10:33:43.0104999Z   - Installing black (24.10.0)
+2026-11-16T10:33:43.0117454Z   - Installing build (1.4.0)
+2026-11-16T10:33:43.0122578Z   - Installing cachecontrol (0.14.4)
+2026-11-16T10:33:43.0127565Z   - Installing cfgv (3.5.0)
+2026-11-16T10:33:43.0135747Z   - Installing cleo (2.1.0)
+2026-11-16T10:33:43.0902758Z   - Installing colorama (0.4.6)
+2026-11-16T10:33:43.1127264Z   - Installing coverage (7.13.5)
+2026-11-16T10:33:43.1314394Z   - Installing decorator (5.2.1)
+2026-11-16T10:33:43.1333240Z   - Installing defusedxml (0.7.1)
+2026-11-16T10:33:43.1371338Z   - Installing dulwich (0.24.10)
+2026-11-16T10:33:43.2159764Z   - Installing e2b (2.49.1)
+2026-11-16T10:33:43.2291685Z   - Installing email-validator (2.3.0)
+2026-11-16T10:33:43.2469786Z   - Installing et-xmlfile (2.0.0)
+2026-11-16T10:33:43.2961712Z   - Installing expiringdict (1.2.2)
+2026-11-16T10:33:43.3394334Z   - Installing fastapi (0.128.8)
+2026-11-16T10:33:43.3420901Z   - Installing fastjsonschema (2.21.2)
+2026-11-16T10:33:43.3708903Z   - Installing feedparser-sgmllib (2.1.0)
+2026-11-16T10:33:43.3953466Z   - Installing findpython (0.6.3)
+2026-11-16T10:33:43.4482901Z   - Installing fonttools (4.61.1)
+2026-11-16T10:33:43.4513197Z   - Installing gcloud-aio-auth (5.5.0)
+2026-11-16T10:33:43.5143883Z   - Installing google-auth-httplib2 (0.3.0)
+2026-11-16T10:33:43.5422923Z   - Installing google-cloud-logging (3.13.0)
+2026-11-16T10:33:43.5504328Z   - Installing google-resumable-media (2.8.0)
+2026-11-16T10:33:43.5898975Z   - Installing http-ece (1.2.1)
+2026-11-16T10:33:43.6922013Z   - Installing httptools (0.8.0)
+2026-11-16T10:33:43.7941197Z   - Installing httpx2 (2.12.0)
+2026-11-16T10:33:43.8085852Z   - Installing identify (2.6.16)
+2026-11-16T10:33:43.8436816Z   - Installing imageio (2.37.2)
+2026-11-16T10:33:43.9004122Z   - Installing imageio-ffmpeg (0.6.0)
+2026-11-16T10:33:43.9966802Z   - Installing installer (0.7.0)
+2026-11-16T10:33:44.0469403Z   - Installing jinja2 (3.1.6)
+2026-11-16T10:33:44.0594542Z   - Installing keyring (25.7.0)
+2026-11-16T10:33:44.2031981Z   - Installing lupa (2.8)
+2026-11-16T10:33:44.2045714Z   - Installing mccabe (0.7.0)
+2026-11-16T10:33:44.2063224Z   - Installing mcp (1.26.0)
+2026-11-16T10:33:44.2205615Z   - Installing msgspec (0.21.1)
+2026-11-16T10:33:44.2669107Z   - Installing neo4j (6.1.0)
+2026-11-16T10:33:44.2860676Z   - Installing nest-asyncio (1.6.0)
+2026-11-16T10:33:44.3616855Z   - Installing nodeenv (1.10.0)
+2026-11-16T10:33:44.3920602Z   - Installing openai (1.109.1)
+2026-11-16T10:33:44.4431160Z   - Installing opentelemetry-exporter-otlp-proto-http (1.39.1)
+2026-11-16T10:33:44.5315118Z   - Installing pbs-installer (2025.12.17)
+2026-11-16T10:33:44.5742005Z   - Installing pinecone-plugin-assistant (1.8.0)
+2026-11-16T10:33:44.6553011Z   - Installing pinecone-plugin-interface (0.0.7)
+2026-11-16T10:33:44.6942155Z   - Installing pkginfo (1.12.1.2)
+2026-11-16T10:33:44.7617378Z   - Installing poetry-core (2.2.1)
+2026-11-16T10:33:44.8372396Z   - Installing posthog (7.80.3)
+2026-11-16T10:33:44.9039922Z   - Installing prawcore (2.4.0)
+2026-11-16T10:33:44.9479965Z   - Installing proglog (0.1.12)
+2026-11-16T10:33:44.9893184Z   - Installing prometheus-client (0.26.0)
+2026-11-16T10:33:45.0290010Z   - Installing py-vapid (1.9.4)
+2026-11-16T10:33:45.1361333Z   - Installing pycares (5.0.1)
+2026-11-16T10:33:45.1613998Z   - Installing pycodestyle (2.14.0)
+2026-11-16T10:33:45.2459354Z   - Installing pyflakes (3.4.0)
+2026-11-16T10:33:45.2555172Z   - Installing pytest (8.4.2)
+2026-11-16T10:33:45.3051215Z   - Installing pyyaml (6.0.3)
+2026-11-16T10:33:45.4161256Z   - Installing qdrant-client (1.16.2)
+2026-11-16T10:33:45.5909829Z   - Installing redis (8.1.0)
+2026-11-16T10:33:45.6208782Z /tmp/tmp74nig_7a/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+2026-11-16T10:33:45.6210069Z   warnings.warn(msg)
+2026-11-16T10:33:45.6217980Z /tmp/tmp74nig_7a/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:33:45.6219287Z !!
+2026-11-16T10:33:45.6219489Z 
+2026-11-16T10:33:45.6219866Z         ********************************************************************************
+2026-11-16T10:33:45.6220811Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:33:45.6221485Z 
+2026-11-16T10:33:45.6221834Z         License :: OSI Approved :: MIT License
+2026-11-16T10:33:45.6222210Z 
+2026-11-16T10:33:45.6222760Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:33:45.6223701Z         ********************************************************************************
+2026-11-16T10:33:45.6224135Z 
+2026-11-16T10:33:45.6224274Z !!
+2026-11-16T10:33:45.6224670Z   self._finalize_license_expression()
+2026-11-16T10:33:45.6580214Z   - Installing requests-oauthlib (2.0.0)
+2026-11-16T10:33:45.7541602Z   - Installing requests-toolbelt (1.0.0)
+2026-11-16T10:33:45.7816059Z   - Installing shellingham (1.5.4)
+2026-11-16T10:33:45.8662158Z   - Installing socksio (1.0.0)
+2026-11-16T10:33:45.8772874Z   - Installing sortedcontainers (2.4.0)
+2026-11-16T10:33:45.9051501Z   - Installing sqlalchemy (2.0.52)
+2026-11-16T10:33:45.9181637Z   - Installing tiktoken (0.14.0)
+2026-11-16T10:33:45.9634034Z   - Installing tinycss2 (1.4.0)
+2026-11-16T10:33:45.9839516Z   - Installing tomlkit (0.14.0)
+2026-11-16T10:33:46.0306476Z /tmp/tmp74nig_7a/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+2026-11-16T10:33:46.0307802Z   warnings.warn(msg)
+2026-11-16T10:33:46.0308497Z /tmp/tmp74nig_7a/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:33:46.0309757Z !!
+2026-11-16T10:33:46.0309878Z 
+2026-11-16T10:33:46.0310024Z         ********************************************************************************
+2026-11-16T10:33:46.0310863Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:33:46.0311355Z 
+2026-11-16T10:33:46.0311604Z         License :: OSI Approved :: MIT License
+2026-11-16T10:33:46.0311987Z 
+2026-11-16T10:33:46.0312543Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:33:46.0313234Z         ********************************************************************************
+2026-11-16T10:33:46.0313686Z 
+2026-11-16T10:33:46.0313831Z !!
+2026-11-16T10:33:46.0314186Z   self._finalize_license_expression()
+2026-11-16T10:33:46.0315501Z /tmp/tmp74nig_7a/.venv/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+2026-11-16T10:33:46.0316517Z !!
+2026-11-16T10:33:46.0317040Z 
+2026-11-16T10:33:46.0317310Z         ********************************************************************************
+2026-11-16T10:33:46.0318119Z         With Python 2.7 end-of-life, support for building universal wheels
+2026-11-16T10:33:46.0319351Z         (i.e., wheels that support both Python 2 and Python 3)
+2026-11-16T10:33:46.0320383Z         is being obviated.
+2026-11-16T10:33:46.0321049Z         Please discontinue using this option, or if you still need it,
+2026-11-16T10:33:46.0321927Z         file an issue with pypa/setuptools describing your use case.
+2026-11-16T10:33:46.0322429Z 
+2026-11-16T10:33:46.0323054Z         This deprecation is overdue, please update your project and remove deprecated
+2026-11-16T10:33:46.0323873Z         calls to avoid build errors in the future.
+2026-11-16T10:33:46.0324447Z         ********************************************************************************
+2026-11-16T10:33:46.0324853Z 
+2026-11-16T10:33:46.0324996Z !!
+2026-11-16T10:33:46.0325353Z   self.finalize_options()
+2026-11-16T10:33:46.0581659Z   - Installing trove-classifiers (2026.1.14.14)
+2026-11-16T10:33:46.0678736Z   - Installing tzdata (2025.3)
+2026-11-16T10:33:46.0760394Z   - Installing tzlocal (5.3.1)
+2026-11-16T10:33:46.1551264Z   - Installing update-checker (0.18.0)
+2026-11-16T10:33:46.1649213Z   - Installing uritemplate (4.2.0)
+2026-11-16T10:33:46.2222184Z   - Installing uvloop (0.22.1)
+2026-11-16T10:33:46.2550234Z   - Installing virtualenv (21.7.13)
+2026-11-16T10:33:46.3531029Z   - Installing watchdog (6.0.0)
+2026-11-16T10:33:46.4016496Z   - Installing watchfiles (1.1.1)
+2026-11-16T10:33:46.5245330Z   - Installing websocket-client (1.9.0)
+2026-11-16T10:33:46.5628745Z   - Installing websockets (15.0.1)
+2026-11-16T10:33:46.6256738Z   - Installing wrapt (1.17.3)
+2026-11-16T10:33:47.7294988Z   - Installing agentmail (0.5.10)
+2026-11-16T10:33:47.7302352Z   - Installing aio-pika (9.5.8)
+2026-11-16T10:33:47.7307933Z   - Installing aioclamd (1.0.0)
+2026-11-16T10:33:47.7320533Z   - Installing aiodns (4.0.4)
+2026-11-16T10:33:47.7325411Z   - Installing apscheduler (3.11.3)
+2026-11-16T10:33:47.7333436Z   - Installing bcrypt (5.0.0)
+2026-11-16T10:33:47.7346107Z   - Installing bleach (6.4.0)
+2026-11-16T10:33:47.7355742Z   - Installing cachetools (5.5.2)
+2026-11-16T10:33:47.8022094Z   - Installing claude-agent-sdk (0.2.161)
+2026-11-16T10:33:47.8349924Z   - Installing croniter (6.2.4)
+2026-11-16T10:33:47.8362835Z   - Installing discord-py (2.7.1)
+2026-11-16T10:33:47.8937017Z   - Installing e2b-code-interpreter (2.10.0)
+2026-11-16T10:33:47.9236364Z   - Installing elevenlabs (1.59.0)
+2026-11-16T10:33:47.9252441Z   - Installing exa-py (2.21.0)
+2026-11-16T10:33:47.9427468Z   - Installing faker (40.44.0)
+2026-11-16T10:33:47.9870159Z   - Installing fakeredis (2.40.0)
+2026-11-16T10:33:47.9954758Z   - Installing falkordb (1.7.1)
+2026-11-16T10:33:48.1205087Z   - Installing feedparser (6.0.14)
+2026-11-16T10:33:48.1585440Z   - Installing firecrawl-py (4.42.0)
+2026-11-16T10:33:48.2694755Z   - Installing flake8 (7.3.0)
+2026-11-16T10:33:48.2813030Z   - Installing fpdf2 (2.8.8)
+2026-11-16T10:33:48.4313385Z   - Installing gcloud-aio-storage (9.6.4)
+2026-11-16T10:33:48.5097034Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/gcloud/aio/py.typed over existing file
+2026-11-16T10:33:48.5255327Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/gcloud/py.typed over existing file
+2026-11-16T10:33:48.5338111Z   - Installing google-api-python-client (2.201.0)
+2026-11-16T10:33:48.5568167Z   - Installing google-auth-oauthlib (1.5.0)
+2026-11-16T10:33:48.6104367Z   - Installing google-cloud-storage (3.14.1)
+2026-11-16T10:33:48.6176738Z   - Installing googlemaps (4.10.0)
+2026-11-16T10:33:48.6576568Z   - Installing graphiti-core (0.30.2)
+2026-11-16T10:33:48.8132704Z   - Installing gravitas-md2gdocs (0.1.0)
+2026-11-16T10:33:48.8972517Z   - Installing gravitasml (0.1.4)
+2026-11-16T10:33:48.9735196Z   - Installing groq (1.7.0)
+2026-11-16T10:33:48.9891154Z   - Installing html2text (2024.2.26)
+2026-11-16T10:33:49.2213026Z   - Installing isort (5.13.2)
+2026-11-16T10:33:49.2979372Z   - Installing jsonref (1.1.0)
+2026-11-16T10:33:49.3846785Z   - Installing langfuse (3.14.1)
+2026-11-16T10:33:49.4346783Z   - Installing mem0ai (1.0.8)
+2026-11-16T10:33:49.6155996Z   - Installing ollama (0.6.2)
+2026-11-16T10:33:49.7002565Z   - Installing openpyxl (3.1.5)
+2026-11-16T10:33:49.9365443Z   - Installing orjson (3.12.0)
+2026-11-16T10:33:50.0679512Z   - Installing pandas (2.3.3)
+2026-11-16T10:33:50.2254727Z   - Installing pika (1.4.4)
+2026-11-16T10:33:50.2824241Z   - Installing pinecone (7.3.0)
+2026-11-16T10:33:50.4355233Z   - Installing poethepoet (0.49.0)
+2026-11-16T10:33:50.5791118Z   - Installing poetry (2.2.1)
+2026-11-16T10:33:50.7477768Z   - Installing postmarker (1.0)
+2026-11-16T10:33:51.0177734Z   - Installing praw (7.8.1)
+2026-11-16T10:33:51.0384998Z /tmp/tmpfkggpy_8/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:33:51.0386170Z !!
+2026-11-16T10:33:51.0386369Z 
+2026-11-16T10:33:51.0386613Z         ********************************************************************************
+2026-11-16T10:33:51.0387314Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:33:51.0387739Z 
+2026-11-16T10:33:51.0387959Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-16T10:33:51.0388261Z 
+2026-11-16T10:33:51.0388994Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:33:51.0389941Z         ********************************************************************************
+2026-11-16T10:33:51.0390393Z 
+2026-11-16T10:33:51.0390535Z !!
+2026-11-16T10:33:51.0390842Z   self._finalize_license_expression()
+2026-11-16T10:33:51.3421225Z   - Installing pre-commit (4.7.0)
+2026-11-16T10:33:51.4339699Z   - Installing prisma (0.15.0)
+2026-11-16T10:33:51.4664267Z   - Installing prometheus-fastapi-instrumentator (7.1.0)
+2026-11-16T10:33:51.5367123Z /tmp/tmpfkggpy_8/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:33:51.5368265Z !!
+2026-11-16T10:33:51.5368447Z 
+2026-11-16T10:33:51.5368913Z         ********************************************************************************
+2026-11-16T10:33:51.5369818Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:33:51.5370508Z 
+2026-11-16T10:33:51.5370851Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-16T10:33:51.5371297Z 
+2026-11-16T10:33:51.5371784Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:33:51.5372650Z         ********************************************************************************
+2026-11-16T10:33:51.5373072Z 
+2026-11-16T10:33:51.5373190Z !!
+2026-11-16T10:33:51.5373509Z   self._finalize_license_expression()
+2026-11-16T10:33:51.5400012Z   - Installing psutil (7.2.2)
+2026-11-16T10:33:51.6149127Z   - Installing psycopg2-binary (2.9.13)
+2026-11-16T10:33:51.6761626Z   - Installing publicsuffixlist (1.1.0.20261010)
+2026-11-16T10:33:51.6868148Z   - Installing pyarrow (23.0.1)
+2026-11-16T10:33:51.7789774Z   - Installing pymssql (2.4.1)
+2026-11-16T10:33:51.7982427Z /tmp/tmpdy3vu6j8/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:33:51.7983505Z !!
+2026-11-16T10:33:51.7983697Z 
+2026-11-16T10:33:51.7983927Z         ********************************************************************************
+2026-11-16T10:33:51.7984850Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:33:51.7985507Z 
+2026-11-16T10:33:51.7985800Z         License :: OSI Approved :: Apache Software License
+2026-11-16T10:33:51.7986180Z 
+2026-11-16T10:33:51.7986962Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:33:51.7987851Z         ********************************************************************************
+2026-11-16T10:33:51.7988250Z 
+2026-11-16T10:33:51.7988374Z !!
+2026-11-16T10:33:51.7989116Z   self._finalize_license_expression()
+2026-11-16T10:33:51.9095655Z   - Installing pymysql (1.2.0)
+2026-11-16T10:33:52.0343872Z   - Installing pypdfium2 (5.13.0)
+2026-11-16T10:33:52.2385918Z   - Installing pyright (1.1.414)
+2026-11-16T10:33:52.5828259Z   - Installing pytest-asyncio (1.4.0)
+2026-11-16T10:33:52.6381582Z   - Installing pytest-cov (7.1.0)
+2026-11-16T10:33:52.6614390Z   - Installing pytest-mock (3.17.0)
+2026-11-16T10:33:52.7242581Z   - Installing pytest-snapshot (0.9.0)
+2026-11-16T10:33:52.7377965Z   - Installing pytest-watcher (0.6.3)
+2026-11-16T10:33:52.7996661Z   - Installing pywebpush (2.3.0)
+2026-11-16T10:33:52.8251266Z   - Installing rank-bm25 (0.2.2)
+2026-11-16T10:33:52.8806906Z   - Installing replicate (1.0.7)
+2026-11-16T10:33:52.8981804Z   - Installing ruff (0.17.3)
+2026-11-16T10:33:52.9204130Z   - Installing sentry-sdk (2.69.1)
+2026-11-16T10:33:53.0017047Z   - Installing setuptools (80.10.2)
+2026-11-16T10:33:53.5390329Z   - Installing slack-sdk (3.44.1)
+2026-11-16T10:33:54.0263452Z   - Installing sqlparse (0.6.0)
+2026-11-16T10:33:54.1696700Z   - Installing stagehand (3.23.0)
+2026-11-16T10:33:54.2577641Z   - Installing strenum (0.4.15)
+2026-11-16T10:33:54.3571947Z   - Installing stripe (11.6.0)
+2026-11-16T10:33:55.5974899Z   - Installing tavily-python (0.8.2)
+2026-11-16T10:33:55.7938141Z   - Installing todoist-api-python (2.1.7)
+2026-11-16T10:33:55.8336312Z   - Installing tweepy (4.17.0)
+2026-11-16T10:33:55.8618389Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/LICENSE over existing file
+2026-11-16T10:33:55.9364621Z   - Installing typesafe-sdk (0.6.0)
+2026-11-16T10:33:55.9934517Z   - Installing youtube-transcript-api (1.2.4)
+2026-11-16T10:33:56.0746701Z   - Installing yt-dlp (2026.8.19)
+2026-11-16T10:33:56.1422951Z   - Installing zerobouncesdk (1.1.2)
+2026-11-16T10:33:56.2616602Z   - Installing moviepy (2.1.2 4cf7f84)
+2026-11-16T10:34:07.1376415Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-11-16T10:34:07.1378152Z !!
+2026-11-16T10:34:07.1378372Z 
+2026-11-16T10:34:07.1378928Z         ********************************************************************************
+2026-11-16T10:34:07.1380487Z         Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-11-16T10:34:07.1382212Z 
+2026-11-16T10:34:07.1382795Z         By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-11-16T10:34:07.1383942Z         or your builds will no longer be supported.
+2026-11-16T10:34:07.1384547Z 
+2026-11-16T10:34:07.1385321Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.1386405Z         ********************************************************************************
+2026-11-16T10:34:07.1386830Z 
+2026-11-16T10:34:07.1386973Z !!
+2026-11-16T10:34:07.1387303Z   corresp(dist, value, root_dir)
+2026-11-16T10:34:07.1388439Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:34:07.1389539Z !!
+2026-11-16T10:34:07.1389650Z 
+2026-11-16T10:34:07.1389783Z         ********************************************************************************
+2026-11-16T10:34:07.1390289Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:34:07.1390666Z 
+2026-11-16T10:34:07.1390816Z         License :: OSI Approved :: MIT License
+2026-11-16T10:34:07.1391442Z 
+2026-11-16T10:34:07.1391990Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.1392640Z         ********************************************************************************
+2026-11-16T10:34:07.1392873Z 
+2026-11-16T10:34:07.1392954Z !!
+2026-11-16T10:34:07.1393765Z   dist._finalize_license_expression()
+2026-11-16T10:34:07.1394706Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:34:07.1395650Z !!
+2026-11-16T10:34:07.1395812Z 
+2026-11-16T10:34:07.1396041Z         ********************************************************************************
+2026-11-16T10:34:07.1396562Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:34:07.1396919Z 
+2026-11-16T10:34:07.1397047Z         License :: OSI Approved :: MIT License
+2026-11-16T10:34:07.1397240Z 
+2026-11-16T10:34:07.1397560Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.1398073Z         ********************************************************************************
+2026-11-16T10:34:07.1398303Z 
+2026-11-16T10:34:07.1398373Z !!
+2026-11-16T10:34:07.1398834Z   self._finalize_license_expression()
+2026-11-16T10:34:07.4817923Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-11-16T10:34:07.4819711Z !!
+2026-11-16T10:34:07.4819928Z 
+2026-11-16T10:34:07.4820197Z         ********************************************************************************
+2026-11-16T10:34:07.4821849Z         Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-11-16T10:34:07.4823232Z 
+2026-11-16T10:34:07.4823684Z         By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-11-16T10:34:07.4824587Z         or your builds will no longer be supported.
+2026-11-16T10:34:07.4825030Z 
+2026-11-16T10:34:07.4825685Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.4826807Z         ********************************************************************************
+2026-11-16T10:34:07.4827331Z 
+2026-11-16T10:34:07.4827487Z !!
+2026-11-16T10:34:07.4827879Z   corresp(dist, value, root_dir)
+2026-11-16T10:34:07.4829473Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:34:07.4830923Z !!
+2026-11-16T10:34:07.4831133Z 
+2026-11-16T10:34:07.4831412Z         ********************************************************************************
+2026-11-16T10:34:07.4832500Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:34:07.4833233Z 
+2026-11-16T10:34:07.4833482Z         License :: OSI Approved :: MIT License
+2026-11-16T10:34:07.4833831Z 
+2026-11-16T10:34:07.4834355Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.4835275Z         ********************************************************************************
+2026-11-16T10:34:07.4835696Z 
+2026-11-16T10:34:07.4835834Z !!
+2026-11-16T10:34:07.4836181Z   dist._finalize_license_expression()
+2026-11-16T10:34:07.4837210Z /tmp/tmpm2vuvqwk/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T10:34:07.4838210Z !!
+2026-11-16T10:34:07.4838387Z 
+2026-11-16T10:34:07.4838813Z         ********************************************************************************
+2026-11-16T10:34:07.4839704Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T10:34:07.4840945Z 
+2026-11-16T10:34:07.4841191Z         License :: OSI Approved :: MIT License
+2026-11-16T10:34:07.4841539Z 
+2026-11-16T10:34:07.4842068Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T10:34:07.4843001Z         ********************************************************************************
+2026-11-16T10:34:07.4843657Z 
+2026-11-16T10:34:07.4843798Z !!
+2026-11-16T10:34:07.4844153Z   self._finalize_license_expression()
+2026-11-16T10:34:07.5160776Z   - Installing autogpt-libs (0.2.0 /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs)
+2026-11-16T10:34:08.2744281Z 
+2026-11-16T10:34:08.2745220Z Installing the current project: autogpt-platform-backend (0.6.22)
+2026-11-16T10:34:08.5056002Z Prepare all required actions
+2026-11-16T10:34:08.5056639Z Getting action download info
+2026-11-16T10:34:08.6023928Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-11-16T10:34:08.6830067Z ##[group]Run ./.github/actions/generate-prisma-client
+2026-11-16T10:34:08.6830399Z env:
+2026-11-16T10:34:08.6830635Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:08.6830938Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:08.6831160Z   CI: true
+2026-11-16T10:34:08.6831346Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:08.6831574Z   RUN_ENV: local
+2026-11-16T10:34:08.6831827Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:08.6832201Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6832626Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:08.6833073Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6833454Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6833833Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6834211Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:08.6834530Z ##[endgroup]
+2026-11-16T10:34:08.6897425Z ##[start-action display=Resolve the Prisma CLI cache;id=__self.cli]
+2026-11-16T10:34:08.6922360Z ##[group]Run info=$(poetry run prisma py version --json)
+2026-11-16T10:34:08.6922822Z [36;1minfo=$(poetry run prisma py version --json)[0m
+2026-11-16T10:34:08.6923256Z [36;1mecho "dir=$(jq -r '."binary-cache-dir"' <<<"$info")" >> "$GITHUB_OUTPUT"[0m
+2026-11-16T10:34:08.6924038Z [36;1mecho "key=prisma-cli-${RUNNER_OS}-${RUNNER_ARCH}-$(jq -r '[.platform, .prisma, ."expected-engine-version"] | join("-")' <<<"$info")" >> "$GITHUB_OUTPUT"[0m
+2026-11-16T10:34:08.6975404Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:34:08.6975751Z env:
+2026-11-16T10:34:08.6976002Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:08.6976351Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:08.6976585Z   CI: true
+2026-11-16T10:34:08.6976782Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:08.6976992Z   RUN_ENV: local
+2026-11-16T10:34:08.6977245Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:08.6977616Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6978041Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:08.6978461Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6979006Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6979394Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:08.6979774Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:08.6980095Z ##[endgroup]
+2026-11-16T10:34:10.5529332Z ##[end-action id=__self.cli;outcome=success;conclusion=success;duration_ms=1863]
+2026-11-16T10:34:10.5534792Z ##[start-action display=Cache the Prisma CLI;id=__self.__actions_cache]
+2026-11-16T10:34:10.5592806Z ##[group]Run actions/cache@caa296126883cff596d87d8935842f9db880ef25
+2026-11-16T10:34:10.5593161Z with:
+2026-11-16T10:34:10.5593552Z   path: /home/runner/.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T10:34:10.5594233Z   key: prisma-cli-Linux-X64-debian-openssl-3.5.x-5.17.0-393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T10:34:10.5594743Z   enableCrossOsArchive: false
+2026-11-16T10:34:10.5594995Z   fail-on-cache-miss: false
+2026-11-16T10:34:10.5595408Z   lookup-only: false
+2026-11-16T10:34:10.5595616Z   save-always: false
+2026-11-16T10:34:10.5595808Z env:
+2026-11-16T10:34:10.5596033Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:10.5596334Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:10.5596548Z   CI: true
+2026-11-16T10:34:10.5596728Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:10.5597102Z   RUN_ENV: local
+2026-11-16T10:34:10.5597365Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:10.5597785Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.5598220Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:10.5598883Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.5599269Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.5599652Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.5600033Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:10.5600363Z ##[endgroup]
+2026-11-16T10:34:10.8462671Z Cache not found for input keys: prisma-cli-Linux-X64-debian-openssl-3.5.x-5.17.0-393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T10:34:10.8544826Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=300]
+2026-11-16T10:34:10.8547630Z ##[start-action display=Generate Prisma client;id=__self.__run]
+2026-11-16T10:34:10.8566012Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/scripts/install-prisma-cli-with-retry.sh"
+2026-11-16T10:34:10.8566639Z [36;1mbash "$GITHUB_WORKSPACE/.github/scripts/install-prisma-cli-with-retry.sh"[0m
+2026-11-16T10:34:10.8567072Z [36;1mpoetry run prisma generate[0m
+2026-11-16T10:34:10.8567355Z [36;1mpoetry run gen-prisma-stub[0m
+2026-11-16T10:34:10.8617215Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:34:10.8617564Z env:
+2026-11-16T10:34:10.8617808Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:10.8618121Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:10.8618372Z   CI: true
+2026-11-16T10:34:10.8618809Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:10.8619027Z   RUN_ENV: local
+2026-11-16T10:34:10.8619293Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:10.8619686Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.8620138Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:10.8620568Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.8620949Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.8621364Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:10.8621754Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:10.8622078Z ##[endgroup]
+2026-11-16T10:34:10.8707307Z Preparing the Prisma CLI (attempt 1/3)
+2026-11-16T10:34:11.9080782Z Installing Prisma CLI
+2026-11-16T10:34:18.0281106Z prisma                : 5.17.0
+2026-11-16T10:34:18.0281481Z @prisma/client        : Not found
+2026-11-16T10:34:18.0281784Z Computed binaryTarget : debian-openssl-3.0.x
+2026-11-16T10:34:18.0282097Z Operating System      : linux
+2026-11-16T10:34:18.0282347Z Architecture          : x64
+2026-11-16T10:34:18.0282593Z Node.js               : v24.22.2
+2026-11-16T10:34:18.0283728Z Query Engine (Binary) : query-engine 393aa359c9ad4a4bb28630fb5613f9c281cde053 (at ../../../../../.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053/node_modules/@prisma/engines/query-engine-debian-openssl-3.0.x)
+2026-11-16T10:34:18.0286303Z Schema Engine         : schema-engine-cli 393aa359c9ad4a4bb28630fb5613f9c281cde053 (at ../../../../../.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053/node_modules/@prisma/engines/schema-engine-debian-openssl-3.0.x)
+2026-11-16T10:34:18.0288325Z Schema Wasm           : @prisma/prisma-schema-wasm 5.17.0-31.393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T10:34:18.0289385Z Default Engines Hash  : 393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T10:34:18.0290310Z Studio                : 0.502.0
+2026-11-16T10:34:18.0290774Z Preview Features      : fullTextSearch, postgresqlExtensions, views
+2026-11-16T10:34:19.4984184Z Prisma schema loaded from schema.prisma
+2026-11-16T10:34:30.5958451Z 
+2026-11-16T10:34:30.5960856Z ✔ Generated Prisma Client Python (v0.15.0) to ./../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma in 9.99s
+2026-11-16T10:34:30.5962147Z 
+2026-11-16T10:34:35.8682019Z Found prisma types.py at: /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py
+2026-11-16T10:34:35.8683812Z Generating stub at: /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.pyi
+2026-11-16T10:34:35.8684930Z Generated types.pyi with 44901 Any-typed symbols
+2026-11-16T10:34:35.9116201Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=25056]
+2026-11-16T10:34:35.9154391Z ##[group]Run echo "ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')" >> "$GITHUB_ENV"
+2026-11-16T10:34:35.9155037Z [36;1mecho "ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')" >> "$GITHUB_ENV"[0m
+2026-11-16T10:34:35.9204447Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:34:35.9204802Z env:
+2026-11-16T10:34:35.9205053Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:35.9205377Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:35.9205608Z   CI: true
+2026-11-16T10:34:35.9205801Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:35.9206012Z   RUN_ENV: local
+2026-11-16T10:34:35.9206271Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:35.9206653Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9207099Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:35.9207543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9207985Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9208384Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9209129Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:35.9209469Z ##[endgroup]
+2026-11-16T10:34:35.9353084Z ##[group]Run mkdir -p linux-validation
+2026-11-16T10:34:35.9353446Z [36;1mmkdir -p linux-validation[0m
+2026-11-16T10:34:35.9353816Z [36;1mpoetry run python - <<'PY' | tee linux-validation/runtime.log[0m
+2026-11-16T10:34:35.9354189Z [36;1mimport platform[0m
+2026-11-16T10:34:35.9354418Z [36;1mimport sys[0m
+2026-11-16T10:34:35.9354634Z [36;1mimport autogpt_libs[0m
+2026-11-16T10:34:35.9354877Z [36;1mimport backend[0m
+2026-11-16T10:34:35.9355096Z [36;1mimport prisma[0m
+2026-11-16T10:34:35.9355328Z [36;1mprint(platform.platform())[0m
+2026-11-16T10:34:35.9355596Z [36;1mprint(sys.version)[0m
+2026-11-16T10:34:35.9355840Z [36;1mprint(sys.executable)[0m
+2026-11-16T10:34:35.9356148Z [36;1mfor module in (backend, autogpt_libs, prisma):[0m
+2026-11-16T10:34:35.9356499Z [36;1m    print(module.__name__, module.__file__)[0m
+2026-11-16T10:34:35.9356780Z [36;1mPY[0m
+2026-11-16T10:34:35.9357063Z [36;1mpoetry show --no-ansi > linux-validation/dependencies.txt[0m
+2026-11-16T10:34:35.9401955Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:34:35.9402316Z env:
+2026-11-16T10:34:35.9402568Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:35.9402879Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:35.9403103Z   CI: true
+2026-11-16T10:34:35.9403292Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:35.9403503Z   RUN_ENV: local
+2026-11-16T10:34:35.9403763Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:35.9404137Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9404570Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:35.9405183Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9405558Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9405932Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:35.9406311Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:35.9406731Z   ENCRYPTION_KEY: vErbKmscyKru5CgDmFHjr2W0jlRo58tdKk5Urg33j8I=
+2026-11-16T10:34:35.9407089Z ##[endgroup]
+2026-11-16T10:34:42.8329797Z Linux-7.0.0-1019-azure-x86_64-with-glibc2.43
+2026-11-16T10:34:42.8330420Z 3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]
+2026-11-16T10:34:42.8331331Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python
+2026-11-16T10:34:42.8332419Z backend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py
+2026-11-16T10:34:42.8333460Z autogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py
+2026-11-16T10:34:42.8334457Z prisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py
+2026-11-16T10:34:46.8141300Z ##[group]Run set -o pipefail
+2026-11-16T10:34:46.8141656Z [36;1mset -o pipefail[0m
+2026-11-16T10:34:46.8141925Z [36;1mpoetry run pytest -q --tb=short \[0m
+2026-11-16T10:34:46.8142248Z [36;1m  backend/util/architecture*_test.py \[0m
+2026-11-16T10:34:46.8142628Z [36;1m  backend/blocks/test/test_block.py \[0m
+2026-11-16T10:34:46.8142981Z [36;1m  --junitxml=linux-validation/mandatory.xml \[0m
+2026-11-16T10:34:46.8143329Z [36;1m  2>&1 | tee linux-validation/mandatory.log[0m
+2026-11-16T10:34:46.8192529Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:34:46.8192873Z env:
+2026-11-16T10:34:46.8193116Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:34:46.8193433Z   VALIDATION_MODE: baseline
+2026-11-16T10:34:46.8193655Z   CI: true
+2026-11-16T10:34:46.8193839Z   PLAIN_OUTPUT: true
+2026-11-16T10:34:46.8194068Z   RUN_ENV: local
+2026-11-16T10:34:46.8194330Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:34:46.8194747Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:46.8195183Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:34:46.8195602Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:46.8195975Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:46.8196357Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:34:46.8196738Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:34:46.8197154Z   ENCRYPTION_KEY: vErbKmscyKru5CgDmFHjr2W0jlRo58tdKk5Urg33j8I=
+2026-11-16T10:34:46.8197499Z ##[endgroup]
+2026-11-16T10:37:00.7990774Z ........................................................................ [  1%]
+2026-11-16T10:37:45.5595146Z ...................................................FF.............FF.... [  3%]
+2026-11-16T10:37:46.3888402Z ....................F..................................................F [  5%]
+2026-11-16T10:37:48.2717498Z ...............s...........................................F............ [  6%]
+2026-11-16T10:37:49.1834519Z ...............................................F........................ [  8%]
+2026-11-16T10:37:49.8102927Z ........................................................................ [ 10%]
+2026-11-16T10:38:20.5751727Z ........................................................................ [ 11%]
+2026-11-16T10:38:32.4572481Z ........................................................................ [ 13%]
+2026-11-16T10:38:36.2340321Z ........................................................................ [ 15%]
+2026-11-16T10:38:37.7639763Z .............................................................F.......... [ 16%]
+2026-11-16T10:38:38.9789631Z .FFF.................................................................... [ 18%]
+2026-11-16T10:38:39.3401141Z ........................................................................ [ 20%]
+2026-11-16T10:38:39.4509362Z ........................................................................ [ 21%]
+2026-11-16T10:38:39.5605306Z ........................................................................ [ 23%]
+2026-11-16T10:38:39.6683463Z ........................................................................ [ 25%]
+2026-11-16T10:38:39.7780097Z ........................................................................ [ 27%]
+2026-11-16T10:38:39.8891222Z ........................................................................ [ 28%]
+2026-11-16T10:38:39.9978895Z ........................................................................ [ 30%]
+2026-11-16T10:38:40.1072729Z ........................................................................ [ 32%]
+2026-11-16T10:38:40.2160083Z ........................................................................ [ 33%]
+2026-11-16T10:38:40.3392334Z ........................................................................ [ 35%]
+2026-11-16T10:38:40.4586279Z ........................................................................ [ 37%]
+2026-11-16T10:38:40.5696866Z ........................................................................ [ 38%]
+2026-11-16T10:38:40.6852682Z ........................................................................ [ 40%]
+2026-11-16T10:38:40.7984927Z ........................................................................ [ 42%]
+2026-11-16T10:38:40.9081430Z ........................................................................ [ 43%]
+2026-11-16T10:38:41.0266514Z ........................................................................ [ 45%]
+2026-11-16T10:38:41.1350659Z ........................................................................ [ 47%]
+2026-11-16T10:38:41.2421503Z ........................................................................ [ 49%]
+2026-11-16T10:38:41.3505896Z ........................................................................ [ 50%]
+2026-11-16T10:38:41.4570327Z ........................................................................ [ 52%]
+2026-11-16T10:38:41.5638402Z ........................................................................ [ 54%]
+2026-11-16T10:38:41.6757317Z ........................................................................ [ 55%]
+2026-11-16T10:38:41.7849894Z ........................................................................ [ 57%]
+2026-11-16T10:38:41.9012815Z ........................................................................ [ 59%]
+2026-11-16T10:38:42.0208224Z ........................................................................ [ 60%]
+2026-11-16T10:38:42.1432468Z ........................................................................ [ 62%]
+2026-11-16T10:38:42.2580614Z ........................................................................ [ 64%]
+2026-11-16T10:38:42.3666739Z ........................................................................ [ 65%]
+2026-11-16T10:38:42.4746332Z ........................................................................ [ 67%]
+2026-11-16T10:38:42.5828773Z ........................................................................ [ 69%]
+2026-11-16T10:38:42.6916931Z ........................................................................ [ 71%]
+2026-11-16T10:38:42.8006982Z ........................................................................ [ 72%]
+2026-11-16T10:38:42.9135589Z ........................................................................ [ 74%]
+2026-11-16T10:38:43.0278922Z ........................................................................ [ 76%]
+2026-11-16T10:38:43.1447657Z ........................................................................ [ 77%]
+2026-11-16T10:38:43.2537358Z ........................................................................ [ 79%]
+2026-11-16T10:38:43.3639341Z ........................................................................ [ 81%]
+2026-11-16T10:38:43.4713510Z ........................................................................ [ 82%]
+2026-11-16T10:38:43.5825014Z ..........................................s..............s.............. [ 84%]
+2026-11-16T10:38:43.6990530Z ...................................................................s.... [ 86%]
+2026-11-16T10:38:43.8145012Z ........................................................................ [ 87%]
+2026-11-16T10:38:43.9306089Z ........................................................................ [ 89%]
+2026-11-16T10:38:44.0472099Z ...............s........................................................ [ 91%]
+2026-11-16T10:38:44.1718761Z .....ssssssss.sssssssssssssss.ssss...................................... [ 92%]
+2026-11-16T10:38:44.2980529Z ........................................................................ [ 94%]
+2026-11-16T10:38:44.4282610Z .............................................................sssssssssss [ 96%]
+2026-11-16T10:38:44.5587593Z ssssssssssssssssssssssssssssssssssssssss................................ [ 98%]
+2026-11-16T10:38:44.6794248Z ................s....................................................... [ 99%]
+2026-11-16T10:38:44.7729355Z ...........                                                              [100%]
+2026-11-16T10:38:44.7730224Z =================================== FAILURES ===================================
+2026-11-16T10:38:44.7733102Z ________________ test_available_blocks[AIImageCustomizerBlock] _________________
+2026-11-16T10:38:44.7734097Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7734943Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7735571Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7736334Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7736994Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7737608Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7738313Z backend/blocks/_base.py:1086: in _execute
+2026-11-16T10:38:44.7756411Z     raise BlockExecutionError(
+2026-11-16T10:38:44.7757294Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7758281Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7759570Z 2026-11-16 10:37:43,845 [34mINFO[0m  [Test-AIImageCustomizerBlock] Executing 1 tests...
+2026-11-16T10:38:44.7760535Z 2026-11-16 10:37:43,845 [34mINFO[0m      [Test-AIImageCustomizerBlock] mocking run_model...
+2026-11-16T10:38:44.7763857Z 2026-11-16 10:37:43,846 [34mINFO[0m      [Test-AIImageCustomizerBlock] in: {'prompt': 'Make the scene more vibrant and colorful', 'model': <GeminiImageModel.NANO_BANANA_2: 'google/nano-banana-2'>, 'images': [], 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'output_format': <OutputFormat.JPG: 'jpg'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+2026-11-16T10:38:44.7766981Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7768426Z 2026-11-16 10:37:43,859 [33mWARNING[0m  [33mVirus scanning failed for 49c1c71d-e438-447d-9ed5-140538bf8f22.jpg: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7770021Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7770865Z INFO     backend.util.test:test.py:124 [Test-AIImageCustomizerBlock] Executing 1 tests...
+2026-11-16T10:38:44.7771815Z INFO     backend.util.test:test.py:128     [Test-AIImageCustomizerBlock] mocking run_model...
+2026-11-16T10:38:44.7774755Z INFO     backend.util.test:test.py:204     [Test-AIImageCustomizerBlock] in: {'prompt': 'Make the scene more vibrant and colorful', 'model': <GeminiImageModel.NANO_BANANA_2: 'google/nano-banana-2'>, 'images': [], 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'output_format': <OutputFormat.JPG: 'jpg'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+2026-11-16T10:38:44.7778715Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 49c1c71d-e438-447d-9ed5-140538bf8f22.jpg: Error connecting to localhost:3310
+2026-11-16T10:38:44.7779975Z _________________ test_available_blocks[AIImageGeneratorBlock] _________________
+2026-11-16T10:38:44.7780694Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7781341Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7781812Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7782327Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7782833Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7783309Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7783824Z backend/blocks/_base.py:1086: in _execute
+2026-11-16T10:38:44.7784253Z     raise BlockExecutionError(
+2026-11-16T10:38:44.7785039Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7786258Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7787200Z 2026-11-16 10:37:44,369 [34mINFO[0m  [Test-AIImageGeneratorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7788192Z 2026-11-16 10:37:44,369 [34mINFO[0m      [Test-AIImageGeneratorBlock] mocking _run_client...
+2026-11-16T10:38:44.7792367Z 2026-11-16 10:37:44,370 [34mINFO[0m      [Test-AIImageGeneratorBlock] in: {'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}, 'prompt': "An octopus using a laptop in a snowy forest with 'AutoGPT' clearly visible on the screen", 'model': <ImageGenModel.NANO_BANANA_2: 'Nano Banana 2'>, 'size': <ImageSize.SQUARE: 'square'>, 'style': <ImageStyle.REALISTIC: 'realistic_image'>}
+2026-11-16T10:38:44.7795264Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7796787Z 2026-11-16 10:37:44,376 [33mWARNING[0m  [33mVirus scanning failed for 461adf1b-78a4-4637-8a2c-3f28fa50a1c2.webp: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7798046Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7799129Z INFO     backend.util.test:test.py:124 [Test-AIImageGeneratorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7800113Z INFO     backend.util.test:test.py:128     [Test-AIImageGeneratorBlock] mocking _run_client...
+2026-11-16T10:38:44.7803224Z INFO     backend.util.test:test.py:204     [Test-AIImageGeneratorBlock] in: {'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}, 'prompt': "An octopus using a laptop in a snowy forest with 'AutoGPT' clearly visible on the screen", 'model': <ImageGenModel.NANO_BANANA_2: 'Nano Banana 2'>, 'size': <ImageSize.SQUARE: 'square'>, 'style': <ImageStyle.REALISTIC: 'realistic_image'>}
+2026-11-16T10:38:44.7806766Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 461adf1b-78a4-4637-8a2c-3f28fa50a1c2.webp: Error connecting to localhost:3310
+2026-11-16T10:38:44.7808049Z _________________ test_available_blocks[AIVideoGeneratorBlock] _________________
+2026-11-16T10:38:44.7808949Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7809532Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7810031Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7810590Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7811116Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7811626Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7812153Z backend/blocks/_base.py:1086: in _execute
+2026-11-16T10:38:44.7812611Z     raise BlockExecutionError(
+2026-11-16T10:38:44.7813416Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7814794Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7815777Z 2026-11-16 10:37:45,410 [34mINFO[0m  [Test-AIVideoGeneratorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7816843Z 2026-11-16 10:37:45,410 [34mINFO[0m      [Test-AIVideoGeneratorBlock] mocking generate_video...
+2026-11-16T10:38:44.7819613Z 2026-11-16 10:37:45,410 [34mINFO[0m      [Test-AIVideoGeneratorBlock] in: {'prompt': 'A dog running in a field.', 'model': <FalModel.MOCHI: 'fal-ai/mochi-v1'>, 'credentials': {'provider': 'fal', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock FAL API key'}}
+2026-11-16T10:38:44.7821608Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7823152Z 2026-11-16 10:37:45,415 [33mWARNING[0m  [33mVirus scanning failed for 4292bbdd-e1ae-42dc-b852-9ef2a25bea72.mp4: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7824455Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7826361Z INFO     backend.util.test:test.py:124 [Test-AIVideoGeneratorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7827403Z INFO     backend.util.test:test.py:128     [Test-AIVideoGeneratorBlock] mocking generate_video...
+2026-11-16T10:38:44.7829749Z INFO     backend.util.test:test.py:204     [Test-AIVideoGeneratorBlock] in: {'prompt': 'A dog running in a field.', 'model': <FalModel.MOCHI: 'fal-ai/mochi-v1'>, 'credentials': {'provider': 'fal', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock FAL API key'}}
+2026-11-16T10:38:44.7832291Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 4292bbdd-e1ae-42dc-b852-9ef2a25bea72.mp4: Error connecting to localhost:3310
+2026-11-16T10:38:44.7833798Z __________________ test_available_blocks[AIImageEditorBlock] ___________________
+2026-11-16T10:38:44.7835115Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.7836338Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.7837168Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.7837964Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.7838936Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.7839795Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.7840797Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.7841566Z 
+2026-11-16T10:38:44.7841873Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7842562Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.7843263Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.7843939Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7844480Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.7844983Z     if not await self._client.ping():
+2026-11-16T10:38:44.7845398Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7845921Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.7846417Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.7846911Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7847446Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.7848044Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.7848869Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7849668Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.7850758Z     return await fut
+2026-11-16T10:38:44.7851142Z            ^^^^^^^^^
+2026-11-16T10:38:44.7852202Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.7853495Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.7854161Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7855362Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.7856571Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.7857187Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.7857691Z 
+2026-11-16T10:38:44.7858007Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7858856Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7859390Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7859942Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.7860653Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.7861173Z backend/blocks/flux_kontext.py:164: in run
+2026-11-16T10:38:44.7861621Z     await store_media_file(
+2026-11-16T10:38:44.7862027Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.7862557Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.7863125Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.7863766Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.7864807Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7865608Z 
+2026-11-16T10:38:44.7865904Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7866625Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7867235Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7867753Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7868323Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7869016Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.7869430Z     raise (
+2026-11-16T10:38:44.7870151Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7871182Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7872212Z 2026-11-16 10:37:45,440 [34mINFO[0m  [Test-AIImageEditorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7873269Z 2026-11-16 10:37:45,440 [34mINFO[0m      [Test-AIImageEditorBlock] mocking run_model...
+2026-11-16T10:38:44.7876646Z 2026-11-16 10:37:45,440 [34mINFO[0m      [Test-AIImageEditorBlock] in: {'prompt': 'Add a hat to the cat', 'input_image': 'data:image/png;base64,MQ==', 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'seed': None, 'model': <ImageEditorModel.NANO_BANANA_2: 'Nano Banana 2'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+2026-11-16T10:38:44.7879562Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7881023Z 2026-11-16 10:37:45,448 [33mWARNING[0m  [33mVirus scanning failed for 78dd3353-328f-4b49-bb2a-6582e51cd257.png: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7882336Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7883202Z INFO     backend.util.test:test.py:124 [Test-AIImageEditorBlock] Executing 1 tests...
+2026-11-16T10:38:44.7884159Z INFO     backend.util.test:test.py:128     [Test-AIImageEditorBlock] mocking run_model...
+2026-11-16T10:38:44.7886995Z INFO     backend.util.test:test.py:204     [Test-AIImageEditorBlock] in: {'prompt': 'Add a hat to the cat', 'input_image': 'data:image/png;base64,MQ==', 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'seed': None, 'model': <ImageEditorModel.NANO_BANANA_2: 'Nano Banana 2'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+2026-11-16T10:38:44.7890606Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 78dd3353-328f-4b49-bb2a-6582e51cd257.png: Error connecting to localhost:3310
+2026-11-16T10:38:44.7891983Z _____________ test_available_blocks[CreateTalkingAvatarVideoBlock] _____________
+2026-11-16T10:38:44.7893349Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.7894609Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.7895478Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.7896311Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.7897372Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.7898354Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.7899627Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.7900458Z 
+2026-11-16T10:38:44.7900785Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7901550Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.7902286Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.7902960Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7903510Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.7904048Z     if not await self._client.ping():
+2026-11-16T10:38:44.7904478Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7904926Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.7905431Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.7905915Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7906402Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.7906971Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.7907494Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7908226Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.7909203Z     return await fut
+2026-11-16T10:38:44.7909541Z            ^^^^^^^^^
+2026-11-16T10:38:44.7910570Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.7911831Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.7912477Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7913642Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.7914792Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.7915385Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.7915879Z 
+2026-11-16T10:38:44.7916186Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7916811Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7917327Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7917866Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.7918373Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.7919068Z backend/blocks/talking_head.py:181: in run
+2026-11-16T10:38:44.7919545Z     stored_url = await store_media_file(
+2026-11-16T10:38:44.7920241Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.7920788Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.7921377Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.7922054Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.7923222Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7924069Z 
+2026-11-16T10:38:44.7924393Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7925175Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7925853Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7926409Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7926974Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7927504Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.7927933Z     raise (
+2026-11-16T10:38:44.7929068Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7930142Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7931249Z 2026-11-16 10:37:45,730 [34mINFO[0m  [Test-CreateTalkingAvatarVideoBlock] Executing 1 tests...
+2026-11-16T10:38:44.7932443Z 2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] mocking create_clip...
+2026-11-16T10:38:44.7933673Z 2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] mocking get_clip_status...
+2026-11-16T10:38:44.7937212Z 2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] in: {'credentials': {'provider': 'd_id', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script_input': 'Welcome to AutoGPT', 'voice_id': 'en-US-JennyNeural', 'presenter_id': 'amy-Aq6OmGZnMt', 'driver_id': 'Vcq0R4a8F0', 'result_format': 'mp4', 'crop_type': 'wide', 'subtitles': False, 'ssml': False, 'max_polling_attempts': 5, 'polling_interval': 5}
+2026-11-16T10:38:44.7940205Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7941654Z 2026-11-16 10:37:45,738 [33mWARNING[0m  [33mVirus scanning failed for 8acfec8c-f6ce-493a-808a-78a592448324.mp4: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7942865Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7943778Z INFO     backend.util.test:test.py:124 [Test-CreateTalkingAvatarVideoBlock] Executing 1 tests...
+2026-11-16T10:38:44.7944865Z INFO     backend.util.test:test.py:128     [Test-CreateTalkingAvatarVideoBlock] mocking create_clip...
+2026-11-16T10:38:44.7945999Z INFO     backend.util.test:test.py:128     [Test-CreateTalkingAvatarVideoBlock] mocking get_clip_status...
+2026-11-16T10:38:44.7949364Z INFO     backend.util.test:test.py:204     [Test-CreateTalkingAvatarVideoBlock] in: {'credentials': {'provider': 'd_id', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script_input': 'Welcome to AutoGPT', 'voice_id': 'en-US-JennyNeural', 'presenter_id': 'amy-Aq6OmGZnMt', 'driver_id': 'Vcq0R4a8F0', 'result_format': 'mp4', 'crop_type': 'wide', 'subtitles': False, 'ssml': False, 'max_polling_attempts': 5, 'polling_interval': 5}
+2026-11-16T10:38:44.7952885Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 8acfec8c-f6ce-493a-808a-78a592448324.mp4: Error connecting to localhost:3310
+2026-11-16T10:38:44.7954232Z _____________________ test_available_blocks[FileReadBlock] _____________________
+2026-11-16T10:38:44.7955594Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.7956894Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.7958006Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.7959097Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.7959944Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.7960776Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.7961753Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.7962526Z 
+2026-11-16T10:38:44.7962827Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7963520Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.7964220Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.7964895Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7965453Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.7965957Z     if not await self._client.ping():
+2026-11-16T10:38:44.7966566Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7967009Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.7967505Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.7967985Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7968471Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.7969178Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.7969693Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7970396Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.7971091Z     return await fut
+2026-11-16T10:38:44.7971430Z            ^^^^^^^^^
+2026-11-16T10:38:44.7972390Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.7973698Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.7974425Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.7975685Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.7976920Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.7977579Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.7978123Z 
+2026-11-16T10:38:44.7978438Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7979331Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.7979849Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.7980417Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.7980933Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.7981547Z backend/blocks/text.py:448: in run
+2026-11-16T10:38:44.7982069Z     stored_file_path = await store_media_file(
+2026-11-16T10:38:44.7982647Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.7983247Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.7983897Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.7984614Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.7985753Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7986552Z 
+2026-11-16T10:38:44.7986856Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.7987581Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.7988167Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.7988888Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.7989462Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.7990285Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.7990731Z     raise (
+2026-11-16T10:38:44.7991495Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.7992555Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.7993558Z 2026-11-16 10:37:46,289 [34mINFO[0m  [Test-FileReadBlock] Executing 1 tests...
+2026-11-16T10:38:44.7994740Z 2026-11-16 10:37:46,289 [34mINFO[0m      [Test-FileReadBlock] in: {'file_input': 'data:text/plain;base64,SGVsbG8gV29ybGQ='}
+2026-11-16T10:38:44.7995694Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.7997055Z 2026-11-16 10:37:46,293 [33mWARNING[0m  [33mVirus scanning failed for 00d6eba5-bf24-475b-a89e-1a938d04f19c.txt: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.7998245Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.7999215Z INFO     backend.util.test:test.py:124 [Test-FileReadBlock] Executing 1 tests...
+2026-11-16T10:38:44.8000462Z INFO     backend.util.test:test.py:204     [Test-FileReadBlock] in: {'file_input': 'data:text/plain;base64,SGVsbG8gV29ybGQ='}
+2026-11-16T10:38:44.8001911Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 00d6eba5-bf24-475b-a89e-1a938d04f19c.txt: Error connecting to localhost:3310
+2026-11-16T10:38:44.8003112Z _________________ test_available_blocks[GetTelegramFileBlock] __________________
+2026-11-16T10:38:44.8004338Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8005471Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8006247Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8006986Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8007762Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8008685Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8009578Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8010273Z 
+2026-11-16T10:38:44.8010560Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8011198Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8011818Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8012423Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8012918Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8013365Z     if not await self._client.ping():
+2026-11-16T10:38:44.8013766Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8014159Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8014616Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8015053Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8015481Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8015979Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8016443Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8017061Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8017684Z     return await fut
+2026-11-16T10:38:44.8017984Z            ^^^^^^^^^
+2026-11-16T10:38:44.8019088Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8020226Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8021002Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8022038Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8023080Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8023603Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8024035Z 
+2026-11-16T10:38:44.8024309Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8024883Z backend/blocks/telegram/blocks.py:609: in run
+2026-11-16T10:38:44.8025328Z     file_result = await store_media_file(
+2026-11-16T10:38:44.8025770Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8026253Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8026790Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8027363Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.8028307Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8029874Z 
+2026-11-16T10:38:44.8030160Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8030700Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8031123Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8031547Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8031941Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8032372Z backend/blocks/telegram/blocks.py:618: in run
+2026-11-16T10:38:44.8032823Z     raise ValueError(f"Failed to download file: {e}") from e
+2026-11-16T10:38:44.8033593Z E   ValueError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8034085Z 
+2026-11-16T10:38:44.8034326Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8034897Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.8035378Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.8035786Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.8036224Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.8036668Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.8036990Z     raise (
+2026-11-16T10:38:44.8037661Z E   backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8038692Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.8039486Z 2026-11-16 10:37:48,032 [34mINFO[0m  [Test-GetTelegramFileBlock] Executing 1 tests...
+2026-11-16T10:38:44.8040275Z 2026-11-16 10:37:48,032 [34mINFO[0m      [Test-GetTelegramFileBlock] mocking _download_file...
+2026-11-16T10:38:44.8041859Z 2026-11-16 10:37:48,032 [34mINFO[0m      [Test-GetTelegramFileBlock] in: {'file_id': 'AgACAgIAAxkBAAI...', 'credentials': {'provider': 'telegram', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Telegram Bot Token'}}
+2026-11-16T10:38:44.8043165Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.8044227Z 2026-11-16 10:37:48,037 [33mWARNING[0m  [33mVirus scanning failed for cf2cefde-b738-4df2-bebe-8b51c49f6ad3.bin: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.8045131Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.8045648Z INFO     backend.util.test:test.py:124 [Test-GetTelegramFileBlock] Executing 1 tests...
+2026-11-16T10:38:44.8046220Z INFO     backend.util.test:test.py:128     [Test-GetTelegramFileBlock] mocking _download_file...
+2026-11-16T10:38:44.8047306Z INFO     backend.util.test:test.py:204     [Test-GetTelegramFileBlock] in: {'file_id': 'AgACAgIAAxkBAAI...', 'credentials': {'provider': 'telegram', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Telegram Bot Token'}}
+2026-11-16T10:38:44.8049070Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for cf2cefde-b738-4df2-bebe-8b51c49f6ad3.bin: Error connecting to localhost:3310
+2026-11-16T10:38:44.8049872Z ______________ test_available_blocks[BannerbearTextOverlayBlock] _______________
+2026-11-16T10:38:44.8050676Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8051418Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8051935Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8052425Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8052914Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8053418Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8054169Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8054637Z 
+2026-11-16T10:38:44.8054817Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8055224Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8055635Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8056036Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8056359Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8056659Z     if not await self._client.ping():
+2026-11-16T10:38:44.8056915Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8057176Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8057469Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8057753Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8058037Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8058365Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8058911Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8059335Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8059752Z     return await fut
+2026-11-16T10:38:44.8059950Z            ^^^^^^^^^
+2026-11-16T10:38:44.8060536Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8061293Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8061682Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8062354Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8063033Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8063388Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8063671Z 
+2026-11-16T10:38:44.8063855Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8064229Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8064551Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8064871Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8065172Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8065510Z backend/blocks/bannerbear/text_overlay.py:253: in run
+2026-11-16T10:38:44.8065824Z     stored_url = await store_media_file(
+2026-11-16T10:38:44.8066119Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8066444Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8066788Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8067318Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.8067943Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8068409Z 
+2026-11-16T10:38:44.8068692Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8069129Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.8069485Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.8069791Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.8070127Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.8070438Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.8070685Z     raise (
+2026-11-16T10:38:44.8071112Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8071698Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.8072459Z 2026-11-16 10:37:48,687 [34mINFO[0m  [Test-BannerbearTextOverlayBlock] Executing 1 tests...
+2026-11-16T10:38:44.8073143Z 2026-11-16 10:37:48,687 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] mocking _make_api_request...
+2026-11-16T10:38:44.8074853Z 2026-11-16 10:37:48,687 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] in: {'template_id': 'jJWBKNELpQPvbX5R93Gk', 'text_modifications': [{'name': 'headline', 'text': 'Amazing Product Launch!', 'color': '#FF0000'}, {'name': 'subtitle', 'text': '50% OFF Today Only'}], 'credentials': {'provider': 'bannerbear', 'id': 'cd00c9c9-d2dd-4d17-abaf-eee4d26fe45d', 'type': 'api_key'}}
+2026-11-16T10:38:44.8076387Z 2026-11-16 10:37:48,696 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] ✅ comparing `True` vs `True`
+2026-11-16T10:38:44.8077109Z 2026-11-16 10:37:48,696 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] ✅ comparing `success` vs `success`
+2026-11-16T10:38:44.8077667Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.8078490Z 2026-11-16 10:37:48,698 [33mWARNING[0m  [33mVirus scanning failed for bd8a84b5-3b70-4a80-ac80-4d0fcfb81712.jpg: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.8079303Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.8079818Z INFO     backend.util.test:test.py:124 [Test-BannerbearTextOverlayBlock] Executing 1 tests...
+2026-11-16T10:38:44.8080448Z INFO     backend.util.test:test.py:128     [Test-BannerbearTextOverlayBlock] mocking _make_api_request...
+2026-11-16T10:38:44.8081936Z INFO     backend.util.test:test.py:204     [Test-BannerbearTextOverlayBlock] in: {'template_id': 'jJWBKNELpQPvbX5R93Gk', 'text_modifications': [{'name': 'headline', 'text': 'Amazing Product Launch!', 'color': '#FF0000'}, {'name': 'subtitle', 'text': '50% OFF Today Only'}], 'credentials': {'provider': 'bannerbear', 'id': 'cd00c9c9-d2dd-4d17-abaf-eee4d26fe45d', 'type': 'api_key'}}
+2026-11-16T10:38:44.8083492Z INFO     backend.util.test:test.py:226     [Test-BannerbearTextOverlayBlock] ✅ comparing `True` vs `True`
+2026-11-16T10:38:44.8084260Z INFO     backend.util.test:test.py:226     [Test-BannerbearTextOverlayBlock] ✅ comparing `success` vs `success`
+2026-11-16T10:38:44.8085156Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for bd8a84b5-3b70-4a80-ac80-4d0fcfb81712.jpg: Error connecting to localhost:3310
+2026-11-16T10:38:44.8085926Z __________________ test_available_blocks[AgentFileInputBlock] __________________
+2026-11-16T10:38:44.8086694Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8087422Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8087936Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8088413Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8089162Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8089686Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8090327Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8090803Z 
+2026-11-16T10:38:44.8090996Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8091413Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8091831Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8092236Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8092568Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8092884Z     if not await self._client.ping():
+2026-11-16T10:38:44.8093143Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8093415Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8093841Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8094132Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8094414Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8094734Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8095043Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8095466Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8095897Z     return await fut
+2026-11-16T10:38:44.8096099Z            ^^^^^^^^^
+2026-11-16T10:38:44.8096682Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8097430Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8097820Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8098691Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8099451Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8099806Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8100097Z 
+2026-11-16T10:38:44.8100276Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8100643Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8100952Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8101268Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8101568Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8101866Z backend/blocks/io.py:456: in run
+2026-11-16T10:38:44.8102132Z     yield "result", await store_media_file(
+2026-11-16T10:38:44.8102428Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8102762Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8103126Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8103513Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.8104132Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8104588Z 
+2026-11-16T10:38:44.8104772Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8105203Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.8105562Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.8105867Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.8106207Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.8106542Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.8106799Z     raise (
+2026-11-16T10:38:44.8107231Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8107988Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.8108679Z 2026-11-16 10:38:37,529 [34mINFO[0m  [Test-AgentFileInputBlock] Executing 1 tests...
+2026-11-16T10:38:44.8109589Z 2026-11-16 10:38:37,529 [34mINFO[0m      [Test-AgentFileInputBlock] in: {'value': 'data:image/png;base64,MQ==', 'name': 'file_upload_1', 'description': 'Example file upload 1'}
+2026-11-16T10:38:44.8110327Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.8111135Z 2026-11-16 10:38:37,535 [33mWARNING[0m  [33mVirus scanning failed for 98d0363b-6a4f-4962-9194-85b53585e045.png: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.8111822Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.8112314Z INFO     backend.util.test:test.py:124 [Test-AgentFileInputBlock] Executing 1 tests...
+2026-11-16T10:38:44.8113260Z INFO     backend.util.test:test.py:204     [Test-AgentFileInputBlock] in: {'value': 'data:image/png;base64,MQ==', 'name': 'file_upload_1', 'description': 'Example file upload 1'}
+2026-11-16T10:38:44.8114331Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 98d0363b-6a4f-4962-9194-85b53585e045.png: Error connecting to localhost:3310
+2026-11-16T10:38:44.8115096Z _____________ test_available_blocks[AIShortformVideoCreatorBlock] ______________
+2026-11-16T10:38:44.8115871Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8116607Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8117117Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8117593Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8118088Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8118833Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8119423Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8119880Z 
+2026-11-16T10:38:44.8120164Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8120579Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8120989Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8121396Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8121783Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8122084Z     if not await self._client.ping():
+2026-11-16T10:38:44.8122337Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8122608Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8122903Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8123196Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8123475Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8123795Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8124108Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8124527Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8124946Z     return await fut
+2026-11-16T10:38:44.8125146Z            ^^^^^^^^^
+2026-11-16T10:38:44.8125729Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8126471Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8126875Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8127755Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8128426Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8128895Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8129180Z 
+2026-11-16T10:38:44.8129354Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8129721Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8130035Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8130371Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8130683Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8131026Z backend/blocks/ai_shortform_video_block.py:362: in run
+2026-11-16T10:38:44.8131344Z     stored_url = await store_media_file(
+2026-11-16T10:38:44.8131635Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8131974Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8132439Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8132830Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.8133452Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8133916Z 
+2026-11-16T10:38:44.8134094Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8134523Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.8134876Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.8135175Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.8135510Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.8135822Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.8136071Z     raise (
+2026-11-16T10:38:44.8136494Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8137098Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.8137715Z 2026-11-16 10:38:37,768 [34mINFO[0m  [Test-AIShortformVideoCreatorBlock] Executing 1 tests...
+2026-11-16T10:38:44.8138384Z 2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking create_webhook...
+2026-11-16T10:38:44.8139318Z 2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking create_video...
+2026-11-16T10:38:44.8140011Z 2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking check_video_status...
+2026-11-16T10:38:44.8140708Z 2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking wait_for_video...
+2026-11-16T10:38:44.8142924Z 2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': '[close-up of a cat] Meow!', 'ratio': '9 / 16', 'resolution': '720p', 'frame_rate': 60, 'generation_preset': <GenerationPreset.LEONARDO: 'Default'>, 'background_music': <AudioTrack.HIGHWAY_NOCTURNE: 'Highway Nocturne'>, 'voice': <Voice.LILY: 'Lily'>, 'video_style': <VisualMediaType.STOCK_VIDEOS: 'stockVideo'>}
+2026-11-16T10:38:44.8144747Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.8145556Z 2026-11-16 10:38:37,776 [33mWARNING[0m  [33mVirus scanning failed for 7b763f85-494e-427a-bb82-438a4f39b571.mp4: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.8146244Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.8146779Z INFO     backend.util.test:test.py:124 [Test-AIShortformVideoCreatorBlock] Executing 1 tests...
+2026-11-16T10:38:44.8147423Z INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking create_webhook...
+2026-11-16T10:38:44.8148238Z INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking create_video...
+2026-11-16T10:38:44.8149017Z INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking check_video_status...
+2026-11-16T10:38:44.8149691Z INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking wait_for_video...
+2026-11-16T10:38:44.8151624Z INFO     backend.util.test:test.py:204     [Test-AIShortformVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': '[close-up of a cat] Meow!', 'ratio': '9 / 16', 'resolution': '720p', 'frame_rate': 60, 'generation_preset': <GenerationPreset.LEONARDO: 'Default'>, 'background_music': <AudioTrack.HIGHWAY_NOCTURNE: 'Highway Nocturne'>, 'voice': <Voice.LILY: 'Lily'>, 'video_style': <VisualMediaType.STOCK_VIDEOS: 'stockVideo'>}
+2026-11-16T10:38:44.8153864Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 7b763f85-494e-427a-bb82-438a4f39b571.mp4: Error connecting to localhost:3310
+2026-11-16T10:38:44.8154647Z ______________ test_available_blocks[AIAdMakerVideoCreatorBlock] _______________
+2026-11-16T10:38:44.8155427Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8156183Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8156697Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8157179Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8157674Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8158178Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8158860Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8159319Z 
+2026-11-16T10:38:44.8159512Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8159924Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8160338Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8160738Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8161075Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8161379Z     if not await self._client.ping():
+2026-11-16T10:38:44.8161636Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8161898Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8162204Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8162485Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8162766Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8163092Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8163403Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8163821Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8164238Z     return await fut
+2026-11-16T10:38:44.8164438Z            ^^^^^^^^^
+2026-11-16T10:38:44.8165012Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8165749Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8166133Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8166805Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8167471Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8167985Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8168267Z 
+2026-11-16T10:38:44.8168451Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8168981Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8169297Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8169620Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8169927Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8170267Z backend/blocks/ai_shortform_video_block.py:514: in run
+2026-11-16T10:38:44.8170579Z     stored_url = await store_media_file(
+2026-11-16T10:38:44.8170864Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8171193Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8171538Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8171925Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:44.8172551Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8173137Z 
+2026-11-16T10:38:44.8173316Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8173746Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:44.8174102Z     await execute_block_test(block_instance)
+2026-11-16T10:38:44.8174404Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:44.8174741Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:44.8175061Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:44.8175313Z     raise (
+2026-11-16T10:38:44.8175739Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:44.8176336Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:44.8176935Z 2026-11-16 10:38:37,892 [34mINFO[0m  [Test-AIAdMakerVideoCreatorBlock] Executing 1 tests...
+2026-11-16T10:38:44.8177601Z 2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking create_webhook...
+2026-11-16T10:38:44.8178259Z 2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking create_video...
+2026-11-16T10:38:44.8179191Z 2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking check_video_status...
+2026-11-16T10:38:44.8179871Z 2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking wait_for_video...
+2026-11-16T10:38:44.8181326Z 2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Test product launch!', 'input_media_urls': ['https://cdn.revid.ai/uploads/1747076315114-image.png']}
+2026-11-16T10:38:44.8182500Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:44.8183312Z 2026-11-16 10:38:37,900 [33mWARNING[0m  [33mVirus scanning failed for 5305a675-0946-4765-8c07-2536c1dbc806.mp4: Error connecting to localhost:3310[0m
+2026-11-16T10:38:44.8183998Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:44.8184523Z INFO     backend.util.test:test.py:124 [Test-AIAdMakerVideoCreatorBlock] Executing 1 tests...
+2026-11-16T10:38:44.8185148Z INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking create_webhook...
+2026-11-16T10:38:44.8185775Z INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking create_video...
+2026-11-16T10:38:44.8186417Z INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking check_video_status...
+2026-11-16T10:38:44.8187063Z INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking wait_for_video...
+2026-11-16T10:38:44.8188350Z INFO     backend.util.test:test.py:204     [Test-AIAdMakerVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Test product launch!', 'input_media_urls': ['https://cdn.revid.ai/uploads/1747076315114-image.png']}
+2026-11-16T10:38:44.8190110Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 5305a675-0946-4765-8c07-2536c1dbc806.mp4: Error connecting to localhost:3310
+2026-11-16T10:38:44.8190884Z ______________ test_available_blocks[AIScreenshotToVideoAdBlock] _______________
+2026-11-16T10:38:44.8191660Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+2026-11-16T10:38:44.8192386Z     self.reader, self.writer = await asyncio.open_connection(
+2026-11-16T10:38:44.8192894Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+2026-11-16T10:38:44.8193376Z     transport, _ = await loop.create_connection(
+2026-11-16T10:38:44.8194004Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+2026-11-16T10:38:44.8194516Z     raise OSError('Multiple exceptions: {}'.format(
+2026-11-16T10:38:44.8195096Z E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+2026-11-16T10:38:44.8195548Z 
+2026-11-16T10:38:44.8195732Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8196139Z backend/util/virus_scanner.py:268: in scan_content_safe
+2026-11-16T10:38:44.8196554Z     result = await get_virus_scanner().scan_file(content, filename=filename)
+2026-11-16T10:38:44.8196957Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8197285Z backend/util/virus_scanner.py:134: in scan_file
+2026-11-16T10:38:44.8197596Z     if not await self._client.ping():
+2026-11-16T10:38:44.8197853Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8198121Z backend/util/virus_scanner.py:203: in ping
+2026-11-16T10:38:44.8198424Z     return await self._answered(super().ping())
+2026-11-16T10:38:44.8198955Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8199247Z backend/util/virus_scanner.py:207: in _answered
+2026-11-16T10:38:44.8199573Z     return await asyncio.wait_for(call, self.timeout)
+2026-11-16T10:38:44.8199881Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8200307Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+2026-11-16T10:38:44.8200750Z     return await fut
+2026-11-16T10:38:44.8200958Z            ^^^^^^^^^
+2026-11-16T10:38:44.8201546Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+2026-11-16T10:38:44.8202300Z     async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+2026-11-16T10:38:44.8202691Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-16T10:38:44.8203377Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+2026-11-16T10:38:44.8204045Z     raise ClamdConnectionError(
+2026-11-16T10:38:44.8204399Z E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+2026-11-16T10:38:44.8204690Z 
+2026-11-16T10:38:44.8204874Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:44.8205247Z backend/blocks/_base.py:879: in execute
+2026-11-16T10:38:44.8205556Z     async for output_name, output_data in self._execute(
+2026-11-16T10:38:44.8205872Z backend/blocks/_base.py:1080: in _execute
+2026-11-16T10:38:44.8206175Z     async for output_name, output_data in self.run(
+2026-11-16T10:38:44.8206516Z backend/blocks/ai_shortform_video_block.py:654: in run
+2026-11-16T10:38:44.8206835Z     stored_url = await store_media_file(
+2026-11-16T10:38:44.8207120Z backend/util/file.py:358: in store_media_file
+2026-11-16T10:38:44.8207592Z     await scan_content_safe(content, filename=filename)
+2026-11-16T10:38:44.8207942Z backend/util/virus_scanner.py:282: in scan_content_safe
+2026-11-16T10:38:44.8208325Z     raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+2026-11-16T10:38:59.6218916Z E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6219915Z 
+2026-11-16T10:38:59.6220289Z The above exception was the direct cause of the following exception:
+2026-11-16T10:38:59.6221260Z backend/blocks/test/test_block.py:50: in test_available_blocks
+2026-11-16T10:38:59.6222157Z     await execute_block_test(block_instance)
+2026-11-16T10:38:59.6222882Z backend/util/test.py:206: in execute_block_test
+2026-11-16T10:38:59.6223760Z     async for output_name, output_data in block.execute(
+2026-11-16T10:38:59.6224499Z backend/blocks/_base.py:887: in execute
+2026-11-16T10:38:59.6224977Z     raise (
+2026-11-16T10:38:59.6226008Z E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6227730Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:38:59.6229509Z 2026-11-16 10:38:38,008 [34mINFO[0m  [Test-AIScreenshotToVideoAdBlock] Executing 1 tests...
+2026-11-16T10:38:59.6230609Z 2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking create_webhook...
+2026-11-16T10:38:59.6231584Z 2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking create_video...
+2026-11-16T10:38:59.6232582Z 2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking check_video_status...
+2026-11-16T10:38:59.6233336Z 2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking wait_for_video...
+2026-11-16T10:38:59.6246807Z 2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Amazing numbers!', 'screenshot_url': 'https://cdn.revid.ai/uploads/1747080376028-image.png'}
+2026-11-16T10:38:59.6248053Z ----------------------------- Captured stderr call -----------------------------
+2026-11-16T10:38:59.6249149Z 2026-11-16 10:38:38,015 [33mWARNING[0m  [33mVirus scanning failed for f374590c-529e-49ad-b1ba-e09036c67c10.mp4: Error connecting to localhost:3310[0m
+2026-11-16T10:38:59.6249884Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:38:59.6250434Z INFO     backend.util.test:test.py:124 [Test-AIScreenshotToVideoAdBlock] Executing 1 tests...
+2026-11-16T10:38:59.6251080Z INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking create_webhook...
+2026-11-16T10:38:59.6251734Z INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking create_video...
+2026-11-16T10:38:59.6252399Z INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking check_video_status...
+2026-11-16T10:38:59.6253071Z INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking wait_for_video...
+2026-11-16T10:38:59.6254344Z INFO     backend.util.test:test.py:204     [Test-AIScreenshotToVideoAdBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Amazing numbers!', 'screenshot_url': 'https://cdn.revid.ai/uploads/1747080376028-image.png'}
+2026-11-16T10:38:59.6255834Z WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for f374590c-529e-49ad-b1ba-e09036c67c10.mp4: Error connecting to localhost:3310
+2026-11-16T10:38:59.6256570Z =============================== warnings summary ===============================
+2026-11-16T10:38:59.6257385Z ../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+2026-11-16T10:38:59.6259905Z   /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+2026-11-16T10:38:59.6261485Z     class SearchInterface(BaseModel):
+2026-11-16T10:38:59.6261688Z 
+2026-11-16T10:38:59.6261789Z backend/api/rest_api.py:49
+2026-11-16T10:38:59.6262590Z   /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+2026-11-16T10:38:59.6263543Z     import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+2026-11-16T10:38:59.6263868Z 
+2026-11-16T10:38:59.6264002Z backend/blocks/test/test_block.py: 24 warnings
+2026-11-16T10:38:59.6264994Z   /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/redis_client.py:187: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.0.
+2026-11-16T10:38:59.6265795Z     await c.close()
+2026-11-16T10:38:59.6265927Z 
+2026-11-16T10:38:59.6266140Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-16T10:38:59.6266784Z - generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/mandatory.xml -
+2026-11-16T10:38:59.6267367Z =========================== short test summary info ============================
+2026-11-16T10:38:59.6270804Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageCustomizerBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6273022Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageGeneratorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6275351Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIVideoGeneratorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6277796Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageEditorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6280451Z FAILED backend/blocks/test/test_block.py::test_available_blocks[CreateTalkingAvatarVideoBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6282794Z FAILED backend/blocks/test/test_block.py::test_available_blocks[FileReadBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6285250Z FAILED backend/blocks/test/test_block.py::test_available_blocks[GetTelegramFileBlock] - backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6287750Z FAILED backend/blocks/test/test_block.py::test_available_blocks[BannerbearTextOverlayBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6290350Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AgentFileInputBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6292786Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIShortformVideoCreatorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6295330Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIAdMakerVideoCreatorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6298171Z FAILED backend/blocks/test/test_block.py::test_available_blocks[AIScreenshotToVideoAdBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+2026-11-16T10:38:59.6300083Z 12 failed, 4163 passed, 84 skipped, 26 warnings in 226.59s (0:03:46)
+2026-11-16T10:39:11.7657897Z ##[error]Process completed with exit code 1.
+2026-11-16T10:39:11.7723071Z ##[group]Run set -o pipefail
+2026-11-16T10:39:11.7723435Z [36;1mset -o pipefail[0m
+2026-11-16T10:39:11.7723710Z [36;1mpoetry run pytest -q --tb=long \[0m
+2026-11-16T10:39:11.7724254Z [36;1m  backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone \[0m
+2026-11-16T10:39:11.7725018Z [36;1m  backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context \[0m
+2026-11-16T10:39:11.7725909Z [36;1m  backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace \[0m
+2026-11-16T10:39:11.7726863Z [36;1m  backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace \[0m
+2026-11-16T10:39:11.7727641Z [36;1m  backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone \[0m
+2026-11-16T10:39:11.7728237Z [36;1m  --junitxml=linux-validation/regressions.xml \[0m
+2026-11-16T10:39:11.7728864Z [36;1m  2>&1 | tee linux-validation/regressions.log[0m
+2026-11-16T10:39:11.7781997Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T10:39:11.7782386Z env:
+2026-11-16T10:39:11.7782655Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:39:11.7783002Z   VALIDATION_MODE: baseline
+2026-11-16T10:39:11.7783247Z   CI: true
+2026-11-16T10:39:11.7783443Z   PLAIN_OUTPUT: true
+2026-11-16T10:39:11.7783665Z   RUN_ENV: local
+2026-11-16T10:39:11.7783961Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:39:11.7784347Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:11.7784793Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:39:11.7785247Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:11.7785649Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:11.7786076Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:11.7786488Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:39:11.7786931Z   ENCRYPTION_KEY: vErbKmscyKru5CgDmFHjr2W0jlRo58tdKk5Urg33j8I=
+2026-11-16T10:39:11.7787299Z ##[endgroup]
+2026-11-16T10:39:35.2706970Z F.......F..F.....                                                        [100%]
+2026-11-16T10:39:35.2707528Z =================================== FAILURES ===================================
+2026-11-16T10:39:35.2708178Z _ test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] _
+2026-11-16T10:39:35.2709002Z 
+2026-11-16T10:39:35.2709322Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ced4531db80>
+2026-11-16T10:39:35.2709888Z test_user_id = '3e53486c-cf57-477e-ba2a-cb02dc828e1a'
+2026-11-16T10:39:35.2710353Z profile_timezone = 'not-set', use_user_timezone = True
+2026-11-16T10:39:35.2710756Z expected_offset = '+0900'
+2026-11-16T10:39:35.2710944Z 
+2026-11-16T10:39:35.2711088Z     @pytest.mark.parametrize(
+2026-11-16T10:39:35.2711500Z         ("profile_timezone", "use_user_timezone", "expected_offset"),
+2026-11-16T10:39:35.2711926Z         [
+2026-11-16T10:39:35.2712195Z             (USER_TIMEZONE_NOT_SET, True, "+0900"),
+2026-11-16T10:39:35.2712571Z             ("UTC", True, "+0000"),
+2026-11-16T10:39:35.2712912Z             ("Invalid/Timezone", True, "+0000"),
+2026-11-16T10:39:35.2713271Z             (None, True, "+0000"),
+2026-11-16T10:39:35.2713586Z             ("UTC", False, "+0900"),
+2026-11-16T10:39:35.2714159Z         ],
+2026-11-16T10:39:35.2714383Z     )
+2026-11-16T10:39:35.2714749Z     def test_execute_time_block_uses_the_profile_or_configured_timezone(
+2026-11-16T10:39:35.2715296Z         monkeypatch: pytest.MonkeyPatch,
+2026-11-16T10:39:35.2715645Z         test_user_id: str,
+2026-11-16T10:39:35.2715948Z         profile_timezone: str | None,
+2026-11-16T10:39:35.2716298Z         use_user_timezone: bool,
+2026-11-16T10:39:35.2716618Z         expected_offset: str,
+2026-11-16T10:39:35.2717201Z     ) -> None:
+2026-11-16T10:39:35.2717633Z         """Unset profiles reach the real block without losing its timezone fallback."""
+2026-11-16T10:39:35.2718177Z         block = GetCurrentTimeBlock()
+2026-11-16T10:39:35.2718938Z         monkeypatch.setattr("backend.blocks.get_block", lambda _: block)
+2026-11-16T10:39:35.2719558Z         monkeypatch.setattr(
+2026-11-16T10:39:35.2720083Z             "backend.executor.utils.block_usage_cost", lambda *_a, **_k: (0, {})
+2026-11-16T10:39:35.2720666Z         )
+2026-11-16T10:39:35.2721075Z         user = MagicMock(id=test_user_id, timezone=profile_timezone)
+2026-11-16T10:39:35.2721617Z         monkeypatch.setattr(
+2026-11-16T10:39:35.2722113Z             "backend.api.external.v1.routes.user_db.get_user_by_id",
+2026-11-16T10:39:35.2722654Z             AsyncMock(return_value=user),
+2026-11-16T10:39:35.2723110Z         )
+2026-11-16T10:39:35.2723434Z     
+2026-11-16T10:39:35.2723675Z         response = client.post(
+2026-11-16T10:39:35.2723967Z             f"/blocks/{block.id}/execute",
+2026-11-16T10:39:35.2724247Z             json={
+2026-11-16T10:39:35.2724484Z                 "trigger": "timezone regression",
+2026-11-16T10:39:35.2724792Z                 "format_type": {
+2026-11-16T10:39:35.2725069Z                     "discriminator": "strftime",
+2026-11-16T10:39:35.2725347Z                     "format": "%z",
+2026-11-16T10:39:35.2725607Z                     "timezone": "Asia/Tokyo",
+2026-11-16T10:39:35.2725912Z                     "use_user_timezone": use_user_timezone,
+2026-11-16T10:39:35.2726208Z                 },
+2026-11-16T10:39:35.2726398Z             },
+2026-11-16T10:39:35.2726581Z         )
+2026-11-16T10:39:35.2726754Z     
+2026-11-16T10:39:35.2726986Z         assert response.status_code == 200, response.text
+2026-11-16T10:39:35.2727352Z >       assert response.json() == {"time": [expected_offset]}
+2026-11-16T10:39:35.2727765Z E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+2026-11-16T10:39:35.2728115Z E         
+2026-11-16T10:39:35.2728310Z E         Differing items:
+2026-11-16T10:39:35.2728820Z E         {'time': ['+0000']} != {'time': ['+0900']}
+2026-11-16T10:39:35.2729108Z E         
+2026-11-16T10:39:35.2729295Z E         Full diff:
+2026-11-16T10:39:35.2729494Z E           {
+2026-11-16T10:39:35.2729687Z E               'time': [
+2026-11-16T10:39:35.2729907Z E         -         '+0900',
+2026-11-16T10:39:35.2730130Z E         ?            ^
+2026-11-16T10:39:35.2730345Z E         +         '+0000',
+2026-11-16T10:39:35.2730569Z E         ?            ^
+2026-11-16T10:39:35.2730779Z E               ],
+2026-11-16T10:39:35.2730974Z E           }
+2026-11-16T10:39:35.2731084Z 
+2026-11-16T10:39:35.2731244Z backend/api/external/v1/routes_test.py:236: AssertionError
+2026-11-16T10:39:35.2731736Z _ test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] _
+2026-11-16T10:39:35.2732090Z 
+2026-11-16T10:39:35.2732187Z profile_timezone = 'not-set'
+2026-11-16T10:39:35.2732345Z 
+2026-11-16T10:39:35.2732436Z     @pytest.mark.asyncio
+2026-11-16T10:39:35.2732826Z     @pytest.mark.parametrize("profile_timezone", ["Europe/Paris", USER_TIMEZONE_NOT_SET])
+2026-11-16T10:39:35.2733427Z     async def test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace(
+2026-11-16T10:39:35.2733867Z         profile_timezone: str,
+2026-11-16T10:39:35.2734100Z     ) -> None:
+2026-11-16T10:39:35.2734310Z         meeting = Rendezvous(2)
+2026-11-16T10:39:35.2734560Z         answered: list[str] = []
+2026-11-16T10:39:35.2734844Z         answered_before_the_workspace: list[str] = []
+2026-11-16T10:39:35.2735346Z     
+2026-11-16T10:39:35.2735673Z         async def read_user(*_args: object, **_kwargs: object) -> SimpleNamespace:
+2026-11-16T10:39:35.2736069Z             await meeting.arrive()
+2026-11-16T10:39:35.2736342Z             answered.append("user")
+2026-11-16T10:39:35.2736653Z             return SimpleNamespace(timezone=profile_timezone)
+2026-11-16T10:39:35.2736962Z     
+2026-11-16T10:39:35.2737411Z         async def read_settings(*_args: object, **_kwargs: object) -> SimpleNamespace:
+2026-11-16T10:39:35.2737823Z             await meeting.arrive()
+2026-11-16T10:39:35.2738085Z             answered.append("settings")
+2026-11-16T10:39:35.2738358Z             return SimpleNamespace(
+2026-11-16T10:39:35.2739022Z                 human_in_the_loop_safe_mode=False, sensitive_action_safe_mode=True
+2026-11-16T10:39:35.2739389Z             )
+2026-11-16T10:39:35.2739567Z     
+2026-11-16T10:39:35.2739852Z         async def get_or_create_workspace(*_args: object) -> SimpleNamespace:
+2026-11-16T10:39:35.2740271Z             answered_before_the_workspace.extend(answered)
+2026-11-16T10:39:35.2740610Z             return SimpleNamespace(id="workspace-1")
+2026-11-16T10:39:35.2740885Z     
+2026-11-16T10:39:35.2741068Z         add_execution = AsyncMock()
+2026-11-16T10:39:35.2741304Z         with (
+2026-11-16T10:39:35.2741570Z             patch.object(review_service, "get_user_by_id", read_user),
+2026-11-16T10:39:35.2742010Z             patch.object(review_service, "get_graph_settings", read_settings),
+2026-11-16T10:39:35.2742372Z             patch.object(
+2026-11-16T10:39:35.2742698Z                 review_service, "get_or_create_workspace", get_or_create_workspace
+2026-11-16T10:39:35.2743047Z             ),
+2026-11-16T10:39:35.2743338Z             patch.object(review_service, "add_graph_execution", add_execution),
+2026-11-16T10:39:35.2743690Z         ):
+2026-11-16T10:39:35.2743887Z             await review_service._resume(
+2026-11-16T10:39:35.2744231Z                 USER_ID, "x1", "g1", 3, organization_id="org-1", team_id="team-1"
+2026-11-16T10:39:35.2744564Z             )
+2026-11-16T10:39:35.2744738Z     
+2026-11-16T10:39:35.2745017Z         assert sorted(answered_before_the_workspace) == ["settings", "user"]
+2026-11-16T10:39:35.2745463Z         context = add_execution.await_args.kwargs["execution_context"]
+2026-11-16T10:39:35.2745855Z >       assert context.user_timezone == profile_timezone
+2026-11-16T10:39:35.2746186Z E       AssertionError: assert 'UTC' == 'not-set'
+2026-11-16T10:39:35.2746457Z E         
+2026-11-16T10:39:35.2746639Z E         - not-set
+2026-11-16T10:39:35.2746835Z E         + UTC
+2026-11-16T10:39:35.2746953Z 
+2026-11-16T10:39:35.2747190Z backend/api/features/graph_executions/review/resume_reads_test.py:56: AssertionError
+2026-11-16T10:39:35.2747702Z ----------------------------- Captured stdout call -----------------------------
+2026-11-16T10:39:35.2748360Z 2026-11-16 10:39:34,873 [34mINFO[0m  Resumed execution x1
+2026-11-16T10:39:35.2749016Z ------------------------------ Captured log call -------------------------------
+2026-11-16T10:39:35.2749583Z INFO     backend.api.features.graph_executions.review.service:service.py:383 Resumed execution x1
+2026-11-16T10:39:35.2750183Z _ test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] _
+2026-11-16T10:39:35.2750500Z 
+2026-11-16T10:39:35.2750643Z profile_timezone = 'not-set', use_user_timezone = True
+2026-11-16T10:39:35.2750954Z expected_offset = '+0900'
+2026-11-16T10:39:35.2751103Z 
+2026-11-16T10:39:35.2751221Z     @pytest.mark.asyncio(loop_scope="session")
+2026-11-16T10:39:35.2751519Z     @pytest.mark.parametrize(
+2026-11-16T10:39:35.2751840Z         ("profile_timezone", "use_user_timezone", "expected_offset"),
+2026-11-16T10:39:35.2752170Z         [
+2026-11-16T10:39:35.2752378Z             (USER_TIMEZONE_NOT_SET, True, "+0900"),
+2026-11-16T10:39:35.2752667Z             ("Asia/Kolkata", True, "+0530"),
+2026-11-16T10:39:35.2752935Z             ("UTC", True, "+0000"),
+2026-11-16T10:39:35.2753375Z             ("Invalid/Timezone", True, "+0000"),
+2026-11-16T10:39:35.2753645Z             (None, True, "+0000"),
+2026-11-16T10:39:35.2753885Z             ("UTC", False, "+0900"),
+2026-11-16T10:39:35.2754116Z         ],
+2026-11-16T10:39:35.2754286Z     )
+2026-11-16T10:39:35.2754679Z     async def test_execute_time_block_uses_profile_or_configured_timezone(
+2026-11-16T10:39:35.2755055Z         profile_timezone: str | None,
+2026-11-16T10:39:35.2755320Z         use_user_timezone: bool,
+2026-11-16T10:39:35.2755765Z         expected_offset: str,
+2026-11-16T10:39:35.2755997Z     ) -> None:
+2026-11-16T10:39:35.2756203Z         block = GetCurrentTimeBlock()
+2026-11-16T10:39:35.2756441Z         with (
+2026-11-16T10:39:35.2756634Z             _patch_workspace(),
+2026-11-16T10:39:35.2756883Z             _patch_user_db() as user_accessor,
+2026-11-16T10:39:35.2757146Z             patch(
+2026-11-16T10:39:35.2757415Z                 "backend.copilot.tools.helpers.block_usage_cost",
+2026-11-16T10:39:35.2757743Z                 return_value=(0, {}),
+2026-11-16T10:39:35.2757987Z             ),
+2026-11-16T10:39:35.2758162Z         ):
+2026-11-16T10:39:35.2758458Z             user_accessor.return_value.get_user_by_id.return_value.timezone = (
+2026-11-16T10:39:35.2759050Z                 profile_timezone
+2026-11-16T10:39:35.2759277Z             )
+2026-11-16T10:39:35.2759478Z             result = await execute_block(
+2026-11-16T10:39:35.2759738Z                 block=block,
+2026-11-16T10:39:35.2759975Z                 block_id=block.id,
+2026-11-16T10:39:35.2760216Z                 input_data={
+2026-11-16T10:39:35.2760468Z                     "trigger": "timezone regression",
+2026-11-16T10:39:35.2760762Z                     "format_type": {
+2026-11-16T10:39:35.2761031Z                         "discriminator": "strftime",
+2026-11-16T10:39:35.2761312Z                         "format": "%z",
+2026-11-16T10:39:35.2761577Z                         "timezone": "Asia/Tokyo",
+2026-11-16T10:39:35.2761888Z                         "use_user_timezone": use_user_timezone,
+2026-11-16T10:39:35.2762181Z                     },
+2026-11-16T10:39:35.2762378Z                 },
+2026-11-16T10:39:35.2762576Z                 user_id=_USER,
+2026-11-16T10:39:35.2762808Z                 session_id=_SESSION,
+2026-11-16T10:39:35.2763069Z                 node_exec_id="exec-timezone",
+2026-11-16T10:39:35.2763359Z                 matched_credentials={},
+2026-11-16T10:39:35.2763611Z                 dry_run=False,
+2026-11-16T10:39:35.2763827Z             )
+2026-11-16T10:39:35.2764011Z     
+2026-11-16T10:39:35.2764257Z         assert isinstance(result, BlockOutputResponse), result
+2026-11-16T10:39:35.2764593Z         assert result.success is True
+2026-11-16T10:39:35.2764897Z >       assert result.outputs == {"time": [expected_offset]}
+2026-11-16T10:39:35.2765287Z E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+2026-11-16T10:39:35.2765627Z E         
+2026-11-16T10:39:35.2765818Z E         Differing items:
+2026-11-16T10:39:35.2766073Z E         {'time': ['+0000']} != {'time': ['+0900']}
+2026-11-16T10:39:35.2766338Z E         
+2026-11-16T10:39:35.2766514Z E         Full diff:
+2026-11-16T10:39:35.2766715Z E           {
+2026-11-16T10:39:35.2766900Z E               'time': [
+2026-11-16T10:39:35.2767121Z E         -         '+0900',
+2026-11-16T10:39:35.2767337Z E         ?            ^
+2026-11-16T10:39:35.2767543Z E         +         '+0000',
+2026-11-16T10:39:35.2767753Z E         ?            ^
+2026-11-16T10:39:35.2767956Z E               ],
+2026-11-16T10:39:35.2768144Z E           }
+2026-11-16T10:39:35.2768260Z 
+2026-11-16T10:39:35.2768413Z backend/copilot/tools/helpers_test.py:229: AssertionError
+2026-11-16T10:39:35.2768979Z =============================== warnings summary ===============================
+2026-11-16T10:39:35.2769779Z ../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+2026-11-16T10:39:35.2771809Z   /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+2026-11-16T10:39:35.2773687Z     class SearchInterface(BaseModel):
+2026-11-16T10:39:35.2773870Z 
+2026-11-16T10:39:39.6370255Z ../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45
+2026-11-16T10:39:39.6372242Z   /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+2026-11-16T10:39:39.6373916Z     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+2026-11-16T10:39:39.6374403Z 
+2026-11-16T10:39:39.6374527Z backend/api/rest_api.py:49
+2026-11-16T10:39:39.6375586Z   /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+2026-11-16T10:39:39.6376872Z     import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+2026-11-16T10:39:39.6377305Z 
+2026-11-16T10:39:39.6377580Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-16T10:39:39.6378442Z - generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/regressions.xml -
+2026-11-16T10:39:39.6379505Z =========================== short test summary info ============================
+2026-11-16T10:39:39.6380689Z FAILED backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+2026-11-16T10:39:39.6381734Z   
+2026-11-16T10:39:39.6381967Z   Differing items:
+2026-11-16T10:39:39.6382208Z   {'time': ['+0000']} != {'time': ['+0900']}
+2026-11-16T10:39:39.6382479Z   
+2026-11-16T10:39:39.6382651Z   Full diff:
+2026-11-16T10:39:39.6382840Z     {
+2026-11-16T10:39:39.6383020Z         'time': [
+2026-11-16T10:39:39.6383220Z   -         '+0900',
+2026-11-16T10:39:39.6383427Z   ?            ^
+2026-11-16T10:39:39.6383617Z   +         '+0000',
+2026-11-16T10:39:39.6383811Z   ?            ^
+2026-11-16T10:39:39.6383997Z         ],
+2026-11-16T10:39:39.6384172Z     }
+2026-11-16T10:39:39.6384954Z FAILED backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] - AssertionError: assert 'UTC' == 'not-set'
+2026-11-16T10:39:39.6385782Z   
+2026-11-16T10:39:39.6385959Z   - not-set
+2026-11-16T10:39:39.6386146Z   + UTC
+2026-11-16T10:39:39.6386855Z FAILED backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+2026-11-16T10:39:39.6387622Z   
+2026-11-16T10:39:39.6387799Z   Differing items:
+2026-11-16T10:39:39.6388019Z   {'time': ['+0000']} != {'time': ['+0900']}
+2026-11-16T10:39:39.6388286Z   
+2026-11-16T10:39:39.6388455Z   Full diff:
+2026-11-16T10:39:39.6388849Z     {
+2026-11-16T10:39:39.6389030Z         'time': [
+2026-11-16T10:39:39.6389230Z   -         '+0900',
+2026-11-16T10:39:39.6389430Z   ?            ^
+2026-11-16T10:39:39.6389614Z   +         '+0000',
+2026-11-16T10:39:39.6389800Z   ?            ^
+2026-11-16T10:39:39.6389980Z         ],
+2026-11-16T10:39:39.6390154Z     }
+2026-11-16T10:39:39.6390355Z 3 failed, 14 passed, 3 warnings in 6.12s
+2026-11-16T10:39:44.6318808Z ##[error]Process completed with exit code 1.
+2026-11-16T10:39:44.6391788Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-16T10:39:44.6392217Z with:
+2026-11-16T10:39:44.6392747Z   name: autogpt-16726-linux-baseline-dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:39:44.6393204Z   path: autogpt_platform/backend/linux-validation/
+2026-11-16T10:39:44.6393517Z   if-no-files-found: error
+2026-11-16T10:39:44.6393747Z   retention-days: 7
+2026-11-16T10:39:44.6393957Z   compression-level: 6
+2026-11-16T10:39:44.6394168Z   overwrite: false
+2026-11-16T10:39:44.6394379Z   include-hidden-files: false
+2026-11-16T10:39:44.6394613Z   archive: true
+2026-11-16T10:39:44.6394800Z env:
+2026-11-16T10:39:44.6395018Z   TARGET_SHA: dbfe17569532353448e9577b2f62d1150ac79ee8
+2026-11-16T10:39:44.6395318Z   VALIDATION_MODE: baseline
+2026-11-16T10:39:44.6395535Z   CI: true
+2026-11-16T10:39:44.6395725Z   PLAIN_OUTPUT: true
+2026-11-16T10:39:44.6395927Z   RUN_ENV: local
+2026-11-16T10:39:44.6396202Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T10:39:44.6396568Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:44.6396983Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T10:39:44.6397406Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:44.6397783Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:44.6398155Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T10:39:44.6398778Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T10:39:44.6399288Z   ENCRYPTION_KEY: vErbKmscyKru5CgDmFHjr2W0jlRo58tdKk5Urg33j8I=
+2026-11-16T10:39:44.6399649Z ##[endgroup]
+2026-11-16T10:39:44.7905662Z With the provided path, there will be 6 files uploaded
+2026-11-16T10:39:44.7929820Z Artifact name is valid!
+2026-11-16T10:39:44.7930474Z Root directory input is valid!
+2026-11-16T10:39:45.0604370Z Uploading artifact: autogpt-16726-linux-baseline-dbfe17569532353448e9577b2f62d1150ac79ee8.zip
+2026-11-16T10:39:45.0647747Z Beginning upload of artifact content to blob storage
+2026-11-16T10:39:45.3131381Z Uploaded bytes 53011
+2026-11-16T10:39:45.3502850Z Finished uploading artifact content to blob storage!
+2026-11-16T10:39:45.3504560Z SHA256 digest of uploaded artifact is cfd4dfdd9ece8142fef4c0ac6a98f98f8049e54bd123ae58006f826faf39f3cc
+2026-11-16T10:39:45.3505953Z Finalizing artifact upload
+2026-11-16T10:39:45.7598287Z Artifact autogpt-16726-linux-baseline-dbfe17569532353448e9577b2f62d1150ac79ee8 successfully finalized. Artifact ID 14217786133
+2026-11-16T10:39:45.7600528Z Artifact autogpt-16726-linux-baseline-dbfe17569532353448e9577b2f62d1150ac79ee8 has been successfully uploaded! Final size is 53011 bytes. Artifact ID is 14217786133
+2026-11-16T10:39:45.7603596Z Artifact download URL: https://github.com/inchang-ing/AutoGPT/actions/runs/43849875872/artifacts/14217786133
+2026-11-16T10:39:45.7822566Z Post job cleanup.
+2026-11-16T10:39:45.7826215Z ##[start-action display=Cache the Prisma CLI;id=__ff623f4d-4d3a-4458-a0cc-78d6034cacd3.__actions_cache]
+2026-11-16T10:39:45.7829976Z ##[end-action id=__ff623f4d-4d3a-4458-a0cc-78d6034cacd3.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-16T10:39:45.7901527Z Post job cleanup.
+2026-11-16T10:39:45.8904714Z [command]/usr/bin/git version
+2026-11-16T10:39:45.8994906Z git version 2.56.1
+2026-11-16T10:39:45.9042964Z Temporarily overriding HOME='/home/runner/work/_temp/9a062c0d-4e42-4b18-b1c8-2b2e65dcf56f' before making global git config changes
+2026-11-16T10:39:45.9044292Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-16T10:39:45.9050688Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T10:39:45.9106590Z Removing SSH command configuration
+2026-11-16T10:39:45.9115223Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T10:39:45.9181764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T10:39:45.9604555Z Removing HTTP extra header
+2026-11-16T10:39:45.9611750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T10:39:45.9669398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T10:39:46.0017869Z Removing includeIf entries pointing to credentials config files
+2026-11-16T10:39:46.0031933Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T10:39:46.0083730Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T10:39:46.0582550Z Cleaning up orphan processes
+2026-11-16T10:39:46.1115122Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,28 @@
+{
+  "reviewed_at": "2026-11-16T12:04:25.132579+00:00",
+  "workflow": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-diagnostic-workflow.yml",
+  "workflow_sha256": "7939f819085ac654e862efed7c1dd982ea2a256363d233e941494d2988b4d6df",
+  "draft": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726-body-final-draft.md",
+  "draft_sha256": "057a6d5060146d4c60f33e11708eec2b25eb63a308bb622d0e5052ffbe56e076",
+  "official_body_untouched_sha256": "ad58cab938359cc353461753bde2c0336204947df71e22ecf886d834cd911000",
+  "workflow_verdict": "No blocking defect found in static review; not executed by reviewer.",
+  "workflow_checks": [
+    "Fork-only three known source SHAs; contents read-only; fixed matrix values, no untrusted dispatch interpolation.",
+    "Full six-file commands retain project fixtures, assertions and skip policy; INT at240 seconds and KILL grace15 seconds.",
+    "Immediate PIPESTATUS array capture records pytest/timeout and tee statuses; nonzero exits are preserved.",
+    "Final-only always step is a separate pytest process after a failed full-six step; exact original17 node IDs plus complete18-case time-block module total35.",
+    "Separate coverage report names prevent the focused process from overwriting full-six JSON/XML; existing mandatory run is not reclassified or replaced."
+  ],
+  "workflow_limitations": [
+    "12-minute job timeout can still expire during slow setup/ClamAV plus bounded commands; always artifact upload is not guaranteed after whole-job timeout.",
+    "SIGKILL after the15-second grace may leave no complete JUnit/coverage for a hung process; verbose log and exit code remain diagnostic evidence if artifact upload runs.",
+    "Mutable ubuntu-latest/Python3.12 and ClamAV latest tags are recorded setup inputs, not claimed bit-for-bit identical environments.",
+    "A static workflow review does not establish test success, ROOT cause of the hang, or measured branch coverage."
+  ],
+  "prose_limits": [
+    "Baseline actual3fail14pass, noerrors/skip; mandatory completedstep4175pass84skip only; exact final35 and three-source full6 pending.",
+    "119completed dots do not identify the hanging node; RPC boundary is not asserted as runtime-confirmed cause.",
+    "Official roster base-vs-PR evidence is distinguished from exact final-source validation.",
+    "Root body, candidate source/tests, PR and contribution verification.after are unchanged."
+  ]
+}

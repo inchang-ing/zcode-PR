@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-10-26 09:42:27 UTC",
+  "observer": "Codex / ci_triage_b",
+  "scope": "Existing PR read-only CI and review audit; no external writes or source mutations",
+  "sources": [
+    "GitHub plugin metadata, comments, workflow runs/jobs/logs",
+    "gh REST check-runs and PR mergeability fallback",
+    "E:/zcode-PR/RULES.md",
+    "E:/zcode-PR/rounds-log.md"
+  ],
+  "items": [
+    {
+      "repository": "BerriAI/litellm",
+      "pr_number": 48309,
+      "head_sha": "c0ad7c35a346a861e30a1f4fa00dbaa2c569168d",
+      "classification": "dependency_scan_findings_outside_patch",
+      "needs_code_change": false,
+      "summary": "Only OSV Scan fails. The PR changes one Dockerfile pin; the reported findings are filelock in uv.lock and @azure/msal-node in vscode-extension/package-lock.json. No new human feedback.",
+      "failed_checks": [
+        {
+          "name": "osv-scan",
+          "run_id": 40194401294,
+          "job_id": 121172029971,
+          "url": "https://github.com/BerriAI/litellm/actions/runs/40194401294/job/121172029971",
+          "evidence": [
+            "filelock 3.32.7: GHSA-567q-5qvw-pf92 and GHSA-9vhv-jxww-xfm5; fixed 4.2.1; uv.lock",
+            "@azure/msal-node 6.0.1: GHSA-xcx6-jx8p-x3h5; fixed 7.1.0; vscode-extension/package-lock.json"
+          ]
+        }
+      ],
+      "baseline": {
+        "kind": "historical_and_independent_pr_corrobation",
+        "history": "rounds-log.md:2391",
+        "same_workflow_recent_runs": [
+          40301080516,
+          40300625958,
+          40299561383
+        ],
+        "same_workflow_recent_conclusions": [
+          "failure",
+          "failure",
+          "failure"
+        ],
+        "limitation": "The OSV workflow does not have a push-to-main run in the queried results. Current findings are verified outside the one changed file; same-main scan was not independently rerun."
+      }
+    },
+    {
+      "repository": "confident-ai/deepeval",
+      "pr_number": 3529,
+      "head_sha": "d908ed2f1e1be48795d8f901f0de31fcd43a0e4d",
+      "classification": "baseline_failures_and_external_deploy_authorization",
+      "needs_code_change": false,
+      "summary": "Earlier patch formatting defect has already been fixed at d908ed2. Remaining three GitHub Actions failures exactly match main baseline logs. Vercel requires team authorization.",
+      "failed_checks": [
+        {
+          "name": "Py Lint Lint Lint / lint (ubuntu-latest)",
+          "run_id": 40224046644,
+          "job_id": 121261550233,
+          "url": "https://github.com/confident-ai/deepeval/actions/runs/40224046644/job/121261550233",
+          "evidence": [
+            "Black would reformat exactly six unchanged files: deepeval/dataset/utils.py; deepeval/evaluate/expectations.py; deepeval/test_run/api.py; deepeval/test_case/conversational_test_case.py; deepeval/test_run/test_run.py; deepeval/voice/connectors/transports/websocket.py"
+          ]
+        },
+        {
+          "name": "Py Core Tests / test",
+          "run_id": 40224046568,
+          "job_id": 121261549797,
+          "url": "https://github.com/confident-ai/deepeval/actions/runs/40224046568/job/121261549797",
+          "evidence": [
+            "test_storage_failure_is_a_warning_not_an_error: expected 'disk I/O error' split into 'disk\\nI/O error' in terminal warning; 1 failed, 1318 passed, 29 skipped"
+          ]
+        },
+        {
+          "name": "Py Metrics Tests / test",
+          "run_id": 40224046787,
+          "job_id": 121261550741,
+          "url": "https://github.com/confident-ai/deepeval/actions/runs/40224046787/job/121261550741",
+          "evidence": [
+            "test_hybrid_jev_takes_the_decisions[sync-MultiTurnMCPUse]: AttributeError: CallToolResult has no structuredContent; 1 failed, 300 passed, 62 skipped"
+          ]
+        },
+        {
+          "name": "Vercel",
+          "evidence": [
+            "Git status is failure with team authorization URL. Vercel bot asks a member of the Confident AI Team to authorize the deployment."
+          ]
+        }
+      ],
+      "baseline": {
+        "head_sha": "5410e3822dda5f889d5f35de3325a3738004aeb1",
+        "checked_now": true,
+        "lint": {
+          "run_id": 39947785128,
+          "job_id": 120394579713,
+          "result": "same six would-reformat files"
+        },
+        "core": {
+          "run_id": 39947785114,
+          "job_id": 120394578889,
+          "result": "same sqlite warning assertion failure"
+        },
+        "metrics": {
+          "run_id": 39947785176,
+          "job_id": 120394579709,
+          "result": "same MCP structuredContent AttributeError"
+        }
+      }
+    },
+    {
+      "repository": "DataDog/dd-trace-py",
+      "pr_number": 20935,
+      "head_sha": "6dd55581fb4c8d2a7ed053e451414a31d4baa068",
+      "classification": "real_unsigned_commit_merge_gate",
+      "needs_code_change": false,
+      "needs_action": true,
+      "summary": "Current merge gate is unsigned commits, superseding the historical download-s3-wheels timeout explanation. Required reviewers/security/latest-author approval are marked satisfied in current output.",
+      "failed_checks": [
+        {
+          "name": "devflow/mergegate",
+          "check_run_id": 119832199133,
+          "url": "https://atlas.ddbuild.io/namespaces/default/workflows/evaluate-mergegate-DataDog-dd-trace-py-20935-EVENT_KIND_PR_SYNC/01a163a5-a94d-749b-b837-5507ff06b5be",
+          "title": "1 issue: unsigned commits",
+          "evidence": [
+            "There are 2 of 2 commits unsigned in this pull request.",
+            "Unsigned commits: 1d1542efe5c5f2379829cf46fc4571f65ce82d6e, 6dd55581fb4c8d2a7ed053e451414a31d4baa068",
+            "All required reviewers have approved: checked",
+            "Security checks passed: checked",
+            "The pull request has an approval from someone other than the latest commit author: checked"
+          ]
+        }
+      ],
+      "local_signature_audit": {
+        "checkout": "E:/zcode-PR/dd-trace-src",
+        "signature_status": "N for both commits (git log --format=%G?)",
+        "repository_signature_configuration_found": false,
+        "global_signature_configuration_found": false,
+        "queries": [
+          "git -C dd-trace-src config --show-origin --get-regexp ^(gpg\\.|commit\\.gpgsign|user\\.signingkey)",
+          "git config --global --get gpg.format",
+          "git config --global --get commit.gpgsign",
+          "git config --global --get user.signingkey"
+        ],
+        "actions_taken": "Read only. No key created, no account settings changed, no commit rewritten, no push.",
+        "next_action": "Requires an existing verifiable signing identity or the repository's authorized sign-pull-request process."
+      },
+      "review": {
+        "human_approval": "https://github.com/DataDog/dd-trace-py/pull/20935#pullrequestreview-5493041558",
+        "new_human_feedback": false
+      }
+    },
+    {
+      "repository": "docling-project/docling",
+      "pr_number": 4439,
+      "head_sha": "6490911b90d9b7a328dda6757c90a9e850f3d45d",
+      "classification": "awaiting_required_reviews",
+      "needs_code_change": false,
+      "summary": "Current CI and DCO pass. Only Mergify protection is red because test data updates require two approvals. A historical advisory bot suggestion remains; no new human request.",
+      "failed_checks": [
+        {
+          "name": "Mergify Merge Protections",
+          "check_run_id": 114167426347,
+          "url": "https://dashboard.mergify.com/orgs/docling-project/repos/docling/activity-log?pull_request=4439",
+          "evidence": [
+            "Require two reviewer for test updates",
+            "approved-reviews-by >= 2"
+          ]
+        }
+      ],
+      "advisory_followup": {
+        "url": "https://github.com/docling-project/docling/pull/4439#discussion_r4255883143",
+        "date": "2026-10-13",
+        "summary": "Bot suggests explicit typedMember is None guard instead of unsupported third-party compatibility rationale; dimensions list is currently discarded so public regression cannot inspect its value.",
+        "disposition": "Deferred per parent instruction; historic bot finding, no human changes requested."
+      }
+    },
+    {
+      "repository": "kyegomez/swarms",
+      "pr_number": 2866,
+      "head_sha": "0d296d37a66357c7fabb3c4d4097a5ae22a755df",
+      "classification": "baseline_failures_no_merge_conflict",
+      "needs_code_change": false,
+      "summary": "Earlier format defect already fixed at 0d296d3. REST confirms mergeable true, mergeable_state unstable; connector get_pr_info false was misleading. No human feedback.",
+      "rest_mergeability": {
+        "mergeable": true,
+        "mergeable_state": "unstable",
+        "base_sha": "e0de5e51a204c83f2d2a0909feaafee68bcce9ab"
+      },
+      "failed_checks": [
+        {
+          "name": "Test Main Features / test-main-features",
+          "run_id": 40224168383,
+          "job_id": 121261913546,
+          "url": "https://github.com/kyegomez/swarms/actions/runs/40224168383/job/121261913546",
+          "evidence": [
+            "14 tests failed; provider requests fail with Missing credentials / OPENAI_API_KEY absent."
+          ]
+        },
+        {
+          "name": "Run Tests / test",
+          "run_id": 40224168368,
+          "job_id": 121261913475
+        },
+        {
+          "name": "Python package / build (3.10, 3.11, 3.12)",
+          "run_id": 40224168369,
+          "job_ids": [
+            121261913697,
+            121261913585,
+            121261913352
+          ]
+        }
+      ],
+      "baseline": {
+        "history": [
+          "rounds-log.md:2390",
+          "rounds-log.md:2399",
+          "rounds-log.md:2406"
+        ],
+        "head_sha": "fcca1605da730c976a6275011e175a0bfe12b9c1",
+        "features_checked_now": {
+          "run_id": 40203304924,
+          "job_id": 121198870159,
+          "result": "same 14 failed tests with missing OpenAI credentials"
+        },
+        "build_run_id": 40203304870,
+        "test_run_id": 40203304874,
+        "limitation": "Build and test full logs could not be re-read: connector Transport closed; gh job-log REST returns 403 Must have admin rights. Their failure-set baseline parity is historical, not freshly revalidated."
+      }
+    },
+    {
+      "repository": "kyegomez/swarms",
+      "pr_number": 2881,
+      "head_sha": "29d279a42804ad615349fce65d0ebee3e2e108d0",
+      "classification": "baseline_failures_no_merge_conflict",
+      "needs_code_change": false,
+      "summary": "Lint/dependency review pass. REST confirms mergeable true, mergeable_state unstable; connector get_pr_info false was misleading. Only welcome bot comment.",
+      "rest_mergeability": {
+        "mergeable": true,
+        "mergeable_state": "unstable",
+        "base_sha": "fcca1605da730c976a6275011e175a0bfe12b9c1"
+      },
+      "failed_checks": [
+        {
+          "name": "Test Main Features / test-main-features",
+          "run_id": 40232550858,
+          "job_id": 121287170431,
+          "url": "https://github.com/kyegomez/swarms/actions/runs/40232550858/job/121287170431",
+          "evidence": [
+            "14 tests failed; provider requests fail with Missing credentials / OPENAI_API_KEY absent."
+          ]
+        },
+        {
+          "name": "Run Tests / test",
+          "run_id": 40232550784,
+          "job_id": 121287169859
+        },
+        {
+          "name": "Python package / build (3.10, 3.11, 3.12)",
+          "run_id": 40232550836,
+          "job_ids": [
+            121287170241,
+            121287170269,
+            121287170353
+          ]
+        }
+      ],
+      "baseline": {
+        "history": "rounds-log.md:2440",
+        "head_sha": "fcca1605da730c976a6275011e175a0bfe12b9c1",
+        "features_checked_now": {
+          "run_id": 40203304924,
+          "job_id": 121198870159,
+          "result": "same 14 failed tests with missing OpenAI credentials"
+        },
+        "build_run_id": 40203304870,
+        "test_run_id": 40203304874,
+        "limitation": "Build and test full logs could not be re-read: connector Transport closed; gh job-log REST returns 403 Must have admin rights. Their failure-set baseline parity is historical, not freshly revalidated."
+      }
+    }
+  ]
+}

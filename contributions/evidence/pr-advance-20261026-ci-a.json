@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-10-26T09:45:59.970088+00:00",
+  "entries": [
+    {
+      "repo": "aio-libs/aiohttp",
+      "pr": 14017,
+      "head": "d54f705d8d8898f68e9bdc977738eebf5a94cf68",
+      "new_human_feedback": false,
+      "failed_jobs": [
+        {
+          "job": 119991559753,
+          "name": "Backport label added",
+          "url": "https://github.com/aio-libs/aiohttp/actions/runs/39826643065/job/119991559753",
+          "evidence": "Log tests for a label beginning with backport then process.exit(1).",
+          "classification": "maintainer_label"
+        }
+      ],
+      "conclusion": "CI and CodeQL successful; historical codecov thresholds are separate checks; already requested labels, do not repeat."
+    },
+    {
+      "repo": "coveragepy/coveragepy",
+      "pr": 2350,
+      "head": "1d12d787b9310da3cdd0ef994e47e7b410994d54",
+      "new_human_feedback": false,
+      "failed_jobs": [
+        {
+          "job": 121263182466,
+          "name": "3.15t on macos",
+          "url": "https://github.com/coveragepy/coveragepy/actions/runs/40224589694/job/121263182466",
+          "evidence": "Tests and combine step passed; Upload coverage data failed: Failed to CreateArtifact: Unable to make request: ETIMEDOUT",
+          "classification": "artifact_upload_network"
+        }
+      ],
+      "conclusion": "Tests, Quality, CodeQL, Dependency Review successful; no code fix justified."
+    },
+    {
+      "repo": "dask/dask",
+      "pr": 12636,
+      "head": "8f744d03f5047e7ba12bc14dec6d0fbb43d67943",
+      "new_human_feedback": false,
+      "failed_jobs": [
+        {
+          "job": 115657086733,
+          "name": "nightly",
+          "url": "https://github.com/dask/dask/actions/runs/38503968781/job/115657086733",
+          "evidence": "Run tests step failed; log retrieval twice returned Transport closed. Previous logs recorded pandas nightly regex mismatch.",
+          "classification": "historical_upstream_failure_not_reverified"
+        }
+      ],
+      "conclusion": "Regular Tests, Additional, Linting, Conda build succeeded; no new code action identified; current detailed failure not reverified."
+    },
+    {
+      "repo": "jupyter/nbconvert",
+      "pr": 2332,
+      "head": "f4fee688b09ca3f1db37b51e7135c00ac609e03c",
+      "new_human_feedback": false,
+      "failed_jobs": [
+        {
+          "job": 115495472612,
+          "name": "enforce-label",
+          "url": "https://github.com/jupyter/nbconvert/actions/runs/38455039721/job/115495472612",
+          "evidence": "Select at least one triage label: bug/enhancement/feature/maintenance/documentation/dependencies.",
+          "classification": "maintainer_label"
+        }
+      ],
+      "conclusion": "Tests, Docs, pre-commit succeeded; five prior label requests, do not repeat."
+    },
+    {
+      "repo": "pydata/xarray",
+      "pr": 11759,
+      "head": "027c84e3d1ad759806c4d5741a062bc6dcd9d4e7",
+      "new_human_feedback": false,
+      "raw_rest": {
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "rebaseable": false
+      },
+      "normalized_metadata_inconsistent": true,
+      "failed_jobs": [
+        {
+          "job": 119977258627,
+          "name": "ubuntu-latest | test-py314 (flaky)",
+          "url": "https://github.com/pydata/xarray/actions/runs/39822458505/job/119977258627",
+          "evidence": "worker gw3 crashed running xarray/tests/backends/test_datatree.py::TestPyDAPDatatreeIO::test_open_groups_to_dict; 1 failed,18 passed,2 skipped.",
+          "classification": "backend_worker_crash"
+        },
+        {
+          "name": "docs/readthedocs.org:xray",
+          "url": "https://app.readthedocs.org/projects/xray/builds/35332277/",
+          "evidence": "Commit combined status failure; RTD logs could not be accessed with web or host HTTPS.",
+          "classification": "unverified"
+        }
+      ],
+      "conclusion": "No conflict, so do not sync base. Earlier human review already answered; no later request. Respect AI policy requiring contributor's own substantive communication and personal review."
+    }
+  ],
+  "sources": [
+    "E:/zcode-PR/RULES.md",
+    "E:/zcode-PR/rounds-log.md",
+    "E:/zcode-PR/.workbuddy/memory",
+    "GitHub plugin live metadata, raw REST, PR timelines and failed-job logs"
+  ],
+  "mutations": "None on remote or PR code. Read-only triage."
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "lastmile-ai--mcp-agent--issue-823",
+  "repo": "lastmile-ai/mcp-agent",
+  "issue": 823,
+  "pr": 824,
+  "title": "Await async callable objects in TokenCounter.watch",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "async-callable-detection",
+  "created_at": "2026-11-25T01:46:11+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-25T01:46:23.220983+00:00",
+    "summary": "No AGENTS.md on default branch (404). CONTRIBUTING.md welcomes bug fixes via PR and only asks maintainers be contacted before large contributions; this is a small fix. repository_policy.policy_reason(\"lastmile-ai/mcp-agent\") is empty. Branch prefix feature/ used as requested.",
+    "labels": [],
+    "assignees": [],
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/lastmile-ai/mcp-agent/blob/main/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/lastmile-ai/mcp-agent/issues/823"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-25T01:46:23.220983+00:00",
+    "summary": "Issue #823 is OPEN with 0 comments, no assignee, no labels; claim_check CLEAR; timeline has no cross-referenced PR; same-repo open PR title/branch scan found no match; session_claims atomically claimed before editing and released after PR creation. No prior mcp-agent PR in the in-flight ledger.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/lastmile-ai/mcp-agent/issues/823"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/tracing/test_token_counter.py::TestTokenCounter::test_watch_async_callable_object",
+    "summary": "A/B on the same repo venv: with the source restored from upstream/main the callable-object case times out and emits the unawaited-coroutine warning; with the committed fix both parametrizations pass. Full tracing plus token manager/verifier run: 70 passed, 1 unrelated pre-existing failure (abstract generate_stream in a test stub, reproduced on unmodified main). ruff findings on both touched files unchanged from baseline.",
+    "base_commit": "f62d849350816588b1c6294e7914bbe4d8b84072",
+    "before": {
+      "commit": "f62d849350816588b1c6294e7914bbe4d8b84072",
+      "command": ".venv/Scripts/python.exe -m pytest tests/tracing/test_token_counter.py -q -k async_callable_object",
+      "environment": "Windows Git Bash, Python 3.12.4 in repo uv venv work/mcp-agent/.venv",
+      "test_case": "tests/tracing/test_token_counter.py::TestTokenCounter::test_watch_async_callable_object",
+      "ran_at": "2026-11-25T01:46:23.220983+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/mcp-agent-823-before.log",
+        "sha256": "3810d3a917abcdf6fa119d56797794a0f59e3f6cdb5f4d94fd076146e2410a59"
+      }
+    },
+    "after": {
+      "commit": "28946651ce55e01e79a95089f6220fc4f3bc8d68",
+      "command": ".venv/Scripts/python.exe -m pytest tests/tracing/test_token_counter.py -q -k async_callable_object",
+      "environment": "Windows Git Bash, Python 3.12.4 in repo uv venv work/mcp-agent/.venv",
+      "test_case": "tests/tracing/test_token_counter.py::TestTokenCounter::test_watch_async_callable_object",
+      "ran_at": "2026-11-25T01:46:23.220983+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/mcp-agent-823-after.log",
+        "sha256": "db91760eeaa4f57c34088ca2524e0cb8ec935a9a74a99faa1362aa1db3be6ad6"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-25T01:46:23.220983+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [],
+  "provenance": [],
+  "submission": {
+    "head": "28946651ce55e01e79a95089f6220fc4f3bc8d68",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/lastmile-ai--mcp-agent--issue-823--body.md",
+      "sha256": "0093f7d77f03795d18734b5479c2bcae2312e1b6b55f67da35f27418576a3031"
+    },
+    "claims": [
+      {
+        "text": "With the fix reverted: 1 failed / 1 passed — the object case times out and emits the unawaited-coroutine warning.",
+        "run": "after"
+      },
+      {
+        "text": "With the fix: 2 passed. `tests/tracing` plus the token manager and verifier suites: 70 passed, 1 unrelated pre-existing failure (`_DummyLLM` missing the abstract `generate_stream`, reproduced on unmodified main).",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "1 unrelated pre-existing failure (`_DummyLLM` missing the abstract `generate_stream`, reproduced on unmodified main)."
+    ],
+    "feedback": []
+  }
+}

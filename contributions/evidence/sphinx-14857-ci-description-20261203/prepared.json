@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-03T05:10:22.454133+00:00",
+  "head": "e1cb005921b70ebaf1ea0ab99d5ed81b9b52bb50",
+  "body_sha256": "a35c5b744dcd882567205a359b4a1923c26a4f52c9430e6cbe322f8e8faba6d4",
+  "artifact_members_verified": 9,
+  "diagnostic_cases_per_revision": 35,
+  "changed_code": false,
+  "public_comment": false,
+  "scope": "metadata update; existing current-head CI and previously executed exact Linux comparison; no tests rerun"
+}

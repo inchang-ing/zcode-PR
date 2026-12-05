@@ -1,0 +1,797 @@
+{
+  "pr": "https://github.com/pylint-dev/pylint/pull/11770",
+  "issue": "https://github.com/pylint-dev/pylint/issues/11769",
+  "status": "local_patch_ready_for_root_quality_gate",
+  "checked_at": "2026-11-05T05:31:30Z",
+  "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+  "branch": "codex/pylint-11770-verified-20261105",
+  "original_remote_head": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+  "pr_base": "278fc1bec30e8dba13b073e2b43dbb98daacc8cd",
+  "baseline_commit": "4a1841fac4d30bd68d6225cb92c6b6fc0a136137",
+  "final_commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+  "local_commits": [
+    "4d6c810e235fbbc9cc760021cf911a8d880b722e Restrict nested walrus exemptions to eager containers and the assigned name",
+    "4a1841fac4d30bd68d6225cb92c6b6fc0a136137 Add nested-dict name, evaluation and scope regression cases"
+  ],
+  "expected_files": [
+    "doc/whatsnew/fragments/11769.false_positive",
+    "pylint/checkers/variables.py",
+    "tests/functional/u/used/used_before_assignment_ternary.py",
+    "tests/functional/u/used/used_before_assignment_ternary.txt"
+  ],
+  "diff_stat": "doc/whatsnew/fragments/11769.false_positive        |  7 +-\n pylint/checkers/variables.py                       | 73 +++++++++------------\n .../u/used/used_before_assignment_ternary.py       | 76 ++++++++++++++++++++++\n .../u/used/used_before_assignment_ternary.txt      |  8 +++\n 4 files changed, 119 insertions(+), 45 deletions(-)",
+  "policy": {
+    "checked_at": "2026-11-05T05:23:25Z",
+    "local_repository_policy_reason": "",
+    "sources": [
+      {
+        "path": "AGENTS.md",
+        "source_url": "https://github.com/pylint-dev/pylint/blob/6282dd16d5e0bcf502ccc9361f8363af6660852c/AGENTS.md",
+        "sha256": "205f42d1d36dfbe904adcc72e04146110f9bfb6263ee2ac42291282e3eaf173b",
+        "relevant": [
+          {
+            "line": 10,
+            "text": "**Rule: if the issue already has an `OPEN` pull request, do not open another one.**"
+          },
+          {
+            "line": 36,
+            "text": "OPEN https://github.com/pylint-dev/pylint/pull/11460 by agustin18"
+          },
+          {
+            "line": 40,
+            "text": "- A line starting with `OPEN`: someone is already working on it. Stop and follow the"
+          },
+          {
+            "line": 90,
+            "text": "- The claim is **active** if the person who made it did something in the last 15 days: a"
+          },
+          {
+            "line": 92,
+            "text": "- The claim is **expired** if that person has done nothing for 15 days or more. You may"
+          },
+          {
+            "line": 98,
+            "text": "New and changed code in `pylint/` must be fully covered by tests: every line, and both"
+          },
+          {
+            "line": 100,
+            "text": "guard). Codecov requires 100% patch coverage. A guard that no test ever takes is either"
+          },
+          {
+            "line": 115,
+            "text": "When writing or modifying checkers, prefer **`isinstance` against concrete astroid node"
+          }
+        ]
+      },
+      {
+        "path": ".github/CONTRIBUTING.md",
+        "source_url": "https://github.com/pylint-dev/pylint/blob/6282dd16d5e0bcf502ccc9361f8363af6660852c/.github/CONTRIBUTING.md",
+        "sha256": "529c7f1a241d091fc96ecb77a4bc2d93e6c77abcf470657a773cd66ad07f56f2",
+        "relevant": [
+          {
+            "line": 2,
+            "text": "[contribute doc](https://pylint.readthedocs.io/en/latest/development_guide/contributor_guide/contribute.html)."
+          }
+        ]
+      },
+      {
+        "path": "doc/development_guide/contributor_guide/contribute.rst",
+        "source_url": "https://github.com/pylint-dev/pylint/blob/6282dd16d5e0bcf502ccc9361f8363af6660852c/doc/development_guide/contributor_guide/contribute.rst",
+        "sha256": "e38ca10391f990c4799af736b7d6af9719ad30ad8b85077c356b0e6bce7b131c",
+        "relevant": [
+          {
+            "line": 38,
+            "text": ".. _`Reviewing pull requests`: https://github.com/pylint-dev/pylint/pulls?q=is%3Aopen+is%3Apr+label%3A%22Needs+review+%F0%9F%94%8D%22"
+          },
+          {
+            "line": 49,
+            "text": ".. _`Labeling issues that do not have an actionable label yet`: https://github.com/pylint-dev/pylint/issues?q=is%3Aopen+is%3Aissue+-label%3A%22Needs+astroid+Brain+%F0%9F%A7%A0%22+-label%3A%22Needs+astroid+update%22+-label%3A%22Needs+backport%22+-label%3A%22Needs+decision+%3Alock%3A%22+-label%3A%22Needs+investigation+%F0%9F%94%AC%22+-label%3A%22Needs+PR%22+-label%3A%22Needs+reproduction+%3Amag%3A%22+-label%3A%22Needs+review+%F0%9F%94%8D%22+-label%3A%22Needs+triage+%3Ainbox_tray%3A%22+-label%3A%22Waiting+on+author%22+-label%3A%22Work+in+progress%22+-label%3AMaintenance+sort%3Aupdated-desc+-label%3A%22Needs+specification+%3Aclosed_lock_with_key%3A%22+-label%3A%22Needs+design+proposal+%3Alock%3A%22"
+          },
+          {
+            "line": 66,
+            "text": "- Use our test suite and write new tests, see :ref:`contributor_testing`."
+          },
+          {
+            "line": 85,
+            "text": "- Keep the change small, separate the consensual changes from the opinionated one."
+          },
+          {
+            "line": 87,
+            "text": "  * Don't hesitate to open multiple PRs if the change requires it. If your review is so"
+          },
+          {
+            "line": 88,
+            "text": "    big it requires to actually plan and allocate time to review, it's more likely"
+          },
+          {
+            "line": 90,
+            "text": "  * Maintainers might have multiple 5 to 10 minutes review windows per day, Say while waiting"
+          },
+          {
+            "line": 92,
+            "text": "    but only one full hour review time per week, if at all."
+          }
+        ]
+      }
+    ],
+    "nested_agents": "rg --files pylint tests -g AGENTS.md returned none",
+    "ai_review_requirements": "No explicit AI prohibition, mandatory human review, or first-person attestation found in current applicable AGENTS.md, .github/CONTRIBUTING.md, and its complete linked contribute.rst. Full development-guide/.github AI/LLM/human keyword search also found no such restriction.",
+    "human_review_performed": false,
+    "branch_coverage_requirement": "AGENTS: New and changed code in pylint/ must be fully covered by tests: every line, and both sides of every branch; Codecov requires 100% patch coverage.",
+    "ai_disclosure": "Original ZCode agent assistance plus Codex reproduction, patch, tests, and automated agent review, as stated in the actual body."
+  },
+  "collision": {
+    "evidence": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-collision.json",
+    "checked_at": "2026-11-05T05:21:49Z",
+    "five_checks": [
+      "issue-number search",
+      "title/keyword open-PR search",
+      "issue timeline and comments",
+      "same-file #11661 exact patch",
+      "used-before-assignment signature open-PR search"
+    ],
+    "decision": "Partial overlap with earlier #11661; not a duplicate. Its exact current source still fails original full fixture at line 50, while our original head passes it. No competing PR for #11769 appeared in number search; no active issue-comment claim.",
+    "same_fixture_comparison": [
+      {
+        "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base",
+        "commit": "278fc1bec30e8dba13b073e2b43dbb98daacc8cd",
+        "command": [
+          "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_functional.py",
+          "-k",
+          "used_before_assignment_ternary",
+          "-q",
+          "-o",
+          "addopts="
+        ],
+        "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base",
+        "started_at": "2026-11-05T04:58:48Z",
+        "exit_code": 1,
+        "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base-full-fixture.log",
+        "environment": {
+          "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base;E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps",
+          "PYLINTHOME": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-runtime-cache",
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "imports": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\npylint 4.2.0-dev0 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base\\pylint\\__init__.py\nastroid 4.3.4 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py\npytest 9.1.1\n",
+        "fixture_sha256": "6d45ed44d7abd5b8d12fa4f0bfc5947f0e77e4aa92f8c0ddf4f1ad95cd32ea3a",
+        "expected_sha256": "4546c84b55353716a0dc81f0279a3cb7b733de800405eff821b50e98dd9afb12",
+        "fixture_transplanted": true,
+        "production_files_changed": false
+      },
+      {
+        "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head",
+        "commit": "27e7a1e7850934e2c3ca50bb65b2863fc6c04a36",
+        "command": [
+          "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_functional.py",
+          "-k",
+          "used_before_assignment_ternary",
+          "-q",
+          "-o",
+          "addopts="
+        ],
+        "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head",
+        "started_at": "2026-11-05T04:59:16Z",
+        "exit_code": 1,
+        "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head-full-fixture.log",
+        "environment": {
+          "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head;E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps",
+          "PYLINTHOME": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-runtime-cache",
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "imports": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\npylint 4.2.0-dev0 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head\\pylint\\__init__.py\nastroid 4.3.4 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py\npytest 9.1.1\n",
+        "fixture_sha256": "6d45ed44d7abd5b8d12fa4f0bfc5947f0e77e4aa92f8c0ddf4f1ad95cd32ea3a",
+        "expected_sha256": "4546c84b55353716a0dc81f0279a3cb7b733de800405eff821b50e98dd9afb12",
+        "fixture_transplanted": true,
+        "production_files_changed": false
+      },
+      {
+        "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head",
+        "commit": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+        "command": [
+          "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_functional.py",
+          "-k",
+          "used_before_assignment_ternary",
+          "-q",
+          "-o",
+          "addopts="
+        ],
+        "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head",
+        "started_at": "2026-11-05T04:59:27Z",
+        "exit_code": 0,
+        "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head-full-fixture.log",
+        "environment": {
+          "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head;E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps",
+          "PYLINTHOME": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-runtime-cache",
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "imports": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\npylint 4.2.0-dev0 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head\\pylint\\__init__.py\nastroid 4.3.4 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py\npytest 9.1.1\n",
+        "fixture_sha256": "6d45ed44d7abd5b8d12fa4f0bfc5947f0e77e4aa92f8c0ddf4f1ad95cd32ea3a",
+        "expected_sha256": "4546c84b55353716a0dc81f0279a3cb7b733de800405eff821b50e98dd9afb12",
+        "fixture_transplanted": false,
+        "production_files_changed": false
+      }
+    ]
+  },
+  "defect": {
+    "call_chain": "_check_consumer -> _is_variable_violation -> _maybe_used_and_assigned_at_once -> new dictionary value helper",
+    "original": "A statement-wide any-IfExp exemption hid genuine unbound reads in other dictionary entries, unrelated assignment targets, short-circuited tests and self-reading tests.",
+    "correction": "Match the actual Name to a direct same-name NamedExpr test in the same scope, require usage inside that IfExp branch, and allow only eager Dict/BaseContainer literal ancestors up to the inspected value root. Existing shallow rules and global NamesConsumer behavior are unchanged.",
+    "intermediate_review_fix": "Block outer IfExp/BoolOp/lazy wrappers so a safe inner read cannot globally consume a name whose binding may not execute.",
+    "original_real_runtime": {
+      "runs": [
+        {
+          "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-base",
+          "command": [
+            "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+            "-m",
+            "pylint",
+            "--disable=all",
+            "--enable=used-before-assignment",
+            "--reports=n",
+            "--score=n",
+            "--output-format=json",
+            "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py"
+          ],
+          "started_at": "2026-11-05T05:01:18Z",
+          "exit_code": 2,
+          "diagnostics": [
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "valid_same_target",
+              "line": 6,
+              "column": 36,
+              "endLine": 6,
+              "endColumn": 41,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_unrelated_condition",
+              "line": 12,
+              "column": 23,
+              "endLine": 12,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_unrelated_walrus",
+              "line": 18,
+              "column": 23,
+              "endLine": 18,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_unrelated_walrus",
+              "line": 18,
+              "column": 49,
+              "endLine": 18,
+              "endColumn": 54,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'other' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_lambda_value",
+              "line": 24,
+              "column": 23,
+              "endLine": 24,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            }
+          ],
+          "log": "pylint-11770-base-boundaries.log"
+        },
+        {
+          "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11661-head",
+          "command": [
+            "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+            "-m",
+            "pylint",
+            "--disable=all",
+            "--enable=used-before-assignment",
+            "--reports=n",
+            "--score=n",
+            "--output-format=json",
+            "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py"
+          ],
+          "started_at": "2026-11-05T05:01:19Z",
+          "exit_code": 2,
+          "diagnostics": [
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "valid_same_target",
+              "line": 6,
+              "column": 36,
+              "endLine": 6,
+              "endColumn": 41,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_unrelated_condition",
+              "line": 12,
+              "column": 23,
+              "endLine": 12,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_unrelated_walrus",
+              "line": 18,
+              "column": 23,
+              "endLine": 18,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            },
+            {
+              "type": "error",
+              "module": "pylint-boundaries",
+              "obj": "invalid_lambda_value",
+              "line": 24,
+              "column": 23,
+              "endLine": 24,
+              "endColumn": 28,
+              "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py",
+              "symbol": "used-before-assignment",
+              "message": "Using variable 'value' before assignment",
+              "message-id": "E0601"
+            }
+          ],
+          "log": "pylint-11661-head-boundaries.log"
+        },
+        {
+          "checkout": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-head",
+          "command": [
+            "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+            "-m",
+            "pylint",
+            "--disable=all",
+            "--enable=used-before-assignment",
+            "--reports=n",
+            "--score=n",
+            "--output-format=json",
+            "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-boundaries.py"
+          ],
+          "started_at": "2026-11-05T05:01:20Z",
+          "exit_code": 0,
+          "diagnostics": [],
+          "log": "pylint-11770-head-boundaries.log"
+        }
+      ],
+      "runtime": [
+        {
+          "function": "valid_same_target",
+          "value": "{'nested': {'item': '2'}}",
+          "exception": null
+        },
+        {
+          "function": "invalid_unrelated_condition",
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "invalid_unrelated_walrus",
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "invalid_lambda_value",
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        }
+      ]
+    }
+  },
+  "regression": {
+    "test_id": "tests/test_functional.py::test_functional[used_before_assignment_ternary]",
+    "same_fixture_blob": "420b4363f3baab770272d64cd4b13cc0710025ab",
+    "same_expected_blob": "77435287ef19c3b4c90db2df8521fade3779fe26",
+    "baseline": {
+      "phase": "committed-before",
+      "command": [
+        "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_functional.py",
+        "-k",
+        "used_before_assignment_ternary",
+        "-q",
+        "-o",
+        "addopts="
+      ],
+      "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+      "started_at": "2026-11-05T05:28:24Z",
+      "finished_at": "2026-11-05T05:28:30Z",
+      "exit_code": 1,
+      "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-committed-before.log",
+      "commit": "4a1841fac4d30bd68d6225cb92c6b6fc0a136137",
+      "status": "",
+      "imports": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\npylint 4.2.0-dev0 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish\\pylint\\__init__.py\nastroid 4.3.4 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py\npytest 9.1.1 coverage 7.16.1\n",
+      "environment": {
+        "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish;E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps",
+        "PYLINTHOME": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-runtime-cache",
+        "PYTHONIOENCODING": "utf-8",
+        "COVERAGE_FILE": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-committed-before.coverage"
+      },
+      "fixture_blob": "420b4363f3baab770272d64cd4b13cc0710025ab",
+      "expected_blob": "77435287ef19c3b4c90db2df8521fade3779fe26",
+      "fixture_sha256": "b6bf4aefdec49d587ca13dfddbe147da5996e5e062f9f34d76fbeffea3b43dcd"
+    },
+    "final": {
+      "phase": "final",
+      "command": [
+        "E:\\zcode-PR\\workspaces\\pylint-venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_functional.py",
+        "tests/checkers/unittest_variables.py",
+        "-k",
+        "used_before_assignment or unittest_variables",
+        "--cov=pylint",
+        "--cov-branch",
+        "--cov-report=json:E:/zcode-PR/work/backlog-20261105/ci/pylint-final-coverage.json",
+        "--cov-report=term",
+        "-q",
+        "-o",
+        "addopts="
+      ],
+      "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+      "started_at": "2026-11-05T05:29:21Z",
+      "finished_at": "2026-11-05T05:29:51Z",
+      "exit_code": 0,
+      "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-final.log",
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "status": "",
+      "imports": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\npylint 4.2.0-dev0 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish\\pylint\\__init__.py\nastroid 4.3.4 E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps\\astroid\\__init__.py\npytest 9.1.1 coverage 7.16.1\n",
+      "environment": {
+        "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish;E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-deps",
+        "PYLINTHOME": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-runtime-cache",
+        "PYTHONIOENCODING": "utf-8",
+        "COVERAGE_FILE": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-final.coverage"
+      },
+      "fixture_blob": "420b4363f3baab770272d64cd4b13cc0710025ab",
+      "expected_blob": "77435287ef19c3b4c90db2df8521fade3779fe26",
+      "fixture_sha256": "b6bf4aefdec49d587ca13dfddbe147da5996e5e062f9f34d76fbeffea3b43dcd"
+    },
+    "before_failure": "Seven expected E0601 diagnostics missing at lines 78,85,93,99,105,125,146; no unrelated errors.",
+    "final_summary": "42 passed, 2 skipped, 962 deselected; full variables checker unit-test file plus used_before_assignment functional tests.",
+    "actual_fixture_runtime": {
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "fixture": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish\\tests\\functional\\u\\used\\used_before_assignment_ternary.py",
+      "fixture_sha256": "b6bf4aefdec49d587ca13dfddbe147da5996e5e062f9f34d76fbeffea3b43dcd",
+      "ran_at": "2026-11-05T05:30:54.365138+00:00",
+      "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+      "cases": [
+        {
+          "function": "nested_dict_unrelated_condition",
+          "arguments": [
+            true
+          ],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_unrelated_walrus",
+          "arguments": [],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_deferred_lambda",
+          "arguments": [
+            true
+          ],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_short_circuit",
+          "arguments": [
+            true
+          ],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_read_in_test",
+          "arguments": [],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_conditional_binding",
+          "arguments": [
+            false
+          ],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_short_circuit_binding",
+          "arguments": [
+            false
+          ],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_lambda_local_binding",
+          "arguments": [],
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        },
+        {
+          "function": "nested_dict_value_valid",
+          "arguments": [],
+          "value": "None",
+          "exception": null
+        },
+        {
+          "function": "nested_container_value_valid",
+          "arguments": [],
+          "value": "None",
+          "exception": null
+        },
+        {
+          "function": "nested_dict_else_valid",
+          "arguments": [],
+          "value": "{'nested': {'item': None}}",
+          "exception": null
+        },
+        {
+          "function": "nested_dict_else_call_valid",
+          "arguments": [],
+          "value": "{'nested': {'item': 'None'}}",
+          "exception": null
+        }
+      ],
+      "summary": "8 negative functions raise UnboundLocalError; 4 positive functions execute without error"
+    },
+    "scope": "Local Windows CPython 3.12.4 and official astroid 4.3.4, actual Pylint source and dependencies; no claim of full-suite or Ubuntu CI verification."
+  },
+  "code_checks": [
+    {
+      "tool": "ruff",
+      "version": "0.17.2",
+      "command": [
+        "C:\\Users\\ROG\\.local\\bin\\uv.exe",
+        "--no-managed-python",
+        "run",
+        "--no-project",
+        "--python",
+        "D:\\python\\python.exe",
+        "--with",
+        "ruff==0.17.2",
+        "ruff",
+        "check",
+        "--force-exclude",
+        "pylint/checkers/variables.py",
+        "tests/functional/u/used/used_before_assignment_ternary.py"
+      ],
+      "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+      "started_at": "2026-11-05T05:29:38Z",
+      "finished_at": "2026-11-05T05:29:38Z",
+      "exit_code": 0,
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-ruff-final.log"
+    },
+    {
+      "tool": "black",
+      "version": "26.10.1",
+      "command": [
+        "C:\\Users\\ROG\\.local\\bin\\uv.exe",
+        "--no-managed-python",
+        "run",
+        "--no-project",
+        "--python",
+        "D:\\python\\python.exe",
+        "--with",
+        "black==26.10.1",
+        "black",
+        "--check",
+        "--fast",
+        "--workers",
+        "1",
+        "pylint/checkers/variables.py"
+      ],
+      "cwd": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+      "started_at": "2026-11-05T05:29:39Z",
+      "finished_at": "2026-11-05T05:29:41Z",
+      "exit_code": 0,
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "log": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-black-final.log"
+    }
+  ],
+  "coverage": {
+    "raw_json": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-final-coverage.json",
+    "data_file": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-final.coverage",
+    "audit": {
+      "source": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-11770-publish",
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "scopes": [
+        {
+          "label": "full_pr",
+          "base": "278fc1bec30e8dba13b073e2b43dbb98daacc8cd",
+          "changed_lines": [
+            2577,
+            2623,
+            2624,
+            2625,
+            2626,
+            2627,
+            2628,
+            2629,
+            2630,
+            2631,
+            2632,
+            2633,
+            2634,
+            2635,
+            2636,
+            2637,
+            2638,
+            2639,
+            2640,
+            2641,
+            2642,
+            2643,
+            2644,
+            2645,
+            2646,
+            2647,
+            2648,
+            2649,
+            2650,
+            2651,
+            2652,
+            2653,
+            2654,
+            2655,
+            2667,
+            2677,
+            2678,
+            2679
+          ],
+          "coverable_lines": [
+            2623,
+            2632,
+            2652,
+            2653
+          ],
+          "missing_lines": [],
+          "changed_line_missing_branches": [],
+          "changed_line_executed_branches": []
+        },
+        {
+          "label": "follow_up",
+          "base": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+          "changed_lines": [
+            2577,
+            2623,
+            2624,
+            2625,
+            2626,
+            2627,
+            2628,
+            2629,
+            2630,
+            2632,
+            2633,
+            2634,
+            2635,
+            2636,
+            2637,
+            2638,
+            2639,
+            2640,
+            2641,
+            2642,
+            2643,
+            2644,
+            2645,
+            2646,
+            2648,
+            2649,
+            2650,
+            2653,
+            2654,
+            2655,
+            2667,
+            2679
+          ],
+          "coverable_lines": [
+            2623,
+            2632,
+            2653
+          ],
+          "missing_lines": [],
+          "changed_line_missing_branches": [],
+          "changed_line_executed_branches": []
+        }
+      ],
+      "limitation": "This is local Windows Python 3.12 coverage for the targeted selection, not the Ubuntu Codecov upload. Python coverage reports generator expressions as their containing line; behavioral guard outcomes are also tested by real functional negative and positive cases."
+    },
+    "conclusion": "No missing coverable changed lines and no reported missing branch arcs on changed lines, for both the full PR and this follow-up. Supplemental native CPython3.12 sys.monitoring.BRANCH measurement on real Pylint inputs observes all helper guard directions with zero missing conditional edges; coverage.py itself records this generator expression as one executable line and zero branch arcs.",
+    "supplemental_native_branch_trace": {
+      "path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\final-monitoring-guard-trace.json",
+      "commit": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "missing_conditional_edges": 0,
+      "scope_false_case": "nested_dict_lambda_local_binding, new formal functional fixture at line146",
+      "body_descendant_true_case": "Original nested_dict_value_valid str(var) body at line50; initial sys.settrace miss was an instrumentation artifact, corrected by native sys.monitoring.BRANCH"
+    },
+    "no_coverage_exclusions_added": true
+  },
+  "independent_review": {
+    "result_path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\result.json",
+    "final_source_evidence": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-review\\final-source-verification.json",
+    "decision": "No further concrete blocking source finding within the final limited nested-literal scope; 21 real runtime/Pylint CLI probes match expected results, with no monkeypatches.",
+    "human_review": false
+  },
+  "limitations": [
+    "Conservative extension: wrapped Compare tests and reads outside the conditional's own branches retain earlier false positives.",
+    "Existing lambda/default, statement-if/loop and exception-flow consumption limits are not expanded into a general CFG change.",
+    "Local generator internal guard arcs are not separately enumerated by coverage.py, but all directions were observed with supplemental native sys.monitoring.BRANCH on real Pylint inputs; upstream Codecov has not run on this unpublished commit.",
+    "Required status checks via classic branch protection remain unknown after HTTP403; no bypass was attempted.",
+    "Black's format-only check used --fast with the exact configured version because local Python3.12 is older than configured Python3.15 formatting target."
+  ],
+  "actual_body_path": "E:\\zcode-PR\\work\\backlog-20261105\\ci\\pylint-body.md",
+  "ai_assistance": "Codex prepared and automatically reviewed the follow-up; original PR states ZCode agent assistance. No human-review attestation.",
+  "publication": {
+    "done": false,
+    "no_github_writes": true,
+    "remote_head_verified_at": "2026-11-05T05:30:55Z",
+    "remote_head": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+    "fast_forward_from_remote": true,
+    "root_conditions": [
+      "Review coverage limitations and supplemental real-execution guard trace against repository policy",
+      "Run contributions quality_check on the current final commit and actual body",
+      "Recheck current remote head and collision evidence immediately before ordinary fast-forward push",
+      "Publish actual accurate body and let new CI run"
+    ],
+    "claim": "pylint-dev/pylint#11770 retained pending root publication to avoid concurrent changes; release after root push or explicit abandonment."
+  }
+}
