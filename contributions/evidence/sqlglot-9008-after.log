@@ -1,0 +1,7 @@
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+test_function_parameter_mode_without_copy (tests.dialects.test_postgres.TestPostgres.test_function_parameter_mode_without_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+OK

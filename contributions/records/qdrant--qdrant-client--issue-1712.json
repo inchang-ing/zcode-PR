@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "qdrant--qdrant-client--issue-1712",
+  "repo": "qdrant/qdrant-client",
+  "issue": 1712,
+  "pr": 1714,
+  "title": "Bare host:port URL rejected as unknown scheme",
+  "kind": "bug",
+  "problem_type": "url-scheme-parsing",
+  "approach": "prefix-authority",
+  "created_at": "2026-11-24T17:50:57+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-24T17:51:00+00:00",
+    "summary": "No CONTRIBUTING.md, AGENTS.md or AI policy at repo root. .github/PULL_REQUEST_TEMPLATE.md requires branching from dev (PR opened against dev, branch cut from origin/dev f8efd9af), no duplicate PR, tests for core changes. repository_policy.policy_reason empty; no DCO requirement found; git identity inchang-ing <197932532+inchang-ing@users.noreply.github.com>. PR body records AI-assisted investigation verbatim.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/blob/dev/.github/PULL_REQUEST_TEMPLATE.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-24T17:51:00+00:00",
+    "summary": "Issue #1712 OPEN, no assignee, no blocking labels, zero comments claiming; timeline cross-referenced scan showed no same-repo competing PR for the bare-host URL defect. session_claims atomically claimed the key before editing. Same-repo in-flight count was 1 (<2) at claim time, so capacity ALLOW. PR #1714 is our own; no second PR on the issue.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/qdrant/qdrant-client/issues/1712"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority",
+    "summary": "Repro before fix: url='qdrant:6333' raised ValueError Unknown scheme: qdrant in both QdrantClient and AsyncQdrantClient while localhost:6333 / qdrant.internal:6333 resolved. Fix: prefix '//' when url has no '://' and does not start with '/', in both remote clients. Withdrawal check on origin/dev: reverting the two source edits makes both new tests fail (2 failed); restoring makes both pass (2 passed). Seven URL forms verified sync==async (bare host, dotted host, http/https, 127.0.0.1); host='http://...' still rejected. AST clean on all four files; ruff 0.4.3 no new findings in changed lines. Full test_qdrant_client.py has pre-existing Windows-local failures (sandbox sqlite .lock / tests needing live server); representative case also fails on unmodified base.",
+    "base_commit": "f8efd9af6162a5051407a8aff4a03be1fd3ac245",
+    "before": {
+      "commit": "f8efd9af6162a5051407a8aff4a03be1fd3ac245",
+      "command": "qdrant_venv/Scripts/python.exe -m pytest tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority -q (source edits withdrawn)",
+      "environment": "Windows Git Bash, Python 3.13.14 venv work/qdrant_venv, urllib3 2.8.0",
+      "test_case": "tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority",
+      "ran_at": "2026-11-24T17:52:00+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/qdrant-1714-barehost-before.log",
+        "sha256": "0ed28fd8c1f714e2dfa22fc2e5784dc36b36aa8deb0dd76c4ed6ea00bffc9274"
+      }
+    },
+    "after": {
+      "commit": "97acb86c36aef0931a6a626a3b421098c8208def",
+      "command": "qdrant_venv/Scripts/python.exe -m pytest tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority -q",
+      "environment": "Windows Git Bash, Python 3.13.14 venv work/qdrant_venv, urllib3 2.8.0",
+      "test_case": "tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority",
+      "ran_at": "2026-11-24T17:52:30+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/qdrant-1714-barehost-after.log",
+        "sha256": "8b1a091fea903c66646e9d0ddb8bc394acf580d3d8ecf5b8298a1ac6c0173cac"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-24T17:52:45+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [],
+  "provenance": [],
+  "submission": {
+    "head": "97acb86c36aef0931a6a626a3b421098c8208def",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/qdrant--qdrant-client--issue-1712--body-d9ce35180a5ec3f39dc1ec2ad0a20952fc108af2ce3929b09b12afba53c9d514.md",
+      "sha256": "d9ce35180a5ec3f39dc1ec2ad0a20952fc108af2ce3929b09b12afba53c9d514"
+    },
+    "claims": [
+      {
+        "text": "Withdrawal check: reverting the two source edits makes both new tests fail (`Unknown scheme: qdrant`); restoring them makes both pass (2 failed -> 2 passed).",
+        "run": "after"
+      },
+      {
+        "text": "After the change all three resolve to the expected `http://...` URIs in both clients; `http://` and `https://` URLs, dotted hosts and `127.0.0.1` are unchanged, and `host=\"http://...\"` is still rejected.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Environment note: the full `tests/test_qdrant_client.py` run has pre-existing Windows-local failures (sandbox sqlite `.lock` and tests needing a live Qdrant/gRPC server); a representative failing case also fails on the unmodified base, so those are unrelated to this change."
+    ],
+    "feedback": []
+  }
+}

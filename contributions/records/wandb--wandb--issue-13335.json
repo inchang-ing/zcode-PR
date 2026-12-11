@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "id": "wandb--wandb--issue-13335",
+  "repo": "wandb/wandb",
+  "issue": 13335,
+  "pr": 13336,
+  "title": "Interactive wandb init crashes because Projects is not Sized",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "materialize-iterator",
+  "created_at": "2026-12-02T13:15:23+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:15:23.330168+00:00",
+    "summary": "Read current target-main CONTRIBUTING and project configuration. Follow conventional commits, focused tests/lint, changelog and honest AI disclosure. External contributors cannot run system tests. No current contributor AI prohibition or personal-review attestation requirement found in these sources. This is maintenance of an existing PR, not a new submission.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-current-policy-bfe8ebccc09bc77c.md",
+        "sha256": "bfe8ebccc09bc77c4672ee0c29617bc9d7dafae455f7183b1ec3a913494c8496"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/wandb/wandb/blob/64d671476d46f9dee0d83bd579bcd9bddb5cecc9/CONTRIBUTING.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:15:23.330168+00:00",
+    "summary": "Bounded same-issue search returns only own PR13336; open paginator search returns unrelated artifact/reports/runs pagination work. Issue remains open, comments contain a workaround and no competing implementation claim. Current main still fails all three exact regressions. No equivalent projects CLI fix found in this bounded check.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-current-gate-f1d12f4dae20a926.json",
+        "sha256": "f1d12f4dae20a9264949ed9798c56371f5a7c4e34eed12e6683af621e20633ba"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-red-log-f19ec0e978df0dc1.log",
+        "sha256": "f19ec0e978df0dc10bcda8ad057b4557c985962098e1dc2415bceab4d18f71f6"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "wandb-13335-cli-empty-populated-sized-return-3",
+    "summary": "Same final regression test blob and same environment: current-main test-only baseline74108d9 three intended TypeError failures; final00099ed three passes. Complete CLI file40passed/2skipped/1xpassed with exit0; selected cases cover projects11/11statements and6/6branches. Ruff0.16.5 check/format passed for two changed Python files. Full SDK/Linux/live service/full interactive init not verified.",
+    "before": {
+      "commit": "74108d9c631f480bde2a3e0b84d837650f303d47",
+      "command": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-env\\Scripts\\python.exe -m pytest -q tests/unit_tests/test_cli.py::test_projects_with_empty_unsized_paginator tests/unit_tests/test_cli.py::test_projects_with_populated_unsized_paginator tests/unit_tests/test_cli.py::test_projects_display_false_returns_sized_collection --timeout=45 --cov=wandb.cli.cli --cov-branch --cov-report=json:E:\\zcode-PR\\work\\backlog-20261202-b\\working-coverage.json --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\working-junit.xml",
+      "environment": "Windows Windows-11-10.0.26100-SP0; CPython3.12.4; isolated uv environment, runtime dependencies from current pyproject; actual checkout module paths and full dependency snapshot archived.",
+      "test_case": "wandb-13335-cli-empty-populated-sized-return-3",
+      "ran_at": "2026-12-02T13:11:15.846406+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-red-log-f19ec0e978df0dc1.log",
+        "sha256": "f19ec0e978df0dc10bcda8ad057b4557c985962098e1dc2415bceab4d18f71f6"
+      }
+    },
+    "after": {
+      "commit": "00099ed605b5a111912d73c2874481da44c8044e",
+      "command": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-env\\Scripts\\python.exe -m pytest -q tests/unit_tests/test_cli.py::test_projects_with_empty_unsized_paginator tests/unit_tests/test_cli.py::test_projects_with_populated_unsized_paginator tests/unit_tests/test_cli.py::test_projects_display_false_returns_sized_collection --timeout=45 --cov=wandb.cli.cli --cov-branch --cov-report=json:E:\\zcode-PR\\work\\backlog-20261202-b\\working-coverage.json --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\working-junit.xml",
+      "environment": "Windows Windows-11-10.0.26100-SP0; CPython3.12.4; isolated uv environment, runtime dependencies from current pyproject; actual checkout module paths and full dependency snapshot archived.",
+      "test_case": "wandb-13335-cli-empty-populated-sized-return-3",
+      "ran_at": "2026-12-02T13:11:31.960911+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-green-log-53a4cd95f432ce84.log",
+        "sha256": "53a4cd95f432ce8467d46909d276c6994a7bd3439657603349adf3865f10f1c8"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T13:15:23.330168+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "The code-owner bot lists approval from wandb/sdk-team as still required; no human PR reviews or inline requests were returned by the current read. This is an approval wait, not an instruction to change code.",
+        "observed_at": "2026-12-02T13:15:23.330168+00:00",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/wandb/wandb/pull/13336#issuecomment-6720083939"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/wandb-13335-20261202-current-gate-f1d12f4dae20a926.json",
+            "sha256": "f1d12f4dae20a9264949ed9798c56371f5a7c4e34eed12e6683af621e20633ba"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Published verified00099ed by ordinary FF from5419069; remote SHA and exact body read back. Conflict cleared, current checks2success/1neutral; code-owner approval from upstream SDK team remains. No upstream merge or public comments issued.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/wandb/wandb/pull/13336"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/wandb-13335-20261202-published-e35b0f7e5e54eb9c.json",
+        "sha256": "e35b0f7e5e54eb9c7e26a546fba97bb295dab3588e919b8b91e83a2a04ce6cfb"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for upstream wandb/sdk-team code-owner review and any maintainer-enabled CI."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-red-log-f19ec0e978df0dc1.log",
+      "sha256": "f19ec0e978df0dc10bcda8ad057b4557c985962098e1dc2415bceab4d18f71f6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-red-junit-5198cf1863e5eb20.xml",
+      "sha256": "5198cf1863e5eb20cd2efc6667da4e2c60520a143740269a44ead97cc20ef320"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-green-log-53a4cd95f432ce84.log",
+      "sha256": "53a4cd95f432ce8467d46909d276c6994a7bd3439657603349adf3865f10f1c8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-green-junit-d35e9e44339a5fe9.xml",
+      "sha256": "d35e9e44339a5fe949731b4424b7633db4d855867adfbf505e2a4c9966b9312c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-green-coverage-028c8881775a8314.json",
+      "sha256": "028c8881775a83140e2862251eecd4fe7ae55aed28f11b8c071ab7f5271e47cb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-full-cli-7e25cfc79eb0449a.log",
+      "sha256": "7e25cfc79eb0449a26c642a06c7c08d3f56ec5e6bb3bc5387b59b720f5fd440a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-full-cli-junit-b4d7a76ab74d39ae.xml",
+      "sha256": "b4d7a76ab74d39ae307dc92ca0f1c035b452283275e6f52bda139a1cd74133c2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-lint-e4712fee68731e9c.log",
+      "sha256": "e4712fee68731e9c783fbaf7179c8c99a37038b9a3801337b2a29a8af3520aef"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-format-53dc56810936e483.log",
+      "sha256": "53dc56810936e4838cee32f594f771dec25f5dee16b65d443b22c9d599b2b22d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-dependencies-5a2050ad7d7f42bb.txt",
+      "sha256": "5a2050ad7d7f42bb76db769f58cd2185ea74005b4be3ca84b07f335ebab4a103"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-validation-94ede4b41f3c7c33.json",
+      "sha256": "94ede4b41f3c7c33157263809cc3a90b9af9f1f22c19081d798f9d5560a031c8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-independent-review-5a1aa6ae3ba3e392.json",
+      "sha256": "5a1aa6ae3ba3e39274cbead91fda2039cd1ffba2bfe3dba7d8fcd144573fa445"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-current-gate-f1d12f4dae20a926.json",
+      "sha256": "f1d12f4dae20a9264949ed9798c56371f5a7c4e34eed12e6683af621e20633ba"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-current-policy-bfe8ebccc09bc77c.md",
+      "sha256": "bfe8ebccc09bc77c4672ee0c29617bc9d7dafae455f7183b1ec3a913494c8496"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb-13335-20261202-published-e35b0f7e5e54eb9c.json",
+      "sha256": "e35b0f7e5e54eb9c7e26a546fba97bb295dab3588e919b8b91e83a2a04ce6cfb"
+    }
+  ],
+  "submission": {
+    "head": "00099ed605b5a111912d73c2874481da44c8044e",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/wandb--wandb--issue-13335--body-d3a27d568a5f5995e45e3c197928602646997a8f3d515e7dc37dcf7bfff270b3.md",
+      "sha256": "d3a27d568a5f5995e45e3c197928602646997a8f3d515e7dc37dcf7bfff270b3"
+    },
+    "claims": [
+      {
+        "text": "The three regression tests passed on `00099ed`.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Linux, the complete SDK suite, live service access, and the full interactive\ninitialization path were not verified in this targeted run. The three\nregressions exercise the real CLI callback with a lazy, unsized API stand-in.",
+      "this is not whole-CLI or whole-SDK coverage.",
+      "40 passed, 2 skipped, 1 xpassed;"
+    ],
+    "feedback": [
+      {
+        "fingerprint": "ca1ac4b796f5f236993f2fa81450bd5f0349f4a8c361df67d0c1296e2a059628",
+        "request": "The code-owner bot lists approval from wandb/sdk-team as still required; no human PR reviews or inline requests were returned by the current read. This is an approval wait, not an instruction to change code.",
+        "status": "not_actionable",
+        "summary": "A code-owner approval must be supplied by the upstream SDK team. It is not a code revision request and cannot be self-approved by the contributor. The pending approval is preserved; no reviewer or team ping is sent.",
+        "test_case": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+[31mF[0m[31m                                                                        [100%][0m
+================================== FAILURES ===================================
+[31m[1m_________________ test_options_on_service_root_does_not_raise _________________[0m
+
+self = ServiceModel(s3), operation_name = None
+
+    [0m[37m@instance_cache[39;49;00m[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92moperation_model[39;49;00m([96mself[39;49;00m, operation_name):[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+>           model = [96mself[39;49;00m._service_description[[33m'[39;49;00m[33moperations[39;49;00m[33m'[39;49;00m][operation_name][90m[39;49;00m
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE           KeyError: None[0m
+
+[1m[31mwork_venv\Lib\site-packages\botocore\model.py[0m:374: KeyError
+
+[33mDuring handling of the above exception, another exception occurred:[0m
+
+self = <moto.s3.responses.S3Response object at 0x0000023A51DE9310>
+action_result = <moto.core.responses.ActionResult object at 0x0000023A531CDD30>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mserialized[39;49;00m([96mself[39;49;00m, action_result: ActionResult) -> TYPE_RESPONSE:[90m[39;49;00m
+        service_model = get_service_model([96mself[39;49;00m.boto3_service_name)[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+>           operation_model = service_model.operation_model([96mself[39;49;00m._get_action())[90m[39;49;00m
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+
+[1m[31mmoto\core\responses.py[0m:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+[1m[31mwork_venv\Lib\site-packages\botocore\utils.py[0m:1505: in _cache_guard
+    [0mresult = func([96mself[39;49;00m, *args, **kwargs)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\core\model.py[0m:118: in operation_model
+    [0moperation_model = [96msuper[39;49;00m().operation_model(operation_name)[90m[39;49;00m
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\botocore\utils.py[0m:1505: in _cache_guard
+    [0mresult = func([96mself[39;49;00m, *args, **kwargs)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ServiceModel(s3), operation_name = None
+
+    [0m[37m@instance_cache[39;49;00m[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92moperation_model[39;49;00m([96mself[39;49;00m, operation_name):[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            model = [96mself[39;49;00m._service_description[[33m'[39;49;00m[33moperations[39;49;00m[33m'[39;49;00m][operation_name][90m[39;49;00m
+        [94mexcept[39;49;00m [96mKeyError[39;49;00m:[90m[39;49;00m
+>           [94mraise[39;49;00m OperationNotFoundError(operation_name)[90m[39;49;00m
+[1m[31mE           botocore.model.OperationNotFoundError: None[0m
+
+[1m[31mwork_venv\Lib\site-packages\botocore\model.py[0m:376: OperationNotFoundError
+
+[33mDuring handling of the above exception, another exception occurred:[0m
+
+    [0m[37m@mock_aws[39;49;00m[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mtest_options_on_service_root_does_not_raise[39;49;00m():[90m[39;49;00m
+        [90m# Regression: 5.2.6 switched _get_action() to router-only resolution, so an[39;49;00m[90m[39;49;00m
+        [90m# OPTIONS request to the S3 service root (no bucket) could not be mapped to[39;49;00m[90m[39;49;00m
+        [90m# an operation and crashed in serialized() with an AssertionError. It must[39;49;00m[90m[39;49;00m
+        [90m# behave like GET / and return the list of buckets instead.[39;49;00m[90m[39;49;00m
+>       response = requests.options([33m"[39;49;00m[33mhttps://s3.amazonaws.com/[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+
+[1m[31mtests\test_s3\test_s3.py[0m:3711: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+[1m[31mwork_venv\Lib\site-packages\requests\api.py[0m:99: in options
+    [0m[94mreturn[39;49;00m request([33m"[39;49;00m[33moptions[39;49;00m[33m"[39;49;00m, url, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\requests\api.py[0m:71: in request
+    [0m[94mreturn[39;49;00m session.request(method=method, url=url, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\requests\sessions.py[0m:651: in request
+    [0mresp = [96mself[39;49;00m.send(prep, **send_kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\requests\sessions.py[0m:784: in send
+    [0mr = adapter.send(request, **kwargs)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\responses\__init__.py[0m:1215: in send
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._on_request(adapter, request, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mwork_venv\Lib\site-packages\responses\__init__.py[0m:1148: in _on_request
+    [0mrequest, match.get_response(request)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\core\custom_responses_mock.py[0m:31: in get_response
+    [0mresult = [96mself[39;49;00m.callback(request)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\core\botocore_stubber.py[0m:68: in process_prepared_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.process_request(aws_request)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\core\botocore_stubber.py[0m:110: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto\s3\responses.py[0m:381: in bucket_dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m().bucket_response(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\s3\responses.py[0m:405: in bucket_response
+    [0mresponse = [96mself[39;49;00m._bucket_response(request, full_url)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\s3\responses.py[0m:436: in _bucket_response
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.all_buckets()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto\s3\responses.py[0m:271: in all_buckets
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.serialized([90m[39;49;00m
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <moto.s3.responses.S3Response object at 0x0000023A51DE9310>
+action_result = <moto.core.responses.ActionResult object at 0x0000023A531CDD30>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mserialized[39;49;00m([96mself[39;49;00m, action_result: ActionResult) -> TYPE_RESPONSE:[90m[39;49;00m
+        service_model = get_service_model([96mself[39;49;00m.boto3_service_name)[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            operation_model = service_model.operation_model([96mself[39;49;00m._get_action())[90m[39;49;00m
+        [94mexcept[39;49;00m OperationNotFoundError:[90m[39;49;00m
+>           [94massert[39;49;00m [96misinstance[39;49;00m(action_result.result, [96mException[39;49;00m)[90m[39;49;00m
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE           AssertionError[0m
+
+[1m[31mmoto\core\responses.py[0m:443: AssertionError
+[36m[1m=========================== short test summary info ===========================[0m
+[31mFAILED[0m tests/test_s3/test_s3.py::[1mtest_options_on_service_root_does_not_raise[0m - AssertionError
+[31m[31m[1m1 failed[0m[31m in 1.89s[0m[0m

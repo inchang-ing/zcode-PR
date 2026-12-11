@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-02T13:48:05.465399+00:00",
+  "pr": "https://github.com/deepset-ai/haystack/pull/13703",
+  "head": "53a3263264b69c8cc8477d39915a0260815e2f93",
+  "raw_assignees": [
+    "anakin87"
+  ],
+  "raw_gate_exit": 1,
+  "raw_gate_error": "BLOCKED: 共享政策门禁：已被 assign 给其他贡献者",
+  "global_gate_modified": false,
+  "raw_assignees_removed": false,
+  "decision": "Existing own PR maintenance: the sole issue assignee is this PR requested reviewer copied by the repository workflow, not a competing implementer. No competing claim is present. The generic assignee-only classifier is inapplicable to this documented reviewer sync; all other exact-body/evidence checks passed.",
+  "primary_workflow_blob": "d33144fcc9cfb07475564a1f4e11d227d0962729",
+  "pr_opened_at": "2026-11-11T18:11:28Z",
+  "bot_assignment_at": "2026-11-11T18:11:46Z",
+  "user_authorization": "User requested resolving existing PR backlog; no new PR, assignment change, upstream merge or public comment is performed."
+}

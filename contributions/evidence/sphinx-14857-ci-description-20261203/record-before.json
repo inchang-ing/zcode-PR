@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "sphinx-doc--sphinx--issue-14856",
+  "repo": "sphinx-doc/sphinx",
+  "issue": 14856,
+  "pr": 14857,
+  "title": "Callable[..., T] rendered as Callable[[...], T]",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "guard-bare-ellipsis-param",
+  "created_at": "2026-11-17T18:30:00+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-17T19:16:00+00:00",
+    "summary": "Live check of sphinx-doc/sphinx: no AGENTS.md, CONTRIBUTING.rst points to https://www.sphinx-doc.org/en/master/internals/contributing.html which invites fork-and-PR with no assignment gate, no ready label, no AI/LLM policy, no DCO/Signed-off-by requirement, direct PR to master allowed. repository_policy.policy_reason(sphinx-doc/sphinx) is empty. 8101 stars, Python library, default branch master, remote HEAD 035a07c32. Only one existing in-flight PR (#14752), below the per-repo hard cap of 2.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://www.sphinx-doc.org/en/master/internals/contributing.html"
+      }
+    ],
+    "labels": [
+      "type:bug"
+    ],
+    "assignees": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-17T19:16:00+00:00",
+    "summary": "Issue #14856 OPEN, author dvarrazzo, no assignee, label type:bug only. claim_check CLEAR (0 comments, none claimed). Timeline has no same-repo cross-referenced PR; near-number PRs +1/+2/+3/+4 (14857-14860) all 404. Issue body has no soft claim (SOFT regex: no match). session_claims claimed the key before editing. No competing PR; no other claim signal.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/sphinx-doc/sphinx/issues/14856"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable and tests/test_util/test_util_typing.py::test_restify_type_hints_Callable",
+    "summary": "Bug reproduced on unmodified master 035a07c32: stringify_annotation of collections.abc.Callable[..., int] returns '~collections.abc.Callable[[...], int]' and restify returns '[[...], int]'. With the corrected assertions present on base source the two Callable tests fail (2 failed); after the fix they pass (2 passed). Whole typing module 34 passed; tests/test_util/ full directory 229 passed, 1 skipped, 1 xfailed. Concrete Callable[[int], str] and empty Callable[[], int] render unchanged after the fix. ast.parse clean on both changed .py files; CHANGES.rst LF-only.",
+    "base_commit": "035a07c32c3241fd3356f4d827800c1f88525272",
+    "before": {
+      "commit": "035a07c32c3241fd3356f4d827800c1f88525272",
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable tests/test_util/test_util_typing.py::test_restify_type_hints_Callable -q",
+      "environment": "Windows (Git Bash), Python 3.13.14 venv at src/sphinx/.venv with pytest; base run in detached worktree work/sphinx14856-base-wt (base source + new tests), after run in src/sphinx at the fix commit.",
+      "test_case": "tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable and tests/test_util/test_util_typing.py::test_restify_type_hints_Callable",
+      "ran_at": "2026-11-17T19:15:00+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/sphinx-14856-callable-before.log",
+        "sha256": "78605e53cd8182e4e9845393ac8a8f433a3fa3c3f3a2e99f9e11e6e0329d3eca"
+      }
+    },
+    "after": {
+      "commit": "e1cb005921b70ebaf1ea0ab99d5ed81b9b52bb50",
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable tests/test_util/test_util_typing.py::test_restify_type_hints_Callable -q",
+      "environment": "Windows (Git Bash), Python 3.13.14 venv at src/sphinx/.venv with pytest; base run in detached worktree work/sphinx14856-base-wt (base source + new tests), after run in src/sphinx at the fix commit.",
+      "test_case": "tests/test_util/test_util_typing.py::test_stringify_type_hints_Callable and tests/test_util/test_util_typing.py::test_restify_type_hints_Callable",
+      "ran_at": "2026-11-17T19:16:00+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/sphinx-14856-callable-after.log",
+        "sha256": "03f7b690fbd4d34690e565d0a9eef4d6dd7b86898d4246c559dcb83a98d23206"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-17T19:16:00+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/sphinx-doc/sphinx/issues/14856"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/sphinx-doc/sphinx/issues/9418"
+    }
+  ],
+  "submission": {
+    "head": "e1cb005921b70ebaf1ea0ab99d5ed81b9b52bb50",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/sphinx-doc--sphinx--issue-14856--body-8495fe52e5a9ad5246d47063c5d29ab0ab16514d5cd2112beda599939b8ed5c0.md",
+      "sha256": "8495fe52e5a9ad5246d47063c5d29ab0ab16514d5cd2112beda599939b8ed5c0"
+    },
+    "claims": [
+      {
+        "text": "Regression red/green on the exact tests: with the old code and the corrected\n  assertions, `test_stringify_type_hints_Callable` and\n  `test_restify_type_hints_Callable` fail (`2 failed, 32 passed`); after the\n  fix the whole module passes (`34 passed`).",
+        "run": "after"
+      },
+      {
+        "text": "`tests/test_util/` full directory: `229 passed, 1 skipped, 1 xfailed`.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Repro from the issue now returns `~collections.abc.Callable[..., int]` and\n  `~typing.Callable[..., int]`; concrete (`Callable[[int], str]`) and empty\n  (`Callable[[], int]`) forms render unchanged."
+    ],
+    "feedback": []
+  }
+}

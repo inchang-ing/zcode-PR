@@ -58,3 +58,13 @@ __pycache__/
 
 # 统一任务存储迁移的本机原始备份（保留在磁盘，不随代码发布）
 /task_state.backups/
+# Local-only material and downloaded tools
+/.workbuddy/
+/.cache/
+/bin/
+/src/
+/_*/
+/work_queue_view.json
+.env
+.env.*
+!.env.example

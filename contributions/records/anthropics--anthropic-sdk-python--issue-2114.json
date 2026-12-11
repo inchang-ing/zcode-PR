@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "anthropics--anthropic-sdk-python--issue-2114",
+  "repo": "anthropics/anthropic-sdk-python",
+  "issue": 2114,
+  "pr": null,
+  "title": "Bedrock drops beta headers configured on the client",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "header-layer-merge",
+  "created_at": "2026-12-03T02:46:28+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-03T02:50:22.429703+00:00",
+    "summary": "Current CONTRIBUTING.md and full root CLAUDE.md read; handwritten lib/ and tests/lib/ allowed; official scripts used. No root AGENTS or human-attestation gate found. Release note in PR description avoids editing release-please-owned changelog.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/qualification.json",
+        "sha256": "5ebe246b6443c6fe737b6e8d092e330d1b989d44a34d6650f1c0d4ee61dd43ca"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/current-CLAUDE.md",
+        "sha256": "a427c9bb5dc16486e6227ae0967e99ad50241cb10520bd95638d383a16c7aae4"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-03T02:50:22.429703+00:00",
+    "summary": "Five checks complete: issue number, keywords, empty timeline/comments, all193 open PR file inventories and11 same-file production patches, default-header failure signature. Final193 heads unchanged; no issue2114 PR/assignee/comment. Older2024/2062 address only whitespace of per-request betas; not merged into this patch.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/qualification.json",
+        "sha256": "5ebe246b6443c6fe737b6e8d092e330d1b989d44a34d6650f1c0d4ee61dd43ca"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/final-collision.json",
+        "sha256": "40d4f3140a7d7a49e0746d1cea844799877995e8f700b2cd40e88127344e1be8"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "tests/lib/test_bedrock.py::{test_client_beta_headers_are_lifted,test_client_beta_header_precedence,test_betas_parameter_overrides_client_beta_header}",
+    "summary": "Same34 public-client wire cases: before12 missing-body failures/22 controls pass; final34pass under each Pydanticv1/v2 and39 MCPv2 pass. Exact final head3bcc8346. Full file230pass/4fail versus baseline196pass/same4fail. Ruff/caps pass;132 identical baseline/final Pyright diagnostics. Changed production statements and both beta branch outcomes covered. No live AWS or other platforms.",
+    "method": "regression",
+    "base_commit": "1922395ad21c10fe0a259479411901e3a1be1a95",
+    "before": {
+      "commit": "25994853f514cd458407c2c3138c8f03d4cb317e",
+      "command": "E:/git/Git/bin/bash.exe ./scripts/test tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted tests/lib/test_bedrock.py::test_client_beta_header_precedence tests/lib/test_bedrock.py::test_betas_parameter_overrides_client_beta_header -n0 -q",
+      "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+      "test_case": "tests/lib/test_bedrock.py::{test_client_beta_headers_are_lifted,test_client_beta_header_precedence,test_betas_parameter_overrides_client_beta_header}",
+      "ran_at": "2026-12-03T02:35:14.361245+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/red.log",
+        "sha256": "083c3b06c6dac3f83771fee8506239eb6c01c662910b7863499234a17c5ea52b"
+      }
+    },
+    "after": {
+      "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+      "command": "E:/git/Git/bin/bash.exe ./scripts/test tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted tests/lib/test_bedrock.py::test_client_beta_header_precedence tests/lib/test_bedrock.py::test_betas_parameter_overrides_client_beta_header -n0 -q",
+      "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+      "test_case": "tests/lib/test_bedrock.py::{test_client_beta_headers_are_lifted,test_client_beta_header_precedence,test_betas_parameter_overrides_client_beta_header}",
+      "ran_at": "2026-12-03T02:48:56.350939+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/final-green.log",
+        "sha256": "be5df481967c83f8450ebabf4b3616f7113c6b15eecb3878a466bc486bd09a70"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-03T02:50:22.429703+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "GitHub connector create403 saved; do not retry that write channel.",
+    "Await explicit alternative-channel authorization, then recheck issue/capacity and create exact prepared PR using existing gh."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/review.md",
+      "sha256": "19352b2b496d5a0405452c085bf3c87783d46991d47a682f60b3b9c715fbaeb2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114/validation.json",
+      "sha256": "e3e2a3f8e7ca3b23161cccafb07602953699df8865d06736fb41a75241045ac4"
+    }
+  ],
+  "submission": {
+    "head": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114--body-a301075e4404c41be6b6fc642c22b952c2a69b37f9dcf31347cd605892448c10.md",
+      "sha256": "a301075e4404c41be6b6fc642c22b952c2a69b37f9dcf31347cd605892448c10"
+    },
+    "claims": [
+      {
+        "text": "all 34 regression cases passed under Pydantic v2 and all 34 passed under Pydantic v1.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "No live AWS call was made",
+      "Other Python versions and platforms were not tested.",
+      "Full lint is therefore not green."
+    ],
+    "feedback": []
+  },
+  "submission_history": [
+    {
+      "head": "8fe4286c2bc1b7c608c298a0a435081a4ba8f4e4",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/anthropics--anthropic-sdk-python--issue-2114--body-517d943c6ddc3a5cf23aec3a675d87261c4170a5ccb1410fbc08bd7b1207c984.md",
+        "sha256": "517d943c6ddc3a5cf23aec3a675d87261c4170a5ccb1410fbc08bd7b1207c984"
+      },
+      "claims": [
+        {
+          "text": "all 34 regression cases passed under Pydantic v2 and all 34 passed under Pydantic v1.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "No live AWS call was made",
+        "Other Python versions and platforms were not tested.",
+        "Full lint is therefore not green."
+      ],
+      "feedback": []
+    }
+  ]
+}

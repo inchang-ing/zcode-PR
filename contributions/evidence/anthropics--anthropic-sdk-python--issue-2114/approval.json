@@ -1,0 +1,14 @@
+{
+  "status": "awaiting_user_approval",
+  "operation": "Use existing gh login to create exactly the prepared Anthropic SDK PR",
+  "repository": "anthropics/anthropic-sdk-python",
+  "issue": 2114,
+  "head": "inchang-ing:codex/fix-2114-bedrock-beta-default-headers",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "body": "E:/zcode-PR/work/mail-pr-20261203-u/anthropic2114/body.md",
+  "connector_create_returned_403": true,
+  "connector_write_retries": 0,
+  "alternative_gh_create_authorized": false,
+  "pr_created": false,
+  "prior_aider_gh_authorization_reused": false
+}

@@ -1,0 +1,98 @@
+{
+  "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "scope": "Three final production hunks, read-only static mapping; no coverage result has been evaluated here.",
+  "targets": [
+    {
+      "file": "backend/api/external/v1/routes.py",
+      "new_import_lines": [
+        26
+      ],
+      "changed_expression_lines": [
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "condition_line": 184,
+      "condition": "user_timezone == USER_TIMEZONE_NOT_SET",
+      "true_outcome": {
+        "line": 183,
+        "value": "not-set preserved",
+        "case": "test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+        "assertion": "real block output time=[+0900]"
+      },
+      "false_outcome": {
+        "line": 185,
+        "value": "get_user_timezone_or_utc called",
+        "cases": [
+          "UTC-True-+0000",
+          "Invalid/Timezone-True-+0000",
+          "None-True-+0000",
+          "UTC-False-+0900"
+        ]
+      },
+      "required": "The actual report must establish both alternatives executed: preserve sentinel and normalize every other value. Line 183 and line 185 should be executed; inspect the real executed/missing branch arcs associated with line 184 if coverage.py reports this conditional expression as a branch."
+    },
+    {
+      "file": "backend/api/features/graph_executions/review/service.py",
+      "removed_import": "USER_TIMEZONE_NOT_SET (old line 39)",
+      "changed_line": 374,
+      "change": "Removed the sentinel-to-UTC ternary; now unconditionally forwards user.timezone.",
+      "required_values": [
+        "not-set",
+        "Europe/Paris"
+      ],
+      "cases": [
+        "test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]"
+      ],
+      "required": "Line 374 must execute and both context assertions must pass. This change removes a conditional; do not demand two new arcs at line 374 or mistakenly interpret surrounding call/error arcs as added timezone branches."
+    },
+    {
+      "file": "backend/copilot/tools/helpers.py",
+      "changed_import_lines": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "changed_executable_lines": [
+        396,
+        397,
+        398
+      ],
+      "context_sink_line": 415,
+      "condition_line": 397,
+      "condition": "user_timezone != USER_TIMEZONE_NOT_SET",
+      "false_outcome": {
+        "value": "not-set bypasses normalization, reaches context sink unchanged",
+        "case": "test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+        "assertion": "real block output time=[+0900]"
+      },
+      "true_outcome": {
+        "line": 398,
+        "value": "normalizes valid/invalid/None as before",
+        "cases": [
+          "Asia/Kolkata-True-+0530",
+          "UTC-True-+0000",
+          "Invalid/Timezone-True-+0000",
+          "None-True-+0000",
+          "UTC-False-+0900"
+        ]
+      },
+      "required": "Lines 396-398 and context sink 415 must execute, with both outgoing outcomes of condition 397 observed. The non-normalizing false branch is essential; line 398 alone only proves the pre-existing UTC/valid path.",
+      "unchanged_exception_path": "except ValueError at 399 -> UTC at 400 remains unchanged. Record whether it ran if available; absence is not an uncovered newly added timezone branch."
+    }
+  ],
+  "artifact_checks": [
+    "Bind the actual checked-out source SHA to this exact SHA via runtime/job metadata; the harness commit is not the target source commit.",
+    "Confirm meta.branch_coverage=true and retain the actual coverage.py version, executed_lines, missing_lines, executed_branches and missing_branches.",
+    "Confirm all exact 17 original regression node IDs collected and passed, including all three previously failing not-set cases. Do not infer assertions from file execution or an overall coverage percentage.",
+    "Use actual branch arcs in the report. Multi-line expression/call layout and coverage.py versions can affect reported arcs; do not invent arc identities or treat a non-reported branch as a measured pass.",
+    "If line 184 is not represented as a branch by coverage.py, the executed line alternatives plus both real behavioral assertions establish execution of the alternatives. State that limitation rather than claiming measured branch coverage for it.",
+    "Do not treat import lines or the removed review-resume conditional as new runtime branches.",
+    "Mandatory architecture/block harness results, actual ClamAV readiness and unrelated skips remain separate from the three-hunk coverage decision."
+  ]
+}

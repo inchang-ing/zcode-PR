@@ -1,0 +1,1247 @@
+{
+  "version": 1,
+  "issues": {},
+  "prs": {
+    "bashtage/linearmodels#850": {
+      "events": [
+        {
+          "at": "2026-10-18T15:04:53+00:00",
+          "minutes": 0,
+          "note": "维护者质疑方案方向，限时分析，避免占用高收益新候选的开发时间",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/bashtage/linearmodels/pull/850#issuecomment-6250879385"
+        },
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "维护者 10-21 要求的数值基准已在 10-22 提交并回应；此后无新要求，等方案复审。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/bashtage/linearmodels/pull/850#issuecomment-6338529082"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "wait",
+          "note": "维护者要求的rank/LS误差benchmark已在分支并由作者10/22提供结果；10/28后无新修改要求，当前26项CI成功；等待方案与benchmark评审，不再重复催促",
+          "source": "https://github.com/bashtage/linearmodels/pull/850#issuecomment-6338529082"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/bashtage/linearmodels/pull/850#issuecomment-6338529082",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "维护者要求的rank/LS误差benchmark已在分支并由作者10/22提供结果；10/28后无新修改要求，当前26项CI成功；等待方案与benchmark评审，不再重复催促",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "9138dc37007aec95da4b65929524dc19483cc2bcfa125ffc0c84f246085a852b",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-28T08:39:25Z",
+        "reviewDecision": "-",
+        "headRefOid": "4cd56e411187210e2d2094ed90edf93b3da216c7",
+        "ci": "26✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "4cd56e411187210e2d2094ed90edf93b3da216c7",
+        "ci_fingerprint": "11d59e5fbd895b5e6f917e26667b0c9452962fa36c1e87a8f68279bbb35a2e82"
+      }
+    },
+    "traceloop/openllmetry#4633": {
+      "events": [
+        {
+          "at": "2026-10-18T15:04:53+00:00",
+          "minutes": 0,
+          "note": "已有记录显示 CLA 通过、无人工评审请求，等待新的人工反馈",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/traceloop/openllmetry/pull/4633"
+        },
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "当前 head 3 项检查通过；已修复 Legacy StatusContext startedAt 指纹并完整登记，等待评审。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/traceloop/openllmetry/pull/4633"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "wait",
+          "note": "当前3项检查成功；最新CodeRabbit明确无可执行评审意见，仅docstring覆盖提示，无真人修改请求；已有10/28催评审，继续等待",
+          "source": "https://github.com/traceloop/openllmetry/pull/4633"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/traceloop/openllmetry/pull/4633",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "当前3项检查成功；最新CodeRabbit明确无可执行评审意见，仅docstring覆盖提示，无真人修改请求；已有10/28催评审，继续等待",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "5e8e79b4e1aaad220bab82c8d037baf58d519e17d4c7880f41fff1ab5bacb611",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-28T08:40:05Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "d400a3682d3ef560330313a52567ac08f852f9a1",
+        "ci": "3✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "d400a3682d3ef560330313a52567ac08f852f9a1",
+        "ci_fingerprint": "36f7a7e52b871703f717d2ddf161605e39667bc5b082fda8e05b90e8d97bfa99"
+      }
+    },
+    "docling-project/docling#4849": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "维护者原要求已在当前 f5ceec5 落实且已回应；本轮真实依赖 76 passed。完整 CI/Docs workflow action_required，等维护者批准与复审。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/4849#pullrequestreview-5573114641"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/docling-project/docling/pull/4849#pullrequestreview-5573114641",
+      "at": "2026-10-26T09:45:25+00:00",
+      "note": "维护者原要求已在当前 f5ceec5 落实且已回应；本轮真实依赖 76 passed。完整 CI/Docs workflow action_required，等维护者批准与复审。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-22T12:32:33Z",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "headRefOid": "f5ceec5c8b70447d2630d533ffd39408f169f8c3",
+        "ci": "9✓/0✗/0…/0ERR/2SKIP/0UNKNOWN",
+        "ci_head_oid": "f5ceec5c8b70447d2630d533ffd39408f169f8c3",
+        "ci_fingerprint": "ef12b704b08a137b0c0e61dce099cb8a4409021292e7b9cd6c31e0fec74b0d94"
+      }
+    },
+    "aio-libs/aiohttp#14017": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "当前代码 CI 通过；Backport label added 失败因缺维护者 backport 标签，已有请求，无新代码待办。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/aio-libs/aiohttp/pull/14017"
+        },
+        {
+          "at": "2026-11-05T04:55:14.006378+00:00",
+          "minutes": 0,
+          "note": "当前功能CI与codecov/project成功；可见规则明确必需Backport label added，需维护者标签；codecov/patch96.42%有1个partial分支待补证据。legacy保护403不可见，不宣称coverage必需或可忽略，也不重复已发标签请求。",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/aio-libs/aiohttp/rules/24042757"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/aio-libs/aiohttp/rules/24042757",
+      "at": "2026-11-05T04:55:14.006378+00:00",
+      "note": "当前功能CI与codecov/project成功；可见规则明确必需Backport label added，需维护者标签；codecov/patch96.42%有1个partial分支待补证据。legacy保护403不可见，不宣称coverage必需或可忽略，也不重复已发标签请求。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-28T09:14:33Z",
+        "reviewDecision": "-",
+        "headRefOid": "dd07ac39e9e77398e2cf499d5d91985a4538f4c8",
+        "ci": "46✓/2✗/0…/0ERR/4SKIP/0UNKNOWN",
+        "ci_head_oid": "dd07ac39e9e77398e2cf499d5d91985a4538f4c8",
+        "ci_fingerprint": "901d9e67e7ca3c74848d45ec1b7683e75152738e5f3cc61021ba509c81363e1c"
+      }
+    },
+    "jupyter/nbconvert#2332": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "Tests/Docs/pre-commit 通过；enforce-label 缺维护者 triage 标签，已有留言，无新代码待办。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/jupyter/nbconvert/pull/2332"
+        },
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "当前构建/文档/测试成功，enforce-label由维护者triage标签决定；等待维护者处理",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/jupyter/nbconvert/pull/2332"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "当前构建/文档/测试成功，enforce-label由维护者triage标签决定；等待维护者处理",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/jupyter/nbconvert/pull/2332"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/jupyter/nbconvert/pull/2332",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "当前构建/文档/测试成功，enforce-label由维护者triage标签决定；等待维护者处理",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-28T16:05:06Z",
+        "reviewDecision": "-",
+        "headRefOid": "f4fee688b09ca3f1db37b51e7135c00ac609e03c",
+        "ci": "27✓/1✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "f4fee688b09ca3f1db37b51e7135c00ac609e03c",
+        "ci_fingerprint": "6d93a43a157d19ebaebfe9098af59a1ad945aab9a760775dc7a56e1b8d513b61"
+      }
+    },
+    "coveragepy/coveragepy#2350": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "当前 head Tests/Quality/CodeQL/Dependency Review 通过；macOS 3.15t 测试后 artifact 上传 ETIMEDOUT。此前重试仍失败，不再空提交刷 CI。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/coveragepy/coveragepy/pull/2350"
+        },
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前head五个workflow全部成功；先前CI告警已恢复，等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/coveragepy/coveragepy/pull/2350"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "当前head五个workflow全部成功；先前CI告警已恢复，等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/coveragepy/coveragepy/pull/2350"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/coveragepy/coveragepy/pull/2350",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "当前head五个workflow全部成功；先前CI告警已恢复，等待评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-04T00:10:34Z",
+        "reviewDecision": "-",
+        "headRefOid": "57231c2be74a0adb611ebc68abe245a3751d0853",
+        "ci": "61✓/0✗/0…/0ERR/2SKIP/0UNKNOWN",
+        "ci_head_oid": "57231c2be74a0adb611ebc68abe245a3751d0853",
+        "ci_fingerprint": "949bf303945f6b15663d8128d6610d32a2f03aca85b45e395cf8bffe15a16ed9"
+      }
+    },
+    "berriai/litellm#48309": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "OSV 命中未改锁文件的 filelock / vscode msal-node；Dockerfile 变更不引入该锁文件问题，等待仓库处理。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/berriai/litellm/pull/48309"
+        },
+        {
+          "at": "2026-11-05T04:55:11.137347+00:00",
+          "minutes": 0,
+          "note": "OSV的filelock两条与msal-node一条在准确base dddbaa8的同workflow/同Ubuntu镜像均已出现，未由本次Node构建镜像改动新增；不扩写安全补丁。可见ruleset未列OSV，legacy保护403不可见，因此必需性仍未知。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/BerriAI/litellm/actions/runs/40170190487/job/121099285592"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/BerriAI/litellm/actions/runs/40170190487/job/121099285592",
+      "at": "2026-11-05T04:55:11.137347+00:00",
+      "note": "OSV的filelock两条与msal-node一条在准确base dddbaa8的同workflow/同Ubuntu镜像均已出现，未由本次Node构建镜像改动新增；不扩写安全补丁。可见ruleset未列OSV，legacy保护403不可见，因此必需性仍未知。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-25T13:00:57Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "c0ad7c35a346a861e30a1f4fa00dbaa2c569168d",
+        "ci": "83✓/1✗/0…/0ERR/6SKIP/0UNKNOWN",
+        "ci_head_oid": "c0ad7c35a346a861e30a1f4fa00dbaa2c569168d",
+        "ci_fingerprint": "2aba541cde542c47242e708d3fb488956dc4b07ebc6efda044dfd509185b8638"
+      }
+    },
+    "confident-ai/deepeval#3529": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "当前三项 GHA 失败与同工作流 main 日志逐项一致（black既有文件、sqlite换行、MCP structuredContent）；Vercel 需要团队授权。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/confident-ai/deepeval/pull/3529"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "wait",
+          "note": "实际Ubuntu同镜像基线已有相同Black六文件、SQLite断行断言与MCP structuredContent报错；相关两benchmark本地15通过。Core基线secrets分支不同，未宣称全环境相同或全套通过；不改无关模块",
+          "source": "https://github.com/confident-ai/deepeval/actions/runs/39947785176/job/120394579709"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/confident-ai/deepeval/actions/runs/39947785176/job/120394579709",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "实际Ubuntu同镜像基线已有相同Black六文件、SQLite断行断言与MCP structuredContent报错；相关两benchmark本地15通过。Core基线secrets分支不同，未宣称全环境相同或全套通过；不改无关模块",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-25T19:01:39Z",
+        "reviewDecision": "-",
+        "headRefOid": "d908ed2f1e1be48795d8f901f0de31fcd43a0e4d",
+        "ci": "10✓/4✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "d908ed2f1e1be48795d8f901f0de31fcd43a0e4d",
+        "ci_fingerprint": "3a2f854370c975abc49f4ea7e6903b67fe5ff4e8d88225fd59f1211950b6f3a6"
+      }
+    },
+    "kyegomez/swarms#2866": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "原始 REST mergeable=true/unstable，无冲突；lint 通过，features 与 master 同缺凭证，其余五项基线有历史证据，本轮大日志未取回。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/kyegomez/swarms/pull/2866"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/kyegomez/swarms/pull/2866",
+      "at": "2026-10-26T09:45:25+00:00",
+      "note": "原始 REST mergeable=true/unstable，无冲突；lint 通过，features 与 master 同缺凭证，其余五项基线有历史证据，本轮大日志未取回。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-25T19:03:10Z",
+        "reviewDecision": "-",
+        "headRefOid": "0d296d37a66357c7fabb3c4d4097a5ae22a755df",
+        "ci": "4✓/5✗/0…/0ERR/1SKIP/0UNKNOWN",
+        "ci_head_oid": "0d296d37a66357c7fabb3c4d4097a5ae22a755df",
+        "ci_fingerprint": "19a49cd8ce121e33439844aebd19e4e9a790aee9a92f3c83c4e181b86b1a252f"
+      }
+    },
+    "kyegomez/swarms#2881": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "原始 REST mergeable=true/unstable，无冲突；lint 通过，features 与 master 同缺凭证，其余五项基线有历史证据，本轮大日志未取回。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/kyegomez/swarms/pull/2881"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/kyegomez/swarms/pull/2881",
+      "at": "2026-10-26T09:45:25+00:00",
+      "note": "原始 REST mergeable=true/unstable，无冲突；lint 通过，features 与 master 同缺凭证，其余五项基线有历史证据，本轮大日志未取回。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-25T20:49:18Z",
+        "reviewDecision": "-",
+        "headRefOid": "29d279a42804ad615349fce65d0ebee3e2e108d0",
+        "ci": "5✓/5✗/0…/0ERR/1SKIP/0UNKNOWN",
+        "ci_head_oid": "29d279a42804ad615349fce65d0ebee3e2e108d0",
+        "ci_fingerprint": "1878fbdabd8190b0167570c763c2aa66cf47b68cd0f8beb2dc4e35826ff35457"
+      }
+    },
+    "docling-project/docling#4439": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "没有新人工反馈；Mergify 等两名审查者批准。旧 bot 建议保留为局部改进，暂无合并阻塞代码待办。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/4439"
+        },
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前Run CI与Docs CI成功；Mergify缺两位批准，剩余bot建议非阻塞，等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/4439"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "当前Run CI与Docs CI成功；Mergify缺两位批准，剩余bot建议非阻塞，等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/4439"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/docling-project/docling/pull/4439",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "当前Run CI与Docs CI成功；Mergify缺两位批准，剩余bot建议非阻塞，等待评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-14T09:12:15Z",
+        "reviewDecision": "-",
+        "headRefOid": "6490911b90d9b7a328dda6757c90a9e850f3d45d",
+        "ci": "21✓/1✗/0…/0ERR/4SKIP/0UNKNOWN",
+        "ci_head_oid": "6490911b90d9b7a328dda6757c90a9e850f3d45d",
+        "ci_fingerprint": "7bc7a6d8d7f81fbcc37c2c59c4dab610753809ff7e81d134fba15de909baf5b0"
+      }
+    },
+    "datadog/dd-trace-py#20935": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "真实阻塞：devflow/mergegate 明确 1 issue: unsigned commits（1d1542e / 6dd5558）。本地没有既有可用签名配置；需要合法提交签名或维护者内部 sign-pull-request。",
+          "command": "pr-action",
+          "action": "ci",
+          "source": "https://github.com/DataDog/dd-trace-py/pull/20935"
+        },
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前head工作流action_required，需维护者批准；未运行不能声称测试成功或失败",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/DataDog/dd-trace-py/pull/20935"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "当前head工作流action_required，需维护者批准；未运行不能声称测试成功或失败",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/DataDog/dd-trace-py/pull/20935"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/DataDog/dd-trace-py/pull/20935",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "当前head工作流action_required，需维护者批准；未运行不能声称测试成功或失败",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-28T10:41:54Z",
+        "reviewDecision": "-",
+        "headRefOid": "67f44b25c1f1ae4a700a6dc95a658b512be9679d",
+        "ci": "2✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "67f44b25c1f1ae4a700a6dc95a658b512be9679d",
+        "ci_fingerprint": "b4a666514b9b79dc3070de6e77acf2d5df6e374b5294be1991d77c436608c509"
+      }
+    },
+    "dask/dask#12636": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "普通 Tests/Additional/Linting/Conda 通过，仅 Upstream/nightly 红；历史为 pandas nightly 不兼容，本轮日志读取失败，仍保留待核验。",
+          "command": "pr-action",
+          "action": "ci",
+          "source": "https://github.com/dask/dask/pull/12636"
+        },
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "当前 nightly 与 main 同工作流 321/321 失败测试及首行原因完全一致；新增 shuffle 回归 PASSED。无需改本 PR。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/dask/dask/pull/12636"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/dask/dask/pull/12636",
+      "at": "2026-10-26T09:56:12+00:00",
+      "note": "当前 nightly 与 main 同工作流 321/321 失败测试及首行原因完全一致；新增 shuffle 回归 PASSED。无需改本 PR。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-16T07:59:45Z",
+        "reviewDecision": "-",
+        "headRefOid": "8f744d03f5047e7ba12bc14dec6d0fbb43d67943",
+        "ci": "34✓/1✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "8f744d03f5047e7ba12bc14dec6d0fbb43d67943",
+        "ci_fingerprint": "a1c5ff46f78451b180b0bcabf85304a291df965d46f85df6860e14ea3d7b53f5"
+      }
+    },
+    "pydata/xarray#11759": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "原始 REST 无冲突；Py314 flaky 为 PyDAP worker 崩溃，RTD 也红但日志不可访问，原因未核实；AI政策要求本人撰写交流并审阅，暂不自动写入。",
+          "command": "pr-action",
+          "action": "ci",
+          "source": "https://github.com/pydata/xarray/pull/11759"
+        },
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "无冲突；RTD 失败已定位未改 time-coding.md 中 pd.Timestamp 边界异常。base/main 构建成功但 pandas/Python 环境不同，不能归因为同环境基线；暂留待核验。",
+          "command": "pr-action",
+          "action": "ci",
+          "source": "https://github.com/pydata/xarray/pull/11759"
+        },
+        {
+          "at": "2026-11-05T05:06:58.108010+00:00",
+          "minutes": 0,
+          "note": "本地8c1ad9e完成3项评审返工，并修复异变量/坐标chunks崩溃；新增64通过，完整rolling3828通过79跳过，独审通过。政策要求submitter实际理解全部改动并本人表达正文，已给完整diff等待真人审阅；未经确认不推送。",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/pydata/xarray/blob/26e76f663383c7691ab4578c819a2470d0155a57/doc/contribute/ai-policy.md"
+        },
+        {
+          "at": "2026-11-05T05:38:22.098604+00:00",
+          "minutes": 0,
+          "note": "本地8c1ad9e补齐3项评审返工和异变量/坐标chunks修复；新增64通过、完整rolling3828通过79跳过，独审64补充例通过。用户要求通俗表达已解释，但尚未实际审阅全部改动/以本人表达理由，仓库政策门槛未满足，未推送；完整审阅稿保留",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/pydata/xarray/blob/main/doc/contribute/ai-policy.md"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/pydata/xarray/blob/main/doc/contribute/ai-policy.md",
+      "at": "2026-11-05T05:38:22.098604+00:00",
+      "note": "本地8c1ad9e补齐3项评审返工和异变量/坐标chunks修复；新增64通过、完整rolling3828通过79跳过，独审64补充例通过。用户要求通俗表达已解释，但尚未实际审阅全部改动/以本人表达理由，仓库政策门槛未满足，未推送；完整审阅稿保留",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "e2f34e5ae29b7af99033c359f3542968b60a28c20575f3f40b73fe72e7a0effc",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-27T11:29:34Z",
+        "reviewDecision": "-",
+        "headRefOid": "758a3ff6b8db769ea2cad135a0e81ac934b1d533",
+        "ci": "38✓/0✗/0…/0ERR/12SKIP/0UNKNOWN",
+        "ci_head_oid": "758a3ff6b8db769ea2cad135a0e81ac934b1d533",
+        "ci_fingerprint": "669f65396af79ae9edf4ddc5fff2d4fe7ad95d3deca37999513e9798e9f2c586"
+      }
+    },
+    "tortoise/tortoise-orm#2307": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "原始 REST 确认 mergeable=false/dirty；本轮正在独立 checkout 处理 develop 真实冲突并验证 migrations。",
+          "command": "pr-action",
+          "action": "small_fix",
+          "source": "https://github.com/tortoise/tortoise-orm/pull/2307"
+        },
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "冲突修复 8116caf 已推送且远端 mergeable=true，本地319 passed/6 skipped；新 CI/CodSpeed action_required，等待维护者批准。新版正文稿尚待保存。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/tortoise/tortoise-orm/pull/2307"
+        },
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前源码已使用getattr(node, attr)、顶层Literal和正确CHANGELOG编号；旧意见已落实，ci/CodSpeed等待维护者批准",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/tortoise/tortoise-orm/pull/2307"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/tortoise/tortoise-orm/pull/2307",
+      "at": "2026-11-04T14:05:27.642437+00:00",
+      "note": "当前源码已使用getattr(node, attr)、顶层Literal和正确CHANGELOG编号；旧意见已落实，ci/CodSpeed等待维护者批准",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "656215270f9f4deae4ef26705b64efcf227105a878c031e0e9e76781de18bc81",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-26T09:53:51Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+        "ci": "no-checks",
+        "ci_head_oid": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+        "ci_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "executablebooks/markdown-it-py#443": {
+      "events": [
+        {
+          "at": "2026-10-26T09:45:25+00:00",
+          "minutes": 0,
+          "note": "现有 PR 正文误为本地文件路径；本轮准备仅修正文，重验并披露已有认领及另一个开放 PR #444。",
+          "command": "pr-action",
+          "action": "small_fix",
+          "source": "https://github.com/executablebooks/markdown-it-py/pull/443"
+        },
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "4 个原测试重验通过，精炼正文已通过 EVIDENCE_OK；连接器保存 403，已停止该写入，待同账号 gh 保存授权。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/executablebooks/markdown-it-py/pull/443"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "wait",
+          "note": "用户明确批准现有gh保存准确正文，已读回逐字一致且代码head未改；保留报告者旧claim和竞争#444，不重复催评审",
+          "source": "https://github.com/executablebooks/markdown-it-py/pull/443"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/executablebooks/markdown-it-py/pull/443",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "用户明确批准现有gh保存准确正文，已读回逐字一致且代码head未改；保留报告者旧claim和竞争#444，不重复催评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-05T04:39:54Z",
+        "reviewDecision": "-",
+        "headRefOid": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+        "ci": "2✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+        "ci_fingerprint": "5ffdd19197b949ff84bb1a285ba22a5f1864180941f9810d0ffea163a300770f"
+      }
+    },
+    "xiaomi/xiaomi-miloco#600": {
+      "events": [
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "当前 head 21 项检查通过，反馈此前已处理；本轮无新代码待办，等待评审。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/xiaomi/xiaomi-miloco/pull/600"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/xiaomi/xiaomi-miloco/pull/600",
+      "at": "2026-10-26T09:56:12+00:00",
+      "note": "当前 head 21 项检查通过，反馈此前已处理；本轮无新代码待办，等待评审。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-21T08:24:13Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "4ab41d89f9eac15692c9452147da1571e9a9dff7",
+        "ci": "21✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "4ab41d89f9eac15692c9452147da1571e9a9dff7",
+        "ci_fingerprint": "4d55b01f2bc8cb6b1d217cb1af6fc5db3f6c4c9cd9a167c90f7a1aefc1853e7c"
+      }
+    },
+    "xiaomi/xiaomi-miloco#602": {
+      "events": [
+        {
+          "at": "2026-10-26T09:56:12+00:00",
+          "minutes": 0,
+          "note": "当前 head 21 项检查通过；本轮无新代码待办，等待评审。",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/xiaomi/xiaomi-miloco/pull/602"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/xiaomi/xiaomi-miloco/pull/602",
+      "at": "2026-10-26T09:56:12+00:00",
+      "note": "当前 head 21 项检查通过；本轮无新代码待办，等待评审。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "updatedAt": "2026-10-21T11:45:51Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "1d360cbcd51a2e7f25091e03e8171e43ff9b3771",
+        "ci": "21✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "1d360cbcd51a2e7f25091e03e8171e43ff9b3771",
+        "ci_fingerprint": "3abe7151c1a97cc3d6494d3b55189df7a04f56d0a1ab86a51cf1c62a438108c9"
+      }
+    },
+    "docling-project/docling#5007": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.641931+00:00",
+          "minutes": 0,
+          "note": "代码和DOCX回归返工已完成；当前27成功/6跳过，Mergify仅缺两位批准；旧CHANGES_REQUESTED并非新的修改请求",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/5007"
+        },
+        {
+          "at": "2026-11-04T14:24:35.687801+00:00",
+          "minutes": 0,
+          "note": "代码和DOCX回归返工已完成；当前27成功/6跳过，Mergify仅缺两位批准；旧CHANGES_REQUESTED并非新的修改请求",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/5007"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/docling-project/docling/pull/5007",
+      "at": "2026-11-04T14:24:35.687801+00:00",
+      "note": "代码和DOCX回归返工已完成；当前27成功/6跳过，Mergify仅缺两位批准；旧CHANGES_REQUESTED并非新的修改请求",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-01T12:52:21Z",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "headRefOid": "a4c0230723aaabb3b28f4527ecf0f209da015165",
+        "ci": "27✓/1✗/0…/0ERR/6SKIP/0UNKNOWN",
+        "ci_head_oid": "a4c0230723aaabb3b28f4527ecf0f209da015165",
+        "ci_fingerprint": "2bd3d0b3fc3a746425775f44f51aff43a25cc5f231c09ce2ade4ea6a5d9fe193"
+      }
+    },
+    "docling-project/docling#5125": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前head检查29成功/5跳过，无真人待办；等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/5125"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "当前head检查29成功/5跳过，无真人待办；等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/docling-project/docling/pull/5125"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/docling-project/docling/pull/5125",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "当前head检查29成功/5跳过，无真人待办；等待评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-01T12:29:00Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "bbc0773a1153141881b672526948ae465231ac3c",
+        "ci": "29✓/0✗/0…/0ERR/5SKIP/0UNKNOWN",
+        "ci_head_oid": "bbc0773a1153141881b672526948ae465231ac3c",
+        "ci_fingerprint": "b7f8050ef457136040c90e5339503b945b1f8a059e78a5c7437b9fd1b951dd24"
+      }
+    },
+    "coveragepy/coveragepy#2359": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "22个测试matrix成功，macOS任务被取消；汇总KeyError abandoned不证明测试回归，保留CI权限/取消问题待核对",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/coveragepy/coveragepy/pull/2359"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "22个测试matrix成功，macOS任务被取消；汇总KeyError abandoned不证明测试回归，保留CI权限/取消问题待核对",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/coveragepy/coveragepy/pull/2359"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/coveragepy/coveragepy/pull/2359",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "22个测试matrix成功，macOS任务被取消；汇总KeyError abandoned不证明测试回归，保留CI权限/取消问题待核对",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-03T18:12:08Z",
+        "reviewDecision": "-",
+        "headRefOid": "33a0c4973acde3c67c8f7f4dda9a4cadb8875eed",
+        "ci": "51✓/1✗/0…/7ERR/4SKIP/0UNKNOWN",
+        "ci_head_oid": "33a0c4973acde3c67c8f7f4dda9a4cadb8875eed",
+        "ci_fingerprint": "b71f2ca195b8f7c1f3e9941a03e2a1a2fc35db339f9282062a9b102969af5a34"
+      }
+    },
+    "datadog/dd-trace-py#20877": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "juanjux已批准；当前workflow等待维护者批准，devflow/mergegate为内部合并门禁；不制造空提交",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/DataDog/dd-trace-py/pull/20877"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688334+00:00",
+          "minutes": 0,
+          "note": "juanjux已批准；当前workflow等待维护者批准，devflow/mergegate为内部合并门禁；不制造空提交",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/DataDog/dd-trace-py/pull/20877"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/DataDog/dd-trace-py/pull/20877",
+      "at": "2026-11-04T14:24:35.688334+00:00",
+      "note": "juanjux已批准；当前workflow等待维护者批准，devflow/mergegate为内部合并门禁；不制造空提交",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-03T09:00:48Z",
+        "reviewDecision": "APPROVED",
+        "headRefOid": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+        "ci": "1✓/1✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+        "ci_fingerprint": "4ece83824fdebb27851f61191b8e8e26596bfea4705cc39318c19daddd99430d"
+      }
+    },
+    "567-labs/instructor#2879": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "无评论或评审线程；当前head五个workflow等待维护者批准，暂无作者可处理的代码要求",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/567-labs/instructor/pull/2879"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "无评论或评审线程；当前head五个workflow等待维护者批准，暂无作者可处理的代码要求",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/567-labs/instructor/pull/2879"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/567-labs/instructor/pull/2879",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "无评论或评审线程；当前head五个workflow等待维护者批准，暂无作者可处理的代码要求",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-03T18:14:28Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "3bbc0dcfe7877491afc83bf39cdfb4b805416848",
+        "ci": "1✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "3bbc0dcfe7877491afc83bf39cdfb4b805416848",
+        "ci_fingerprint": "7b848e037c480fefb2992fbd4bef5d2c2034dd9c452f9aebd17fb83677b1330d"
+      }
+    },
+    "truera/trulens#3052": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "真人两轮要求已在6f0e4f68完成并回复；Certifications需要维护者批准，避免重复回复",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/truera/trulens/pull/3052"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "真人两轮要求已在6f0e4f68完成并回复；Certifications需要维护者批准，避免重复回复",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/truera/trulens/pull/3052"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "wait",
+          "note": "11/4新datetime should-fix已有94b197f提交与准确回复；当前11项CI成功，既有Approve早于最新提交，等待维护者复核最新代码",
+          "source": "https://github.com/truera/trulens/pull/3052#issuecomment-6643719602"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/truera/trulens/pull/3052#issuecomment-6643719602",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "11/4新datetime should-fix已有94b197f提交与准确回复；当前11项CI成功，既有Approve早于最新提交，等待维护者复核最新代码",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "f1afbf45a7581999629b40aaa8a8fcfed412c6694f7008028fdc1e5cab3f734f",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-04T22:30:08Z",
+        "reviewDecision": "APPROVED",
+        "headRefOid": "94b197f3b424f7db63c072a803a973c8c85d8e63",
+        "ci": "11✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "94b197f3b424f7db63c072a803a973c8c85d8e63",
+        "ci_fingerprint": "9fb90bd5352387f0be734f681965788647749c0770fcf339fed668c245b72363"
+      }
+    },
+    "tortoise/tortoise-orm#2392": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642437+00:00",
+          "minutes": 0,
+          "note": "当前ci/CodSpeed成功，没有未处理真人要求；等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/tortoise/tortoise-orm/pull/2392"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "当前ci/CodSpeed成功，没有未处理真人要求；等待评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/tortoise/tortoise-orm/pull/2392"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/tortoise/tortoise-orm/pull/2392",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "当前ci/CodSpeed成功，没有未处理真人要求；等待评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-03T02:57:41Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "97c1c35e0968bffdb181aaf1025781fe414ccb8b",
+        "ci": "25✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "97c1c35e0968bffdb181aaf1025781fe414ccb8b",
+        "ci_fingerprint": "a55878830cfa15b30f4e7718a33811fa0482c813d6c5fc3249b628d6745feb58"
+      }
+    },
+    "arize-ai/openinference#3995": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "当前CI成功，已有回复和减冗测试；剩exhaustive断言/正文说明为非阻塞建议，保留在积压报告",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/openinference/pull/3995"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "当前CI成功，已有回复和减冗测试；剩exhaustive断言/正文说明为非阻塞建议，保留在积压报告",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/openinference/pull/3995"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/Arize-ai/openinference/pull/3995",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "当前CI成功，已有回复和减冗测试；剩exhaustive断言/正文说明为非阻塞建议，保留在积压报告",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-02T18:12:59Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "27e7c138dcb9f03eea627117d7d03b1673b23cfa",
+        "ci": "18✓/0✗/0…/0ERR/6SKIP/0UNKNOWN",
+        "ci_head_oid": "27e7c138dcb9f03eea627117d7d03b1673b23cfa",
+        "ci_fingerprint": "d90fd2e29dca6fa63234cb3ab2f572cd3a41c77c71c1522066dbabac55efdfd0"
+      }
+    },
+    "arize-ai/openinference#3998": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "当前CI成功，最新bot明确Approve；剩非阻塞建议，不重复推送或催评",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/openinference/pull/3998"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "当前CI成功，最新bot明确Approve；剩非阻塞建议，不重复推送或催评",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/openinference/pull/3998"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/Arize-ai/openinference/pull/3998",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "当前CI成功，最新bot明确Approve；剩非阻塞建议，不重复推送或催评",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-31T23:22:32Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "652b631aa13febb09c96ccae27fb33abaaba9b20",
+        "ci": "19✓/0✗/0…/0ERR/8SKIP/0UNKNOWN",
+        "ci_head_oid": "652b631aa13febb09c96ccae27fb33abaaba9b20",
+        "ci_fingerprint": "5ad63ccc48db70a64c37afc713b7738f77c99909351c39684aa5385b370cb27f"
+      }
+    },
+    "arize-ai/phoenix#17429": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "原始REST与三方合并探针均无冲突，factory已Approve；无需为错误的mergeable摘要制造同步提交",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/phoenix/pull/17429"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "原始REST与三方合并探针均无冲突，factory已Approve；无需为错误的mergeable摘要制造同步提交",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/Arize-ai/phoenix/pull/17429"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/Arize-ai/phoenix/pull/17429",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "原始REST与三方合并探针均无冲突，factory已Approve；无需为错误的mergeable摘要制造同步提交",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-02T17:39:02Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "e57f29496f82c888508506a709502f0692b81651",
+        "ci": "6✓/0✗/0…/0ERR/2SKIP/0UNKNOWN",
+        "ci_head_oid": "e57f29496f82c888508506a709502f0692b81651",
+        "ci_fingerprint": "dad00c1d37b0f903019a51bac54a079c620acc7c88094f5c7a489072493168a7"
+      }
+    },
+    "langflow-ai/langflow#16113": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "原报告者的#16111提前约8小时已实现同题修复；我方Ruff补丁已验证保留，等待用户明确同意关闭重复PR",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/langflow-ai/langflow/pull/16111"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/langflow-ai/langflow/pull/16111",
+      "at": "2026-11-04T14:05:27.642942+00:00",
+      "note": "原报告者的#16111提前约8小时已实现同题修复；我方Ruff补丁已验证保留，等待用户明确同意关闭重复PR",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-03T08:04:24Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "7e007a9070829d0e42c62c17b75d77680d3993c5",
+        "ci": "128✓/18✗/0…/0ERR/10SKIP/0UNKNOWN",
+        "ci_head_oid": "7e007a9070829d0e42c62c17b75d77680d3993c5",
+        "ci_fingerprint": "ae1ac71d0918e8c9b94f3136b3afccfac3689e6204e0949a22fbe1a2fdfd40a9"
+      }
+    },
+    "comet-ml/opik#9427": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "15a4bacc本地修复worker close异常缓存路径；96通过/1跳过，仓库禁止提交未人工审阅AI输出，等待真实人工审阅后发布",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/comet-ml/opik/pull/9427"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "15a4bacc本地修复worker close异常缓存路径；96通过/1跳过，仓库禁止提交未人工审阅AI输出，等待真实人工审阅后发布",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/comet-ml/opik/pull/9427"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/comet-ml/opik/pull/9427",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "15a4bacc本地修复worker close异常缓存路径；96通过/1跳过，仓库禁止提交未人工审阅AI输出，等待真实人工审阅后发布",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-04T06:02:11Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "552983ec9729b20ed851fc31e8984b5032aba841",
+        "ci": "4✓/0✗/0…/0ERR/2SKIP/0UNKNOWN",
+        "ci_head_oid": "552983ec9729b20ed851fc31e8984b5032aba841",
+        "ci_fingerprint": "3261eb6606ad4e462a4be463e899e1081f545b5a48edc1cc17c4a51a1791216e"
+      }
+    },
+    "arize-ai/openinference#3981": {
+      "events": [
+        {
+          "at": "2026-11-04T14:05:27.642942+00:00",
+          "minutes": 0,
+          "note": "仍有spec语义约定与格式阻塞；须读实际要求并修复，未把bot要求标成已完成",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/Arize-ai/openinference/pull/3981"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "仍有spec语义约定与格式阻塞；须读实际要求并修复，未把bot要求标成已完成",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/Arize-ai/openinference/pull/3981"
+        },
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "discussion",
+          "note": "真实instrumentor仍输出规范外input_audio/file且缺audio URL，Ruff两处失败；旧测试虽通过却断言错误契约。issue另有分配/报告者认领且未知类型方向待维护者确认，暂停自主扩写",
+          "source": "https://github.com/Arize-ai/openinference/issues/3803#issuecomment-6262778696"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/Arize-ai/openinference/issues/3803#issuecomment-6262778696",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "note": "真实instrumentor仍输出规范外input_audio/file且缺audio URL，Ruff两处失败；旧测试虽通过却断言错误契约。issue另有分配/报告者认领且未知类型方向待维护者确认，暂停自主扩写",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-31T23:22:26Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "d7bf71166faf6d49049b3cd27d48007a75559cf8",
+        "ci": "2✓/0✗/0…/0ERR/1SKIP/0UNKNOWN",
+        "ci_head_oid": "d7bf71166faf6d49049b3cd27d48007a75559cf8",
+        "ci_fingerprint": "26cd1d788812af4d8486f3193377a0e901b7750ad5bd5bb56e01d74b0c8fd923"
+      }
+    },
+    "browser-use/browser-use#6300": {
+      "events": [
+        {
+          "at": "2026-11-04T14:13:13.378880+00:00",
+          "minutes": 0,
+          "note": "Windows同一固定SKILL输入下base/head的真实sync脚本均exit1且diff相同；未证明Ubuntu基线CI；还需维护者预览批准与用户自行处理CLA，不代签",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/browser-use/browser-use/pull/6300"
+        },
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "Windows同一固定SKILL输入下base/head的真实sync脚本均exit1且diff相同；未证明Ubuntu基线CI；还需维护者预览批准与用户自行处理CLA，不代签",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/browser-use/browser-use/pull/6300"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/browser-use/browser-use/pull/6300",
+      "at": "2026-11-04T14:24:35.688848+00:00",
+      "note": "Windows同一固定SKILL输入下base/head的真实sync脚本均exit1且diff相同；未证明Ubuntu基线CI；还需维护者预览批准与用户自行处理CLA，不代签",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-04T01:38:19Z",
+        "reviewDecision": "-",
+        "headRefOid": "ff774b994136b03a131ad22d132c4745e1f6c0d7",
+        "ci": "133✓/1✗/0…/0ERR/4SKIP/0UNKNOWN",
+        "ci_head_oid": "ff774b994136b03a131ad22d132c4745e1f6c0d7",
+        "ci_fingerprint": "d347bd1db895c1329269d60ae5a00baca12dd5b56a2fa41e3320d5f2147929e4"
+      }
+    },
+    "berriai/litellm#46262": {
+      "events": [
+        {
+          "at": "2026-11-04T14:24:35.688848+00:00",
+          "minutes": 0,
+          "note": "本地6a18b73e已解唯一冲突并适配stop fixture，新增5例通过、完整测试无新增失败；远端未更新，缺live provider e2e且有更早认领，先补发布条件，不重复合并",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/BerriAI/litellm/pull/46262"
+        },
+        {
+          "at": "2026-11-05T04:50:43.650408+00:00",
+          "minutes": 0,
+          "note": "11/5复核远端468077、本地6a18b73e未变，无新评审或旧认领撤回；现行政策仍需live provider e2e，17个相关配置未发现可用凭证。保留本地5例通过及574例无新增失败证据，不重复合并或发布。",
+          "command": "pr-action",
+          "action": "discussion",
+          "source": "https://github.com/BerriAI/litellm/pull/46262"
+        }
+      ],
+      "action": "discussion",
+      "source": "https://github.com/BerriAI/litellm/pull/46262",
+      "at": "2026-11-05T04:50:43.650408+00:00",
+      "note": "11/5复核远端468077、本地6a18b73e未变，无新评审或旧认领撤回；现行政策仍需live provider e2e，17个相关配置未发现可用凭证。保留本地5例通过及574例无新增失败证据，不重复合并或发布。",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "merge_conflict": false,
+        "updatedAt": "2026-10-29T09:35:15Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "46807759117a45836fbede0ea32dcf1411192be6",
+        "ci": "1✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "46807759117a45836fbede0ea32dcf1411192be6",
+        "ci_fingerprint": "4cc9a023be9bf5ad164f7166a262d981c90ba372bc5e389ea7d15e7371759a9c"
+      }
+    },
+    "bytedance/deer-flow#7860": {
+      "events": [
+        {
+          "at": "2026-11-05T04:48:59.227891+00:00",
+          "minutes": 0,
+          "command": "pr-action",
+          "action": "done",
+          "note": "用户明确同意后已关闭重复PR；更早#7765同文件同缺陷，保留5bc25ca归档分支/远端patch；未声称两条代码评审已修复",
+          "source": "https://github.com/bytedance/deer-flow/pull/7765"
+        }
+      ],
+      "action": "done",
+      "note": "用户明确同意后已关闭重复PR；更早#7765同文件同缺陷，保留5bc25ca归档分支/远端patch；未声称两条代码评审已修复",
+      "source": "https://github.com/bytedance/deer-flow/pull/7765",
+      "at": "2026-11-05T04:48:59.227891+00:00",
+      "ack": null
+    },
+    "pylint-dev/pylint#11770": {
+      "events": [
+        {
+          "at": "2026-11-05T05:38:20.985814+00:00",
+          "minutes": 0,
+          "note": "4d6c810 已普通快进推送，准确正文经明确授权通过现有gh保存并读回一致，远端4文件blob匹配；同fixture基线缺7 E0601，最终42通过2跳过，原生分支18/18；新一轮CI运行中，等检查和维护者评审",
+          "command": "pr-action",
+          "action": "wait",
+          "source": "https://github.com/pylint-dev/pylint/pull/11770"
+        }
+      ],
+      "action": "wait",
+      "source": "https://github.com/pylint-dev/pylint/pull/11770",
+      "at": "2026-11-05T05:38:20.985814+00:00",
+      "note": "4d6c810 已普通快进推送，准确正文经明确授权通过现有gh保存并读回一致，远端4文件blob匹配；同fixture基线缺7 E0601，最终42通过2跳过，原生分支18/18；新一轮CI运行中，等检查和维护者评审",
+      "ack": {
+        "version": 3,
+        "feedback_fingerprint": "a0e4ea47459ad940977b3133e55f8dd474e315503ceb46da7a023fa6ed452fb8",
+        "merge_conflict": false,
+        "updatedAt": "2026-11-05T05:35:40Z",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "headRefOid": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+        "ci": "7✓/0✗/26…/0ERR/0SKIP/0UNKNOWN",
+        "ci_head_oid": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+        "ci_fingerprint": "9d493920930445be26b043623a4ca7eb16ef4f2a0acbbf5b4080594c122a9976"
+      }
+    }
+  }
+}

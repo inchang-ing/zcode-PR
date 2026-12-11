@@ -1,0 +1,177 @@
+==> Running ruff
+All checks passed!
+==> Checking dependency version caps
+==> Running pyright
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:19:12 - error: Import "tomli" could not be resolved (reportMissingImports)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:32:9 - error: Type of "pyproject" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:32:21 - error: Type of "load" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:34:5 - error: Type of "project" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:35:5 - error: Type of "build_system" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:35:36 - error: Type of "get" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:37:73 - error: Type of "get" is partially unknown
+    Type of "get" is "Unknown | Overload[(key: str, default: None = None, /) -> (Any | None), (key: str, default: Any, /) -> Any, (key: str, default: _T@get, /) -> (Any | _T@get)]" (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:38:5 - error: Type of "optional_dependencies" is partially unknown
+    Type of "optional_dependencies" is "Any | Unknown" (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:38:51 - error: Type of "get" is partially unknown
+    Type of "get" is "Unknown | Overload[(key: str, default: None = None, /) -> (Any | None), (key: str, default: Any, /) -> Any, (key: str, default: _T@get, /) -> (Any | _T@get)]" (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:39:9 - error: Type of "extra" is partially unknown
+    Type of "extra" is "str | Unknown" (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:39:16 - error: Type of "requirements" is partially unknown
+    Type of "requirements" is "list[str] | Unknown" (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:39:32 - error: Type of "items" is partially unknown
+    Type of "items" is "(() -> dict_items[str, list[str]]) | Unknown" (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\scripts\utils\check-dependency-caps.py:41:51 - error: Type of "get" is partially unknown
+    Type of "get" is "Unknown | Overload[(key: str, default: None = None, /) -> (Any | None), (key: str, default: Any, /) -> Any, (key: str, default: _T@get, /) -> (Any | _T@get)]" (reportUnknownMemberType)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\_models.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\_models.py:129:5 - error: Type of "register_at_fork" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\_models.py:129:8 - error: "register_at_fork" is not a known attribute of module "os" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:536:9 - error: Type of "set_blocking" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:536:12 - error: "set_blocking" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:672:17 - error: Type of "killpg" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:672:20 - error: "killpg" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:672:34 - error: Type of "SIGKILL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:672:41 - error: "SIGKILL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:717:30 - error: Type of "PollSelector" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:717:40 - error: "PollSelector" is not a known attribute of module "selectors" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:717:58 - error: Type of "pipes" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:718:13 - error: Type of "register" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:719:13 - error: Type of "register" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:721:19 - error: Type of "get_map" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:722:21 - error: Type of "pipe" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:722:27 - error: Type of "_" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:722:32 - error: Type of "select" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:723:46 - error: Type of "fd" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:723:46 - error: Argument type is unknown
+    Argument corresponds to parameter "fd" in function "read" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:724:25 - error: Type of "unregister" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:724:42 - error: Type of "fd" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:725:24 - error: Type of "fileobj" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:730:52 - error: Type of "fileobj" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:29 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:29 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "getsignal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:36 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:77 - error: Type of "getitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:77 - error: Argument type is unknown
+    Argument corresponds to parameter "iterable" in function "any" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:84 - error: "getitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:94 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1182:101 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1183:27 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1183:27 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "signal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1183:34 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1184:38 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1184:38 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "getsignal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1184:45 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1187:13 - error: Type of "setitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1187:20 - error: "setitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1187:30 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1187:37 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1191:13 - error: Type of "setitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1191:20 - error: "setitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1191:30 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1191:37 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1193:27 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1193:27 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "signal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1193:34 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1194:27 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1194:27 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "signal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\src\anthropic\lib\tools\agent_toolset.py:1194:34 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_delete_discipline.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_delete_discipline.py:168:21 - error: Type of "geteuid" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_delete_discipline.py:168:21 - error: Argument type is unknown
+    Argument corresponds to parameter "condition" in function "__call__" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_delete_discipline.py:168:24 - error: "geteuid" is not a known attribute of module "os" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_memory_sync.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_memory_sync.py:373:8 - error: Type of "geteuid" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\memory_sync\test_memory_sync.py:373:11 - error: "geteuid" is not a known attribute of module "os" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:830:33 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:830:33 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "getsignal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:830:40 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:831:16 - error: Type of "getitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:831:23 - error: "getitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:831:33 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:831:40 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:843:5 - error: Type of "setitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:843:12 - error: "setitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:843:22 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:843:29 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:846:16 - error: Type of "getitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:846:23 - error: "getitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:846:33 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:846:40 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:848:9 - error: Type of "setitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:848:16 - error: "setitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:848:26 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:848:33 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:849:23 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:849:23 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "signal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:849:30 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:851:33 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:851:33 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "getsignal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:851:40 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:853:9 - error: Type of "setitimer" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:853:16 - error: "setitimer" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:853:26 - error: Type of "ITIMER_VIRTUAL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:853:33 - error: "ITIMER_VIRTUAL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:854:23 - error: Type of "SIGVTALRM" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:854:23 - error: Argument type is unknown
+    Argument corresponds to parameter "signalnum" in function "signal" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:854:30 - error: "SIGVTALRM" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1046:29 - error: Type of "SIGKILL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1046:29 - error: Argument type is unknown
+    Argument corresponds to parameter "signal" in function "kill" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1046:36 - error: "SIGKILL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1100:55 - error: Type of "SIGCONT" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1100:55 - error: Argument type is unknown
+    Argument corresponds to parameter "signal" in function "kill" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1100:62 - error: "SIGCONT" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1139:25 - error: Type of "SIGKILL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1139:25 - error: Argument type is unknown
+    Argument corresponds to parameter "signal" in function "kill" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1139:32 - error: "SIGKILL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1485:27 - error: Type of "SIGKILL" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1485:27 - error: Argument type is unknown
+    Argument corresponds to parameter "signal" in function "kill" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1485:34 - error: "SIGKILL" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1875:5 - error: Type of "mkfifo" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1875:8 - error: "mkfifo" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1878:39 - error: Argument type is unknown
+    Argument corresponds to parameter "flags" in function "open" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1878:51 - error: Type of "O_NONBLOCK" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_agent_toolset.py:1878:54 - error: "O_NONBLOCK" is not a known attribute of module "os" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:135:5 - error: Type of "mkfifo" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:135:8 - error: "mkfifo" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:207:21 - error: Type of "geteuid" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:207:21 - error: Argument type is unknown
+    Argument corresponds to parameter "condition" in function "__call__" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:207:24 - error: "geteuid" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:317:21 - error: Type of "geteuid" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:317:21 - error: Argument type is unknown
+    Argument corresponds to parameter "condition" in function "__call__" (reportUnknownArgumentType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\lib\tools\test_file_store.py:317:24 - error: "geteuid" is not a known attribute of module "os" (reportAttributeAccessIssue)
+e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1241:9 - error: Type of "pid" is unknown (reportUnknownVariableType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1241:15 - error: Type of "fork" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1241:18 - error: "fork" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1243:13 - error: Type of "alarm" is unknown (reportUnknownMemberType)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1243:20 - error: "alarm" is not a known attribute of module "signal" (reportAttributeAccessIssue)
+  e:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\lint-baseline\tests\test_models.py:1252:28 - error: Argument type is unknown
+    Argument corresponds to parameter "pid" in function "waitpid" (reportUnknownArgumentType)
+132 errors, 0 warnings, 0 informations 
+WARNING: there is a new pyright version available (v1.1.399 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+
+STDERR

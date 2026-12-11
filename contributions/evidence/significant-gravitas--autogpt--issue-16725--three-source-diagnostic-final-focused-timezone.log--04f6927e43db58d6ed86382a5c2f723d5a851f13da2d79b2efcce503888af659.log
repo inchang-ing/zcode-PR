@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.6.0 -- /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend
+configfile: pyproject.toml
+plugins: snapshot-0.9.0, cov-7.1.0, anyio-4.15.1, mock-3.17.0, postmarker-1.0, asyncio-1.4.0, Faker-40.44.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 35 items
+
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] PASSED [  2%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000] PASSED [  5%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [  8%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000] PASSED [ 11%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900] PASSED [ 14%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York] PASSED [ 17%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set] PASSED [ 20%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 22%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] PASSED [ 25%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 28%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] PASSED [ 31%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] PASSED [ 34%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530] PASSED [ 37%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000] PASSED [ 40%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [ 42%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000] PASSED [ 45%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900] PASSED [ 48%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_excessive_duration PASSED [ 51%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_cumulative_duration_over_cap PASSED [ 54%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_negative_duration PASSED [ 57%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_zero_at_schema PASSED [ 60%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_over_max_at_schema PASSED [ 62%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth PASSED [ 65%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth PASSED [ 68%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_allows_duration_at_cap PASSED [ 71%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_execution_timeout_covers_max_duration PASSED [ 74%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_reports_per_field_bound_violations PASSED [ 77%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_clean_when_within_bounds PASSED [ 80%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_non_numeric_string_duration PASSED [ 82%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_emits_one_message_per_repeat PASSED [ 85%]
+backend/blocks/time_blocks_test.py::test_validate_graph_surfaces_bound_violation_inline_on_field PASSED [ 88%]
+backend/blocks/time_blocks_test.py::test_validate_graph_skips_bound_check_when_field_is_linked PASSED [ 91%]
+backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set PASSED [ 94%]
+backend/blocks/time_blocks_test.py::test_get_timezone_prefers_user_timezone_when_set PASSED [ 97%]
+backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_when_user_timezone_missing PASSED [100%]

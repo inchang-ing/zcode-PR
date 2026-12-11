@@ -1,0 +1,34 @@
+{
+  "phase": "before",
+  "commit": "e09f13e259789da82b1c17fae3866c67bedcdd8c",
+  "checkout": "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\baseline",
+  "clean": true,
+  "command": [
+    "D:\\python\\python.exe",
+    "scripts/run-tests",
+    "tests/contrib/anthropic/test_anthropic_llmobs.py",
+    "--",
+    "-q",
+    "-k",
+    "streamed_cache_creation_ttl_breakdown"
+  ],
+  "environment": "CPython 3.12.4 (D:\\python\\python.exe); Windows-11-10.0.26100-SP0; official scripts/run-tests entry; no fcntl on Windows",
+  "test_case": "tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown",
+  "ran_at": "2026-11-16T10:04:33+00:00",
+  "source_modules": [
+    "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\baseline\\ddtrace\\contrib\\internal\\anthropic\\_streaming.py",
+    "E:\\zcode-PR\\work\\backlog-20261116\\datadog\\baseline\\ddtrace\\llmobs\\_integrations\\anthropic.py"
+  ],
+  "source_imports": "NOT ACHIEVED: runner fails at fcntl before project test collection"
+}
+
+STDOUT:
+
+STDERR:
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\datadog\baseline\scripts\run-tests", line 24, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+
+EXIT_CODE=1
+RESULT=environment_error

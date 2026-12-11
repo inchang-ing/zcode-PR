@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "filenames": [
+      "ddtrace/llmobs/_integrations/utils.py",
+      "releasenotes/notes/llmobs-anthropic-tool-result-search-result-3b9e1c47a2d5f860.yaml",
+      "tests/llmobs/test_integrations_utils.py"
+    ]
+  },
+  "isError": false
+}

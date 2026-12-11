@@ -1,0 +1,214 @@
+[0;32m✔ Running tests against http://127.0.0.1:4010[0m
+
+==> Running tests with Pydantic v2
+FFFFFFFFFFFF......................                                       [100%]
+================================== FAILURES ===================================
+________ test_client_beta_headers_are_lifted[constructor-stable-sync] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20AA7A00>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20AA7A00> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-33ae513e-bd6a-490c-84f6-9e0f493d7f39', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+________ test_client_beta_headers_are_lifted[constructor-stable-async] ________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20B8BB80>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20B8BB80> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-94ddbc23-ede4-40cd-9b77-9642551abee7', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+_________ test_client_beta_headers_are_lifted[constructor-beta-sync] __________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20B9B580>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20B9B580> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-568c3e42-8618-4ecb-a5e4-66cf438bf33d', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+_________ test_client_beta_headers_are_lifted[constructor-beta-async] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20B9CB40>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20B9CB40> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-4cea219d-2d4c-4648-bc0a-49fa15b24c4e', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+________ test_client_beta_headers_are_lifted[with_options-stable-sync] ________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20BC3300>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20BC3300> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-3f1c20cf-541c-4447-9f9f-e54f112bd7e2', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+_______ test_client_beta_headers_are_lifted[with_options-stable-async] ________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F209EC7C0>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F209EC7C0> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-25d10f13-1479-443a-b122-111c91fece22', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+_________ test_client_beta_headers_are_lifted[with_options-beta-sync] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20BA50C0>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20BA50C0> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-b6328ddd-255d-48b4-a9ec-1043bc6c51fb', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+________ test_client_beta_headers_are_lifted[with_options-beta-async] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20718CC0>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20718CC0> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-95aa42c5-2eed-45cd-a160-a1c71383fa3f', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+________ test_client_beta_headers_are_lifted[environment-stable-sync] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20A6C500>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20A6C500> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-1b4d412b-4aca-46cc-bddf-4ce712936eda', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+________ test_client_beta_headers_are_lifted[environment-stable-async] ________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20B64280>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20B64280> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-a3b292ca-002c-4437-9f6a-0eed827c1178', 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+_________ test_client_beta_headers_are_lifted[environment-beta-sync] __________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F20A99A00>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F20A99A00> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-89d855d1-aeab-4072-a925-ce5a2c67f35a', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:1452 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:1475 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:1483 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:1484 workspace_id: None
+_________ test_client_beta_headers_are_lifted[environment-beta-async] _________
+tests\lib\test_bedrock.py:1007: in test_client_beta_headers_are_lifted
+    assert json.loads(call.request.content).get("anthropic_beta") == expected
+E   assert None == ['first-beta', 'second-beta']
+E    +  where None = <built-in method get of dict object at 0x0000016F207F6A80>('anthropic_beta')
+E    +    where <built-in method get of dict object at 0x0000016F207F6A80> = {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]}.get
+E    +      where {'anthropic_version': '2026-10-21', 'max_tokens': 16, 'messages': [{'content': 'Hello', 'role': 'user'}]} = <function loads at 0x0000016F191C8360>(b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}')
+E    +        where <function loads at 0x0000016F191C8360> = json.loads
+E    +        and   b'{"max_tokens":16,"messages":[{"role":"user","content":"Hello"}],"anthropic_version":"2026-10-21"}' = <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>.content
+E    +          where <Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')> = Call(request=<Request('POST', 'https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke')>, optional_response=<Response [200 OK]>).request
+------------------------------ Captured log call ------------------------------
+DEBUG    anthropic._base_client:_base_client.py:607 Request options: {'method': 'post', 'url': '/model/test-model/invoke', 'headers': {}, 'timeout': Timeout(connect=5.0, read=600, write=600, pool=600), 'files': None, 'idempotency_key': 'stainless-python-retry-b2ffb018-c10c-4716-a513-384582585358', 'qualifiers': {'beta': 'true'}, 'span_name': 'anthropic.messages.create', 'span_route': '/v1/messages', 'span_attributes': <function messages_create_request_attributes at 0x0000016F1F2A14E0>, 'content': None, 'json_data': {'max_tokens': 16, 'messages': [{'role': 'user', 'content': 'Hello'}], 'anthropic_version': '2026-10-21'}}
+DEBUG    anthropic._base_client:_base_client.py:2242 Sending HTTP Request: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke
+DEBUG    anthropic._base_client:_base_client.py:2265 HTTP Response: POST https://bedrock-runtime.us-east-1.amazonaws.com/model/test-model/invoke "200 OK" Headers({'content-length': '13', 'content-type': 'application/json'})
+DEBUG    anthropic._base_client:_base_client.py:2273 request_id: None
+DEBUG    anthropic._base_client:_base_client.py:2274 workspace_id: None
+=========================== short test summary info ===========================
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-stable-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-stable-async]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-beta-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[constructor-beta-async]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-stable-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-stable-async]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-beta-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[with_options-beta-async]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-stable-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-stable-async]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-beta-sync]
+FAILED tests/lib/test_bedrock.py::test_client_beta_headers_are_lifted[environment-beta-async]
+12 failed, 22 passed in 9.66s
+
+STDERR
+Installed 93 packages in 2.68s

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="17" time="6.119" timestamp="2026-11-16T10:39:29.145784+00:00" hostname="runnervmccnms"><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]" time="0.058"><failure message="AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}&#10;  &#10;  Differing items:&#10;  {'time': ['+0000']} != {'time': ['+0900']}&#10;  &#10;  Full diff:&#10;    {&#10;        'time': [&#10;  -         '+0900',&#10;  ?            ^&#10;  +         '+0000',&#10;  ?            ^&#10;        ],&#10;    }">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ced4531db80&gt;
+test_user_id = '3e53486c-cf57-477e-ba2a-cb02dc828e1a'
+profile_timezone = 'not-set', use_user_timezone = True
+expected_offset = '+0900'
+
+    @pytest.mark.parametrize(
+        ("profile_timezone", "use_user_timezone", "expected_offset"),
+        [
+            (USER_TIMEZONE_NOT_SET, True, "+0900"),
+            ("UTC", True, "+0000"),
+            ("Invalid/Timezone", True, "+0000"),
+            (None, True, "+0000"),
+            ("UTC", False, "+0900"),
+        ],
+    )
+    def test_execute_time_block_uses_the_profile_or_configured_timezone(
+        monkeypatch: pytest.MonkeyPatch,
+        test_user_id: str,
+        profile_timezone: str | None,
+        use_user_timezone: bool,
+        expected_offset: str,
+    ) -&gt; None:
+        """Unset profiles reach the real block without losing its timezone fallback."""
+        block = GetCurrentTimeBlock()
+        monkeypatch.setattr("backend.blocks.get_block", lambda _: block)
+        monkeypatch.setattr(
+            "backend.executor.utils.block_usage_cost", lambda *_a, **_k: (0, {})
+        )
+        user = MagicMock(id=test_user_id, timezone=profile_timezone)
+        monkeypatch.setattr(
+            "backend.api.external.v1.routes.user_db.get_user_by_id",
+            AsyncMock(return_value=user),
+        )
+    
+        response = client.post(
+            f"/blocks/{block.id}/execute",
+            json={
+                "trigger": "timezone regression",
+                "format_type": {
+                    "discriminator": "strftime",
+                    "format": "%z",
+                    "timezone": "Asia/Tokyo",
+                    "use_user_timezone": use_user_timezone,
+                },
+            },
+        )
+    
+        assert response.status_code == 200, response.text
+&gt;       assert response.json() == {"time": [expected_offset]}
+E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E         
+E         Differing items:
+E         {'time': ['+0000']} != {'time': ['+0900']}
+E         
+E         Full diff:
+E           {
+E               'time': [
+E         -         '+0900',
+E         ?            ^
+E         +         '+0000',
+E         ?            ^
+E               ],
+E           }
+
+backend/api/external/v1/routes_test.py:236: AssertionError</failure></testcase><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]" time="0.010" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]" time="0.011" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]" time="0.010" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]" time="0.009" /><testcase classname="backend.api.features.blocks.routes_test" name="test_execute_graph_block_forwards_execution_context[America/New_York]" time="0.010" /><testcase classname="backend.api.features.blocks.routes_test" name="test_execute_graph_block_forwards_execution_context[not-set]" time="0.009" /><testcase classname="backend.api.features.graph_executions.review.resume_reads_test" name="test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]" time="0.004" /><testcase classname="backend.api.features.graph_executions.review.resume_reads_test" name="test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]" time="0.003"><failure message="AssertionError: assert 'UTC' == 'not-set'&#10;  &#10;  - not-set&#10;  + UTC">profile_timezone = 'not-set'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("profile_timezone", ["Europe/Paris", USER_TIMEZONE_NOT_SET])
+    async def test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace(
+        profile_timezone: str,
+    ) -&gt; None:
+        meeting = Rendezvous(2)
+        answered: list[str] = []
+        answered_before_the_workspace: list[str] = []
+    
+        async def read_user(*_args: object, **_kwargs: object) -&gt; SimpleNamespace:
+            await meeting.arrive()
+            answered.append("user")
+            return SimpleNamespace(timezone=profile_timezone)
+    
+        async def read_settings(*_args: object, **_kwargs: object) -&gt; SimpleNamespace:
+            await meeting.arrive()
+            answered.append("settings")
+            return SimpleNamespace(
+                human_in_the_loop_safe_mode=False, sensitive_action_safe_mode=True
+            )
+    
+        async def get_or_create_workspace(*_args: object) -&gt; SimpleNamespace:
+            answered_before_the_workspace.extend(answered)
+            return SimpleNamespace(id="workspace-1")
+    
+        add_execution = AsyncMock()
+        with (
+            patch.object(review_service, "get_user_by_id", read_user),
+            patch.object(review_service, "get_graph_settings", read_settings),
+            patch.object(
+                review_service, "get_or_create_workspace", get_or_create_workspace
+            ),
+            patch.object(review_service, "add_graph_execution", add_execution),
+        ):
+            await review_service._resume(
+                USER_ID, "x1", "g1", 3, organization_id="org-1", team_id="team-1"
+            )
+    
+        assert sorted(answered_before_the_workspace) == ["settings", "user"]
+        context = add_execution.await_args.kwargs["execution_context"]
+&gt;       assert context.user_timezone == profile_timezone
+E       AssertionError: assert 'UTC' == 'not-set'
+E         
+E         - not-set
+E         + UTC
+
+backend/api/features/graph_executions/review/resume_reads_test.py:56: AssertionError</failure></testcase><testcase classname="backend.executor.run_start_reads_test" name="test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]" time="0.017" /><testcase classname="backend.executor.run_start_reads_test" name="test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]" time="0.012" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]" time="0.285"><failure message="AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}&#10;  &#10;  Differing items:&#10;  {'time': ['+0000']} != {'time': ['+0900']}&#10;  &#10;  Full diff:&#10;    {&#10;        'time': [&#10;  -         '+0900',&#10;  ?            ^&#10;  +         '+0000',&#10;  ?            ^&#10;        ],&#10;    }">profile_timezone = 'not-set', use_user_timezone = True
+expected_offset = '+0900'
+
+    @pytest.mark.asyncio(loop_scope="session")
+    @pytest.mark.parametrize(
+        ("profile_timezone", "use_user_timezone", "expected_offset"),
+        [
+            (USER_TIMEZONE_NOT_SET, True, "+0900"),
+            ("Asia/Kolkata", True, "+0530"),
+            ("UTC", True, "+0000"),
+            ("Invalid/Timezone", True, "+0000"),
+            (None, True, "+0000"),
+            ("UTC", False, "+0900"),
+        ],
+    )
+    async def test_execute_time_block_uses_profile_or_configured_timezone(
+        profile_timezone: str | None,
+        use_user_timezone: bool,
+        expected_offset: str,
+    ) -&gt; None:
+        block = GetCurrentTimeBlock()
+        with (
+            _patch_workspace(),
+            _patch_user_db() as user_accessor,
+            patch(
+                "backend.copilot.tools.helpers.block_usage_cost",
+                return_value=(0, {}),
+            ),
+        ):
+            user_accessor.return_value.get_user_by_id.return_value.timezone = (
+                profile_timezone
+            )
+            result = await execute_block(
+                block=block,
+                block_id=block.id,
+                input_data={
+                    "trigger": "timezone regression",
+                    "format_type": {
+                        "discriminator": "strftime",
+                        "format": "%z",
+                        "timezone": "Asia/Tokyo",
+                        "use_user_timezone": use_user_timezone,
+                    },
+                },
+                user_id=_USER,
+                session_id=_SESSION,
+                node_exec_id="exec-timezone",
+                matched_credentials={},
+                dry_run=False,
+            )
+    
+        assert isinstance(result, BlockOutputResponse), result
+        assert result.success is True
+&gt;       assert result.outputs == {"time": [expected_offset]}
+E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E         
+E         Differing items:
+E         {'time': ['+0000']} != {'time': ['+0900']}
+E         
+E         Full diff:
+E           {
+E               'time': [
+E         -         '+0900',
+E         ?            ^
+E         +         '+0000',
+E         ?            ^
+E               ],
+E           }
+
+backend/copilot/tools/helpers_test.py:229: AssertionError</failure></testcase><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]" time="0.009" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]" time="0.006" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]" time="0.006" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]" time="0.006" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]" time="0.008" /></testsuite></testsuites>

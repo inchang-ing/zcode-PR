@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "id": "deepset-ai--haystack--issue-13701",
+  "repo": "deepset-ai/haystack",
+  "issue": 13701,
+  "pr": 13703,
+  "title": "PipelineStreamHandle.aclose swallows the caller request timeout",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "replace wait_for+suppress(BaseException) with asyncio.wait so caller cancellation propagates",
+  "created_at": "2026-11-11T18:09:48+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:37:21.823Z",
+    "summary": "Current Haystack guidance explicitly allows AI contributions with review, local tests and disclosure. Existing PR revision under the one-open-PR rule. Current main adds guidance before opening new PRs; this revision addresses verified review feedback on the existing PR.",
+    "labels": [],
+    "assignees": [
+      "anakin87"
+    ],
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/blob/602a49b12ce21311effebc1e2dd54e880bded842/CONTRIBUTING.md#using-ai-assistants-to-contribute"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/blob/602a49b12ce21311effebc1e2dd54e880bded842/AGENTS.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/blob/602a49b12ce21311effebc1e2dd54e880bded842/.github/REJECTED_PULL_REQUESTS.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T13:37:21.823Z",
+    "summary": "Issue has no comments. The only assignment was made by github-actions 18 seconds after this PR opened; Haystack's linked issue review workflow synchronizes this PR's requested reviewer anakin87 to its linked issue. The raw assignment remains recorded. Issue number, deadline, handle and unretrieved-exception searches returned this PR. All 62 open PRs were checked for exact file paths; #14019 touches async batch run limits far from aclose. #13702 merged a separate stream() sentinel change. The candidate merges cleanly with current main locally.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/issues/13701"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/pull/13702"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/pull/14019/files"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/blob/602a49b12ce21311effebc1e2dd54e880bded842/.github/workflows/linked_issue_review.yml"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/haystack-13701-20261202-53a3263-github-facts.json",
+        "sha256": "145088328bc2c998bdbf78bc23e9b233133bfbb5977545f38d1bef61d8a4cb17"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/haystack-13701-20261202-53a3263-linked-issue-review.yml",
+        "sha256": "546da050909037dd23b289825e484622c62cdeb4597e3f5393f416e91f23c68b"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'",
+    "base_commit": "bbe4efe50c716d6d05a0637980db3b641236e613",
+    "summary": "Same regression test blob fails 3 cases before the cleanup change and passes all 3 at the candidate. The same environment passes 462 previously passing unit cases at baseline and all 465 candidate unit cases. All lines and branch arcs of aclose and the callback are exercised. Both changed Python files pass Hatch format and lint checks.",
+    "before": {
+      "commit": "7e770d00f7d2ee43c6a6973cf5e93c63403f9a4b",
+      "command": "hatch run python -m pytest -q --basetemp=E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703/pytest-red --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703/red.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/test_async_pipeline_stream.py -k aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure",
+      "environment": "Windows PowerShell, Python 3.13.14, Hatch 1.18.2 with its project default environment, editable checkout; installed dependency snapshot contributions/evidence/haystack-13701-20261202-53a3263-requirements-frozen.txt SHA256 18746fa4b34e7f08996162230f19261612fece47050a4b30b6f0816568fab28e",
+      "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'",
+      "ran_at": "2026-12-02T13:41:39.7422230Z",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/haystack-13701-20261202-53a3263-red.log",
+        "sha256": "540e5027b05005e8cbb3c1f84a1f0648aa80b4a46bcb5bcbafbd368308b67090"
+      }
+    },
+    "after": {
+      "commit": "53a3263264b69c8cc8477d39915a0260815e2f93",
+      "command": "hatch run python -m pytest -q --basetemp=E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703/pytest-green --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703/green.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/test_async_pipeline_stream.py -k aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure",
+      "environment": "Windows PowerShell, Python 3.13.14, Hatch 1.18.2 with its project default environment, editable checkout; installed dependency snapshot contributions/evidence/haystack-13701-20261202-53a3263-requirements-frozen.txt SHA256 18746fa4b34e7f08996162230f19261612fece47050a4b30b6f0816568fab28e",
+      "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'",
+      "ran_at": "2026-12-02T13:42:25.0069462Z",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/haystack-13701-20261202-53a3263-green-and-checks.log",
+        "sha256": "318ceaa19dba87cd46b69758bba425a6c3f06ba3640e7f6fa048a4bda4bf59c5"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T13:37:21.823Z",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "its-amann reported an unretrieved task exception when pipeline cleanup fails after aclose stops waiting.",
+        "observed_at": "2026-12-02T13:37:21.823Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/deepset-ai/haystack/pull/13703#discussion_r4585741084"
+          },
+          {
+            "kind": "url",
+            "ref": "https://github.com/its-amann/haystack/commit/478524c76cb641c2f1879406b13943db82a626ac"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "ptimizeroracle reported that cancellation of the caller leaves the pending pipeline without a second cancellation.",
+        "observed_at": "2026-12-02T13:37:21.823Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/deepset-ai/haystack/pull/13703#pullrequestreview-6012087040"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "The Vercel bot requested team authorization for the preview deployment.",
+        "observed_at": "2026-12-02T13:37:21.823Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/deepset-ai/haystack/pull/13703#issuecomment-6803632107"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "The original CI coverage report identified uncovered lines in the cleanup timeout and exception retrieval paths.",
+        "observed_at": "2026-12-02T13:37:21.823Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/deepset-ai/haystack/pull/13703#issuecomment-6803826234"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Published53a3263 retained. Latest new-head CheckRuns including pr-fuzzing have completed without failures. Prior3RED→GREEN/465pipeline unit evidence and reviewer-sync ownership adjudication remain bound to exacthead. External Vercel authorization/review remains.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/deepset-ai/haystack/pull/13703"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/backlog-20261202-b-haystack-published-64d0dc1204db2f7f.json",
+        "sha256": "64d0dc1204db2f7f3c0cbc3b33831e42a2b00c7a60a272c10f3b1e84ac7e3d9d"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for maintainer review and external Vercel deployment authorization; no new author CI repair identified at this head."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-b-haystack-published-64d0dc1204db2f7f.json",
+      "sha256": "64d0dc1204db2f7f3c0cbc3b33831e42a2b00c7a60a272c10f3b1e84ac7e3d9d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-b-haystack-final-review-677aa97f5a2d3efe.json",
+      "sha256": "677aa97f5a2d3efee620ebdd9d5ef7754cb035a50c66313b4e9b54455d67fb71"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/backlog-20261202-b-haystack-ownership-63061fa9c872799a.json",
+      "sha256": "63061fa9c872799a96f867e0e9982b1657ef3567e62b04cb66a69ad5ca67bfe6"
+    }
+  ],
+  "submission": {
+    "head": "53a3263264b69c8cc8477d39915a0260815e2f93",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/deepset-ai--haystack--issue-13701--body-167ab170b8c86c5452afbdaa8274f533ce3073e22f73aa786d17841f002c63e9.md",
+      "sha256": "167ab170b8c86c5452afbdaa8274f533ce3073e22f73aa786d17841f002c63e9"
+    },
+    "claims": [
+      {
+        "text": "The same three regression cases failed on the test-only commit and passed after the fix.",
+        "run": "after"
+      },
+      {
+        "text": "The pipeline unit suite passed all 465 selected tests.",
+        "run": "after"
+      },
+      {
+        "text": "Coverage exercised all statements and branches in `aclose()` and its cleanup callback.",
+        "run": "after"
+      },
+      {
+        "text": "Hatch's format and lint checks passed for both changed Python files.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "The local run selected unit tests on Windows with Python 3.13.14 and a frozen Hatch environment.",
+      "Integration tests and the remaining platform and Python matrix are pending CI."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "00def3835fe1de5b2fa947dd0fcc319aa6e770350e410750effc51a236ad4ca0",
+        "request": "its-amann reported an unretrieved task exception when pipeline cleanup fails after aclose stops waiting.",
+        "status": "addressed",
+        "summary": "The task done callback retrieves late failures after both ways of stopping the wait.",
+        "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+      },
+      {
+        "fingerprint": "902135c4391e31af4309c4f726387cdc2903b7cf46fa3c3a57f219819dbead6e",
+        "request": "ptimizeroracle reported that cancellation of the caller leaves the pending pipeline without a second cancellation.",
+        "status": "addressed",
+        "summary": "An independent deadline requests a second cancellation even after the caller leaves.",
+        "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+      },
+      {
+        "fingerprint": "42f19b42e867066d3d837dbbecd7d8dbbb887274570898481aac59dce902e638",
+        "request": "The Vercel bot requested team authorization for the preview deployment.",
+        "status": "not_actionable",
+        "summary": "The deployment requires authorization from a deepset team member.",
+        "test_case": ""
+      },
+      {
+        "fingerprint": "d1576b6264acf452812b4a45863638c59ad50e2663a8a7b0cf5399a1cff35ebe",
+        "request": "The original CI coverage report identified uncovered lines in the cleanup timeout and exception retrieval paths.",
+        "status": "addressed",
+        "summary": "The cancellation and cleanup timeout regressions now execute every line and branch of aclose and its done callback.",
+        "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+      }
+    ]
+  },
+  "submission_history": [
+    {
+      "head": "04734bacc43aa4b3b1f12a225722e2525dd82bcb",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/deepset-ai--haystack--issue-13701--body-755f031564f579ab730e8ec45e0ff6526e52bc2cfbd5ef424890a703edf33e3a.md",
+        "sha256": "755f031564f579ab730e8ec45e0ff6526e52bc2cfbd5ef424890a703edf33e3a"
+      },
+      "claims": [
+        {
+          "text": "`hatch run python -m pytest test/core/pipeline/test_async_pipeline_stream.py -q`: **22 passed** (20 existing + 2 new).",
+          "run": "after"
+        },
+        {
+          "text": "`hatch run python -m pytest test/core/pipeline/test_async_pipeline.py test/core/pipeline/test_pipeline.py test/core/pipeline/test_pipeline_lifecycle.py -q`: **61 passed**.",
+          "run": "after"
+        },
+        {
+          "text": "The reproduction script from the issue changes from `Request returned normally` to `Request raised TimeoutError`.",
+          "run": "after"
+        },
+        {
+          "text": "`hatch run fmt-check` on both touched Python files: clean.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The full Hatch `test` environment (which pulls in torch/transformers and the optional converters) was not created locally; a lightweight Hatch `default` environment with pytest, pytest-asyncio, pytest-bdd and pandas was used instead. CI covers the rest of the matrix. The 9 environmental failures above are therefore not claimed as passing here.",
+        "no human review is claimed."
+      ],
+      "feedback": []
+    },
+    {
+      "head": "e1f57c2f4047eecab64a40bd0b77af0ff6dc310b",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/deepset-ai--haystack--issue-13701--body-ad6de7d49e8f265bc161fe870ffc1d2c089c3ddd75389474e1e64504a55b5ca4.md",
+        "sha256": "ad6de7d49e8f265bc161fe870ffc1d2c089c3ddd75389474e1e64504a55b5ca4"
+      },
+      "claims": [
+        {
+          "text": "The same three regression cases failed on the test-only commit and passed after the fix.",
+          "run": "after"
+        },
+        {
+          "text": "The pipeline unit suite passed all 465 selected tests.",
+          "run": "after"
+        },
+        {
+          "text": "Coverage exercised all statements and branches in `aclose()` and its cleanup callback.",
+          "run": "after"
+        },
+        {
+          "text": "Hatch's format and lint checks passed for both changed Python files.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The local run selected unit tests on Windows with Python 3.13.14 and a frozen Hatch environment.",
+        "Integration tests and the remaining platform and Python matrix are pending CI."
+      ],
+      "feedback": [
+        {
+          "fingerprint": "00def3835fe1de5b2fa947dd0fcc319aa6e770350e410750effc51a236ad4ca0",
+          "request": "its-amann reported an unretrieved task exception when pipeline cleanup fails after aclose stops waiting.",
+          "status": "addressed",
+          "summary": "The task done callback retrieves late failures after both ways of stopping the wait.",
+          "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+        },
+        {
+          "fingerprint": "902135c4391e31af4309c4f726387cdc2903b7cf46fa3c3a57f219819dbead6e",
+          "request": "ptimizeroracle reported that cancellation of the caller leaves the pending pipeline without a second cancellation.",
+          "status": "addressed",
+          "summary": "An independent deadline requests a second cancellation even after the caller leaves.",
+          "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+        },
+        {
+          "fingerprint": "42f19b42e867066d3d837dbbecd7d8dbbb887274570898481aac59dce902e638",
+          "request": "The Vercel bot requested team authorization for the preview deployment.",
+          "status": "not_actionable",
+          "summary": "The deployment requires authorization from a deepset team member.",
+          "test_case": ""
+        },
+        {
+          "fingerprint": "d1576b6264acf452812b4a45863638c59ad50e2663a8a7b0cf5399a1cff35ebe",
+          "request": "The original CI coverage report identified uncovered lines in the cleanup timeout and exception retrieval paths.",
+          "status": "addressed",
+          "summary": "The cancellation and cleanup timeout regressions now execute every line and branch of aclose and its done callback.",
+          "test_case": "test/core/pipeline/test_async_pipeline_stream.py -k 'aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure'"
+        }
+      ]
+    }
+  ]
+}

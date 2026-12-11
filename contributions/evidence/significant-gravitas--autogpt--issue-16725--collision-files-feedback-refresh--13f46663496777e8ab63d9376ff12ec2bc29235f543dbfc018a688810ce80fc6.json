@@ -1,0 +1,526 @@
+{
+  "checked_at": "2026-11-16T11:31:13+00:00",
+  "method": "GitHub connector read-only REST pulls/{number}/files?per_page=100&page=1; preserve response filename/status/sha metadata; patch bodies omitted. Every returned list has <100 entries; no second page indicated by page capacity.",
+  "candidates": [
+    {
+      "pr": 16728,
+      "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/pulls/16728/files?per_page=100&page=1",
+      "returned_count": 10,
+      "files": [
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/schedules/name_validation_test.py",
+          "status": "modified",
+          "sha": "ba33cdcb6e70f7b845e136d701f6dde31a84b37d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/schedule.py",
+          "status": "modified",
+          "sha": "01d19333a51e6e2e2d672b53c86f0017d1f192d2"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/executor/activity_status_generator.py",
+          "status": "modified",
+          "sha": "aa463bdb40b97fd86998e0cce17c8ba03cbda129"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/executor/activity_status_generator_test.py",
+          "status": "modified",
+          "sha": "35e6a85f131d0321b86865387adf861ba62f67f5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/executor/scheduler.py",
+          "status": "modified",
+          "sha": "b1fa901ea8b8ac1edeadf16ecde95f1b738cb81b"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/executor/scheduler_capacity_test.py",
+          "status": "modified",
+          "sha": "2c94c1691a94f86d4cbd79c77352881aaefb8ae5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/json.py",
+          "status": "modified",
+          "sha": "a29777204d6ed67fa5b6531866418889d5c6c3d6"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/settings.py",
+          "status": "modified",
+          "sha": "a47d362892e0e2d6e77531139a55dddbdd87f861"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/test_json.py",
+          "status": "modified",
+          "sha": "d144b6c525ad5084d4ebfd477b8a37b286343a2d"
+        },
+        {
+          "filename": "autogpt_platform/frontend/src/app/api/openapi.json",
+          "status": "modified",
+          "sha": "9c42a9e2853a9ad065960f8339dbd5c75042068d"
+        }
+      ]
+    },
+    {
+      "pr": 15180,
+      "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/pulls/15180/files?per_page=100&page=1",
+      "returned_count": 45,
+      "files": [
+        {
+          "filename": ".pre-commit-config.yaml",
+          "status": "modified",
+          "sha": "2f98a8c28b1b0273711a0e212ac91fc66957416c"
+        },
+        {
+          "filename": "autogpt_platform/backend/AGENTS.md",
+          "status": "modified",
+          "sha": "682fb5113296edae2798a1d5882bfa4d08eac73d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/library/routes/agents.py",
+          "status": "modified",
+          "sha": "d4c02d7728af17407a7db2e387944b205459f5d5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/library/routes_test.py",
+          "status": "modified",
+          "sha": "08ff0a2716d04870494768c5a50ac4ecd32f1739"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/mailerlite/routes.py",
+          "status": "modified",
+          "sha": "053a116de65e91a8c4c7791da9246668c1fef6e9"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/mailerlite/routes_test.py",
+          "status": "modified",
+          "sha": "d1b9079bd6812bb26904fbfc8f8fa3d62a88c0c2"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding/gateway_test.py",
+          "status": "added",
+          "sha": "919695493c781bdee82651afafd486b148d601ff"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding/profile_test.py",
+          "status": "modified",
+          "sha": "2eef0ad8b9d5c8fd4c21d7e3d3a25cf71a079318"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding/routes.py",
+          "status": "modified",
+          "sha": "c1f443e364bb76ee81078d066bf03e8d25332f5d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding_dump/admission_test.py",
+          "status": "modified",
+          "sha": "ba80af76f93190654a7884ba5f52ea76ddc6d2b0"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding_dump/rate_limit.py",
+          "status": "modified",
+          "sha": "e7cde69800e56c7f00b56b9141183a2bebade5c0"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding_dump/rate_limit_test.py",
+          "status": "modified",
+          "sha": "c27b5bc0e5d897d3789ccbe52f3fb39a7e9572c2"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding_dump/service.py",
+          "status": "modified",
+          "sha": "1cd09156c5c0e7e41dbc83215e2f966f750ac739"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/orgs/db.py",
+          "status": "modified",
+          "sha": "4546aeae3d9e8a54ab3d86a1b105e7b85f4b2647"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/store/submission_media.py",
+          "status": "modified",
+          "sha": "f2ad60d173962ad0d5772280950a37c1ffbf08bd"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/store/submission_media_test.py",
+          "status": "modified",
+          "sha": "6c866cbd89f6b4f1743a1e9c0ee9e68b41eafe1f"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/user/routes.py",
+          "status": "modified",
+          "sha": "494327e25bfb4237fbcabc4495c1b12001a1a2b5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/user/routes_test.py",
+          "status": "modified",
+          "sha": "ed76e76b820d21579fda20e4d5bdd2578dbd68f9"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/stream_drift/recording.py",
+          "status": "modified",
+          "sha": "ec2b36a443a25aab92c443e14695534abaea80e5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/find_session.py",
+          "status": "modified",
+          "sha": "48f369371599f295b00d0b51add5766f91799d3d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/message_session.py",
+          "status": "modified",
+          "sha": "95a824df95c3506a0256c41c9b6522be72f8d4d6"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/session_messaging_test.py",
+          "status": "modified",
+          "sha": "45f6a43c91bb9015a17ec1fc69dc79d23fcefb5a"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/db_accessors.py",
+          "status": "modified",
+          "sha": "dd5d375395f6b8dd2e13551a09711891ed240d00"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/db_accessors_test.py",
+          "status": "modified",
+          "sha": "7b7f34047aa2a6588230577e65c13b4dd17544fc"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/db_manager.py",
+          "status": "modified",
+          "sha": "8f235175b3349533ba2553beae2ce7b4b4d41fa9"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/execution.py",
+          "status": "modified",
+          "sha": "39761e24f917afdffa76d6e13687efccf2612662"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/human_review.py",
+          "status": "modified",
+          "sha": "98686260fed727193950793d26bc961a4177e181"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/review_alerts.py",
+          "status": "renamed",
+          "sha": "e75ff96997d0893bd503cae29876c34a4c54e980",
+          "previous_filename": "autogpt_platform/backend/backend/notifications/review_alerts.py"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/review_alerts_test.py",
+          "status": "renamed",
+          "sha": "fd91a147bdcd6c62148806b4fe8e098ad63a2d79",
+          "previous_filename": "autogpt_platform/backend/backend/notifications/review_alerts_test.py"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/run_scoring.py",
+          "status": "renamed",
+          "sha": "118503c789f6349f3563673016aa78563804944c",
+          "previous_filename": "autogpt_platform/backend/backend/notifications/scoring.py"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/run_scoring_test.py",
+          "status": "renamed",
+          "sha": "403f183faab8ad5123a3fcf5d5be2726e59bed24",
+          "previous_filename": "autogpt_platform/backend/backend/notifications/scoring_test.py"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/notifications/boundary_test.py",
+          "status": "modified",
+          "sha": "9e6f26ee5f1e904310ea3f88173788e3a2d1ff50"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/notifications/trial.py",
+          "status": "modified",
+          "sha": "1507e080bfcd61517b5aa2df50e210d0e57d62c8"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/notifications/trial_test.py",
+          "status": "modified",
+          "sha": "1cd230367b0c60c9f54f00bac8fb718bf48f68f1"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/database_boundary_legacy.json",
+          "status": "added",
+          "sha": "a0e6166170e128c6c062444278da9fbe50ba7bd9"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary.py",
+          "status": "added",
+          "sha": "18d6d006fe678dd8ceea404f4304d212c5a43ceb"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_ast.py",
+          "status": "added",
+          "sha": "5ee21d663e9ef070233f4893a88e7fbff439750a"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_binding_test.py",
+          "status": "added",
+          "sha": "621031becd80f618086dc397f9064832ceaf22d8"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_identity.py",
+          "status": "added",
+          "sha": "38f7876b30ea577bd7b5601a05769cc42a59f65d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_legacy_test.py",
+          "status": "added",
+          "sha": "29d7c50c96dea39da27bdab69bda91565bf34064"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_policy.py",
+          "status": "added",
+          "sha": "8da4cbb69c89fb3c0eaccc82f17e0d719b3004f4"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_regression_test.py",
+          "status": "added",
+          "sha": "ca6c5dacf223c7c504e4f2c5ea9b54b66670673b"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_boundary_test.py",
+          "status": "added",
+          "sha": "2df024bd59c1d99eea08f2c8465208d59d1026d2"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/db_routing_test.py",
+          "status": "added",
+          "sha": "8f1c7a5ab53a5215e95186c122b410dcddfee04f"
+        },
+        {
+          "filename": "autogpt_platform/backend/scripts/linter.py",
+          "status": "modified",
+          "sha": "deacdc05e34d679edce5135069a6902548c85068"
+        }
+      ]
+    },
+    {
+      "pr": 16060,
+      "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/pulls/16060/files?per_page=100&page=1",
+      "returned_count": 27,
+      "files": [
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/admin/execution_analytics_routes.py",
+          "status": "modified",
+          "sha": "ca1d9d4986ab085f937b17d0e4a2a556be4e2903"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/library/db.py",
+          "status": "modified",
+          "sha": "30ad269e5bea9e2a14b8255df2bbcb629c9745b7"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/library/model.py",
+          "status": "modified",
+          "sha": "c946b8afa745d940f9f9e7725604cff1f78dcac5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/mcp/routes.py",
+          "status": "modified",
+          "sha": "cec35b34ffcf4ef4f86b37664676f563ea96ee10"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/onboarding_dump/models.py",
+          "status": "modified",
+          "sha": "1611295a034e36ef8757f78ab37884bef11b0029"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/store/exceptions.py",
+          "status": "modified",
+          "sha": "3083453adac2cb7a7e6d58dbf734bf284c28dc83"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/api/features/store/hybrid_search.py",
+          "status": "modified",
+          "sha": "198d0cb4c3eb57efa1acb2d11d81b4e4775efdbd"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/active_turns.py",
+          "status": "modified",
+          "sha": "941d966f5b869c4d10b09e1f206a28584c0367d9"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/learning/chat_source.py",
+          "status": "modified",
+          "sha": "72728b3460178b86cb84b2fa28110a389c82da9e"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/learning/history.py",
+          "status": "modified",
+          "sha": "1d96a259eb8c09295245437ecda00ccd7464ad44"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/learning/retrieval.py",
+          "status": "modified",
+          "sha": "c30b2c656171aec484347e22cb5a206afae0f727"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/stream_registry.py",
+          "status": "modified",
+          "sha": "c5825f13c579cfd3d528444fb89bcd78eafeff37"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/e2b_sandbox.py",
+          "status": "modified",
+          "sha": "7ce603317204e7c3d135cf2809991de07c390eaf"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/models.py",
+          "status": "modified",
+          "sha": "02879d720bb48fde6ff671917522471ce45b31ad"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/skills.py",
+          "status": "modified",
+          "sha": "9e7cd9a3030aba80dfe2418c220bba0ceecb4232"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/utils.py",
+          "status": "modified",
+          "sha": "e821880f2a774b90585d641dd6ca70fcf2858b98"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/diagnostics.py",
+          "status": "modified",
+          "sha": "88caf6935cfa29956f26cbf9c0161f135bac9a4c"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/human_review.py",
+          "status": "modified",
+          "sha": "4f9fb734b46cec6a592a2d43588041ed4615dc5d"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/model.py",
+          "status": "modified",
+          "sha": "00acf5b04a0ab23f1c643d4690fcb2ac81ce9f66"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/data/user.py",
+          "status": "modified",
+          "sha": "0669cff1e8336429c77abe23dd7dd31c7a633552"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/integrations/codex/credential_codec.py",
+          "status": "modified",
+          "sha": "b82bf60223f0e482d1f94a083727aa65dc3cddbd"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/integrations/credentials_store.py",
+          "status": "modified",
+          "sha": "e3b7d5aa26b46809c2ef971cb406ed7313d7b23f"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/platform_linking/models.py",
+          "status": "modified",
+          "sha": "3d06b443888d4452c6ecdd7c725818f3c7c88fc1"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/architecture_request_bounds_test.py",
+          "status": "modified",
+          "sha": "bd0284f6ad8cb517884cb158257a47d1b2275bf5"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/settings.py",
+          "status": "modified",
+          "sha": "61fa1f5649ddda1511d20bfb6ad116668589574a"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/timezone_name.py",
+          "status": "modified",
+          "sha": "0c6e5d28dd088ddb816f90552921bbc51eb04260"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/util/tool_call_loop.py",
+          "status": "modified",
+          "sha": "1082dcf69457af426ac338d87e8d3dd98fea33c4"
+        }
+      ]
+    },
+    {
+      "pr": 14900,
+      "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/pulls/14900/files?per_page=100&page=1",
+      "returned_count": 2,
+      "files": [
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/base.py",
+          "status": "modified",
+          "sha": "f31ddd507094e0dca05806a64a1c1f0ec47c322c"
+        },
+        {
+          "filename": "autogpt_platform/backend/backend/copilot/tools/base_test.py",
+          "status": "modified",
+          "sha": "4d63dd04a5987dfccf4385168f1c44b8473f4daf"
+        }
+      ]
+    }
+  ],
+  "feedback_timeline": {
+    "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726",
+    "checked_at": "2026-11-16T11:31:13+00:00",
+    "returned_count": 6,
+    "comments": [
+      {
+        "id": 6776523071,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#issuecomment-6776523071",
+        "user": "CLAassistant",
+        "created_at": "2026-11-10T19:02:17Z",
+        "updated_at": "2026-11-16T09:50:34Z",
+        "review": null,
+        "path": null,
+        "body": "[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/Significant-Gravitas/AutoGPT?pullRequest=16726) <br/>All committers have signed the CLA."
+      },
+      {
+        "id": 6776531999,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#issuecomment-6776531999",
+        "user": "coderabbitai[bot]",
+        "created_at": "2026-11-10T19:02:41Z",
+        "updated_at": "2026-11-10T19:14:23Z",
+        "review": null,
+        "path": null,
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/Significa"
+      },
+      {
+        "id": 4529356752,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356752",
+        "user": "coderabbitai[bot]",
+        "created_at": "2026-11-10T19:14:18Z",
+        "updated_at": "2026-11-10T19:14:20Z",
+        "review": null,
+        "path": "autogpt_platform/backend/backend/api/features/blocks/routes.py",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**<picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\">"
+      },
+      {
+        "id": 4529356778,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356778",
+        "user": "coderabbitai[bot]",
+        "created_at": "2026-11-10T19:14:18Z",
+        "updated_at": "2026-11-10T19:14:20Z",
+        "review": null,
+        "path": "autogpt_platform/backend/backend/executor/utils.py",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**<picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\">"
+      },
+      {
+        "id": 5847847122,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#pullrequestreview-5847847122",
+        "user": "coderabbitai[bot]",
+        "created_at": "2026-11-10T19:14:19Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "path": null,
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Actionable comments posted: 2**\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_publi"
+      },
+      {
+        "id": 6776796234,
+        "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#issuecomment-6776796234",
+        "user": "codecov[bot]",
+        "created_at": "2026-11-10T19:14:26Z",
+        "updated_at": "2026-11-16T09:51:56Z",
+        "review": null,
+        "path": null,
+        "body": "## [Codecov](https://app.codecov.io/gh/Significant-Gravitas/AutoGPT/pull/16726?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_ter"
+      }
+    ],
+    "limitation": "Only the connector's current normalized merged discussion timeline is checked; bot status comments are not human review. Full original three actionable review items saved separately."
+  }
+}

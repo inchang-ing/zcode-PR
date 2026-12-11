@@ -1,0 +1,30 @@
+..........F........................ss...ssss............................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+_______________ test_leaf_and_root_nodes_ignore_cross_app_edges _______________
+tests\migrations\test_migration_graph.py:25: in test_leaf_and_root_nodes_ignore_cross_app_edges
+    assert graph.leaf_nodes("a") == [MigrationKey("a", "0002_second")]
+E   AssertionError: assert [] == [MigrationKey...0002_second')]
+E     
+E     Right contains one more item: MigrationKey(app_label='a', name='0002_second')
+E     Use -v to get more diff
+============================== warnings summary ===============================
+tests\migrations\test_operations_database.py:36
+  E:\zcode-PR\work\tortoise2307-before-20261026\tests\migrations\test_operations_database.py:36: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_operations_database.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+tests\migrations\test_schema_editor_backends.py:21
+  E:\zcode-PR\work\tortoise2307-before-20261026\tests\migrations\test_schema_editor_backends.py:21: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_schema_editor_backends.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+tests\migrations\test_schema_editor_constraints.py:20
+  E:\zcode-PR\work\tortoise2307-before-20261026\tests\migrations\test_schema_editor_constraints.py:20: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_schema_editor_constraints.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/migrations/test_migration_graph.py::test_leaf_and_root_nodes_ignore_cross_app_edges
+1 failed, 318 passed, 6 skipped, 3 warnings in 18.28s

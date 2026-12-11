@@ -1,0 +1,9 @@
+2026-12-02T13:46:17.5661674Z 🎉 All selected suites completed successfully!
+2026-12-02T13:46:18.0710657Z 3.12.15 (main, Oct 23 2026, 17:42:38) [GCC 14.2.0] 3.9.1
+2026-12-02T13:46:18.0711024Z /home/bits/project/ddtrace/__init__.py
+2026-12-02T13:46:18.0711352Z /home/bits/project/ddtrace/contrib/internal/asgi/middleware.py
+2026-12-02T13:46:18.0711722Z /home/bits/project/ddtrace/internal/core/__init__.py
+2026-12-02T13:46:19.0118654Z Traceback (most recent call last):
+2026-12-02T13:46:19.0135334Z   File "<stdin>", line 9, in <module>
+2026-12-02T13:46:19.0135795Z AssertionError
+2026-12-02T13:46:19.0186399Z ##[error]Process completed with exit code 1.

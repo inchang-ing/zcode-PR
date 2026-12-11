@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-03T02:50:27.265790+00:00",
+  "finished": "2026-12-03T02:50:27.762799+00:00",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "command": [
+    "D:/python/python.exe",
+    "-S",
+    "E:/zcode-PR/tools/quality_check.py",
+    "check",
+    "anthropics--anthropic-sdk-python--issue-2114",
+    "--checkout",
+    "E:/zcode-PR/work/mail-pr-20261203-u/anthropic2114/checkout",
+    "--body",
+    "E:/zcode-PR/work/mail-pr-20261203-u/anthropic2114/body.md"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 0,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "EVIDENCE_OK: 当前提交证据一致，已核对 1 条登记声明；其余正文未自动审核。\n未重新运行测试；scope 为录入的验证范围。不构成投稿授权或人工审阅。\n",
+  "stderr_tail": ""
+}

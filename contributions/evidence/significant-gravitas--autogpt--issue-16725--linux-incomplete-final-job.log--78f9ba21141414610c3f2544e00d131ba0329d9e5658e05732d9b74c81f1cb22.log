@@ -1,0 +1,1362 @@
+﻿2026-11-16T11:23:27.7029447Z Current runner version: '2.338.2'
+2026-11-16T11:23:27.7053983Z ##[group]Runner Image Provisioner
+2026-11-16T11:23:27.7054714Z Hosted Compute Agent
+2026-11-16T11:23:27.7055077Z Version: 20261103.629
+2026-11-16T11:23:27.7055579Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-16T11:23:27.7056134Z Build Date: 2026-11-03T17:26:59Z
+2026-11-16T11:23:27.7056563Z Worker ID: {52ea30e2-6602-4f03-a697-b74f1076f042}
+2026-11-16T11:23:27.7057079Z Region: westus3
+2026-11-16T11:23:27.7057433Z Cloud: Azure
+2026-11-16T11:23:27.7057858Z ##[endgroup]
+2026-11-16T11:23:27.7058822Z ##[group]Operating System
+2026-11-16T11:23:27.7059282Z Ubuntu
+2026-11-16T11:23:27.7059655Z 26.04.1
+2026-11-16T11:23:27.7060166Z LTS
+2026-11-16T11:23:27.7060527Z ##[endgroup]
+2026-11-16T11:23:27.7060979Z ##[group]Runner Image
+2026-11-16T11:23:27.7061406Z Image: ubuntu-26.04
+2026-11-16T11:23:27.7061780Z Version: 20261111.196.1
+2026-11-16T11:23:27.7062740Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261111.196/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-16T11:23:27.7063824Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261111.196
+2026-11-16T11:23:27.7064409Z ##[endgroup]
+2026-11-16T11:23:27.7065223Z ##[group]GITHUB_TOKEN Permissions
+2026-11-16T11:23:27.7066747Z Contents: read
+2026-11-16T11:23:27.7067168Z Metadata: read
+2026-11-16T11:23:27.7067588Z ##[endgroup]
+2026-11-16T11:23:27.7069264Z Secret source: Actions
+2026-11-16T11:23:27.7070184Z Cache mode: write
+2026-11-16T11:23:27.7070735Z Prepare workflow directory
+2026-11-16T11:23:27.7380260Z Prepare all required actions
+2026-11-16T11:23:27.7414504Z Getting action download info
+2026-11-16T11:23:28.0781004Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-11-16T11:23:28.1893817Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-16T11:23:28.2783922Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-16T11:23:28.4077570Z Complete job name: focused-linux
+2026-11-16T11:23:28.4495205Z ##[group]Checking docker version
+2026-11-16T11:23:28.4503711Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-16T11:23:28.5447555Z '1.54'
+2026-11-16T11:23:28.5466919Z Docker daemon API version: '1.54'
+2026-11-16T11:23:28.5467389Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-16T11:23:28.5614965Z '1.54'
+2026-11-16T11:23:28.5629253Z Docker client API version: '1.54'
+2026-11-16T11:23:28.5633975Z ##[endgroup]
+2026-11-16T11:23:28.5635334Z ##[group]Clean up resources from previous jobs
+2026-11-16T11:23:28.5638822Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=0baffb"
+2026-11-16T11:23:28.5792006Z ##[command]/usr/bin/docker network prune --force --filter "label=0baffb"
+2026-11-16T11:23:28.5911961Z ##[endgroup]
+2026-11-16T11:23:28.5912384Z ##[group]Create local container network
+2026-11-16T11:23:28.5918982Z ##[command]/usr/bin/docker network create --label 0baffb github_network_5113db553c764134b91dfc1ae4df08ec
+2026-11-16T11:23:28.6273892Z 70fbd2b30b64ee58482e9a4b37be114174b774bb403ef0caf8a1ea591b2cbdc9
+2026-11-16T11:23:28.6293370Z ##[endgroup]
+2026-11-16T11:23:28.6310779Z ##[group]Starting clamav service container
+2026-11-16T11:23:28.6324943Z ##[command]/usr/bin/docker pull clamav/clamav-debian:latest
+2026-11-16T11:23:29.3242548Z latest: Pulling from clamav/clamav-debian
+2026-11-16T11:23:29.5605015Z 91f60f5e632f: Pulling fs layer
+2026-11-16T11:23:29.5606041Z 94bb71af3236: Pulling fs layer
+2026-11-16T11:23:29.5606767Z f9f432f1f795: Pulling fs layer
+2026-11-16T11:23:29.5607521Z 482b4e8071e7: Pulling fs layer
+2026-11-16T11:23:29.5608339Z 8b4dce3a1f26: Pulling fs layer
+2026-11-16T11:23:29.5609545Z 3f17914f933d: Pulling fs layer
+2026-11-16T11:23:29.5610514Z 37fb86c2a767: Pulling fs layer
+2026-11-16T11:23:29.7480525Z f9f432f1f795: Download complete
+2026-11-16T11:23:29.7486399Z 3f17914f933d: Download complete
+2026-11-16T11:23:29.7503571Z 94bb71af3236: Download complete
+2026-11-16T11:23:29.8455128Z 482b4e8071e7: Download complete
+2026-11-16T11:23:30.6454736Z 37fb86c2a767: Download complete
+2026-11-16T11:23:30.8456748Z 8b4dce3a1f26: Download complete
+2026-11-16T11:23:30.8461939Z 91f60f5e632f: Download complete
+2026-11-16T11:23:30.9450993Z 102993a0815b: Download complete
+2026-11-16T11:23:30.9457605Z e0251cba98c4: Download complete
+2026-11-16T11:23:31.3481961Z 37fb86c2a767: Pull complete
+2026-11-16T11:23:31.5493760Z 482b4e8071e7: Pull complete
+2026-11-16T11:23:31.9472883Z f9f432f1f795: Pull complete
+2026-11-16T11:23:31.9498588Z 3f17914f933d: Pull complete
+2026-11-16T11:23:31.9500974Z 94bb71af3236: Pull complete
+2026-11-16T11:23:31.9514273Z 8b4dce3a1f26: Pull complete
+2026-11-16T11:23:32.0301660Z 91f60f5e632f: Pull complete
+2026-11-16T11:23:32.0302096Z Digest: sha256:6982509b9e1415bf23cb49d0c55872fdd57fd2b92be33fa26d487da42d322076
+2026-11-16T11:23:32.0302554Z Status: Downloaded newer image for clamav/clamav-debian:latest
+2026-11-16T11:23:32.0306235Z docker.io/clamav/clamav-debian:latest
+2026-11-16T11:23:32.0385881Z ##[command]/usr/bin/docker create --name d2a9b2c18c174a7fa5d403121ce3324c_clamavclamavdebianlatest_4a48c9 --label 0baffb --network github_network_5113db553c764134b91dfc1ae4df08ec --network-alias clamav -p 3310:3310 --health-cmd "clamdscan --version || exit 1" --health-interval 30s --health-timeout 10s --health-retries 5 --health-start-period 180s -e "CLAMAV_NO_FRESHCLAMD=false" -e "CLAMD_CONF_StreamMaxLength=50M" -e "CLAMD_CONF_MaxFileSize=100M" -e "CLAMD_CONF_MaxScanSize=100M" -e "CLAMD_CONF_MaxThreads=4" -e "CLAMD_CONF_ReadTimeout=300" -e GITHUB_ACTIONS=true -e CI=true clamav/clamav-debian:latest
+2026-11-16T11:23:35.3076256Z 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:35.3106144Z ##[command]/usr/bin/docker start 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:35.4887913Z 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:35.4909933Z ##[command]/usr/bin/docker ps --all --filter id=01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-16T11:23:35.5074380Z 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1 Up Less than a second (health: starting)
+2026-11-16T11:23:35.5095768Z ##[command]/usr/bin/docker port 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:35.5196334Z 3310/tcp -> 0.0.0.0:3310
+2026-11-16T11:23:35.5196586Z 3310/tcp -> [::]:3310
+2026-11-16T11:23:35.5232875Z ##[endgroup]
+2026-11-16T11:23:35.5239087Z ##[group]Waiting for all services to be ready
+2026-11-16T11:23:35.5248029Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:35.5349136Z starting
+2026-11-16T11:23:35.5367945Z clamav service is starting, waiting 2 seconds before checking again.
+2026-11-16T11:23:37.5369627Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:37.5479242Z starting
+2026-11-16T11:23:37.5497237Z clamav service is starting, waiting 4 seconds before checking again.
+2026-11-16T11:23:41.8239333Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:23:41.8349975Z healthy
+2026-11-16T11:23:41.8365929Z clamav service is healthy.
+2026-11-16T11:23:41.8366462Z ##[endgroup]
+2026-11-16T11:23:41.8606975Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-11-16T11:23:41.8607527Z with:
+2026-11-16T11:23:41.8607671Z   ref: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:41.8607849Z   persist-credentials: false
+2026-11-16T11:23:41.8608309Z   repository: inchang-ing/AutoGPT
+2026-11-16T11:23:41.8609860Z   token: ***
+2026-11-16T11:23:41.8609992Z   ssh-strict: true
+2026-11-16T11:23:41.8610115Z   ssh-user: git
+2026-11-16T11:23:41.8610227Z   clean: true
+2026-11-16T11:23:41.8610352Z   sparse-checkout-cone-mode: true
+2026-11-16T11:23:41.8610497Z   fetch-depth: 1
+2026-11-16T11:23:41.8610615Z   fetch-tags: false
+2026-11-16T11:23:41.8610737Z   show-progress: true
+2026-11-16T11:23:41.8610859Z   lfs: false
+2026-11-16T11:23:41.8610970Z   submodules: false
+2026-11-16T11:23:41.8611100Z   set-safe-directory: true
+2026-11-16T11:23:41.8611244Z   allow-unsafe-pr-checkout: false
+2026-11-16T11:23:41.8611619Z env:
+2026-11-16T11:23:41.8611798Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:41.8611974Z   VALIDATION_MODE: final
+2026-11-16T11:23:41.8612099Z   CI: true
+2026-11-16T11:23:41.8612214Z   PLAIN_OUTPUT: true
+2026-11-16T11:23:41.8612349Z   RUN_ENV: local
+2026-11-16T11:23:41.8612536Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:23:41.8612716Z ##[endgroup]
+2026-11-16T11:23:42.0802637Z Syncing repository: inchang-ing/AutoGPT
+2026-11-16T11:23:42.0803364Z ##[group]Getting Git version info
+2026-11-16T11:23:42.0803560Z Working directory is '/home/runner/work/AutoGPT/AutoGPT'
+2026-11-16T11:23:42.0803843Z [command]/usr/bin/git version
+2026-11-16T11:23:42.0825097Z git version 2.56.1
+2026-11-16T11:23:42.0837760Z ##[endgroup]
+2026-11-16T11:23:42.0847187Z Temporarily overriding HOME='/home/runner/work/_temp/5acfacab-c2de-4411-94a5-dc03d31e7fd1' before making global git config changes
+2026-11-16T11:23:42.0847815Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-16T11:23:42.0850940Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T11:23:42.0908790Z Deleting the contents of '/home/runner/work/AutoGPT/AutoGPT'
+2026-11-16T11:23:42.0912366Z ##[group]Determining repository object format
+2026-11-16T11:23:42.0913426Z ##[endgroup]
+2026-11-16T11:23:42.0913748Z ##[group]Initializing the repository
+2026-11-16T11:23:42.0916759Z [command]/usr/bin/git init /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T11:23:42.1018810Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-16T11:23:42.1019382Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-16T11:23:42.1019995Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-16T11:23:42.1020325Z hint: call:
+2026-11-16T11:23:42.1020497Z hint:
+2026-11-16T11:23:42.1020762Z hint: 	git config --global init.defaultBranch <name>
+2026-11-16T11:23:42.1021106Z hint:
+2026-11-16T11:23:42.1021382Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-16T11:23:42.1021798Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-16T11:23:42.1022115Z hint:
+2026-11-16T11:23:42.1022297Z hint: 	git branch -m <name>
+2026-11-16T11:23:42.1022507Z hint:
+2026-11-16T11:23:42.1022779Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-16T11:23:42.1033578Z Initialized empty Git repository in /home/runner/work/AutoGPT/AutoGPT/.git/
+2026-11-16T11:23:42.1043045Z [command]/usr/bin/git remote add origin https://github.com/inchang-ing/AutoGPT
+2026-11-16T11:23:42.1302911Z ##[endgroup]
+2026-11-16T11:23:42.1303282Z ##[group]Disabling automatic garbage collection
+2026-11-16T11:23:42.1320619Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-16T11:23:42.1342921Z ##[endgroup]
+2026-11-16T11:23:42.1343507Z ##[group]Setting up auth
+2026-11-16T11:23:42.1344014Z Removing SSH command configuration
+2026-11-16T11:23:42.1349267Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T11:23:42.1382102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T11:23:42.1714823Z Removing HTTP extra header
+2026-11-16T11:23:42.1718862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T11:23:42.1747699Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T11:23:42.1946103Z Removing includeIf entries pointing to credentials config files
+2026-11-16T11:23:42.1951022Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T11:23:42.1977179Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T11:23:42.2183202Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-16T11:23:42.2212173Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:42.2237571Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:42.2265657Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:42.2298143Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:42.2324734Z ##[endgroup]
+2026-11-16T11:23:42.2324951Z ##[group]Fetching the repository
+2026-11-16T11:23:42.2331691Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:48.6671009Z From https://github.com/inchang-ing/AutoGPT
+2026-11-16T11:23:48.6671390Z  * branch            623b2cac752f85ff4e79e7b202a9e969d5291da7 -> FETCH_HEAD
+2026-11-16T11:23:48.6701994Z [command]/usr/bin/git rev-parse --verify --quiet 623b2cac752f85ff4e79e7b202a9e969d5291da7^{object}
+2026-11-16T11:23:48.6707199Z 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:48.6711008Z ##[endgroup]
+2026-11-16T11:23:48.6711359Z ##[group]Determining the checkout info
+2026-11-16T11:23:48.6712065Z ##[endgroup]
+2026-11-16T11:23:48.6714855Z [command]/usr/bin/git sparse-checkout disable
+2026-11-16T11:23:48.6760896Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-16T11:23:48.6859540Z ##[group]Checking out the ref
+2026-11-16T11:23:48.6862655Z [command]/usr/bin/git checkout --progress --force 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.5151777Z Note: switching to '623b2cac752f85ff4e79e7b202a9e969d5291da7'.
+2026-11-16T11:23:49.5152112Z 
+2026-11-16T11:23:49.5152290Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-16T11:23:49.5152837Z changes and commit them, and you can discard any commits you make in this
+2026-11-16T11:23:49.5153255Z state without impacting any branches by switching back to a branch.
+2026-11-16T11:23:49.5153487Z 
+2026-11-16T11:23:49.5153657Z If you want to create a new branch to retain commits you create, you may
+2026-11-16T11:23:49.5154054Z do so (now or later) by using -c with the switch command. Example:
+2026-11-16T11:23:49.5154263Z 
+2026-11-16T11:23:49.5154366Z   git switch -c <new-branch-name>
+2026-11-16T11:23:49.5154524Z 
+2026-11-16T11:23:49.5154610Z Or undo this operation with:
+2026-11-16T11:23:49.5154981Z 
+2026-11-16T11:23:49.5155057Z   git switch -
+2026-11-16T11:23:49.5155166Z 
+2026-11-16T11:23:49.5155338Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-16T11:23:49.5155592Z 
+2026-11-16T11:23:49.5155954Z HEAD is now at 623b2ca fix: preserve unset profile timezone through remaining execution paths
+2026-11-16T11:23:49.5200551Z ##[endgroup]
+2026-11-16T11:23:49.5253643Z [command]/usr/bin/git log -1 --format=%H
+2026-11-16T11:23:49.5277027Z 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.5284330Z ##[group]Removing auth
+2026-11-16T11:23:49.5284597Z Removing SSH command configuration
+2026-11-16T11:23:49.5287019Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T11:23:49.5316819Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T11:23:49.5541063Z Removing HTTP extra header
+2026-11-16T11:23:49.5544152Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T11:23:49.5571918Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T11:23:49.5793649Z Removing includeIf entries pointing to credentials config files
+2026-11-16T11:23:49.5805302Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T11:23:49.5818117Z includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path
+2026-11-16T11:23:49.5819253Z includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path
+2026-11-16T11:23:49.5819491Z includeif.gitdir:/github/workspace/.git.path
+2026-11-16T11:23:49.5819909Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-16T11:23:49.5841835Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path
+2026-11-16T11:23:49.5852940Z /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.5862179Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git.path /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.5895249Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path
+2026-11-16T11:23:49.5915269Z /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.5922990Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AutoGPT/AutoGPT/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.5953383Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-16T11:23:49.5973023Z /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.5978263Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.6005224Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-16T11:23:49.6023736Z /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.6028590Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config
+2026-11-16T11:23:49.6058476Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T11:23:49.6279950Z Removing credentials config '/home/runner/work/_temp/git-credentials-c7c4a4de-eca3-4b16-a9ee-52a5dff1bdcc.config'
+2026-11-16T11:23:49.6287826Z ##[endgroup]
+2026-11-16T11:23:49.6440540Z ##[group]Run test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+2026-11-16T11:23:49.6440858Z [36;1mtest "$(git rev-parse HEAD)" = "$TARGET_SHA"[0m
+2026-11-16T11:23:49.6441252Z [36;1mcase "$VALIDATION_MODE" in baseline|final) ;; *) exit 1 ;; esac[0m
+2026-11-16T11:23:49.6441514Z [36;1mprintf 'source=%s\nmode=%s\n' "$TARGET_SHA" "$VALIDATION_MODE"[0m
+2026-11-16T11:23:49.6486389Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:23:49.6486577Z env:
+2026-11-16T11:23:49.6486721Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.6486902Z   VALIDATION_MODE: final
+2026-11-16T11:23:49.6487031Z   CI: true
+2026-11-16T11:23:49.6487141Z   PLAIN_OUTPUT: true
+2026-11-16T11:23:49.6487263Z   RUN_ENV: local
+2026-11-16T11:23:49.6487428Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:23:49.6487597Z ##[endgroup]
+2026-11-16T11:23:49.6571328Z source=623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.6571590Z mode=final
+2026-11-16T11:23:49.6632906Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-11-16T11:23:49.6633140Z with:
+2026-11-16T11:23:49.6633263Z   python-version: 3.12
+2026-11-16T11:23:49.6633403Z   check-latest: false
+2026-11-16T11:23:49.6634688Z   token: ***
+2026-11-16T11:23:49.6634813Z   update-environment: true
+2026-11-16T11:23:49.6634951Z   allow-prereleases: false
+2026-11-16T11:23:49.6635086Z   freethreaded: false
+2026-11-16T11:23:49.6635223Z env:
+2026-11-16T11:23:49.6635381Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.6635559Z   VALIDATION_MODE: final
+2026-11-16T11:23:49.6635682Z   CI: true
+2026-11-16T11:23:49.6635790Z   PLAIN_OUTPUT: true
+2026-11-16T11:23:49.6635909Z   RUN_ENV: local
+2026-11-16T11:23:49.6636053Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:23:49.6636224Z ##[endgroup]
+2026-11-16T11:23:49.7492228Z ##[group]Installed versions
+2026-11-16T11:23:49.7567423Z (node:2615) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-16T11:23:49.7568022Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-16T11:23:49.7568370Z Successfully set up CPython (3.12.16)
+2026-11-16T11:23:49.7568758Z ##[endgroup]
+2026-11-16T11:23:49.7703687Z ##[group]Run POETRY_VERSION=$(python ../../.github/workflows/scripts/get_package_version_from_lockfile.py poetry)
+2026-11-16T11:23:49.7704397Z [36;1mPOETRY_VERSION=$(python ../../.github/workflows/scripts/get_package_version_from_lockfile.py poetry)[0m
+2026-11-16T11:23:49.7705132Z [36;1mcurl --fail --silent --show-error --location https://install.python-poetry.org | POETRY_VERSION="$POETRY_VERSION" python3 -[0m
+2026-11-16T11:23:49.7705686Z [36;1mecho "$HOME/.local/bin" >> "$GITHUB_PATH"[0m
+2026-11-16T11:23:49.7768126Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:23:49.7768446Z env:
+2026-11-16T11:23:49.7768676Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:49.7768964Z   VALIDATION_MODE: final
+2026-11-16T11:23:49.7769163Z   CI: true
+2026-11-16T11:23:49.7769338Z   PLAIN_OUTPUT: true
+2026-11-16T11:23:49.7769532Z   RUN_ENV: local
+2026-11-16T11:23:49.7769896Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:23:49.7770283Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:49.7770679Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:23:49.7771062Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:49.7771406Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:49.7771748Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:49.7772099Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:23:49.7772408Z ##[endgroup]
+2026-11-16T11:23:57.1112298Z Retrieving Poetry metadata
+2026-11-16T11:23:57.1112527Z 
+2026-11-16T11:23:57.1112607Z # Welcome to Poetry!
+2026-11-16T11:23:57.1112695Z 
+2026-11-16T11:23:57.1112802Z This will download and install the latest version of Poetry,
+2026-11-16T11:23:57.1113037Z a dependency and package manager for Python.
+2026-11-16T11:23:57.1113263Z 
+2026-11-16T11:23:57.1113666Z It will add the `poetry` command to Poetry's bin directory, located at:
+2026-11-16T11:23:57.1113831Z 
+2026-11-16T11:23:57.1113887Z /home/runner/.local/bin
+2026-11-16T11:23:57.1113976Z 
+2026-11-16T11:23:57.1114123Z You can uninstall at any time by executing this script with the --uninstall option,
+2026-11-16T11:23:57.1114365Z and these changes will be reverted.
+2026-11-16T11:23:57.1114470Z 
+2026-11-16T11:23:57.1114535Z Installing Poetry (2.2.1)
+2026-11-16T11:23:57.1114698Z Installing Poetry (2.2.1): Creating environment
+2026-11-16T11:23:57.1114888Z Installing Poetry (2.2.1): Installing Poetry
+2026-11-16T11:23:57.1115063Z Installing Poetry (2.2.1): Creating script
+2026-11-16T11:23:57.1115229Z Installing Poetry (2.2.1): Done
+2026-11-16T11:23:57.1115325Z 
+2026-11-16T11:23:57.1115386Z Poetry (2.2.1) is installed now. Great!
+2026-11-16T11:23:57.1115492Z 
+2026-11-16T11:23:57.1115570Z You can test that everything is set up by executing:
+2026-11-16T11:23:57.1115699Z 
+2026-11-16T11:23:57.1115757Z `poetry --version`
+2026-11-16T11:23:57.1115835Z 
+2026-11-16T11:23:57.1256379Z ##[group]Run poetry install --no-interaction
+2026-11-16T11:23:57.1256611Z [36;1mpoetry install --no-interaction[0m
+2026-11-16T11:23:57.1301133Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:23:57.1301324Z env:
+2026-11-16T11:23:57.1301471Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:23:57.1301655Z   VALIDATION_MODE: final
+2026-11-16T11:23:57.1301790Z   CI: true
+2026-11-16T11:23:57.1301907Z   PLAIN_OUTPUT: true
+2026-11-16T11:23:57.1302034Z   RUN_ENV: local
+2026-11-16T11:23:57.1302195Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:23:57.1302417Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:57.1302660Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:23:57.1302905Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:57.1303123Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:57.1303396Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:23:57.1303618Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:23:57.1303808Z ##[endgroup]
+2026-11-16T11:23:57.5804829Z Creating virtualenv autogpt-platform-backend-Ajv4iu2i-py3.12 in /home/runner/.cache/pypoetry/virtualenvs
+2026-11-16T11:23:58.0140782Z Installing dependencies from lock file
+2026-11-16T11:23:58.9342862Z 
+2026-11-16T11:23:58.9343368Z Package operations: 283 installs, 0 updates, 0 removals
+2026-11-16T11:23:58.9343575Z 
+2026-11-16T11:23:58.9347082Z   - Installing pycparser (3.0)
+2026-11-16T11:23:58.9798442Z   - Installing cffi (2.0.0)
+2026-11-16T11:23:58.9799983Z   - Installing protobuf (5.29.6)
+2026-11-16T11:23:58.9814306Z   - Installing pyasn1 (0.6.4)
+2026-11-16T11:23:58.9816013Z   - Installing typing-extensions (4.16.0)
+2026-11-16T11:23:58.9822299Z   - Installing zipp (3.23.0)
+2026-11-16T11:23:59.1013671Z   - Installing attrs (25.4.0)
+2026-11-16T11:23:59.1017117Z   - Installing certifi (2026.10.19)
+2026-11-16T11:23:59.1020965Z   - Installing charset-normalizer (3.4.4)
+2026-11-16T11:23:59.1023710Z   - Installing cryptography (50.0.2)
+2026-11-16T11:23:59.1029108Z   - Installing googleapis-common-protos (1.72.0)
+2026-11-16T11:23:59.1036928Z   - Installing grpcio (1.78.0)
+2026-11-16T11:23:59.1042023Z   - Installing idna (3.20)
+2026-11-16T11:23:59.1051474Z   - Installing importlib-metadata (8.7.1)
+2026-11-16T11:23:59.1813028Z   - Installing pyasn1-modules (0.4.2)
+2026-11-16T11:23:59.1924906Z   - Installing rpds-py (0.30.0)
+2026-11-16T11:23:59.2149202Z   - Installing rsa (4.9.1)
+2026-11-16T11:23:59.2434211Z   - Installing urllib3 (2.8.0)
+2026-11-16T11:23:59.4825368Z   - Installing annotated-types (0.7.0)
+2026-11-16T11:23:59.4830356Z   - Installing anyio (4.15.1)
+2026-11-16T11:23:59.4840324Z   - Installing frozenlist (1.8.0)
+2026-11-16T11:23:59.4840917Z   - Installing grpcio-status (1.71.2)
+2026-11-16T11:23:59.4846245Z   - Installing google-auth (2.48.0)
+2026-11-16T11:23:59.4856724Z   - Installing hpack (4.2.0)
+2026-11-16T11:23:59.4861852Z   - Installing h11 (0.16.0)
+2026-11-16T11:23:59.4867231Z   - Installing hyperframe (6.1.0)
+2026-11-16T11:23:59.5368145Z   - Installing mdurl (0.1.2)
+2026-11-16T11:23:59.5410957Z   - Installing multidict (6.9.1)
+2026-11-16T11:23:59.5415706Z   - Installing opentelemetry-api (1.39.1)
+2026-11-16T11:23:59.5508473Z   - Installing propcache (0.4.1)
+2026-11-16T11:23:59.5999286Z   - Installing proto-plus (1.27.1)
+2026-11-16T11:23:59.6042572Z   - Installing protobuf-py-ext (0.1.1)
+2026-11-16T11:23:59.6241116Z   - Installing pydantic-core (2.46.5)
+2026-11-16T11:23:59.6672820Z   - Installing referencing (0.37.0)
+2026-11-16T11:23:59.6724995Z   - Installing requests (2.34.2)
+2026-11-16T11:23:59.6759256Z   - Installing typing-inspection (0.4.2)
+2026-11-16T11:23:59.7391858Z   - Installing aiohappyeyeballs (2.7.1)
+2026-11-16T11:23:59.7395957Z   - Installing aiosignal (1.4.0)
+2026-11-16T11:23:59.7398621Z   - Installing bracex (2.6)
+2026-11-16T11:23:59.7409544Z   - Installing click (8.5.0)
+2026-11-16T11:23:59.7413530Z   - Installing filelock (3.32.7)
+2026-11-16T11:23:59.7418416Z   - Installing google-api-core (2.29.0)
+2026-11-16T11:23:59.7424626Z   - Installing h2 (4.4.1)
+2026-11-16T11:23:59.7427208Z   - Installing httpcore (1.0.9)
+2026-11-16T11:23:59.7883412Z   - Installing jeepney (0.9.0)
+2026-11-16T11:23:59.7921317Z   - Installing jsonschema-specifications (2025.9.1)
+2026-11-16T11:23:59.7998686Z   - Installing markdown-it-py (4.0.0)
+2026-11-16T11:23:59.8183533Z   - Installing more-itertools (10.8.0)
+2026-11-16T11:23:59.8243389Z   - Installing opentelemetry-proto (1.39.1)
+2026-11-16T11:23:59.8334671Z   - Installing opentelemetry-semantic-conventions (0.60b1)
+2026-11-16T11:23:59.8469013Z   - Installing protobuf-py (0.1.1)
+2026-11-16T11:23:59.8726658Z   - Installing pydantic (2.13.5)
+2026-11-16T11:23:59.8761834Z   - Installing pygments (2.19.2)
+2026-11-16T11:23:59.8805380Z   - Installing pyparsing (3.3.2)
+2026-11-16T11:23:59.8960266Z   - Installing pyqwest (0.10.0)
+2026-11-16T11:23:59.9442503Z   - Installing python-dotenv (1.2.3)
+2026-11-16T11:23:59.9448950Z   - Installing six (1.17.0)
+2026-11-16T11:23:59.9676469Z   - Installing starlette (0.52.1)
+2026-11-16T11:23:59.9931506Z   - Installing truststore (0.10.4)
+2026-11-16T11:24:00.0043099Z   - Installing yarl (1.25.1)
+2026-11-16T11:24:00.1786224Z   - Installing aiohttp (3.14.5)
+2026-11-16T11:24:00.1790970Z   - Installing annotated-doc (0.0.4)
+2026-11-16T11:24:00.1793869Z   - Installing backoff (2.2.1)
+2026-11-16T11:24:00.1798155Z   - Installing chardet (5.2.0)
+2026-11-16T11:24:00.1805273Z   - Installing connectrpc (0.11.1)
+2026-11-16T11:24:00.1811656Z   - Installing crashtest (0.4.1)
+2026-11-16T11:24:00.1816780Z   - Installing distlib (0.4.0)
+2026-11-16T11:24:00.1823021Z   - Installing distro (1.9.0)
+2026-11-16T11:24:00.2400221Z   - Installing dnspython (2.8.0)
+2026-11-16T11:24:00.2462417Z   - Installing dockerfile-parse (2.0.1)
+2026-11-16T11:24:00.2502638Z   - Installing docstring-parser (0.17.0)
+2026-11-16T11:24:00.2561468Z   - Installing google-cloud-appengine-logging (1.8.0)
+2026-11-16T11:24:00.2891379Z   - Installing google-cloud-audit-log (0.4.0)
+2026-11-16T11:24:00.3036532Z   - Installing google-cloud-core (2.5.0)
+2026-11-16T11:24:00.3051945Z   - Installing google-crc32c (1.8.0)
+2026-11-16T11:24:00.3116774Z   - Installing greenlet (3.3.1)
+2026-11-16T11:24:00.3141937Z   - Installing grpc-google-iam-v1 (0.14.3)
+2026-11-16T11:24:00.3541735Z   - Installing httpcore2 (2.12.0)
+2026-11-16T11:24:00.3628955Z   - Installing httplib2 (0.31.2)
+2026-11-16T11:24:00.3675221Z   - Installing httpx (0.28.1)
+2026-11-16T11:24:00.3796516Z   - Installing httpx-sse (0.4.3)
+2026-11-16T11:24:00.3800667Z   - Installing iniconfig (2.3.0)
+2026-11-16T11:24:00.4181291Z   - Installing jaraco-classes (3.4.0)
+2026-11-16T11:24:00.4245202Z   - Installing jaraco-context (6.1.0)
+2026-11-16T11:24:00.4285749Z   - Installing jaraco-functools (4.4.0)
+2026-11-16T11:24:00.4417130Z   - Installing jiter (0.13.0)
+2026-11-16T11:24:00.4521938Z   - Installing jsonschema (4.26.0)
+2026-11-16T11:24:00.4656397Z   - Installing markupsafe (3.0.3)
+2026-11-16T11:24:00.4733451Z   - Installing msgpack (1.1.2)
+2026-11-16T11:24:00.4888321Z   - Installing mypy-extensions (1.1.0)
+2026-11-16T11:24:00.5255652Z   - Installing numpy (2.4.2)
+2026-11-16T11:24:00.5265264Z   - Installing oauthlib (3.3.1)
+2026-11-16T11:24:00.5379186Z   - Installing opentelemetry-exporter-otlp-proto-common (1.39.1)
+2026-11-16T11:24:00.5535187Z   - Installing opentelemetry-sdk (1.39.1)
+2026-11-16T11:24:00.5759428Z   - Installing packaging (24.2)
+2026-11-16T11:24:00.5959571Z   - Installing pamqp (3.3.0)
+2026-11-16T11:24:00.6047670Z   - Installing pathspec (1.0.4)
+2026-11-16T11:24:00.6059932Z   - Installing pillow (13.0.0)
+2026-11-16T11:24:00.6572630Z   - Installing platformdirs (4.5.1)
+2026-11-16T11:24:00.6591988Z   - Installing pluggy (1.6.0)
+2026-11-16T11:24:00.6690832Z   - Installing portalocker (3.2.0)
+2026-11-16T11:24:00.6960492Z   - Installing pydantic-settings (2.15.0)
+2026-11-16T11:24:00.6984948Z   - Installing pyjwt (2.15.1)
+2026-11-16T11:24:00.7099551Z   - Installing pyproject-hooks (1.2.0)
+2026-11-16T11:24:00.7125848Z   - Installing python-dateutil (2.9.0.post0)
+2026-11-16T11:24:00.7161464Z   - Installing python-discovery (1.6.1)
+2026-11-16T11:24:00.7213427Z   - Installing python-multipart (0.0.32)
+2026-11-16T11:24:00.7602592Z   - Installing pytz (2025.2)
+2026-11-16T11:24:00.7642828Z   - Installing rapidfuzz (3.14.3)
+2026-11-16T11:24:00.7771410Z   - Installing regex (2026.9.10)
+2026-11-16T11:24:00.7782311Z   - Installing rich (14.3.2)
+2026-11-16T11:24:00.7811872Z   - Installing secretstorage (3.5.0)
+2026-11-16T11:24:00.8257057Z   - Installing sniffio (1.3.1)
+2026-11-16T11:24:00.8489490Z   - Installing sse-starlette (3.2.0)
+2026-11-16T11:24:00.8755485Z   - Installing tenacity (9.1.4)
+2026-11-16T11:24:00.8981754Z   - Installing tqdm (4.67.3)
+2026-11-16T11:24:00.9317926Z   - Installing uvicorn (0.53.0)
+2026-11-16T11:24:00.9703742Z   - Installing wcmatch (10.1)
+2026-11-16T11:24:00.9865887Z   - Installing webencodings (0.5.1)
+2026-11-16T11:24:00.9928727Z   - Installing zstandard (0.25.0)
+2026-11-16T11:24:01.6597180Z   - Installing aiofiles (25.1.0)
+2026-11-16T11:24:01.6602429Z   - Installing aiormq (6.9.2)
+2026-11-16T11:24:01.6605148Z   - Installing anthropic (0.79.0)
+2026-11-16T11:24:01.6611566Z   - Installing black (24.10.0)
+2026-11-16T11:24:01.6618575Z   - Installing build (1.4.0)
+2026-11-16T11:24:01.6625391Z   - Installing cachecontrol (0.14.4)
+2026-11-16T11:24:01.6632077Z   - Installing cleo (2.1.0)
+2026-11-16T11:24:01.6636685Z   - Installing cfgv (3.5.0)
+2026-11-16T11:24:01.7141152Z   - Installing colorama (0.4.6)
+2026-11-16T11:24:01.7282672Z   - Installing coverage (7.13.5)
+2026-11-16T11:24:01.7293864Z   - Installing decorator (5.2.1)
+2026-11-16T11:24:01.7304757Z   - Installing defusedxml (0.7.1)
+2026-11-16T11:24:01.7343131Z   - Installing dulwich (0.24.10)
+2026-11-16T11:24:01.7877472Z   - Installing e2b (2.49.1)
+2026-11-16T11:24:01.7909090Z   - Installing email-validator (2.3.0)
+2026-11-16T11:24:01.8023467Z   - Installing et-xmlfile (2.0.0)
+2026-11-16T11:24:01.8308242Z   - Installing expiringdict (1.2.2)
+2026-11-16T11:24:01.8497183Z   - Installing fastapi (0.128.8)
+2026-11-16T11:24:01.8533120Z   - Installing fastjsonschema (2.21.2)
+2026-11-16T11:24:01.8787132Z   - Installing feedparser-sgmllib (2.1.0)
+2026-11-16T11:24:01.9073502Z   - Installing findpython (0.6.3)
+2026-11-16T11:24:01.9167943Z   - Installing fonttools (4.61.1)
+2026-11-16T11:24:01.9259510Z   - Installing gcloud-aio-auth (5.5.0)
+2026-11-16T11:24:01.9715787Z   - Installing google-auth-httplib2 (0.3.0)
+2026-11-16T11:24:01.9747493Z   - Installing google-cloud-logging (3.13.0)
+2026-11-16T11:24:01.9837628Z   - Installing google-resumable-media (2.8.0)
+2026-11-16T11:24:02.0183253Z   - Installing http-ece (1.2.1)
+2026-11-16T11:24:02.0499300Z   - Installing httptools (0.8.0)
+2026-11-16T11:24:02.1104048Z   - Installing httpx2 (2.12.0)
+2026-11-16T11:24:02.1226629Z   - Installing identify (2.6.16)
+2026-11-16T11:24:02.1492302Z   - Installing imageio (2.37.2)
+2026-11-16T11:24:02.1839268Z   - Installing imageio-ffmpeg (0.6.0)
+2026-11-16T11:24:02.2017507Z   - Installing installer (0.7.0)
+2026-11-16T11:24:02.2054051Z   - Installing jinja2 (3.1.6)
+2026-11-16T11:24:02.2092013Z   - Installing keyring (25.7.0)
+2026-11-16T11:24:02.3365701Z   - Installing lupa (2.8)
+2026-11-16T11:24:02.3377967Z   - Installing mccabe (0.7.0)
+2026-11-16T11:24:02.3490442Z   - Installing mcp (1.26.0)
+2026-11-16T11:24:02.3601072Z   - Installing msgspec (0.21.1)
+2026-11-16T11:24:02.3657635Z   - Installing neo4j (6.1.0)
+2026-11-16T11:24:02.3912824Z   - Installing nest-asyncio (1.6.0)
+2026-11-16T11:24:02.4430686Z   - Installing nodeenv (1.10.0)
+2026-11-16T11:24:02.4692291Z   - Installing openai (1.109.1)
+2026-11-16T11:24:02.5010153Z   - Installing opentelemetry-exporter-otlp-proto-http (1.39.1)
+2026-11-16T11:24:02.5554300Z   - Installing pbs-installer (2025.12.17)
+2026-11-16T11:24:02.5665034Z   - Installing pinecone-plugin-assistant (1.8.0)
+2026-11-16T11:24:02.6031286Z   - Installing pinecone-plugin-interface (0.0.7)
+2026-11-16T11:24:02.6280438Z   - Installing pkginfo (1.12.1.2)
+2026-11-16T11:24:02.6532938Z   - Installing poetry-core (2.2.1)
+2026-11-16T11:24:02.7056319Z   - Installing posthog (7.80.3)
+2026-11-16T11:24:02.7361428Z   - Installing prawcore (2.4.0)
+2026-11-16T11:24:02.7555209Z   - Installing proglog (0.1.12)
+2026-11-16T11:24:02.7940336Z   - Installing prometheus-client (0.26.0)
+2026-11-16T11:24:02.8079255Z   - Installing py-vapid (1.9.4)
+2026-11-16T11:24:02.8643866Z   - Installing pycares (5.0.1)
+2026-11-16T11:24:02.8786744Z   - Installing pycodestyle (2.14.0)
+2026-11-16T11:24:02.9361074Z   - Installing pyflakes (3.4.0)
+2026-11-16T11:24:02.9438213Z   - Installing pytest (8.4.2)
+2026-11-16T11:24:02.9582393Z   - Installing pyyaml (6.0.3)
+2026-11-16T11:24:03.0282979Z   - Installing qdrant-client (1.16.2)
+2026-11-16T11:24:03.1301543Z   - Installing redis (8.1.0)
+2026-11-16T11:24:03.1352639Z   - Installing requests-oauthlib (2.0.0)
+2026-11-16T11:24:03.2209423Z   - Installing requests-toolbelt (1.0.0)
+2026-11-16T11:24:03.2354687Z   - Installing shellingham (1.5.4)
+2026-11-16T11:24:03.2403172Z   - Installing socksio (1.0.0)
+2026-11-16T11:24:03.2442342Z   - Installing sortedcontainers (2.4.0)
+2026-11-16T11:24:03.2603914Z /tmp/tmps_5i4z39/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+2026-11-16T11:24:03.2604320Z   warnings.warn(msg)
+2026-11-16T11:24:03.2609107Z /tmp/tmps_5i4z39/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:03.2609622Z !!
+2026-11-16T11:24:03.2609862Z 
+2026-11-16T11:24:03.2609984Z         ********************************************************************************
+2026-11-16T11:24:03.2610280Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:03.2610485Z 
+2026-11-16T11:24:03.2610650Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:03.2610785Z 
+2026-11-16T11:24:03.2610983Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:03.2611367Z         ********************************************************************************
+2026-11-16T11:24:03.2611570Z 
+2026-11-16T11:24:03.2611647Z !!
+2026-11-16T11:24:03.2611832Z   self._finalize_license_expression()
+2026-11-16T11:24:03.2964852Z   - Installing sqlalchemy (2.0.52)
+2026-11-16T11:24:03.2975005Z   - Installing tiktoken (0.14.0)
+2026-11-16T11:24:03.2990056Z   - Installing tinycss2 (1.4.0)
+2026-11-16T11:24:03.3051613Z   - Installing tomlkit (0.14.0)
+2026-11-16T11:24:03.3720474Z   - Installing trove-classifiers (2026.1.14.14)
+2026-11-16T11:24:03.3878717Z   - Installing tzdata (2025.3)
+2026-11-16T11:24:03.4115849Z   - Installing tzlocal (5.3.1)
+2026-11-16T11:24:03.4220250Z   - Installing update-checker (0.18.0)
+2026-11-16T11:24:03.4671809Z   - Installing uritemplate (4.2.0)
+2026-11-16T11:24:03.4704723Z   - Installing uvloop (0.22.1)
+2026-11-16T11:24:03.5201613Z   - Installing virtualenv (21.7.13)
+2026-11-16T11:24:03.5345940Z /tmp/tmps_5i4z39/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+2026-11-16T11:24:03.5346752Z   warnings.warn(msg)
+2026-11-16T11:24:03.5347498Z /tmp/tmps_5i4z39/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:03.5348201Z !!
+2026-11-16T11:24:03.5348414Z 
+2026-11-16T11:24:03.5348626Z         ********************************************************************************
+2026-11-16T11:24:03.5349100Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:03.5349407Z 
+2026-11-16T11:24:03.5349546Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:03.5349857Z 
+2026-11-16T11:24:03.5350120Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:03.5351124Z         ********************************************************************************
+2026-11-16T11:24:03.5351359Z 
+2026-11-16T11:24:03.5351442Z !!
+2026-11-16T11:24:03.5351639Z   self._finalize_license_expression()
+2026-11-16T11:24:03.5355418Z /tmp/tmps_5i4z39/.venv/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+2026-11-16T11:24:03.5355799Z !!
+2026-11-16T11:24:03.5355863Z 
+2026-11-16T11:24:03.5355946Z         ********************************************************************************
+2026-11-16T11:24:03.5356318Z         With Python 2.7 end-of-life, support for building universal wheels
+2026-11-16T11:24:03.5356596Z         (i.e., wheels that support both Python 2 and Python 3)
+2026-11-16T11:24:03.5356830Z         is being obviated.
+2026-11-16T11:24:03.5357162Z         Please discontinue using this option, or if you still need it,
+2026-11-16T11:24:03.5357638Z         file an issue with pypa/setuptools describing your use case.
+2026-11-16T11:24:03.5357871Z 
+2026-11-16T11:24:03.5358180Z         This deprecation is overdue, please update your project and remove deprecated
+2026-11-16T11:24:03.5358632Z         calls to avoid build errors in the future.
+2026-11-16T11:24:03.5358938Z         ********************************************************************************
+2026-11-16T11:24:03.5359124Z 
+2026-11-16T11:24:03.5359349Z !!
+2026-11-16T11:24:03.5359523Z   self.finalize_options()
+2026-11-16T11:24:03.5653447Z   - Installing watchdog (6.0.0)
+2026-11-16T11:24:03.6458335Z   - Installing watchfiles (1.1.1)
+2026-11-16T11:24:03.7333910Z   - Installing websocket-client (1.9.0)
+2026-11-16T11:24:03.7983982Z   - Installing websockets (15.0.1)
+2026-11-16T11:24:03.8030912Z   - Installing wrapt (1.17.3)
+2026-11-16T11:24:04.3933428Z   - Installing agentmail (0.5.10)
+2026-11-16T11:24:04.3938330Z   - Installing aio-pika (9.5.8)
+2026-11-16T11:24:04.3941527Z   - Installing aioclamd (1.0.0)
+2026-11-16T11:24:04.3945214Z   - Installing aiodns (4.0.4)
+2026-11-16T11:24:04.3947988Z   - Installing apscheduler (3.11.3)
+2026-11-16T11:24:04.3957607Z   - Installing bcrypt (5.0.0)
+2026-11-16T11:24:04.3967079Z   - Installing bleach (6.4.0)
+2026-11-16T11:24:04.3971442Z   - Installing cachetools (5.5.2)
+2026-11-16T11:24:04.4838221Z   - Installing claude-agent-sdk (0.2.161)
+2026-11-16T11:24:04.4862662Z   - Installing croniter (6.2.4)
+2026-11-16T11:24:04.5172866Z   - Installing discord-py (2.7.1)
+2026-11-16T11:24:04.5243586Z   - Installing e2b-code-interpreter (2.10.0)
+2026-11-16T11:24:04.5387209Z   - Installing elevenlabs (1.59.0)
+2026-11-16T11:24:04.5528787Z   - Installing exa-py (2.21.0)
+2026-11-16T11:24:04.5595229Z   - Installing faker (40.44.0)
+2026-11-16T11:24:04.5815168Z   - Installing fakeredis (2.40.0)
+2026-11-16T11:24:04.5906163Z   - Installing falkordb (1.7.1)
+2026-11-16T11:24:04.6564095Z   - Installing feedparser (6.0.14)
+2026-11-16T11:24:04.6824787Z   - Installing firecrawl-py (4.42.0)
+2026-11-16T11:24:04.7335241Z   - Installing flake8 (7.3.0)
+2026-11-16T11:24:04.7366858Z   - Installing fpdf2 (2.8.8)
+2026-11-16T11:24:04.8162782Z   - Installing gcloud-aio-storage (9.6.4)
+2026-11-16T11:24:04.8564151Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/gcloud/aio/py.typed over existing file
+2026-11-16T11:24:04.8648284Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/gcloud/py.typed over existing file
+2026-11-16T11:24:04.8706297Z   - Installing google-api-python-client (2.201.0)
+2026-11-16T11:24:04.8813161Z   - Installing google-auth-oauthlib (1.5.0)
+2026-11-16T11:24:04.9011854Z   - Installing google-cloud-storage (3.14.1)
+2026-11-16T11:24:04.9044544Z   - Installing googlemaps (4.10.0)
+2026-11-16T11:24:04.9353737Z   - Installing graphiti-core (0.30.2)
+2026-11-16T11:24:05.0118202Z   - Installing gravitas-md2gdocs (0.1.0)
+2026-11-16T11:24:05.0575207Z   - Installing gravitasml (0.1.4)
+2026-11-16T11:24:05.1003151Z   - Installing groq (1.7.0)
+2026-11-16T11:24:05.1075885Z   - Installing html2text (2024.2.26)
+2026-11-16T11:24:05.2606314Z   - Installing isort (5.13.2)
+2026-11-16T11:24:05.2934797Z   - Installing jsonref (1.1.0)
+2026-11-16T11:24:05.3402632Z   - Installing langfuse (3.14.1)
+2026-11-16T11:24:05.3753526Z   - Installing mem0ai (1.0.8)
+2026-11-16T11:24:05.4728299Z   - Installing ollama (0.6.2)
+2026-11-16T11:24:05.5264727Z   - Installing openpyxl (3.1.5)
+2026-11-16T11:24:05.6616554Z   - Installing orjson (3.12.0)
+2026-11-16T11:24:05.7330862Z   - Installing pandas (2.3.3)
+2026-11-16T11:24:05.8028740Z   - Installing pika (1.4.4)
+2026-11-16T11:24:05.8720025Z   - Installing pinecone (7.3.0)
+2026-11-16T11:24:05.9005530Z   - Installing poethepoet (0.49.0)
+2026-11-16T11:24:06.0949877Z   - Installing poetry (2.2.1)
+2026-11-16T11:24:06.1695369Z   - Installing postmarker (1.0)
+2026-11-16T11:24:06.2411578Z   - Installing praw (7.8.1)
+2026-11-16T11:24:06.3533950Z /tmp/tmpjjc2tr7p/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:06.3534588Z !!
+2026-11-16T11:24:06.3534693Z 
+2026-11-16T11:24:06.3534831Z         ********************************************************************************
+2026-11-16T11:24:06.3535286Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:06.3535618Z 
+2026-11-16T11:24:06.3535808Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-16T11:24:06.3536036Z 
+2026-11-16T11:24:06.3536319Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:06.3536761Z         ********************************************************************************
+2026-11-16T11:24:06.3536969Z 
+2026-11-16T11:24:06.3537050Z !!
+2026-11-16T11:24:06.3537238Z   self._finalize_license_expression()
+2026-11-16T11:24:06.5289257Z   - Installing pre-commit (4.7.0)
+2026-11-16T11:24:06.5386226Z   - Installing prisma (0.15.0)
+2026-11-16T11:24:06.5598974Z   - Installing prometheus-fastapi-instrumentator (7.1.0)
+2026-11-16T11:24:06.6178045Z   - Installing psutil (7.2.2)
+2026-11-16T11:24:06.6771269Z   - Installing psycopg2-binary (2.9.13)
+2026-11-16T11:24:06.6910861Z   - Installing publicsuffixlist (1.1.0.20261010)
+2026-11-16T11:24:06.6995296Z /tmp/tmpjjc2tr7p/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:06.6995952Z !!
+2026-11-16T11:24:06.6997200Z 
+2026-11-16T11:24:06.6997590Z         ********************************************************************************
+2026-11-16T11:24:06.6998113Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:06.6998443Z 
+2026-11-16T11:24:06.6998676Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-16T11:24:06.6998899Z 
+2026-11-16T11:24:06.6999222Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:06.7000564Z         ********************************************************************************
+2026-11-16T11:24:06.7000784Z 
+2026-11-16T11:24:06.7000858Z !!
+2026-11-16T11:24:06.7001069Z   self._finalize_license_expression()
+2026-11-16T11:24:06.7066776Z   - Installing pyarrow (23.0.1)
+2026-11-16T11:24:06.7570717Z   - Installing pymssql (2.4.1)
+2026-11-16T11:24:06.8642506Z /tmp/tmpomnxj2me/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:06.8643119Z !!
+2026-11-16T11:24:06.8643227Z 
+2026-11-16T11:24:06.8643376Z         ********************************************************************************
+2026-11-16T11:24:06.8643747Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:06.8644089Z 
+2026-11-16T11:24:06.8644222Z         License :: OSI Approved :: Apache Software License
+2026-11-16T11:24:06.8644474Z 
+2026-11-16T11:24:06.8644985Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:06.8645369Z         ********************************************************************************
+2026-11-16T11:24:06.8645508Z 
+2026-11-16T11:24:06.8645582Z !!
+2026-11-16T11:24:06.8645785Z   self._finalize_license_expression()
+2026-11-16T11:24:06.9162355Z   - Installing pymysql (1.2.0)
+2026-11-16T11:24:06.9717042Z   - Installing pypdfium2 (5.13.0)
+2026-11-16T11:24:07.1272254Z   - Installing pyright (1.1.414)
+2026-11-16T11:24:07.2125186Z   - Installing pytest-asyncio (1.4.0)
+2026-11-16T11:24:07.2180784Z   - Installing pytest-cov (7.1.0)
+2026-11-16T11:24:07.2533879Z   - Installing pytest-mock (3.17.0)
+2026-11-16T11:24:07.2578613Z   - Installing pytest-snapshot (0.9.0)
+2026-11-16T11:24:07.2897970Z   - Installing pytest-watcher (0.6.3)
+2026-11-16T11:24:07.3391109Z   - Installing pywebpush (2.3.0)
+2026-11-16T11:24:07.3545255Z   - Installing rank-bm25 (0.2.2)
+2026-11-16T11:24:07.3835259Z   - Installing replicate (1.0.7)
+2026-11-16T11:24:07.3938185Z   - Installing ruff (0.17.3)
+2026-11-16T11:24:07.4503052Z   - Installing sentry-sdk (2.69.1)
+2026-11-16T11:24:07.4731526Z   - Installing setuptools (80.10.2)
+2026-11-16T11:24:07.8086859Z   - Installing slack-sdk (3.44.1)
+2026-11-16T11:24:08.0721977Z   - Installing sqlparse (0.6.0)
+2026-11-16T11:24:08.1371828Z   - Installing stagehand (3.23.0)
+2026-11-16T11:24:08.1792796Z   - Installing strenum (0.4.15)
+2026-11-16T11:24:08.2244383Z   - Installing stripe (11.6.0)
+2026-11-16T11:24:08.7456906Z   - Installing tavily-python (0.8.2)
+2026-11-16T11:24:08.7533414Z   - Installing todoist-api-python (2.1.7)
+2026-11-16T11:24:08.7882645Z Installing /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/LICENSE over existing file
+2026-11-16T11:24:08.7925341Z   - Installing tweepy (4.17.0)
+2026-11-16T11:24:08.8122510Z   - Installing typesafe-sdk (0.6.0)
+2026-11-16T11:24:08.8808262Z   - Installing youtube-transcript-api (1.2.4)
+2026-11-16T11:24:08.8844453Z   - Installing yt-dlp (2026.8.19)
+2026-11-16T11:24:09.0352751Z   - Installing zerobouncesdk (1.1.2)
+2026-11-16T11:24:09.0962379Z   - Installing moviepy (2.1.2 4cf7f84)
+2026-11-16T11:24:17.1201641Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-11-16T11:24:17.1202154Z !!
+2026-11-16T11:24:17.1202227Z 
+2026-11-16T11:24:17.1202315Z         ********************************************************************************
+2026-11-16T11:24:17.1202755Z         Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-11-16T11:24:17.1203090Z 
+2026-11-16T11:24:17.1203223Z         By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-11-16T11:24:17.1203500Z         or your builds will no longer be supported.
+2026-11-16T11:24:17.1203933Z 
+2026-11-16T11:24:17.1204125Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.1204415Z         ********************************************************************************
+2026-11-16T11:24:17.1204550Z 
+2026-11-16T11:24:17.1204594Z !!
+2026-11-16T11:24:17.1204713Z   corresp(dist, value, root_dir)
+2026-11-16T11:24:17.1205104Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:17.1205454Z !!
+2026-11-16T11:24:17.1205507Z 
+2026-11-16T11:24:17.1205587Z         ********************************************************************************
+2026-11-16T11:24:17.1205858Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:17.1206055Z 
+2026-11-16T11:24:17.1206158Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:17.1206397Z 
+2026-11-16T11:24:17.1206557Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.1206843Z         ********************************************************************************
+2026-11-16T11:24:17.1206966Z 
+2026-11-16T11:24:17.1207013Z !!
+2026-11-16T11:24:17.1207129Z   dist._finalize_license_expression()
+2026-11-16T11:24:17.1207450Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:17.1207758Z !!
+2026-11-16T11:24:17.1207816Z 
+2026-11-16T11:24:17.1207888Z         ********************************************************************************
+2026-11-16T11:24:17.1208149Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:17.1208466Z 
+2026-11-16T11:24:17.1208569Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:17.1208733Z 
+2026-11-16T11:24:17.1208987Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.1209333Z         ********************************************************************************
+2026-11-16T11:24:17.1209454Z 
+2026-11-16T11:24:17.1209499Z !!
+2026-11-16T11:24:17.1209612Z   self._finalize_license_expression()
+2026-11-16T11:24:17.3337711Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-11-16T11:24:17.3338352Z !!
+2026-11-16T11:24:17.3338437Z 
+2026-11-16T11:24:17.3338563Z         ********************************************************************************
+2026-11-16T11:24:17.3339178Z         Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-11-16T11:24:17.3339619Z 
+2026-11-16T11:24:17.3339941Z         By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-11-16T11:24:17.3340166Z         or your builds will no longer be supported.
+2026-11-16T11:24:17.3340282Z 
+2026-11-16T11:24:17.3340459Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.3340737Z         ********************************************************************************
+2026-11-16T11:24:17.3340856Z 
+2026-11-16T11:24:17.3340906Z !!
+2026-11-16T11:24:17.3341016Z   corresp(dist, value, root_dir)
+2026-11-16T11:24:17.3341550Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:17.3342063Z !!
+2026-11-16T11:24:17.3342144Z 
+2026-11-16T11:24:17.3342253Z         ********************************************************************************
+2026-11-16T11:24:17.3342528Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:17.3342954Z 
+2026-11-16T11:24:17.3343066Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:17.3343170Z 
+2026-11-16T11:24:17.3343326Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.3343598Z         ********************************************************************************
+2026-11-16T11:24:17.3343713Z 
+2026-11-16T11:24:17.3343756Z !!
+2026-11-16T11:24:17.3343863Z   dist._finalize_license_expression()
+2026-11-16T11:24:17.3344181Z /tmp/tmpe9ej6f71/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-16T11:24:17.3344470Z !!
+2026-11-16T11:24:17.3344525Z 
+2026-11-16T11:24:17.3344600Z         ********************************************************************************
+2026-11-16T11:24:17.3344852Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-16T11:24:17.3345034Z 
+2026-11-16T11:24:17.3345210Z         License :: OSI Approved :: MIT License
+2026-11-16T11:24:17.3345313Z 
+2026-11-16T11:24:17.3345467Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-16T11:24:17.3345727Z         ********************************************************************************
+2026-11-16T11:24:17.3345845Z 
+2026-11-16T11:24:17.3345886Z !!
+2026-11-16T11:24:17.3345992Z   self._finalize_license_expression()
+2026-11-16T11:24:17.3536413Z   - Installing autogpt-libs (0.2.0 /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs)
+2026-11-16T11:24:17.8098484Z 
+2026-11-16T11:24:17.8099130Z Installing the current project: autogpt-platform-backend (0.6.22)
+2026-11-16T11:24:17.9924483Z Prepare all required actions
+2026-11-16T11:24:17.9924861Z Getting action download info
+2026-11-16T11:24:18.1225506Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-11-16T11:24:18.2682788Z ##[group]Run ./.github/actions/generate-prisma-client
+2026-11-16T11:24:18.2683061Z env:
+2026-11-16T11:24:18.2683197Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:18.2683368Z   VALIDATION_MODE: final
+2026-11-16T11:24:18.2683492Z   CI: true
+2026-11-16T11:24:18.2683599Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:18.2683718Z   RUN_ENV: local
+2026-11-16T11:24:18.2683872Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:18.2684080Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2684309Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:18.2684570Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2684776Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2684982Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2685191Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:18.2685374Z ##[endgroup]
+2026-11-16T11:24:18.2722480Z ##[start-action display=Resolve the Prisma CLI cache;id=__self.cli]
+2026-11-16T11:24:18.2738547Z ##[group]Run info=$(poetry run prisma py version --json)
+2026-11-16T11:24:18.2738778Z [36;1minfo=$(poetry run prisma py version --json)[0m
+2026-11-16T11:24:18.2739023Z [36;1mecho "dir=$(jq -r '."binary-cache-dir"' <<<"$info")" >> "$GITHUB_OUTPUT"[0m
+2026-11-16T11:24:18.2739434Z [36;1mecho "key=prisma-cli-${RUNNER_OS}-${RUNNER_ARCH}-$(jq -r '[.platform, .prisma, ."expected-engine-version"] | join("-")' <<<"$info")" >> "$GITHUB_OUTPUT"[0m
+2026-11-16T11:24:18.2780582Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:18.2780761Z env:
+2026-11-16T11:24:18.2780913Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:18.2781088Z   VALIDATION_MODE: final
+2026-11-16T11:24:18.2781212Z   CI: true
+2026-11-16T11:24:18.2781322Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:18.2781440Z   RUN_ENV: local
+2026-11-16T11:24:18.2781708Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:18.2781915Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2782145Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:18.2782374Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2782579Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2782789Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:18.2783008Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:18.2783187Z ##[endgroup]
+2026-11-16T11:24:19.4897884Z ##[end-action id=__self.cli;outcome=success;conclusion=success;duration_ms=1217]
+2026-11-16T11:24:19.4900122Z ##[start-action display=Cache the Prisma CLI;id=__self.__actions_cache]
+2026-11-16T11:24:19.4931430Z ##[group]Run actions/cache@caa296126883cff596d87d8935842f9db880ef25
+2026-11-16T11:24:19.4931623Z with:
+2026-11-16T11:24:19.4931853Z   path: /home/runner/.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T11:24:19.4932212Z   key: prisma-cli-Linux-X64-debian-openssl-3.5.x-5.17.0-393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T11:24:19.4932476Z   enableCrossOsArchive: false
+2026-11-16T11:24:19.4932617Z   fail-on-cache-miss: false
+2026-11-16T11:24:19.4932754Z   lookup-only: false
+2026-11-16T11:24:19.4932873Z   save-always: false
+2026-11-16T11:24:19.4932986Z env:
+2026-11-16T11:24:19.4933116Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:19.4933285Z   VALIDATION_MODE: final
+2026-11-16T11:24:19.4933406Z   CI: true
+2026-11-16T11:24:19.4933508Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:19.4933817Z   RUN_ENV: local
+2026-11-16T11:24:19.4933962Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:19.4934161Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.4934386Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:19.4934613Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.4934815Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.4935018Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.4935224Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:19.4935397Z ##[endgroup]
+2026-11-16T11:24:19.7945697Z Cache not found for input keys: prisma-cli-Linux-X64-debian-openssl-3.5.x-5.17.0-393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T11:24:19.8018913Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=311]
+2026-11-16T11:24:19.8020915Z ##[start-action display=Generate Prisma client;id=__self.__run]
+2026-11-16T11:24:19.8033477Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/scripts/install-prisma-cli-with-retry.sh"
+2026-11-16T11:24:19.8033807Z [36;1mbash "$GITHUB_WORKSPACE/.github/scripts/install-prisma-cli-with-retry.sh"[0m
+2026-11-16T11:24:19.8034042Z [36;1mpoetry run prisma generate[0m
+2026-11-16T11:24:19.8034191Z [36;1mpoetry run gen-prisma-stub[0m
+2026-11-16T11:24:19.8074314Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:19.8074488Z env:
+2026-11-16T11:24:19.8074627Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:19.8074790Z   VALIDATION_MODE: final
+2026-11-16T11:24:19.8074908Z   CI: true
+2026-11-16T11:24:19.8075017Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:19.8075131Z   RUN_ENV: local
+2026-11-16T11:24:19.8075275Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:19.8075475Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.8075701Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:19.8075921Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.8076120Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.8076318Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:19.8076669Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:19.8076841Z ##[endgroup]
+2026-11-16T11:24:19.8141369Z Preparing the Prisma CLI (attempt 1/3)
+2026-11-16T11:24:20.3922954Z Installing Prisma CLI
+2026-11-16T11:24:25.6081769Z prisma                : 5.17.0
+2026-11-16T11:24:25.6082030Z @prisma/client        : Not found
+2026-11-16T11:24:25.6082202Z Computed binaryTarget : debian-openssl-3.0.x
+2026-11-16T11:24:25.6082378Z Operating System      : linux
+2026-11-16T11:24:25.6082517Z Architecture          : x64
+2026-11-16T11:24:25.6082701Z Node.js               : v24.22.2
+2026-11-16T11:24:25.6083335Z Query Engine (Binary) : query-engine 393aa359c9ad4a4bb28630fb5613f9c281cde053 (at ../../../../../.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053/node_modules/@prisma/engines/query-engine-debian-openssl-3.0.x)
+2026-11-16T11:24:25.6084169Z Schema Engine         : schema-engine-cli 393aa359c9ad4a4bb28630fb5613f9c281cde053 (at ../../../../../.cache/prisma-python/binaries/5.17.0/393aa359c9ad4a4bb28630fb5613f9c281cde053/node_modules/@prisma/engines/schema-engine-debian-openssl-3.0.x)
+2026-11-16T11:24:25.6084883Z Schema Wasm           : @prisma/prisma-schema-wasm 5.17.0-31.393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T11:24:25.6085248Z Default Engines Hash  : 393aa359c9ad4a4bb28630fb5613f9c281cde053
+2026-11-16T11:24:25.6085485Z Studio                : 0.502.0
+2026-11-16T11:24:25.6085728Z Preview Features      : fullTextSearch, postgresqlExtensions, views
+2026-11-16T11:24:26.5387049Z Prisma schema loaded from schema.prisma
+2026-11-16T11:24:33.6223712Z 
+2026-11-16T11:24:33.6225447Z ✔ Generated Prisma Client Python (v0.15.0) to ./../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma in 6.41s
+2026-11-16T11:24:33.6226101Z 
+2026-11-16T11:24:38.7096969Z Found prisma types.py at: /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.py
+2026-11-16T11:24:38.7097669Z Generating stub at: /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/types.pyi
+2026-11-16T11:24:38.7098073Z Generated types.pyi with 44901 Any-typed symbols
+2026-11-16T11:24:38.7517722Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=18949]
+2026-11-16T11:24:38.7548454Z ##[group]Run echo "ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')" >> "$GITHUB_ENV"
+2026-11-16T11:24:38.7548825Z [36;1mecho "ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')" >> "$GITHUB_ENV"[0m
+2026-11-16T11:24:38.7591187Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:38.7591383Z env:
+2026-11-16T11:24:38.7591535Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:38.7591721Z   VALIDATION_MODE: final
+2026-11-16T11:24:38.7591848Z   CI: true
+2026-11-16T11:24:38.7591961Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:38.7592104Z   RUN_ENV: local
+2026-11-16T11:24:38.7592260Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:38.7592472Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7592704Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:38.7592937Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7593200Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7593412Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7593626Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:38.7593809Z ##[endgroup]
+2026-11-16T11:24:38.7726407Z ##[group]Run mkdir -p linux-validation
+2026-11-16T11:24:38.7726645Z [36;1mmkdir -p linux-validation[0m
+2026-11-16T11:24:38.7726846Z [36;1mpoetry run python - <<'PY' | tee linux-validation/runtime.log[0m
+2026-11-16T11:24:38.7727054Z [36;1mimport platform[0m
+2026-11-16T11:24:38.7727354Z [36;1mimport sys[0m
+2026-11-16T11:24:38.7727478Z [36;1mimport autogpt_libs[0m
+2026-11-16T11:24:38.7727616Z [36;1mimport backend[0m
+2026-11-16T11:24:38.7727749Z [36;1mimport prisma[0m
+2026-11-16T11:24:38.7727887Z [36;1mprint(platform.platform())[0m
+2026-11-16T11:24:38.7728042Z [36;1mprint(sys.version)[0m
+2026-11-16T11:24:38.7728179Z [36;1mprint(sys.executable)[0m
+2026-11-16T11:24:38.7728344Z [36;1mfor module in (backend, autogpt_libs, prisma):[0m
+2026-11-16T11:24:38.7728539Z [36;1m    print(module.__name__, module.__file__)[0m
+2026-11-16T11:24:38.7728702Z [36;1mPY[0m
+2026-11-16T11:24:38.7728869Z [36;1mpoetry show --no-ansi > linux-validation/dependencies.txt[0m
+2026-11-16T11:24:38.7772086Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:38.7772287Z env:
+2026-11-16T11:24:38.7772435Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:38.7772611Z   VALIDATION_MODE: final
+2026-11-16T11:24:38.7772739Z   CI: true
+2026-11-16T11:24:38.7772860Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:38.7772981Z   RUN_ENV: local
+2026-11-16T11:24:38.7773145Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:38.7773364Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7773603Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:38.7773837Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7774050Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7774264Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:38.7774477Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:38.7774708Z   ENCRYPTION_KEY: vvFci6yW_ChVGB-zLD96---vkYQQLpdt5oy5jA_G770=
+2026-11-16T11:24:38.7774899Z ##[endgroup]
+2026-11-16T11:24:43.1077604Z Linux-7.0.0-1019-azure-x86_64-with-glibc2.43
+2026-11-16T11:24:43.1077938Z 3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]
+2026-11-16T11:24:43.1078371Z /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python
+2026-11-16T11:24:43.1078940Z backend /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/__init__.py
+2026-11-16T11:24:43.1079484Z autogpt_libs /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/autogpt_libs/autogpt_libs/__init__.py
+2026-11-16T11:24:43.1080354Z prisma /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/prisma/__init__.py
+2026-11-16T11:24:46.6245083Z ##[group]Run test -n "$CLAMAV_CONTAINER"
+2026-11-16T11:24:46.6245292Z [36;1mtest -n "$CLAMAV_CONTAINER"[0m
+2026-11-16T11:24:46.6245437Z [36;1mclamav_ready=false[0m
+2026-11-16T11:24:46.6245572Z [36;1mfor _ in $(seq 1 60); do[0m
+2026-11-16T11:24:46.6245714Z [36;1m  if nc -z localhost 3310; then[0m
+2026-11-16T11:24:46.6245860Z [36;1m    clamav_ready=true[0m
+2026-11-16T11:24:46.6245985Z [36;1m    break[0m
+2026-11-16T11:24:46.6246090Z [36;1m  fi[0m
+2026-11-16T11:24:46.6246194Z [36;1m  sleep 5[0m
+2026-11-16T11:24:46.6246311Z [36;1mdone[0m
+2026-11-16T11:24:46.6246428Z [36;1mif [[ "$clamav_ready" != "true" ]]; then[0m
+2026-11-16T11:24:46.6246600Z [36;1m  docker logs "$CLAMAV_CONTAINER" >&2[0m
+2026-11-16T11:24:46.6246767Z [36;1m  echo "ClamAV failed to start" >&2[0m
+2026-11-16T11:24:46.6246913Z [36;1m  exit 1[0m
+2026-11-16T11:24:46.6247019Z [36;1mfi[0m
+2026-11-16T11:24:46.6247172Z [36;1mif ! timeout 10 bash -c 'echo "PING" | nc localhost 3310'; then[0m
+2026-11-16T11:24:46.6247397Z [36;1m  docker logs "$CLAMAV_CONTAINER" >&2[0m
+2026-11-16T11:24:46.6247572Z [36;1m  echo "ClamAV is not responding to PING" >&2[0m
+2026-11-16T11:24:46.6247726Z [36;1m  exit 1[0m
+2026-11-16T11:24:46.6247831Z [36;1mfi[0m
+2026-11-16T11:24:46.6287475Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:46.6287645Z env:
+2026-11-16T11:24:46.6287783Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:46.6287950Z   VALIDATION_MODE: final
+2026-11-16T11:24:46.6288194Z   CI: true
+2026-11-16T11:24:46.6288298Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:46.6288411Z   RUN_ENV: local
+2026-11-16T11:24:46.6288551Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:46.6288748Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6288969Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:46.6289188Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6289390Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6289593Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6289950Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:46.6290189Z   ENCRYPTION_KEY: vvFci6yW_ChVGB-zLD96---vkYQQLpdt5oy5jA_G770=
+2026-11-16T11:24:46.6290439Z   CLAMAV_CONTAINER: 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:24:46.6290652Z ##[endgroup]
+2026-11-16T11:24:46.6392788Z Connection to localhost (::1) 3310 port [tcp/*] succeeded!
+2026-11-16T11:24:46.6451476Z PONG
+2026-11-16T11:24:46.6481889Z ##[group]Run set -o pipefail
+2026-11-16T11:24:46.6482065Z [36;1mset -o pipefail[0m
+2026-11-16T11:24:46.6482207Z [36;1mpoetry run pytest -q --tb=short \[0m
+2026-11-16T11:24:46.6482375Z [36;1m  backend/util/architecture*_test.py \[0m
+2026-11-16T11:24:46.6482547Z [36;1m  backend/blocks/test/test_block.py \[0m
+2026-11-16T11:24:46.6482732Z [36;1m  --junitxml=linux-validation/mandatory.xml \[0m
+2026-11-16T11:24:46.6482921Z [36;1m  2>&1 | tee linux-validation/mandatory.log[0m
+2026-11-16T11:24:46.6522697Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:24:46.6522869Z env:
+2026-11-16T11:24:46.6523000Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:24:46.6523188Z   VALIDATION_MODE: final
+2026-11-16T11:24:46.6523311Z   CI: true
+2026-11-16T11:24:46.6523414Z   PLAIN_OUTPUT: true
+2026-11-16T11:24:46.6523527Z   RUN_ENV: local
+2026-11-16T11:24:46.6523683Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:24:46.6523911Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6524133Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:24:46.6524357Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6524560Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6524759Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:24:46.6524959Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:24:46.6525182Z   ENCRYPTION_KEY: vvFci6yW_ChVGB-zLD96---vkYQQLpdt5oy5jA_G770=
+2026-11-16T11:24:46.6525363Z ##[endgroup]
+2026-11-16T11:26:14.9138221Z ........................................................................ [  1%]
+2026-11-16T11:26:43.3640576Z ........................................................................ [  3%]
+2026-11-16T11:26:43.6972349Z ........................................................................ [  5%]
+2026-11-16T11:26:45.0938336Z ...............s........................................................ [  6%]
+2026-11-16T11:26:45.4980085Z ........................................................................ [  8%]
+2026-11-16T11:26:45.8125166Z ........................................................................ [ 10%]
+2026-11-16T11:27:16.1829878Z ........................................................................ [ 11%]
+2026-11-16T11:27:27.0556931Z ........................................................................ [ 13%]
+2026-11-16T11:27:28.8107218Z ........................................................................ [ 15%]
+2026-11-16T11:27:29.4385297Z ........................................................................ [ 16%]
+2026-11-16T11:27:29.8667289Z ........................................................................ [ 18%]
+2026-11-16T11:27:30.0289015Z ........................................................................ [ 20%]
+2026-11-16T11:27:30.0830050Z ........................................................................ [ 21%]
+2026-11-16T11:27:30.1375761Z ........................................................................ [ 23%]
+2026-11-16T11:27:30.1924738Z ........................................................................ [ 25%]
+2026-11-16T11:27:30.2494003Z ........................................................................ [ 27%]
+2026-11-16T11:27:30.3059133Z ........................................................................ [ 28%]
+2026-11-16T11:27:30.3614588Z ........................................................................ [ 30%]
+2026-11-16T11:27:30.4165353Z ........................................................................ [ 32%]
+2026-11-16T11:27:30.4756054Z ........................................................................ [ 33%]
+2026-11-16T11:27:30.5319334Z ........................................................................ [ 35%]
+2026-11-16T11:27:30.5868808Z ........................................................................ [ 37%]
+2026-11-16T11:27:30.6414688Z ........................................................................ [ 38%]
+2026-11-16T11:27:30.6945723Z ........................................................................ [ 40%]
+2026-11-16T11:27:30.7466476Z ........................................................................ [ 42%]
+2026-11-16T11:27:30.7994277Z ........................................................................ [ 43%]
+2026-11-16T11:27:30.8520289Z ........................................................................ [ 45%]
+2026-11-16T11:27:30.9053533Z ........................................................................ [ 47%]
+2026-11-16T11:27:30.9607064Z ........................................................................ [ 49%]
+2026-11-16T11:27:31.0154275Z ........................................................................ [ 50%]
+2026-11-16T11:27:31.0714716Z ........................................................................ [ 52%]
+2026-11-16T11:27:31.1268670Z ........................................................................ [ 54%]
+2026-11-16T11:27:31.1816398Z ........................................................................ [ 55%]
+2026-11-16T11:27:31.2358809Z ........................................................................ [ 57%]
+2026-11-16T11:27:31.2899329Z ........................................................................ [ 59%]
+2026-11-16T11:27:31.3425568Z ........................................................................ [ 60%]
+2026-11-16T11:27:31.3947107Z ........................................................................ [ 62%]
+2026-11-16T11:27:31.4467189Z ........................................................................ [ 64%]
+2026-11-16T11:27:31.4999610Z ........................................................................ [ 65%]
+2026-11-16T11:27:31.5605783Z ........................................................................ [ 67%]
+2026-11-16T11:27:31.6101735Z ........................................................................ [ 69%]
+2026-11-16T11:27:31.6627396Z ........................................................................ [ 71%]
+2026-11-16T11:27:31.7516951Z ........................................................................ [ 72%]
+2026-11-16T11:27:31.8174390Z ........................................................................ [ 74%]
+2026-11-16T11:27:31.8708835Z ........................................................................ [ 76%]
+2026-11-16T11:27:31.9241846Z ........................................................................ [ 77%]
+2026-11-16T11:27:31.9765007Z ........................................................................ [ 79%]
+2026-11-16T11:27:32.0288870Z ........................................................................ [ 81%]
+2026-11-16T11:27:32.0802009Z ........................................................................ [ 82%]
+2026-11-16T11:27:32.1337821Z ..........................................s..............s.............. [ 84%]
+2026-11-16T11:27:32.1889637Z ...................................................................s.... [ 86%]
+2026-11-16T11:27:32.2437651Z ........................................................................ [ 87%]
+2026-11-16T11:27:32.2991939Z ........................................................................ [ 89%]
+2026-11-16T11:27:32.3547432Z ...............s........................................................ [ 91%]
+2026-11-16T11:27:32.4141531Z .....ssssssss.sssssssssssssss.ssss...................................... [ 92%]
+2026-11-16T11:27:32.4705569Z ........................................................................ [ 94%]
+2026-11-16T11:27:32.5274191Z .............................................................sssssssssss [ 96%]
+2026-11-16T11:27:32.5921205Z ssssssssssssssssssssssssssssssssssssssss................................ [ 98%]
+2026-11-16T11:27:32.6508093Z ................s....................................................... [ 99%]
+2026-11-16T11:27:48.7068070Z ...........                                                              [100%]
+2026-11-16T11:27:48.7068388Z =============================== warnings summary ===============================
+2026-11-16T11:27:48.7068850Z ../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+2026-11-16T11:27:48.7070124Z   /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+2026-11-16T11:27:48.7071317Z     class SearchInterface(BaseModel):
+2026-11-16T11:27:48.7071511Z 
+2026-11-16T11:27:48.7071604Z backend/api/rest_api.py:49
+2026-11-16T11:27:48.7072077Z   /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+2026-11-16T11:27:48.7072588Z     import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+2026-11-16T11:27:48.7072768Z 
+2026-11-16T11:27:48.7072836Z backend/blocks/test/test_block.py: 24 warnings
+2026-11-16T11:27:48.7073309Z   /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/redis_client.py:187: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.0.
+2026-11-16T11:27:48.7073721Z     await c.close()
+2026-11-16T11:27:48.7073790Z 
+2026-11-16T11:27:48.7073907Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-16T11:27:48.7074248Z - generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/mandatory.xml -
+2026-11-16T11:27:48.7074561Z 4175 passed, 84 skipped, 26 warnings in 158.25s (0:02:38)
+2026-11-16T11:28:00.7846824Z ##[group]Run set -euo pipefail
+2026-11-16T11:28:00.7847030Z [36;1mset -euo pipefail[0m
+2026-11-16T11:28:00.7847180Z [36;1mmkdir -p linux-validation[0m
+2026-11-16T11:28:00.7847319Z [36;1m[0m
+2026-11-16T11:28:00.7847510Z [36;1m# These six files contain all 17 baseline parameter cases, the complete real[0m
+2026-11-16T11:28:00.7847810Z [36;1m# time/date-block suite, and the existing tests around each touched producer.[0m
+2026-11-16T11:28:00.7848107Z [36;1m# Keep pytest's configured fixtures/markers and original skip policy unchanged.[0m
+2026-11-16T11:28:00.7848348Z [36;1mpoetry run pytest -q --tb=short \[0m
+2026-11-16T11:28:00.7848520Z [36;1m  backend/blocks/time_blocks_test.py \[0m
+2026-11-16T11:28:00.7848701Z [36;1m  backend/api/external/v1/routes_test.py \[0m
+2026-11-16T11:28:00.7848894Z [36;1m  backend/api/features/blocks/routes_test.py \[0m
+2026-11-16T11:28:00.7849128Z [36;1m  backend/api/features/graph_executions/review/resume_reads_test.py \[0m
+2026-11-16T11:28:00.7849511Z [36;1m  backend/executor/run_start_reads_test.py \[0m
+2026-11-16T11:28:00.7849911Z [36;1m  backend/copilot/tools/helpers_test.py \[0m
+2026-11-16T11:28:00.7850127Z [36;1m  --cov=backend \[0m
+2026-11-16T11:28:00.7850261Z [36;1m  --cov-branch \[0m
+2026-11-16T11:28:00.7850400Z [36;1m  --cov-report=term-missing \[0m
+2026-11-16T11:28:00.7850598Z [36;1m  --cov-report=json:linux-validation/affected-coverage.json \[0m
+2026-11-16T11:28:00.7850842Z [36;1m  --cov-report=xml:linux-validation/affected-coverage.xml \[0m
+2026-11-16T11:28:00.7851060Z [36;1m  --junitxml=linux-validation/affected.xml \[0m
+2026-11-16T11:28:00.7851248Z [36;1m  2>&1 | tee linux-validation/affected.log[0m
+2026-11-16T11:28:00.7891885Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-16T11:28:00.7892070Z env:
+2026-11-16T11:28:00.7892205Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:28:00.7892378Z   VALIDATION_MODE: final
+2026-11-16T11:28:00.7892508Z   CI: true
+2026-11-16T11:28:00.7892621Z   PLAIN_OUTPUT: true
+2026-11-16T11:28:00.7892738Z   RUN_ENV: local
+2026-11-16T11:28:00.7892884Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:28:00.7893094Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:28:00.7893322Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:28:00.7893547Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:28:00.7893749Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:28:00.7893957Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:28:00.7894167Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:28:00.7894389Z   ENCRYPTION_KEY: vvFci6yW_ChVGB-zLD96---vkYQQLpdt5oy5jA_G770=
+2026-11-16T11:28:00.7894571Z ##[endgroup]
+2026-11-16T11:29:01.4060361Z ........................................................................ [ 42%]
+2026-11-16T11:34:01.9245107Z ...............................................Timeout (0:05:00)!
+2026-11-16T11:34:01.9245466Z Thread 0x0000742537fff6c0 (most recent call first):
+2026-11-16T11:34:01.9248027Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+2026-11-16T11:34:01.9248621Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9249190Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9249916Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9250228Z 
+2026-11-16T11:34:01.9250345Z Thread 0x0000742515ffd6c0 (most recent call first):
+2026-11-16T11:34:01.9250762Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9251328Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9252286Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9252973Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9253590Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9254135Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9254542Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9254729Z 
+2026-11-16T11:34:01.9254797Z Thread 0x0000742516ffe6c0 (most recent call first):
+2026-11-16T11:34:01.9255059Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9255418Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9255910Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9256327Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9256710Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9257056Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9257401Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9257583Z 
+2026-11-16T11:34:01.9257649Z Thread 0x0000742517fff6c0 (most recent call first):
+2026-11-16T11:34:01.9257908Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9258264Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9258630Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9259043Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9259429Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9259939Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9260284Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9260461Z 
+2026-11-16T11:34:01.9260533Z Thread 0x0000742525ffd6c0 (most recent call first):
+2026-11-16T11:34:01.9260787Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9261143Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9261510Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9261933Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9262313Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9262651Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9262996Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9263177Z 
+2026-11-16T11:34:01.9263242Z Thread 0x0000742526ffe6c0 (most recent call first):
+2026-11-16T11:34:01.9263606Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9263957Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9264329Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9264778Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9265158Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9265494Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9265837Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9266020Z 
+2026-11-16T11:34:01.9266084Z Thread 0x0000742527fff6c0 (most recent call first):
+2026-11-16T11:34:01.9266430Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9266777Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9267148Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9267563Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9267946Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9268284Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9268629Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9268812Z 
+2026-11-16T11:34:01.9268891Z Thread 0x0000742535ffd6c0 (most recent call first):
+2026-11-16T11:34:01.9269144Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9269492Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9273732Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9274175Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9274565Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9274905Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9275260Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9275448Z 
+2026-11-16T11:34:01.9275520Z Thread 0x0000742536ffe6c0 (most recent call first):
+2026-11-16T11:34:01.9275782Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9276130Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9276504Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9276918Z   File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+2026-11-16T11:34:01.9277307Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+2026-11-16T11:34:01.9277650Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+2026-11-16T11:34:01.9278025Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+2026-11-16T11:34:01.9278342Z 
+2026-11-16T11:34:01.9278408Z Thread 0x00007425802efbc0 (most recent call first):
+2026-11-16T11:34:01.9278667Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+2026-11-16T11:34:01.9279017Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+2026-11-16T11:34:01.9279385Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+2026-11-16T11:34:01.9279951Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 678 in run_until_complete
+2026-11-16T11:34:01.9280320Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118 in run
+2026-11-16T11:34:01.9280818Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py", line 905 in inner
+2026-11-16T11:34:01.9281530Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/python.py", line 157 in pytest_pyfunc_call
+2026-11-16T11:34:01.9282135Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+2026-11-16T11:34:01.9282722Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+2026-11-16T11:34:01.9283302Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+2026-11-16T11:34:01.9283881Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/python.py", line 1671 in runtest
+2026-11-16T11:34:01.9284478Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py", line 569 in runtest
+2026-11-16T11:34:01.9285090Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 178 in pytest_runtest_call
+2026-11-16T11:34:01.9285691Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+2026-11-16T11:34:01.9286272Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+2026-11-16T11:34:01.9286847Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+2026-11-16T11:34:01.9287423Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 246 in <lambda>
+2026-11-16T11:34:01.9288004Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 344 in from_call
+2026-11-16T11:34:01.9288592Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 245 in call_and_report
+2026-11-16T11:34:01.9289218Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 136 in runtestprotocol
+2026-11-16T11:34:01.9303081Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/runner.py", line 117 in pytest_runtest_protocol
+2026-11-16T11:34:01.9304055Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+2026-11-16T11:34:01.9305077Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+2026-11-16T11:34:01.9305674Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+2026-11-16T11:34:01.9306278Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 367 in pytest_runtestloop
+2026-11-16T11:34:01.9306878Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+2026-11-16T11:34:01.9307463Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+2026-11-16T11:34:01.9308049Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+2026-11-16T11:34:01.9308713Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 343 in _main
+2026-11-16T11:34:01.9309298Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 289 in wrap_session
+2026-11-16T11:34:01.9310037Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 336 in pytest_cmdline_main
+2026-11-16T11:34:01.9310640Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+2026-11-16T11:34:01.9311232Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+2026-11-16T11:34:01.9311819Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+2026-11-16T11:34:01.9312409Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 175 in main
+2026-11-16T11:34:01.9313024Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 201 in console_main
+2026-11-16T11:34:01.9313563Z   File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/pytest", line 8 in <module>
+2026-11-16T11:58:39.8365617Z ##[error]The operation was canceled.
+2026-11-16T11:58:39.8451977Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-16T11:58:39.8452210Z with:
+2026-11-16T11:58:39.8452431Z   name: autogpt-16726-linux-final-623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:58:39.8452691Z   path: autogpt_platform/backend/linux-validation/
+2026-11-16T11:58:39.8452877Z   if-no-files-found: error
+2026-11-16T11:58:39.8453020Z   retention-days: 7
+2026-11-16T11:58:39.8453146Z   compression-level: 6
+2026-11-16T11:58:39.8453277Z   overwrite: false
+2026-11-16T11:58:39.8453406Z   include-hidden-files: false
+2026-11-16T11:58:39.8453545Z   archive: true
+2026-11-16T11:58:39.8453660Z env:
+2026-11-16T11:58:39.8453801Z   TARGET_SHA: 623b2cac752f85ff4e79e7b202a9e969d5291da7
+2026-11-16T11:58:39.8453985Z   VALIDATION_MODE: final
+2026-11-16T11:58:39.8454114Z   CI: true
+2026-11-16T11:58:39.8454228Z   PLAIN_OUTPUT: true
+2026-11-16T11:58:39.8454353Z   RUN_ENV: local
+2026-11-16T11:58:39.8454511Z   JWT_JWKS_URL: http://localhost:3000/api/auth/jwks
+2026-11-16T11:58:39.8454765Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:58:39.8455013Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-16T11:58:39.8455258Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:58:39.8455476Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:58:39.8455694Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-16T11:58:39.8455915Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-16T11:58:39.8456158Z   ENCRYPTION_KEY: vvFci6yW_ChVGB-zLD96---vkYQQLpdt5oy5jA_G770=
+2026-11-16T11:58:39.8456354Z ##[endgroup]
+2026-11-16T11:58:39.9478330Z With the provided path, there will be 5 files uploaded
+2026-11-16T11:58:39.9486344Z Artifact name is valid!
+2026-11-16T11:58:39.9486688Z Root directory input is valid!
+2026-11-16T11:58:40.2913780Z Uploading artifact: autogpt-16726-linux-final-623b2cac752f85ff4e79e7b202a9e969d5291da7.zip
+2026-11-16T11:58:40.2938888Z Beginning upload of artifact content to blob storage
+2026-11-16T11:58:40.6654761Z Uploaded bytes 42231
+2026-11-16T11:58:40.7287736Z Finished uploading artifact content to blob storage!
+2026-11-16T11:58:40.7288725Z SHA256 digest of uploaded artifact is 2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88
+2026-11-16T11:58:40.7289194Z Finalizing artifact upload
+2026-11-16T11:58:41.2013084Z Artifact autogpt-16726-linux-final-623b2cac752f85ff4e79e7b202a9e969d5291da7 successfully finalized. Artifact ID 14223657113
+2026-11-16T11:58:41.2013859Z Artifact autogpt-16726-linux-final-623b2cac752f85ff4e79e7b202a9e969d5291da7 has been successfully uploaded! Final size is 42231 bytes. Artifact ID is 14223657113
+2026-11-16T11:58:41.2016236Z Artifact download URL: https://github.com/inchang-ing/AutoGPT/actions/runs/43857314218/artifacts/14223657113
+2026-11-16T11:58:41.2170411Z Post job cleanup.
+2026-11-16T11:58:41.2172862Z ##[start-action display=Cache the Prisma CLI;id=__f4b6dc25-821b-4857-82cc-03a2fdddce40.__actions_cache]
+2026-11-16T11:58:41.2175092Z ##[end-action id=__f4b6dc25-821b-4857-82cc-03a2fdddce40.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-16T11:58:41.2216290Z Post job cleanup.
+2026-11-16T11:58:41.2806577Z [command]/usr/bin/git version
+2026-11-16T11:58:41.2843014Z git version 2.56.1
+2026-11-16T11:58:41.2872931Z Temporarily overriding HOME='/home/runner/work/_temp/ef042ad0-5f86-4811-be3d-02d273f3e43e' before making global git config changes
+2026-11-16T11:58:41.2874177Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-16T11:58:41.2876697Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoGPT/AutoGPT
+2026-11-16T11:58:41.2908404Z Removing SSH command configuration
+2026-11-16T11:58:41.2913660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-16T11:58:41.2972400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-16T11:58:41.3252157Z Removing HTTP extra header
+2026-11-16T11:58:41.3256382Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-16T11:58:41.3292187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-16T11:58:41.3573616Z Removing includeIf entries pointing to credentials config files
+2026-11-16T11:58:41.3579889Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T11:58:41.3612303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T11:58:41.4000379Z Print service container logs: d2a9b2c18c174a7fa5d403121ce3324c_clamavclamavdebianlatest_4a48c9
+2026-11-16T11:58:41.4003814Z ##[command]/usr/bin/docker logs --details 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:58:41.4127363Z  Starting Freshclamd
+2026-11-16T11:58:41.4128706Z  Starting ClamAV
+2026-11-16T11:58:41.4128868Z  
+2026-11-16T11:58:41.4129230Z Socket for clamd not found yet, retrying (0/1800) ...ClamAV update process started at Mon Nov 16 11:23:36 2026
+2026-11-16T11:58:41.4129949Z  daily.cvd database is up-to-date (version: 28185, sigs: 355871, f-level: 90, builder: svc.clamav-publisher)
+2026-11-16T11:58:41.4130512Z  main.cvd database is up-to-date (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+2026-11-16T11:58:41.4131024Z  bytecode.cvd database is up-to-date (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+2026-11-16T11:58:41.4131397Z  
+2026-11-16T11:58:41.4131668Z Socket for clamd not found yet, retrying (1/1800) ...
+2026-11-16T11:58:41.4131980Z Socket for clamd not found yet, retrying (2/1800) ...
+2026-11-16T11:58:41.4132286Z Socket for clamd not found yet, retrying (3/1800) ...
+2026-11-16T11:58:41.4132596Z Socket for clamd not found yet, retrying (4/1800) ...
+2026-11-16T11:58:41.4133089Z Socket for clamd not found yet, retrying (5/1800) ...Mon Nov 16 11:23:41 2026 -> Limits: Global time limit set to 120000 milliseconds.
+2026-11-16T11:58:41.4133892Z  Mon Nov 16 11:23:41 2026 -> Limits: Global size limit set to 104857600 bytes.
+2026-11-16T11:58:41.4134287Z  Mon Nov 16 11:23:41 2026 -> Limits: File size limit set to 104857600 bytes.
+2026-11-16T11:58:41.4134658Z  Mon Nov 16 11:23:41 2026 -> Limits: Recursion level limit set to 17.
+2026-11-16T11:58:41.4135006Z  Mon Nov 16 11:23:41 2026 -> Limits: Files limit set to 10000.
+2026-11-16T11:58:41.4135377Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxEmbeddedPE limit set to 41943040 bytes.
+2026-11-16T11:58:41.4135787Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxHTMLNormalize limit set to 41943040 bytes.
+2026-11-16T11:58:41.4136186Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxHTMLNoTags limit set to 8388608 bytes.
+2026-11-16T11:58:41.4136601Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxScriptNormalize limit set to 20971520 bytes.
+2026-11-16T11:58:41.4137009Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxZipTypeRcg limit set to 1048576 bytes.
+2026-11-16T11:58:41.4137390Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxPartitions limit set to 50.
+2026-11-16T11:58:41.4137744Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxIconsPE limit set to 100.
+2026-11-16T11:58:41.4138083Z  Mon Nov 16 11:23:41 2026 -> Limits: MaxRecHWP3 limit set to 16.
+2026-11-16T11:58:41.4138444Z  Mon Nov 16 11:23:41 2026 -> Limits: PCREMatchLimit limit set to 100000.
+2026-11-16T11:58:41.4138824Z  Mon Nov 16 11:23:41 2026 -> Limits: PCRERecMatchLimit limit set to 2000.
+2026-11-16T11:58:41.4139208Z  Mon Nov 16 11:23:41 2026 -> Limits: PCREMaxFileSize limit set to 104857600.
+2026-11-16T11:58:41.4139555Z  Mon Nov 16 11:23:41 2026 -> Archive support enabled.
+2026-11-16T11:58:41.4140063Z  Mon Nov 16 11:23:41 2026 -> Image (graphics) scanning support enabled.
+2026-11-16T11:58:41.4140429Z  Mon Nov 16 11:23:41 2026 -> Detection using image fuzzy hash enabled.
+2026-11-16T11:58:41.4140837Z  Mon Nov 16 11:23:41 2026 -> AlertExceedsMax heuristic detection disabled.
+2026-11-16T11:58:41.4141207Z  Mon Nov 16 11:23:41 2026 -> Heuristic alerts enabled.
+2026-11-16T11:58:41.4141534Z  Mon Nov 16 11:23:41 2026 -> Portable Executable support enabled.
+2026-11-16T11:58:41.4141852Z  Mon Nov 16 11:23:41 2026 -> ELF support enabled.
+2026-11-16T11:58:41.4142152Z  Mon Nov 16 11:23:41 2026 -> Mail files support enabled.
+2026-11-16T11:58:41.4142459Z  Mon Nov 16 11:23:41 2026 -> OLE2 support enabled.
+2026-11-16T11:58:41.4142744Z  Mon Nov 16 11:23:41 2026 -> PDF support enabled.
+2026-11-16T11:58:41.4143026Z  Mon Nov 16 11:23:41 2026 -> SWF support enabled.
+2026-11-16T11:58:41.4143310Z  Mon Nov 16 11:23:41 2026 -> HTML support enabled.
+2026-11-16T11:58:41.4143871Z  Mon Nov 16 11:23:41 2026 -> XMLDOCS support enabled.
+2026-11-16T11:58:41.4144166Z  Mon Nov 16 11:23:41 2026 -> HWP3 support enabled.
+2026-11-16T11:58:41.4144463Z  Mon Nov 16 11:23:41 2026 -> OneNote support enabled.
+2026-11-16T11:58:41.4144777Z  Mon Nov 16 11:23:41 2026 -> Self checking every 600 seconds.
+2026-11-16T11:58:41.4145087Z  socket found, clamd started.
+2026-11-16T11:58:41.4145361Z  Mon Nov 16 11:33:41 2026 -> SelfCheck: Database status OK.
+2026-11-16T11:58:41.4145684Z  Mon Nov 16 11:43:41 2026 -> SelfCheck: Database status OK.
+2026-11-16T11:58:41.4146006Z  Mon Nov 16 11:53:42 2026 -> SelfCheck: Database status OK.
+2026-11-16T11:58:41.4153976Z Stop and remove container: d2a9b2c18c174a7fa5d403121ce3324c_clamavclamavdebianlatest_4a48c9
+2026-11-16T11:58:41.4158087Z ##[command]/usr/bin/docker rm --force 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:58:41.6070136Z 01f3f1b081e613d590aac850c424374ea95ba3ac86a8b404ab6615a72708dda1
+2026-11-16T11:58:41.6102902Z Remove container network: github_network_5113db553c764134b91dfc1ae4df08ec
+2026-11-16T11:58:41.6105877Z ##[command]/usr/bin/docker network rm github_network_5113db553c764134b91dfc1ae4df08ec
+2026-11-16T11:58:41.6672112Z github_network_5113db553c764134b91dfc1ae4df08ec
+2026-11-16T11:58:41.6744848Z Cleaning up orphan processes
+2026-11-16T11:58:41.6910347Z Terminate orphan process: pid (7468) (pytest)
+2026-11-16T11:58:41.6948458Z Terminate orphan process: pid (7469) (tee)
+2026-11-16T11:58:41.7032156Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

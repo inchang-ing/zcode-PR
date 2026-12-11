@@ -1,0 +1,130 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.6.0 -- /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend
+configfile: pyproject.toml
+plugins: snapshot-0.9.0, cov-7.1.0, anyio-4.15.1, mock-3.17.0, postmarker-1.0, asyncio-1.4.0, Faker-40.44.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 17 items
+
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] PASSED [  5%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000] PASSED [ 11%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [ 17%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000] PASSED [ 23%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900] PASSED [ 29%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York] PASSED [ 35%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set] PASSED [ 41%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 47%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] PASSED [ 52%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 58%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] PASSED [ 64%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] PASSED [ 70%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530] PASSED [ 76%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000] PASSED [ 82%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [ 88%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000] PASSED [ 94%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900] PASSED [100%]Timeout (0:00:30)!
+Thread 0x00007a7076ffe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a7077fff6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a7089ffd6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a708affe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a708bfff6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a70992fc6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a709a2fd6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a709b2fe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/executor/direct_block_execution.py", line 244 in _serve
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007a70e0aa6bc0 (most recent call first):
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 33 in gc_collect_harder
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 94 in cleanup
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py", line 478 in _exit_wrapper
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py", line 595 in __exit__
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py", line 618 in close
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1131 in _ensure_unconfigure
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 331 in wrap_session
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 336 in pytest_cmdline_main
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 175 in main
+  File "<string>", line 1 in <module>
+
+
+=============================== warnings summary ===============================
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SearchInterface(BaseModel):
+
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+backend/api/rest_api.py:49
+  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/exit-diagnostic.xml -
+======================== 17 passed, 3 warnings in 5.69s ========================

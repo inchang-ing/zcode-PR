@@ -1,0 +1,71 @@
+=== [1] new regression test ===
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.335s
+
+OK
+EXIT1=0
+=== [2] existing initcap tests ===
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.145s
+
+OK
+EXIT2=0
+=== [3] full test_dialect + test_duckdb ===
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+.................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 177 tests in 3.981s
+
+OK
+EXIT3=0
+=== [4] full unit suite ===
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........................................................................................................................................................................Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+.........................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1599 tests in 100.748s
+
+OK (skipped=60)
+sqlglotc: failed to determine the sqlglot version to pin: No module named 'setuptools_scm'
+EXIT4=0
+=== [5] ruff check (repo-pinned 0.9.9) ===
+All checks passed!
+EXIT5=0
+=== [6] ruff format check ===
+2 files already formatted
+EXIT6=0

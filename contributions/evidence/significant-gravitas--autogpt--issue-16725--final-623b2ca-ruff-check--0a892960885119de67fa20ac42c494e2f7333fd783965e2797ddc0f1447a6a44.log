@@ -1,0 +1,728 @@
+UP035 [*] Import from `collections.abc` instead: `Sequence`
+ --> backend\api\external\v1\routes.py:3:1
+  |
+1 | import logging
+2 | import urllib.parse
+3 | from typing import Annotated, Any, Optional, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 |
+5 | from fastapi import APIRouter, Body, HTTPException, Query, Security, status
+  |
+help: Import from `collections.abc`
+  |
+2 | import urllib.parse
+  - from typing import Annotated, Any, Optional, Sequence
+3 + from typing import Annotated, Any, Optional
+4 + from collections.abc import Sequence
+5 |
+  |
+
+UP045 [*] Use `X | None` for type annotations
+  --> backend\api\external\v1\routes.py:64:11
+   |
+62 | class UserInfoResponse(BaseModel):
+63 |     id: str
+64 |     name: Optional[str]
+   |           ^^^^^^^^^^^^^
+65 |     email: str
+66 |     timezone: str = Field(
+   |
+help: Convert to `X | None`
+   |
+63 |     id: str
+   -     name: Optional[str]
+64 +     name: str | None
+65 |     email: str
+   |
+
+B008 Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+  --> backend\api\external\v1\routes.py:80:34
+   |
+78 |   )
+79 |   async def get_user_info(
+80 |       auth: APIAuthorizationInfo = Security(
+   |  __________________________________^
+81 | |         require_permission(APIKeyPermission.IDENTITY)
+82 | |     ),
+   | |_____^
+83 |   ) -> UserInfoResponse:
+84 |       user = await user_db.get_user_by_id(auth.user_id)
+   |
+
+B008 Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+  --> backend\api\external\v1\routes.py:81:9
+   |
+79 | async def get_user_info(
+80 |     auth: APIAuthorizationInfo = Security(
+81 |         require_permission(APIKeyPermission.IDENTITY)
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+82 |     ),
+83 | ) -> UserInfoResponse:
+   |
+
+B008 Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:118:34
+    |
+116 |       block_id: str,
+117 |       data: BlockInput,
+118 |       auth: APIAuthorizationInfo = Security(
+    |  __________________________________^
+119 | |         require_permission(APIKeyPermission.EXECUTE_BLOCK)
+120 | |     ),
+    | |_____^
+121 |   ) -> CompletedBlockOutput:
+122 |       # Sync block exec doesn't pass through ``add_graph_execution`` (no
+    |
+
+B008 Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:119:9
+    |
+117 |     data: BlockInput,
+118 |     auth: APIAuthorizationInfo = Security(
+119 |         require_permission(APIKeyPermission.EXECUTE_BLOCK)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+120 |     ),
+121 | ) -> CompletedBlockOutput:
+    |
+
+B008 Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:216:34
+    |
+214 |   async def create_graph(
+215 |       graph: graph_db.Graph,
+216 |       auth: APIAuthorizationInfo = Security(
+    |  __________________________________^
+217 | |         require_permission(APIKeyPermission.WRITE_GRAPH, APIKeyPermission.WRITE_LIBRARY)
+218 | |     ),
+    | |_____^
+219 |   ) -> graph_db.GraphModel:
+220 |       """
+    |
+
+B008 Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:217:9
+    |
+215 |     graph: graph_db.Graph,
+216 |     auth: APIAuthorizationInfo = Security(
+217 |         require_permission(APIKeyPermission.WRITE_GRAPH, APIKeyPermission.WRITE_LIBRARY)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+218 |     ),
+219 | ) -> graph_db.GraphModel:
+    |
+
+B008 Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:266:34
+    |
+264 |       graph_version: int,
+265 |       node_input: Annotated[dict[str, Any], Body(..., embed=True, default_factory=dict)],
+266 |       auth: APIAuthorizationInfo = Security(
+    |  __________________________________^
+267 | |         require_permission(APIKeyPermission.EXECUTE_GRAPH)
+268 | |     ),
+    | |_____^
+269 |   ) -> dict[str, Any]:
+270 |       # Strict route-level paywall: 503 on tier-lookup failure (rather
+    |
+
+B008 Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:267:9
+    |
+265 |     node_input: Annotated[dict[str, Any], Body(..., embed=True, default_factory=dict)],
+266 |     auth: APIAuthorizationInfo = Security(
+267 |         require_permission(APIKeyPermission.EXECUTE_GRAPH)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+268 |     ),
+269 | ) -> dict[str, Any]:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\api\external\v1\routes.py:316:12
+    |
+314 |         # deep-gate hit into HTTP 400.
+315 |         raise
+316 |     except Exception as e:
+    |            ^^^^^^^^^
+317 |         msg = str(e).encode().decode("unicode_escape")
+318 |         raise HTTPException(status_code=400, detail=msg)
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\external\v1\routes.py:331:13
+    |
+329 |     status: str
+330 |     nodes: list[ExecutionNode]
+331 |     output: Optional[list[dict[str, str]]]
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Convert to `X | None`
+    |
+330 |     nodes: list[ExecutionNode]
+    -     output: Optional[list[dict[str, str]]]
+331 +     output: list[dict[str, str]] | None
+332 |
+    |
+
+B008 Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:344:34
+    |
+342 |       graph_id: str,
+343 |       graph_exec_id: str,
+344 |       auth: APIAuthorizationInfo = Security(
+    |  __________________________________^
+345 | |         require_permission(APIKeyPermission.READ_GRAPH)
+346 | |     ),
+    | |_____^
+347 |   ) -> GraphExecutionResult:
+348 |       graph_exec = await execution_db.get_graph_execution(
+    |
+
+B008 Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend\api\external\v1\routes.py:345:9
+    |
+343 |     graph_exec_id: str,
+344 |     auth: APIAuthorizationInfo = Security(
+345 |         require_permission(APIKeyPermission.READ_GRAPH)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+346 |     ),
+347 | ) -> GraphExecutionResult:
+    |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> backend\api\external\v1\routes_test.py:37:37
+   |
+35 |             scopes=list(APIKeyPermission),
+36 |             type="api_key",
+37 |             created_at=datetime.now(timezone.utc),
+   |                                     ^^^^^^^^^^^^
+38 |         )
+   |
+help: Convert to `datetime.UTC` alias
+   |
+2  | import threading
+   - from datetime import datetime, timezone
+3  + from datetime import datetime, timezone, UTC
+4  | from unittest.mock import AsyncMock, MagicMock
+--------------------------------------------------------------------------------
+36 |             type="api_key",
+   -             created_at=datetime.now(timezone.utc),
+37 +             created_at=datetime.now(UTC),
+38 |         )
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> backend\api\external\v1\routes_test.py:369:37
+    |
+367 |             scopes=[APIKeyPermission.EXECUTE_BLOCK],
+368 |             type="api_key",
+369 |             created_at=datetime.now(timezone.utc),
+    |                                     ^^^^^^^^^^^^
+370 |             organization_id="org-a",
+371 |             team_id_restriction="team-a",
+    |
+help: Convert to `datetime.UTC` alias
+    |
+2   | import threading
+    - from datetime import datetime, timezone
+3   + from datetime import datetime, timezone, UTC
+4   | from unittest.mock import AsyncMock, MagicMock
+--------------------------------------------------------------------------------
+368 |             type="api_key",
+    -             created_at=datetime.now(timezone.utc),
+369 +             created_at=datetime.now(UTC),
+370 |             organization_id="org-a",
+    |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> backend\api\external\v1\routes_test.py:446:37
+    |
+444 |             scopes=list(APIKeyPermission),
+445 |             type="api_key",
+446 |             created_at=datetime.now(timezone.utc),
+    |                                     ^^^^^^^^^^^^
+447 |             organization_id="org-from-key",
+448 |         )
+    |
+help: Convert to `datetime.UTC` alias
+    |
+2   | import threading
+    - from datetime import datetime, timezone
+3   + from datetime import datetime, timezone, UTC
+4   | from unittest.mock import AsyncMock, MagicMock
+--------------------------------------------------------------------------------
+445 |             type="api_key",
+    -             created_at=datetime.now(timezone.utc),
+446 +             created_at=datetime.now(UTC),
+447 |             organization_id="org-from-key",
+    |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> backend\api\external\v1\routes_test.py:488:37
+    |
+486 |             scopes=list(APIKeyPermission),
+487 |             type="api_key",
+488 |             created_at=datetime.now(timezone.utc),
+    |                                     ^^^^^^^^^^^^
+489 |             organization_id="org-from-key",
+490 |             team_id_restriction="team-from-key",
+    |
+help: Convert to `datetime.UTC` alias
+    |
+2   | import threading
+    - from datetime import datetime, timezone
+3   + from datetime import datetime, timezone, UTC
+4   | from unittest.mock import AsyncMock, MagicMock
+--------------------------------------------------------------------------------
+487 |             type="api_key",
+    -             created_at=datetime.now(timezone.utc),
+488 +             created_at=datetime.now(UTC),
+489 |             organization_id="org-from-key",
+    |
+
+UP035 [*] Import from `collections.abc` instead: `Sequence`
+  --> backend\api\features\graph_executions\review\service.py:9:1
+   |
+ 7 | import asyncio
+ 8 | import logging
+ 9 | from typing import Any, Optional, Sequence
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 |
+11 | from fastapi import HTTPException, status
+   |
+help: Import from `collections.abc`
+   |
+8  | import logging
+   - from typing import Any, Optional, Sequence
+9  + from typing import Any, Optional
+10 + from collections.abc import Sequence
+11 |
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> backend\api\features\graph_executions\review\service.py:51:20
+   |
+49 |     """What processing a batch of review decisions did."""
+50 |
+51 |     graph_exec_id: Optional[str] = Field(
+   |                    ^^^^^^^^^^^^^
+52 |         description="The run the reviews belonged to; None for an AutoPilot chat's"
+53 |     )
+   |
+help: Convert to `X | None`
+   |
+50 |
+   -     graph_exec_id: Optional[str] = Field(
+51 +     graph_exec_id: str | None = Field(
+52 |         description="The run the reviews belonged to; None for an AutoPilot chat's"
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> backend\api\features\graph_executions\review\service.py:69:20
+   |
+67 |     reviews: Sequence[ReviewItem],
+68 |     *,
+69 |     graph_exec_id: Optional[str] = None,
+   |                    ^^^^^^^^^^^^^
+70 |     organization_id: Optional[str] = None,
+71 |     team_id: Optional[str] = None,
+   |
+help: Convert to `X | None`
+   |
+68 |     *,
+   -     graph_exec_id: Optional[str] = None,
+69 +     graph_exec_id: str | None = None,
+70 |     organization_id: Optional[str] = None,
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> backend\api\features\graph_executions\review\service.py:70:22
+   |
+68 |     *,
+69 |     graph_exec_id: Optional[str] = None,
+70 |     organization_id: Optional[str] = None,
+   |                      ^^^^^^^^^^^^^
+71 |     team_id: Optional[str] = None,
+72 |     wait_for_other_cards: bool = False,
+   |
+help: Convert to `X | None`
+   |
+69 |     graph_exec_id: Optional[str] = None,
+   -     organization_id: Optional[str] = None,
+70 +     organization_id: str | None = None,
+71 |     team_id: Optional[str] = None,
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> backend\api\features\graph_executions\review\service.py:71:14
+   |
+69 |     graph_exec_id: Optional[str] = None,
+70 |     organization_id: Optional[str] = None,
+71 |     team_id: Optional[str] = None,
+   |              ^^^^^^^^^^^^^
+72 |     wait_for_other_cards: bool = False,
+73 | ) -> ReviewOutcome:
+   |
+help: Convert to `X | None`
+   |
+70 |     organization_id: Optional[str] = None,
+   -     team_id: Optional[str] = None,
+71 +     team_id: str | None = None,
+72 |     wait_for_other_cards: bool = False,
+   |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:211:29
+    |
+210 | def _one_scope(
+211 |     reviews, graph_exec_id: Optional[str]
+    |                             ^^^^^^^^^^^^^
+212 | ) -> tuple[Optional[str], Optional[str]]:
+213 |     """The one run, or the one chat, every decision belongs to."""
+    |
+help: Convert to `X | None`
+    |
+210 | def _one_scope(
+    -     reviews, graph_exec_id: Optional[str]
+211 +     reviews, graph_exec_id: str | None
+212 | ) -> tuple[Optional[str], Optional[str]]:
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:212:12
+    |
+210 | def _one_scope(
+211 |     reviews, graph_exec_id: Optional[str]
+212 | ) -> tuple[Optional[str], Optional[str]]:
+    |            ^^^^^^^^^^^^^
+213 |     """The one run, or the one chat, every decision belongs to."""
+214 |     scopes = {(review.graph_exec_id, review.session_id) for review in reviews}
+    |
+help: Convert to `X | None`
+    |
+211 |     reviews, graph_exec_id: Optional[str]
+    - ) -> tuple[Optional[str], Optional[str]]:
+212 + ) -> tuple[str | None, Optional[str]]:
+213 |     """The one run, or the one chat, every decision belongs to."""
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:212:27
+    |
+210 | def _one_scope(
+211 |     reviews, graph_exec_id: Optional[str]
+212 | ) -> tuple[Optional[str], Optional[str]]:
+    |                           ^^^^^^^^^^^^^
+213 |     """The one run, or the one chat, every decision belongs to."""
+214 |     scopes = {(review.graph_exec_id, review.session_id) for review in reviews}
+    |
+help: Convert to `X | None`
+    |
+211 |     reviews, graph_exec_id: Optional[str]
+    - ) -> tuple[Optional[str], Optional[str]]:
+212 + ) -> tuple[Optional[str], str | None]:
+213 |     """The one run, or the one chat, every decision belongs to."""
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:257:20
+    |
+255 |     requested: dict[str, bool],
+256 |     updated_reviews: dict[str, Any],
+257 |     graph_exec_id: Optional[str],
+    |                    ^^^^^^^^^^^^^
+258 | ) -> int:
+259 |     """Save one auto-approval per node, returning how many could not be saved."""
+    |
+help: Convert to `X | None`
+    |
+256 |     updated_reviews: dict[str, Any],
+    -     graph_exec_id: Optional[str],
+257 +     graph_exec_id: str | None,
+258 | ) -> int:
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:304:46
+    |
+303 | async def _resolve_node_ids(
+304 |     node_exec_ids: list[str], graph_exec_id: Optional[str]
+    |                                              ^^^^^^^^^^^^^
+305 | ) -> dict[str, str]:
+306 |     """Resolve node_exec_id -> node_id for auto-approval records.
+    |
+help: Convert to `X | None`
+    |
+303 | async def _resolve_node_ids(
+    -     node_exec_ids: list[str], graph_exec_id: Optional[str]
+304 +     node_exec_ids: list[str], graph_exec_id: str | None
+305 | ) -> dict[str, str]:
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:329:22
+    |
+327 |     updated_reviews: dict[str, Any],
+328 |     *,
+329 |     organization_id: Optional[str],
+    |                      ^^^^^^^^^^^^^
+330 |     team_id: Optional[str],
+331 | ) -> None:
+    |
+help: Convert to `X | None`
+    |
+328 |     *,
+    -     organization_id: Optional[str],
+329 +     organization_id: str | None,
+330 |     team_id: Optional[str],
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:330:14
+    |
+328 |     *,
+329 |     organization_id: Optional[str],
+330 |     team_id: Optional[str],
+    |              ^^^^^^^^^^^^^
+331 | ) -> None:
+332 |     if await has_pending_reviews_for_graph_exec(graph_exec_id):
+    |
+help: Convert to `X | None`
+    |
+329 |     organization_id: Optional[str],
+    -     team_id: Optional[str],
+330 +     team_id: str | None,
+331 | ) -> None:
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:349:15
+    |
+347 |     user_id: str,
+348 |     graph_exec_id: str,
+349 |     graph_id: Optional[str],
+    |               ^^^^^^^^^^^^^
+350 |     graph_version: Optional[int],
+351 |     *,
+    |
+help: Convert to `X | None`
+    |
+348 |     graph_exec_id: str,
+    -     graph_id: Optional[str],
+349 +     graph_id: str | None,
+350 |     graph_version: Optional[int],
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:350:20
+    |
+348 |     graph_exec_id: str,
+349 |     graph_id: Optional[str],
+350 |     graph_version: Optional[int],
+    |                    ^^^^^^^^^^^^^
+351 |     *,
+352 |     organization_id: Optional[str],
+    |
+help: Convert to `X | None`
+    |
+349 |     graph_id: Optional[str],
+    -     graph_version: Optional[int],
+350 +     graph_version: int | None,
+351 |     *,
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:352:22
+    |
+350 |     graph_version: Optional[int],
+351 |     *,
+352 |     organization_id: Optional[str],
+    |                      ^^^^^^^^^^^^^
+353 |     team_id: Optional[str],
+354 | ) -> None:
+    |
+help: Convert to `X | None`
+    |
+351 |     *,
+    -     organization_id: Optional[str],
+352 +     organization_id: str | None,
+353 |     team_id: Optional[str],
+    |
+
+UP045 [*] Use `X | None` for type annotations
+   --> backend\api\features\graph_executions\review\service.py:353:14
+    |
+351 |     *,
+352 |     organization_id: Optional[str],
+353 |     team_id: Optional[str],
+    |              ^^^^^^^^^^^^^
+354 | ) -> None:
+355 |     """Re-queue a run whose reviews are all answered; its paused steps re-run
+    |
+help: Convert to `X | None`
+    |
+352 |     organization_id: Optional[str],
+    -     team_id: Optional[str],
+353 +     team_id: str | None,
+354 | ) -> None:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\api\features\graph_executions\review\service.py:381:12
+    |
+379 |         )
+380 |         logger.info(f"Resumed execution {graph_exec_id}")
+381 |     except Exception as e:
+    |            ^^^^^^^^^
+382 |         logger.error(f"Failed to resume execution {graph_exec_id}: {e}")
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\copilot\tools\helpers.py:300:12
+    |
+298 |         if expert_id:
+299 |             await add_weekly_spend(expert_id, cost)
+300 |     except Exception as e:
+    |            ^^^^^^^^^
+301 |         # The debit landed, so the run is paid for and goes ahead; only the
+302 |         # chat's spend metering missed it. Log it for reconciliation.
+    |
+
+G201 Logging `.exception(...)` should be used instead of `.error(..., exc_info=True)`
+   --> backend\copilot\tools\helpers.py:384:20
+    |
+382 |             ).from_outside(outputs)
+383 |         except Exception as e:
+384 |             logger.error("Dry-run simulation failed: %s", e, exc_info=True)
+    |                    ^^^^^
+385 |             return ErrorResponse(
+386 |                 message=f"Dry-run simulation failed: {e}",
+    |
+
+UP041 [*] Replace aliased errors with `TimeoutError`
+   --> backend\copilot\tools\helpers.py:644:20
+    |
+642 |                     )
+643 |                 raise
+644 |             except asyncio.TimeoutError:
+    |                    ^^^^^^^^^^^^^^^^^^^^
+645 |                 # Structured record of tool-call timeouts (SECRT-2247 part 3).
+646 |                 # Grep prod logs for `copilot_tool_timeout` to find tools that
+    |
+help: Replace `asyncio.TimeoutError` with builtin `TimeoutError`
+    |
+643 |                 raise
+    -             except asyncio.TimeoutError:
+644 +             except TimeoutError:
+645 |                 # Structured record of tool-call timeouts (SECRT-2247 part 3).
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\copilot\tools\helpers.py:676:24
+    |
+674 |                 try:
+675 |                     await lock.release()
+676 |                 except Exception as release_exc:
+    |                        ^^^^^^^^^
+677 |                     logger.warning(
+678 |                         "Failed to release auto-credential lock: %s",
+    |
+
+G201 Logging `.exception(...)` should be used instead of `.error(..., exc_info=True)`
+   --> backend\copilot\tools\helpers.py:709:16
+    |
+707 |         ).from_outside(str(e))
+708 |     except Exception as e:
+709 |         logger.error("Unexpected error executing block: %s", e, exc_info=True)
+    |                ^^^^^
+710 |         return ErrorResponse(
+711 |             message=f"Failed to execute block: {str(e)}",
+    |
+
+RUF010 [*] Use explicit conversion flag
+   --> backend\copilot\tools\helpers.py:711:49
+    |
+709 |         logger.error("Unexpected error executing block: %s", e, exc_info=True)
+710 |         return ErrorResponse(
+711 |             message=f"Failed to execute block: {str(e)}",
+    |                                                 ^^^^^^
+712 |             error=str(e),
+713 |             session_id=session_id,
+    |
+help: Replace with conversion flag
+    |
+710 |         return ErrorResponse(
+    -             message=f"Failed to execute block: {str(e)}",
+711 +             message=f"Failed to execute block: {e!s}",
+712 |             error=str(e),
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\copilot\tools\helpers.py:813:12
+    |
+811 |             ),
+812 |         )
+813 |     except Exception as e:
+    |            ^^^^^^^^^
+814 |         logger.error(
+815 |             f"Could not refund {cost} credits to user {user_id} for block "
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> backend\copilot\tools\helpers.py:992:16
+    |
+990 |         try:
+991 |             await lease.release()
+992 |         except Exception as release_exc:
+    |                ^^^^^^^^^
+993 |             logger.warning(
+994 |                 "Failed to release credential lease for %s: %s",
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+    --> backend\copilot\tools\helpers.py:1296:12
+     |
+1294 |     try:
+1295 |         input_schema: dict[str, Any] = block.input_schema.jsonschema()
+1296 |     except Exception as e:
+     |            ^^^^^^^^^
+1297 |         logger.warning("Failed to generate input schema for block %s: %s", block_id, e)
+1298 |         return ErrorResponse(
+     |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `PLC0415`)
+    --> backend\copilot\tools\helpers.py:1948:40
+     |
+1946 |     hasn't been called in this session. Bypassed in builder-bound sessions
+1947 |     (already editing a specific agent)."""
+1948 |     from .models import ErrorResponse  # noqa: PLC0415 — avoid circular import
+     |                                        ^^^^^^^^^^^^^^^
+1949 |
+1950 |     if session.metadata.builder_graph_id:
+     |
+help: Remove unused `noqa` directive
+     |
+1947 |     (already editing a specific agent)."""
+     -     from .models import ErrorResponse  # noqa: PLC0415 — avoid circular import
+1948 +     from .models import ErrorResponse
+1949 |
+     |
+
+RUF059 Unpacked variable `mock_credit` is never used
+   --> backend\copilot\tools\helpers_test.py:441:23
+    |
+439 |         unpaid, so there is no billing leak to log."""
+440 |         block = _make_block()
+441 |         credit_patch, mock_credit = _patch_credit_db(
+    |                       ^^^^^^^^^^^
+442 |             spend_credits_side_effect=RuntimeError("db down"),
+443 |         )
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+440 |         block = _make_block()
+    -         credit_patch, mock_credit = _patch_credit_db(
+441 +         credit_patch, _mock_credit = _patch_credit_db(
+442 |             spend_credits_side_effect=RuntimeError("db down"),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 46 errors.
+[*] 26 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

@@ -1,0 +1,15 @@
+{
+  "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46925437615",
+  "run_id": 46925437615,
+  "commit": "4c8ded3e60285a5f3203d8f0383e4f6904aaffc5",
+  "harness": "c65d669704ed49f0b76531f0ec7895f82f31170f",
+  "command": "npm ci --legacy-peer-deps --no-audit --no-fund; npm prune --production --no-audit --no-fund; NODE_ENV=production node next.config.mjs",
+  "environment": "Linux amd64; node:18.17.0-alpine@sha256:58878e9e1ed3911bdd675d576331ed8838fc851607aed3bb91e25dfaffab3267; Node18.17.0/npm9.6.7; exact committed lockfile",
+  "test_case": "frontend-production-configuration-after-prune",
+  "exit_code": 1,
+  "result": "regression_failed",
+  "ran_at": "2026-12-02T16:26:21Z",
+  "artifact_id": 15629308717,
+  "artifact_sha256": "01b5808f8d782ec9b78394482d20e6f15277a46652923e98a4ae55f8d96a649e",
+  "failure": "ERR_MODULE_NOT_FOUND: Cannot find package '@ducanh2912/next-pwa'"
+}

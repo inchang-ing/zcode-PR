@@ -1,0 +1,166 @@
+[
+  {
+    "sha": "0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+    "node_id": "C_kwDOU5mWkNoAKDBiYjI0MDQ5YjVjODcwM2MyNzdkOTZjYTMyNzZmNzZjM2M5YzZiNTI",
+    "commit": {
+      "author": {
+        "name": "inchang-ing",
+        "email": "inchang-ing@users.noreply.github.com",
+        "date": "2026-10-08T07:22:53Z"
+      },
+      "committer": {
+        "name": "inchang-ing",
+        "email": "inchang-ing@users.noreply.github.com",
+        "date": "2026-10-08T07:29:29Z"
+      },
+      "message": "Fix #20782: map Anthropic 1h cache creation tokens to the correct span attribute",
+      "tree": {
+        "sha": "e70eb21f28ae892d2dcb5c88038701e02beea36a",
+        "url": "https://api.github.com/repos/DataDog/dd-trace-py/git/trees/e70eb21f28ae892d2dcb5c88038701e02beea36a"
+      },
+      "url": "https://api.github.com/repos/DataDog/dd-trace-py/git/commits/0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+    "html_url": "https://github.com/DataDog/dd-trace-py/commit/0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+    "comments_url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/0bb24049b5c8703c277d96ca3276f76c3c9c6b52/comments",
+    "author": {
+      "login": "inchang-ing",
+      "id": 197932532,
+      "node_id": "U_kgDOC8w19A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/inchang-ing",
+      "html_url": "https://github.com/inchang-ing",
+      "followers_url": "https://api.github.com/users/inchang-ing/followers",
+      "following_url": "https://api.github.com/users/inchang-ing/following{/other_user}",
+      "gists_url": "https://api.github.com/users/inchang-ing/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/inchang-ing/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/inchang-ing/subscriptions",
+      "organizations_url": "https://api.github.com/users/inchang-ing/orgs",
+      "repos_url": "https://api.github.com/users/inchang-ing/repos",
+      "events_url": "https://api.github.com/users/inchang-ing/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/inchang-ing/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "inchang-ing",
+      "id": 197932532,
+      "node_id": "U_kgDOC8w19A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/inchang-ing",
+      "html_url": "https://github.com/inchang-ing",
+      "followers_url": "https://api.github.com/users/inchang-ing/followers",
+      "following_url": "https://api.github.com/users/inchang-ing/following{/other_user}",
+      "gists_url": "https://api.github.com/users/inchang-ing/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/inchang-ing/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/inchang-ing/subscriptions",
+      "organizations_url": "https://api.github.com/users/inchang-ing/orgs",
+      "repos_url": "https://api.github.com/users/inchang-ing/repos",
+      "events_url": "https://api.github.com/users/inchang-ing/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/inchang-ing/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f53dbc30019d14d96be73eaf3125e91bfd94a723",
+        "url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/f53dbc30019d14d96be73eaf3125e91bfd94a723",
+        "html_url": "https://github.com/DataDog/dd-trace-py/commit/f53dbc30019d14d96be73eaf3125e91bfd94a723"
+      }
+    ]
+  },
+  {
+    "sha": "3309440634c0f448a07fb8202d84499e1df5f255",
+    "node_id": "C_kwDOU5mWkNoAKDMzMDk0NDA2MzRjMGY0NDhhMDdmYjgyMDJkODQ0OTllMWRmNWYyNTU",
+    "commit": {
+      "author": {
+        "name": "inchang-ing",
+        "email": "197932532+inchang-ing@users.noreply.github.com",
+        "date": "2026-10-16T09:27:22Z"
+      },
+      "committer": {
+        "name": "inchang-ing",
+        "email": "197932532+inchang-ing@users.noreply.github.com",
+        "date": "2026-10-16T09:27:22Z"
+      },
+      "message": "fix(llmobs): keep the 1h cache-write split on streamed anthropic spans\n\nAddresses review on #20873:\n\n- _streaming.py: join the two `_get_attr(...)` calls in the `cache_creation`\n  dict onto single lines, as ruff 0.14.10 (the pyproject pin) formats them.\n- releasenotes/notes: add the required reno note for the bug fix.\n- retitle to the conventional-commit format the CI enforces.",
+      "tree": {
+        "sha": "f59325c8614546f1c5d74b367f7e01431d2e6d94",
+        "url": "https://api.github.com/repos/DataDog/dd-trace-py/git/trees/f59325c8614546f1c5d74b367f7e01431d2e6d94"
+      },
+      "url": "https://api.github.com/repos/DataDog/dd-trace-py/git/commits/3309440634c0f448a07fb8202d84499e1df5f255",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/3309440634c0f448a07fb8202d84499e1df5f255",
+    "html_url": "https://github.com/DataDog/dd-trace-py/commit/3309440634c0f448a07fb8202d84499e1df5f255",
+    "comments_url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/3309440634c0f448a07fb8202d84499e1df5f255/comments",
+    "author": {
+      "login": "inchang-ing",
+      "id": 197932532,
+      "node_id": "U_kgDOC8w19A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/inchang-ing",
+      "html_url": "https://github.com/inchang-ing",
+      "followers_url": "https://api.github.com/users/inchang-ing/followers",
+      "following_url": "https://api.github.com/users/inchang-ing/following{/other_user}",
+      "gists_url": "https://api.github.com/users/inchang-ing/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/inchang-ing/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/inchang-ing/subscriptions",
+      "organizations_url": "https://api.github.com/users/inchang-ing/orgs",
+      "repos_url": "https://api.github.com/users/inchang-ing/repos",
+      "events_url": "https://api.github.com/users/inchang-ing/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/inchang-ing/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "inchang-ing",
+      "id": 197932532,
+      "node_id": "U_kgDOC8w19A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/inchang-ing",
+      "html_url": "https://github.com/inchang-ing",
+      "followers_url": "https://api.github.com/users/inchang-ing/followers",
+      "following_url": "https://api.github.com/users/inchang-ing/following{/other_user}",
+      "gists_url": "https://api.github.com/users/inchang-ing/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/inchang-ing/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/inchang-ing/subscriptions",
+      "organizations_url": "https://api.github.com/users/inchang-ing/orgs",
+      "repos_url": "https://api.github.com/users/inchang-ing/repos",
+      "events_url": "https://api.github.com/users/inchang-ing/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/inchang-ing/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+        "url": "https://api.github.com/repos/DataDog/dd-trace-py/commits/0bb24049b5c8703c277d96ca3276f76c3c9c6b52",
+        "html_url": "https://github.com/DataDog/dd-trace-py/commit/0bb24049b5c8703c277d96ca3276f76c3c9c6b52"
+      }
+    ]
+  }
+]

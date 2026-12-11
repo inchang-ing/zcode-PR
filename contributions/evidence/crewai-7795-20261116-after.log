@@ -1,0 +1,61 @@
+{
+  "ran_at": "2026-11-16T10:00:31.865755+00:00",
+  "commit": "758b2c1d527e433750c46a06baa93708057d9d4d",
+  "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "E:\\zcode-PR\\workspaces\\crewAI-venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "imports": {
+    "crewai": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+    "crewai_files": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-files\\src\\crewai_files\\__init__.py",
+    "crewai_core": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py",
+    "OpenAICompletion": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\llms\\providers\\openai\\completion.py"
+  },
+  "versions": {
+    "openai": "2.54.0",
+    "pypdf": "6.16.2",
+    "pydantic": "2.12.5",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.3.0",
+    "httpx": "0.28.1"
+  },
+  "test_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+  "note": "Real source packages and installed dependencies; external connections blocked (loopback permitted for Windows asyncio), no library stubs or extracted production code."
+}
+PYTEST_ARGS ["-c", "E:/zcode-PR/work/backlog-20261116/crewai/pytest.ini", "--confcutdir=E:/zcode-PR/work/backlog-20261116/crewai", "E:/zcode-PR/work/backlog-20261116/crewai/test_followup.py", "E:/zcode-PR/work/backlog-20261116/crewai/test_original_pr.py::TestOpenAIMultimodal"]
+......................                                                   [100%]
+============================== warnings summary ===============================
+..\..\..\workspaces\crewAI-venv\Lib\site-packages\_pytest\config\__init__.py:1345
+  E:\zcode-PR\workspaces\crewAI-venv\Lib\site-packages\_pytest\config\__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:455: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if self.function_calling_llm and not isinstance(
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:463: DeprecationWarning: deprecated
+    if self.allow_code_execution:
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:474: DeprecationWarning: deprecated
+    if self.reasoning and self.planning_config is None:
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\crew.py:661: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if self.function_calling_llm and not isinstance(self.function_calling_llm, LLM):
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\crew.py:1690: DeprecationWarning: deprecated
+    if hasattr(agent, "allow_code_execution") and getattr(
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\crew.py:1697: DeprecationWarning: deprecated
+    and hasattr(agent, "multimodal")
+
+test_followup.py::test_plain_text_remains_available_through_crew_read_file_tool
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\crew.py:1698: DeprecationWarning: deprecated
+    and getattr(agent, "multimodal", False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 9 warnings in 1.42s

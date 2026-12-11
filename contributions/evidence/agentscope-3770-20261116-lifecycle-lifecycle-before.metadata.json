@@ -1,0 +1,13 @@
+{
+  "commit": "54535b4c185d0555bf2fbc89c8593b4389f7bc6e",
+  "command": "E:\\zcode-PR\\work\\ag_venv\\Scripts\\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe -q --tb=short -p no:cacheprovider",
+  "checkout": "E:\\zcode-PR\\work\\backlog-20261116\\agentscope\\checkout",
+  "ran_at": "2026-11-16T10:08:38.592535+00:00",
+  "exit_code": 1,
+  "imports_exit_code": 0,
+  "selection": [
+    "tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe"
+  ],
+  "environment": "Windows 11 AMD64, CPython 3.12.4, ag_venv real dependencies plus local test-deps; PYTHONPATH selects this checkout/src",
+  "scope": "project"
+}

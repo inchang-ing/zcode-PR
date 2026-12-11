@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="1.256" timestamp="2026-12-02T21:11:25.783692+08:00" hostname="LAPTOP-TP4NECNA"><testcase classname="tests.unit_tests.test_cli" name="test_projects_with_empty_unsized_paginator" time="0.032"><failure message="AssertionError: &#10;assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;object of type '_UnsizedProjects' has no len()&quot;)&gt;.exit_code">runner = &lt;click.testing.CliRunner object at 0x00000283745F1CD0&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x00000283745F1D00&gt;
+
+    def test_projects_with_empty_unsized_paginator(runner, mocker):
+        projects = _UnsizedProjects([])
+        assert not hasattr(type(projects), "__len__")
+        _patch_projects_api(mocker, projects)
+    
+        result = runner.invoke(cli.projects, ["--entity", "example"])
+    
+&gt;       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = &lt;Result TypeError("object of type '_UnsizedProjects' has no len()")&gt;.exit_code
+
+E:\zcode-PR\work\backlog-20261202-b\wandb-baseline\tests\unit_tests\test_cli.py:732: AssertionError</failure></testcase><testcase classname="tests.unit_tests.test_cli" name="test_projects_with_populated_unsized_paginator" time="0.012"><failure message="AssertionError: &#10;assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;object of type '_UnsizedProjects' has no len()&quot;)&gt;.exit_code">runner = &lt;click.testing.CliRunner object at 0x00000283745F8890&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x00000283745F8950&gt;
+
+    def test_projects_with_populated_unsized_paginator(runner, mocker):
+        projects = _UnsizedProjects(["alpha", "beta"])
+        assert not hasattr(type(projects), "__len__")
+        _patch_projects_api(mocker, projects)
+    
+        result = runner.invoke(cli.projects, ["--entity", "example"])
+    
+&gt;       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = &lt;Result TypeError("object of type '_UnsizedProjects' has no len()")&gt;.exit_code
+
+E:\zcode-PR\work\backlog-20261202-b\wandb-baseline\tests\unit_tests\test_cli.py:743: AssertionError</failure></testcase><testcase classname="tests.unit_tests.test_cli" name="test_projects_display_false_returns_sized_collection" time="0.011"><failure message="TypeError: object of type '_UnsizedProjects' has no len()">mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x00000283745FB7D0&gt;
+
+    def test_projects_display_false_returns_sized_collection(mocker):
+        """``prompt_for_project`` calls ``len()`` on the command's return value."""
+        projects = _UnsizedProjects(["alpha", "beta"])
+        _patch_projects_api(mocker, projects)
+    
+&gt;       result = cli.projects.callback(entity="example", display=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E:\zcode-PR\work\backlog-20261202-b\wandb-baseline\tests\unit_tests\test_cli.py:754: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\zcode-PR\work\backlog-20261202-b\wandb-baseline\wandb\cli\cli.py:157: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+entity = 'example', display = False
+
+    @cli.command(context_settings=CONTEXT, hidden=True)
+    @click.option(
+        "--entity",
+        "-e",
+        default=None,
+        envvar=env.ENTITY,
+        help="The entity to scope the listing to.",
+    )
+    @display_error
+    def projects(entity, display=True):
+        """List projects for the current entity."""
+        api = wandb.Api()
+        entity = entity or api.settings["entity"] or api.default_entity
+        projects = api.projects(entity)
+&gt;       if len(projects) == 0:
+           ^^^^^^^^^^^^^
+E       TypeError: object of type '_UnsizedProjects' has no len()
+
+E:\zcode-PR\work\backlog-20261202-b\wandb-baseline\wandb\cli\cli.py:255: TypeError</failure></testcase></testsuite></testsuites>

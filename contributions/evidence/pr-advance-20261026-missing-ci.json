@@ -1,0 +1,50 @@
+{
+  "traceloop/openllmetry#4633": {
+    "state": "OPEN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "REVIEW_REQUIRED",
+    "headRefOid": "d400a3682d3ef560330313a52567ac08f852f9a1",
+    "updatedAt": "2026-10-22T19:16:12Z",
+    "ci": "3✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+    "ci_head_oid": "d400a3682d3ef560330313a52567ac08f852f9a1",
+    "ci_fingerprint": null,
+    "ci_checked_at": "2026-10-26T09:47:58+00:00",
+    "createdAt": "2026-10-18T05:43:22Z",
+    "mergedAt": null,
+    "closedAt": null,
+    "title": "fix(sdk): keep local dataset state when a delete request fails",
+    "checked_at": "2026-10-26T09:47:58+00:00"
+  },
+  "xiaomi/xiaomi-miloco#600": {
+    "state": "OPEN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "REVIEW_REQUIRED",
+    "headRefOid": "4ab41d89f9eac15692c9452147da1571e9a9dff7",
+    "updatedAt": "2026-10-21T08:24:13Z",
+    "ci": "21✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+    "ci_head_oid": "4ab41d89f9eac15692c9452147da1571e9a9dff7",
+    "ci_fingerprint": null,
+    "ci_checked_at": "2026-10-26T09:47:58+00:00",
+    "createdAt": "2026-10-21T07:04:36Z",
+    "mergedAt": null,
+    "closedAt": null,
+    "title": "fix video mp4 container duration using capture window instead of config fps",
+    "checked_at": "2026-10-26T09:47:58+00:00"
+  },
+  "xiaomi/xiaomi-miloco#602": {
+    "state": "OPEN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "REVIEW_REQUIRED",
+    "headRefOid": "1d360cbcd51a2e7f25091e03e8171e43ff9b3771",
+    "updatedAt": "2026-10-21T11:45:51Z",
+    "ci": "21✓/0✗/0…/0ERR/0SKIP/0UNKNOWN",
+    "ci_head_oid": "1d360cbcd51a2e7f25091e03e8171e43ff9b3771",
+    "ci_fingerprint": null,
+    "ci_checked_at": "2026-10-26T09:47:58+00:00",
+    "createdAt": "2026-10-21T09:51:08Z",
+    "mergedAt": null,
+    "closedAt": null,
+    "title": "fix(config): refuse to clobber unreadable config.json on merge writes",
+    "checked_at": "2026-10-26T09:47:58+00:00"
+  }
+}

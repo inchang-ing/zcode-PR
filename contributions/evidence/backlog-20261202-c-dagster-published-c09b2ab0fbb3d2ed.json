@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/dagster-io/dagster/pull/34406",
+  "head": "88802b135d02cb858d7fbd79e3ede322fc4859f2",
+  "title": "fix(helm): render deployment commands as YAML block sequences",
+  "body_sha256": "aab8ad26f254ca256915aea668426e06fefdc87fc4abeeb0585394c345bd91d1",
+  "body_exact_match": true,
+  "updated_at": "2026-12-02T14:39:03Z",
+  "no_code_changes": true,
+  "channel": "GitHub connector"
+}

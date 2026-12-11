@@ -1,0 +1,1049 @@
+ testagent Pulling 
+ f2be67225471 Pulling fs layer 
+ bec94cf691b4 Pulling fs layer 
+ e1f7d490169d Pulling fs layer 
+ 1972997cb127 Pulling fs layer 
+ 8e6dfd5ea140 Pulling fs layer 
+ 069f8c35ab05 Pulling fs layer 
+ ec046ddce582 Pulling fs layer 
+ e47f168f2a4d Pulling fs layer 
+ b89917e2cdd6 Pulling fs layer 
+ b23c8cf112ba Pulling fs layer 
+ 29082922002b Pulling fs layer 
+ 37e230016b5d Pulling fs layer 
+ 1972997cb127 Waiting 
+ 8e6dfd5ea140 Waiting 
+ 069f8c35ab05 Waiting 
+ ec046ddce582 Waiting 
+ e47f168f2a4d Waiting 
+ b89917e2cdd6 Waiting 
+ b23c8cf112ba Waiting 
+ 29082922002b Waiting 
+ 37e230016b5d Waiting 
+ bec94cf691b4 Downloading [>                                                  ]  13.78kB/1.291MB
+ e1f7d490169d Downloading [>                                                  ]  131.1kB/11.92MB
+ bec94cf691b4 Verifying Checksum 
+ bec94cf691b4 Download complete 
+ f2be67225471 Downloading [>                                                  ]  311.3kB/29.84MB
+ e1f7d490169d Verifying Checksum 
+ e1f7d490169d Download complete 
+ 1972997cb127 Downloading [==================================================>]     250B/250B
+ 1972997cb127 Verifying Checksum 
+ 1972997cb127 Download complete 
+ f2be67225471 Verifying Checksum 
+ f2be67225471 Download complete 
+ 8e6dfd5ea140 Downloading [==================================================>]      93B/93B
+ 8e6dfd5ea140 Verifying Checksum 
+ 8e6dfd5ea140 Download complete 
+ f2be67225471 Extracting [>                                                  ]  327.7kB/29.84MB
+ ec046ddce582 Downloading [>                                                  ]  16.38kB/1.01MB
+ 069f8c35ab05 Downloading [>                                                  ]  540.7kB/84.33MB
+ e47f168f2a4d Downloading [=====>                                             ]  1.378kB/12.25kB
+ e47f168f2a4d Downloading [==================================================>]  12.25kB/12.25kB
+ e47f168f2a4d Verifying Checksum 
+ e47f168f2a4d Download complete 
+ ec046ddce582 Verifying Checksum 
+ ec046ddce582 Download complete 
+ f2be67225471 Extracting [=============>                                     ]  7.864MB/29.84MB
+ b23c8cf112ba Downloading [=====>                                             ]  16.38kB/155.1kB
+ b23c8cf112ba Downloading [==================================================>]  155.1kB/155.1kB
+ b23c8cf112ba Verifying Checksum 
+ b23c8cf112ba Download complete 
+ b89917e2cdd6 Downloading [>                                                  ]  1.378kB/108.5kB
+ b89917e2cdd6 Downloading [==================================================>]  108.5kB/108.5kB
+ b89917e2cdd6 Download complete 
+ 069f8c35ab05 Downloading [================================>                  ]  55.05MB/84.33MB
+ 069f8c35ab05 Verifying Checksum 
+ 069f8c35ab05 Download complete 
+ 29082922002b Downloading [>                                                  ]  16.38kB/1.502MB
+ 29082922002b Verifying Checksum 
+ 29082922002b Download complete 
+ 37e230016b5d Downloading [>                                                  ]    213kB/19.98MB
+ f2be67225471 Extracting [======================>                            ]  13.43MB/29.84MB
+ 37e230016b5d Verifying Checksum 
+ 37e230016b5d Download complete 
+ f2be67225471 Extracting [======================================>            ]  22.94MB/29.84MB
+ f2be67225471 Extracting [============================================>      ]  26.54MB/29.84MB
+ f2be67225471 Extracting [================================================>  ]  29.16MB/29.84MB
+ f2be67225471 Extracting [==================================================>]  29.84MB/29.84MB
+ f2be67225471 Pull complete 
+ bec94cf691b4 Extracting [=>                                                 ]  32.77kB/1.291MB
+ bec94cf691b4 Extracting [==================================================>]  1.291MB/1.291MB
+ bec94cf691b4 Extracting [==================================================>]  1.291MB/1.291MB
+ bec94cf691b4 Pull complete 
+ e1f7d490169d Extracting [>                                                  ]  131.1kB/11.92MB
+ e1f7d490169d Extracting [=================>                                 ]  4.063MB/11.92MB
+ e1f7d490169d Extracting [===========================================>       ]  10.35MB/11.92MB
+ e1f7d490169d Extracting [==================================================>]  11.92MB/11.92MB
+ e1f7d490169d Extracting [==================================================>]  11.92MB/11.92MB
+ e1f7d490169d Pull complete 
+ 1972997cb127 Extracting [==================================================>]     250B/250B
+ 1972997cb127 Extracting [==================================================>]     250B/250B
+ 1972997cb127 Pull complete 
+ 8e6dfd5ea140 Extracting [==================================================>]      93B/93B
+ 8e6dfd5ea140 Extracting [==================================================>]      93B/93B
+ 8e6dfd5ea140 Pull complete 
+ 069f8c35ab05 Extracting [>                                                  ]  557.1kB/84.33MB
+ 069f8c35ab05 Extracting [======>                                            ]  11.14MB/84.33MB
+ 069f8c35ab05 Extracting [============>                                      ]  21.17MB/84.33MB
+ 069f8c35ab05 Extracting [==================>                                ]  31.75MB/84.33MB
+ 069f8c35ab05 Extracting [=========================>                         ]  42.34MB/84.33MB
+ 069f8c35ab05 Extracting [===============================>                   ]  52.92MB/84.33MB
+ 069f8c35ab05 Extracting [=====================================>             ]  62.95MB/84.33MB
+ 069f8c35ab05 Extracting [==========================================>        ]   71.3MB/84.33MB
+ 069f8c35ab05 Extracting [===============================================>   ]  79.66MB/84.33MB
+ 069f8c35ab05 Extracting [=================================================> ]     83MB/84.33MB
+ 069f8c35ab05 Extracting [==================================================>]  84.33MB/84.33MB
+ 069f8c35ab05 Pull complete 
+ ec046ddce582 Extracting [=>                                                 ]  32.77kB/1.01MB
+ ec046ddce582 Extracting [==================================================>]   1.01MB/1.01MB
+ ec046ddce582 Extracting [==================================================>]   1.01MB/1.01MB
+ ec046ddce582 Pull complete 
+ e47f168f2a4d Extracting [==================================================>]  12.25kB/12.25kB
+ e47f168f2a4d Extracting [==================================================>]  12.25kB/12.25kB
+ e47f168f2a4d Pull complete 
+ b89917e2cdd6 Extracting [===============>                                   ]  32.77kB/108.5kB
+ b89917e2cdd6 Extracting [==================================================>]  108.5kB/108.5kB
+ b89917e2cdd6 Pull complete 
+ b23c8cf112ba Extracting [==========>                                        ]  32.77kB/155.1kB
+ b23c8cf112ba Extracting [==================================================>]  155.1kB/155.1kB
+ b23c8cf112ba Extracting [==================================================>]  155.1kB/155.1kB
+ b23c8cf112ba Pull complete 
+ 29082922002b Extracting [=>                                                 ]  32.77kB/1.502MB
+ 29082922002b Extracting [==================================================>]  1.502MB/1.502MB
+ 29082922002b Extracting [==================================================>]  1.502MB/1.502MB
+ 29082922002b Pull complete 
+ 37e230016b5d Extracting [>                                                  ]  229.4kB/19.98MB
+ 37e230016b5d Extracting [==============>                                    ]  5.734MB/19.98MB
+ 37e230016b5d Extracting [===================================>               ]  14.22MB/19.98MB
+ 37e230016b5d Extracting [=============================================>     ]  18.35MB/19.98MB
+ 37e230016b5d Extracting [==================================================>]  19.98MB/19.98MB
+ 37e230016b5d Pull complete 
+ testagent Pulled 
+ Network ddtracepy-e115a808_default  Creating
+ Network ddtracepy-e115a808_default  Created
+ Container ddtracepy-e115a808-testagent-1  Creating
+ Container ddtracepy-e115a808-testagent-1  Created
+ Container ddtracepy-e115a808-testagent-1  Starting
+ Container ddtracepy-e115a808-testagent-1  Started
+🎯 Using directly specified venvs (skipping file/suite analysis)
+📌 Using 1 unique environment hash(es): 95857972cb3e
+
+🧪 Running 1 environment(s) across 1 suite(s):
+   • Suite 'llmobs::anthropic': 1 environment(s)
+
+================================================================================
+🎯 Suite: llmobs::anthropic
+================================================================================
+
+🐳 Starting required services: testagent
+🔍 Discovered testagent at http://localhost:9126
+🔧 Setting DD_TRACE_AGENT_URL=http://localhost:9126 for snapshot tests
+
+🔨 Rebuilding the local test environment (-r)
+Running test environment: 95857972cb3e
+ Volume "ddtracepy-e115a808_ddagent"  Creating
+ Volume "ddtracepy-e115a808_ddagent"  Created
+ testrunner Pulling 
+ 5435b2dcdf5c Pulling fs layer 
+ 2c48295d20af Pulling fs layer 
+ 39d8920b3b6e Pulling fs layer 
+ f8382e57ef82 Pulling fs layer 
+ d6a36ccc2d07 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 3869767523f6 Pulling fs layer 
+ 65c9b0075df0 Pulling fs layer 
+ 1503be197a09 Pulling fs layer 
+ faf1aa574af3 Pulling fs layer 
+ d75ced670bdd Pulling fs layer 
+ c36c602b5b79 Pulling fs layer 
+ d3d91e696196 Pulling fs layer 
+ 1503be197a09 Waiting 
+ f8382e57ef82 Waiting 
+ d6a36ccc2d07 Waiting 
+ 4f4fb700ef54 Waiting 
+ faf1aa574af3 Waiting 
+ 3869767523f6 Waiting 
+ 65c9b0075df0 Waiting 
+ d75ced670bdd Waiting 
+ c36c602b5b79 Waiting 
+ d3d91e696196 Waiting 
+ 39d8920b3b6e Downloading [====================>                              ]  1.378kB/3.352kB
+ 39d8920b3b6e Downloading [==================================================>]  3.352kB/3.352kB
+ 39d8920b3b6e Verifying Checksum 
+ 39d8920b3b6e Download complete 
+ 2c48295d20af Downloading [>                                                  ]  49.15kB/4.19MB
+ 5435b2dcdf5c Downloading [>                                                  ]  309.2kB/29.78MB
+ 2c48295d20af Verifying Checksum 
+ 2c48295d20af Download complete 
+ 5435b2dcdf5c Verifying Checksum 
+ 5435b2dcdf5c Download complete 
+ 5435b2dcdf5c Extracting [>                                                  ]  327.7kB/29.78MB
+ f8382e57ef82 Downloading [>                                                  ]  534.3kB/759.9MB
+ d6a36ccc2d07 Downloading [>                                                  ]  49.15kB/4.626MB
+ d6a36ccc2d07 Verifying Checksum 
+ d6a36ccc2d07 Download complete 
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Verifying Checksum 
+ 4f4fb700ef54 Download complete 
+ 5435b2dcdf5c Extracting [=============>                                     ]  8.192MB/29.78MB
+ 3869767523f6 Downloading [>                                                  ]    526kB/232.1MB
+ f8382e57ef82 Downloading [==>                                                ]  38.94MB/759.9MB
+ 65c9b0075df0 Downloading [==================================================>]     200B/200B
+ 65c9b0075df0 Verifying Checksum 
+ 65c9b0075df0 Download complete 
+ 5435b2dcdf5c Extracting [====================>                              ]  12.12MB/29.78MB
+ 1503be197a09 Downloading [==================================================>]     164B/164B
+ 1503be197a09 Verifying Checksum 
+ 1503be197a09 Download complete 
+ 3869767523f6 Downloading [=========>                                         ]  42.76MB/232.1MB
+ f8382e57ef82 Downloading [===>                                               ]  57.69MB/759.9MB
+ faf1aa574af3 Downloading [>                                                  ]  540.6kB/310.8MB
+ 5435b2dcdf5c Extracting [==============================>                    ]  18.35MB/29.78MB
+ 3869767523f6 Downloading [=================>                                 ]  81.69MB/232.1MB
+ f8382e57ef82 Downloading [======>                                            ]  104.6MB/759.9MB
+ faf1aa574af3 Downloading [==>                                                ]   13.9MB/310.8MB
+ 5435b2dcdf5c Extracting [========================================>          ]  24.25MB/29.78MB
+ 3869767523f6 Downloading [==========================>                        ]  122.9MB/232.1MB
+ f8382e57ef82 Downloading [==========>                                        ]  153.7MB/759.9MB
+ faf1aa574af3 Downloading [======>                                            ]  42.25MB/310.8MB
+ f8382e57ef82 Downloading [=============>                                     ]  198.1MB/759.9MB
+ 3869767523f6 Downloading [===================================>               ]  166.7MB/232.1MB
+ 5435b2dcdf5c Extracting [============================================>      ]  26.21MB/29.78MB
+ faf1aa574af3 Downloading [==========>                                        ]  64.69MB/310.8MB
+ 3869767523f6 Downloading [============================================>      ]  204.6MB/232.1MB
+ f8382e57ef82 Downloading [===============>                                   ]  242.5MB/759.9MB
+ 5435b2dcdf5c Extracting [===============================================>   ]  28.51MB/29.78MB
+ faf1aa574af3 Downloading [===============>                                   ]  95.11MB/310.8MB
+ 3869767523f6 Verifying Checksum 
+ 3869767523f6 Download complete 
+ f8382e57ef82 Downloading [==================>                                ]  287.9MB/759.9MB
+ 5435b2dcdf5c Extracting [================================================>  ]  29.16MB/29.78MB
+ d75ced670bdd Downloading [>                                                  ]  403.3kB/38.85MB
+ faf1aa574af3 Downloading [=================>                                 ]  109.5MB/310.8MB
+ f8382e57ef82 Downloading [=====================>                             ]  331.7MB/759.9MB
+ 5435b2dcdf5c Extracting [==================================================>]  29.78MB/29.78MB
+ 5435b2dcdf5c Pull complete 
+ 2c48295d20af Extracting [>                                                  ]  65.54kB/4.19MB
+ d75ced670bdd Downloading [=====================================>             ]  29.41MB/38.85MB
+ faf1aa574af3 Downloading [=====================>                             ]    133MB/310.8MB
+ f8382e57ef82 Downloading [=======================>                           ]    360MB/759.9MB
+ d75ced670bdd Verifying Checksum 
+ d75ced670bdd Download complete 
+ 2c48295d20af Extracting [==================================================>]   4.19MB/4.19MB
+ 2c48295d20af Pull complete 
+ 39d8920b3b6e Extracting [==================================================>]  3.352kB/3.352kB
+ 39d8920b3b6e Extracting [==================================================>]  3.352kB/3.352kB
+ 39d8920b3b6e Pull complete 
+ c36c602b5b79 Downloading [>                                                  ]  180.2kB/17.25MB
+ faf1aa574af3 Downloading [======================>                            ]  141.1MB/310.8MB
+ f8382e57ef82 Downloading [=========================>                         ]  381.4MB/759.9MB
+ c36c602b5b79 Verifying Checksum 
+ c36c602b5b79 Download complete 
+ d3d91e696196 Downloading [==================================================>]     197B/197B
+ d3d91e696196 Verifying Checksum 
+ d3d91e696196 Download complete 
+ faf1aa574af3 Downloading [============================>                      ]  175.9MB/310.8MB
+ f8382e57ef82 Downloading [==========================>                        ]  399.1MB/759.9MB
+ faf1aa574af3 Downloading [===================================>               ]  218.1MB/310.8MB
+ f8382e57ef82 Downloading [===========================>                       ]  419.4MB/759.9MB
+ faf1aa574af3 Downloading [=========================================>         ]  259.1MB/310.8MB
+ f8382e57ef82 Downloading [=============================>                     ]  442.4MB/759.9MB
+ f8382e57ef82 Downloading [==============================>                    ]  469.7MB/759.9MB
+ faf1aa574af3 Downloading [==========================================>        ]  262.3MB/310.8MB
+ f8382e57ef82 Downloading [===============================>                   ]  482.6MB/759.9MB
+ faf1aa574af3 Downloading [=============================================>     ]  283.7MB/310.8MB
+ f8382e57ef82 Downloading [================================>                  ]  493.3MB/759.9MB
+ faf1aa574af3 Downloading [===============================================>   ]  293.8MB/310.8MB
+ f8382e57ef82 Downloading [=================================>                 ]  503.5MB/759.9MB
+ faf1aa574af3 Downloading [================================================>  ]  302.4MB/310.8MB
+ faf1aa574af3 Downloading [=================================================> ]  307.8MB/310.8MB
+ f8382e57ef82 Downloading [=================================>                 ]  514.3MB/759.9MB
+ faf1aa574af3 Verifying Checksum 
+ faf1aa574af3 Download complete 
+ f8382e57ef82 Downloading [==================================>                ]  524.5MB/759.9MB
+ f8382e57ef82 Downloading [===================================>               ]  535.7MB/759.9MB
+ f8382e57ef82 Downloading [===================================>               ]  541.6MB/759.9MB
+ f8382e57ef82 Downloading [===================================>               ]  545.3MB/759.9MB
+ f8382e57ef82 Downloading [====================================>              ]  559.3MB/759.9MB
+ f8382e57ef82 Downloading [=====================================>             ]  570.6MB/759.9MB
+ f8382e57ef82 Downloading [======================================>            ]    584MB/759.9MB
+ f8382e57ef82 Downloading [======================================>            ]  591.4MB/759.9MB
+ f8382e57ef82 Downloading [=======================================>           ]  598.4MB/759.9MB
+ f8382e57ef82 Downloading [========================================>          ]  608.6MB/759.9MB
+ f8382e57ef82 Downloading [========================================>          ]    621MB/759.9MB
+ f8382e57ef82 Downloading [=========================================>         ]  629.6MB/759.9MB
+ f8382e57ef82 Downloading [==========================================>        ]  641.9MB/759.9MB
+ f8382e57ef82 Downloading [===========================================>       ]  660.7MB/759.9MB
+ f8382e57ef82 Downloading [============================================>      ]  671.5MB/759.9MB
+ f8382e57ef82 Downloading [============================================>      ]  682.7MB/759.9MB
+ f8382e57ef82 Downloading [=============================================>     ]  692.4MB/759.9MB
+ f8382e57ef82 Downloading [==============================================>    ]    710MB/759.9MB
+ f8382e57ef82 Downloading [===============================================>   ]  717.5MB/759.9MB
+ f8382e57ef82 Downloading [================================================>  ]  734.1MB/759.9MB
+ f8382e57ef82 Downloading [=================================================> ]  751.3MB/759.9MB
+ f8382e57ef82 Verifying Checksum 
+ f8382e57ef82 Download complete 
+ f8382e57ef82 Extracting [>                                                  ]  557.1kB/759.9MB
+ f8382e57ef82 Extracting [>                                                  ]  10.58MB/759.9MB
+ f8382e57ef82 Extracting [=>                                                 ]  20.05MB/759.9MB
+ f8382e57ef82 Extracting [==>                                                ]  30.64MB/759.9MB
+ f8382e57ef82 Extracting [==>                                                ]  41.22MB/759.9MB
+ f8382e57ef82 Extracting [==>                                                ]  42.89MB/759.9MB
+ f8382e57ef82 Extracting [==>                                                ]  44.56MB/759.9MB
+ f8382e57ef82 Extracting [===>                                               ]  46.24MB/759.9MB
+ f8382e57ef82 Extracting [===>                                               ]  49.58MB/759.9MB
+ f8382e57ef82 Extracting [====>                                              ]  64.62MB/759.9MB
+ f8382e57ef82 Extracting [====>                                              ]   75.2MB/759.9MB
+ f8382e57ef82 Extracting [=====>                                             ]  86.34MB/759.9MB
+ f8382e57ef82 Extracting [======>                                            ]  97.48MB/759.9MB
+ f8382e57ef82 Extracting [=======>                                           ]  108.6MB/759.9MB
+ f8382e57ef82 Extracting [========>                                          ]  123.7MB/759.9MB
+ f8382e57ef82 Extracting [========>                                          ]  133.7MB/759.9MB
+ f8382e57ef82 Extracting [=========>                                         ]  142.6MB/759.9MB
+ f8382e57ef82 Extracting [==========>                                        ]  154.3MB/759.9MB
+ f8382e57ef82 Extracting [==========>                                        ]  164.9MB/759.9MB
+ f8382e57ef82 Extracting [===========>                                       ]  175.5MB/759.9MB
+ f8382e57ef82 Extracting [============>                                      ]    190MB/759.9MB
+ f8382e57ef82 Extracting [=============>                                     ]  201.1MB/759.9MB
+ f8382e57ef82 Extracting [=============>                                     ]  211.7MB/759.9MB
+ f8382e57ef82 Extracting [==============>                                    ]  223.4MB/759.9MB
+ f8382e57ef82 Extracting [===============>                                   ]    234MB/759.9MB
+ f8382e57ef82 Extracting [================>                                  ]  245.1MB/759.9MB
+ f8382e57ef82 Extracting [=================>                                 ]  265.2MB/759.9MB
+ f8382e57ef82 Extracting [==================>                                ]  287.4MB/759.9MB
+ f8382e57ef82 Extracting [====================>                              ]  306.9MB/759.9MB
+ f8382e57ef82 Extracting [====================>                              ]  315.3MB/759.9MB
+ f8382e57ef82 Extracting [=====================>                             ]  325.9MB/759.9MB
+ f8382e57ef82 Extracting [======================>                            ]  335.3MB/759.9MB
+ f8382e57ef82 Extracting [======================>                            ]  345.9MB/759.9MB
+ f8382e57ef82 Extracting [=======================>                           ]  354.8MB/759.9MB
+ f8382e57ef82 Extracting [=======================>                           ]  362.1MB/759.9MB
+ f8382e57ef82 Extracting [========================>                          ]    371MB/759.9MB
+ f8382e57ef82 Extracting [=========================>                         ]  380.5MB/759.9MB
+ f8382e57ef82 Extracting [=========================>                         ]  388.8MB/759.9MB
+ f8382e57ef82 Extracting [==========================>                        ]  398.3MB/759.9MB
+ f8382e57ef82 Extracting [==========================>                        ]  405.5MB/759.9MB
+ f8382e57ef82 Extracting [===========================>                       ]  412.2MB/759.9MB
+ f8382e57ef82 Extracting [===========================>                       ]  419.5MB/759.9MB
+ f8382e57ef82 Extracting [============================>                      ]  426.1MB/759.9MB
+ f8382e57ef82 Extracting [============================>                      ]  433.4MB/759.9MB
+ f8382e57ef82 Extracting [============================>                      ]  440.6MB/759.9MB
+ f8382e57ef82 Extracting [=============================>                     ]  449.5MB/759.9MB
+ f8382e57ef82 Extracting [==============================>                    ]  467.9MB/759.9MB
+ f8382e57ef82 Extracting [================================>                  ]  489.7MB/759.9MB
+ f8382e57ef82 Extracting [=================================>                 ]  510.3MB/759.9MB
+ f8382e57ef82 Extracting [==================================>                ]  518.6MB/759.9MB
+ f8382e57ef82 Extracting [==================================>                ]  528.6MB/759.9MB
+ f8382e57ef82 Extracting [===================================>               ]  537.6MB/759.9MB
+ f8382e57ef82 Extracting [===================================>               ]  546.5MB/759.9MB
+ f8382e57ef82 Extracting [====================================>              ]  555.9MB/759.9MB
+ f8382e57ef82 Extracting [=====================================>             ]  563.2MB/759.9MB
+ f8382e57ef82 Extracting [=====================================>             ]  570.4MB/759.9MB
+ f8382e57ef82 Extracting [======================================>            ]  577.7MB/759.9MB
+ f8382e57ef82 Extracting [======================================>            ]  584.9MB/759.9MB
+ f8382e57ef82 Extracting [======================================>            ]  590.5MB/759.9MB
+ f8382e57ef82 Extracting [=======================================>           ]  597.2MB/759.9MB
+ f8382e57ef82 Extracting [=======================================>           ]  603.8MB/759.9MB
+ f8382e57ef82 Extracting [========================================>          ]  610.5MB/759.9MB
+ f8382e57ef82 Extracting [========================================>          ]  620.6MB/759.9MB
+ f8382e57ef82 Extracting [=========================================>         ]  627.2MB/759.9MB
+ f8382e57ef82 Extracting [=========================================>         ]  633.9MB/759.9MB
+ f8382e57ef82 Extracting [==========================================>        ]  639.5MB/759.9MB
+ f8382e57ef82 Extracting [==========================================>        ]  644.5MB/759.9MB
+ f8382e57ef82 Extracting [==========================================>        ]  651.8MB/759.9MB
+ f8382e57ef82 Extracting [===========================================>       ]  661.8MB/759.9MB
+ f8382e57ef82 Extracting [============================================>      ]  671.8MB/759.9MB
+ f8382e57ef82 Extracting [============================================>      ]  680.7MB/759.9MB
+ f8382e57ef82 Extracting [=============================================>     ]  689.6MB/759.9MB
+ f8382e57ef82 Extracting [=============================================>     ]  698.5MB/759.9MB
+ f8382e57ef82 Extracting [==============================================>    ]  704.1MB/759.9MB
+ f8382e57ef82 Extracting [===============================================>   ]  715.3MB/759.9MB
+ f8382e57ef82 Extracting [===============================================>   ]  725.8MB/759.9MB
+ f8382e57ef82 Extracting [================================================>  ]  736.4MB/759.9MB
+ f8382e57ef82 Extracting [=================================================> ]  747.6MB/759.9MB
+ f8382e57ef82 Extracting [=================================================> ]    752MB/759.9MB
+ f8382e57ef82 Extracting [=================================================> ]  755.4MB/759.9MB
+ f8382e57ef82 Extracting [=================================================> ]  757.6MB/759.9MB
+ f8382e57ef82 Extracting [=================================================> ]  759.8MB/759.9MB
+ f8382e57ef82 Extracting [==================================================>]  759.9MB/759.9MB
+ f8382e57ef82 Pull complete 
+ d6a36ccc2d07 Extracting [>                                                  ]  65.54kB/4.626MB
+ d6a36ccc2d07 Extracting [==================================================>]  4.626MB/4.626MB
+ d6a36ccc2d07 Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ 3869767523f6 Extracting [>                                                  ]  557.1kB/232.1MB
+ 3869767523f6 Extracting [==>                                                ]   11.7MB/232.1MB
+ 3869767523f6 Extracting [====>                                              ]  22.84MB/232.1MB
+ 3869767523f6 Extracting [=======>                                           ]  35.65MB/232.1MB
+ 3869767523f6 Extracting [=========>                                         ]  44.56MB/232.1MB
+ 3869767523f6 Extracting [===========>                                       ]  51.81MB/232.1MB
+ 3869767523f6 Extracting [=============>                                     ]  62.95MB/232.1MB
+ 3869767523f6 Extracting [===============>                                   ]  73.53MB/232.1MB
+ 3869767523f6 Extracting [==================>                                ]  84.12MB/232.1MB
+ 3869767523f6 Extracting [====================>                              ]  94.14MB/232.1MB
+ 3869767523f6 Extracting [======================>                            ]  104.7MB/232.1MB
+ 3869767523f6 Extracting [========================>                          ]  113.6MB/232.1MB
+ 3869767523f6 Extracting [==========================>                        ]  124.8MB/232.1MB
+ 3869767523f6 Extracting [=============================>                     ]  135.4MB/232.1MB
+ 3869767523f6 Extracting [===============================>                   ]  145.9MB/232.1MB
+ 3869767523f6 Extracting [=================================>                 ]  155.4MB/232.1MB
+ 3869767523f6 Extracting [===================================>               ]    166MB/232.1MB
+ 3869767523f6 Extracting [=====================================>             ]  174.4MB/232.1MB
+ 3869767523f6 Extracting [=======================================>           ]  184.4MB/232.1MB
+ 3869767523f6 Extracting [=========================================>         ]  194.4MB/232.1MB
+ 3869767523f6 Extracting [===========================================>       ]  203.9MB/232.1MB
+ 3869767523f6 Extracting [==============================================>    ]  215.6MB/232.1MB
+ 3869767523f6 Extracting [================================================>  ]  225.1MB/232.1MB
+ 3869767523f6 Extracting [==================================================>]  232.1MB/232.1MB
+ 3869767523f6 Pull complete 
+ 65c9b0075df0 Extracting [==================================================>]     200B/200B
+ 65c9b0075df0 Extracting [==================================================>]     200B/200B
+ 65c9b0075df0 Pull complete 
+ 1503be197a09 Extracting [==================================================>]     164B/164B
+ 1503be197a09 Extracting [==================================================>]     164B/164B
+ 1503be197a09 Pull complete 
+ faf1aa574af3 Extracting [>                                                  ]  557.1kB/310.8MB
+ faf1aa574af3 Extracting [>                                                  ]  2.785MB/310.8MB
+ faf1aa574af3 Extracting [>                                                  ]  3.899MB/310.8MB
+ faf1aa574af3 Extracting [=>                                                 ]  12.26MB/310.8MB
+ faf1aa574af3 Extracting [==>                                                ]   15.6MB/310.8MB
+ faf1aa574af3 Extracting [===>                                               ]  20.61MB/310.8MB
+ faf1aa574af3 Extracting [====>                                              ]   27.3MB/310.8MB
+ faf1aa574af3 Extracting [====>                                              ]  30.64MB/310.8MB
+ faf1aa574af3 Extracting [=====>                                             ]  32.87MB/310.8MB
+ faf1aa574af3 Extracting [=====>                                             ]  35.65MB/310.8MB
+ faf1aa574af3 Extracting [=======>                                           ]  45.68MB/310.8MB
+ faf1aa574af3 Extracting [========>                                          ]  51.81MB/310.8MB
+ faf1aa574af3 Extracting [========>                                          ]  53.48MB/310.8MB
+ faf1aa574af3 Extracting [=========>                                         ]  61.28MB/310.8MB
+ faf1aa574af3 Extracting [==========>                                        ]  66.85MB/310.8MB
+ faf1aa574af3 Extracting [===========>                                       ]  70.19MB/310.8MB
+ faf1aa574af3 Extracting [===========>                                       ]  73.53MB/310.8MB
+ faf1aa574af3 Extracting [============>                                      ]  76.87MB/310.8MB
+ faf1aa574af3 Extracting [=============>                                     ]  86.34MB/310.8MB
+ faf1aa574af3 Extracting [===============>                                   ]  93.59MB/310.8MB
+ faf1aa574af3 Extracting [===============>                                   ]  96.93MB/310.8MB
+ faf1aa574af3 Extracting [================>                                  ]  104.2MB/310.8MB
+ faf1aa574af3 Extracting [=================>                                 ]  109.7MB/310.8MB
+ faf1aa574af3 Extracting [==================>                                ]  113.6MB/310.8MB
+ faf1aa574af3 Extracting [==================>                                ]    117MB/310.8MB
+ faf1aa574af3 Extracting [====================>                              ]  127.6MB/310.8MB
+ faf1aa574af3 Extracting [=====================>                             ]  134.8MB/310.8MB
+ faf1aa574af3 Extracting [======================>                            ]  137.6MB/310.8MB
+ faf1aa574af3 Extracting [=======================>                           ]  144.8MB/310.8MB
+ faf1aa574af3 Extracting [========================>                          ]  151.5MB/310.8MB
+ faf1aa574af3 Extracting [========================>                          ]  154.9MB/310.8MB
+ faf1aa574af3 Extracting [=========================>                         ]  159.3MB/310.8MB
+ faf1aa574af3 Extracting [===========================>                       ]  169.9MB/310.8MB
+ faf1aa574af3 Extracting [============================>                      ]  175.5MB/310.8MB
+ faf1aa574af3 Extracting [============================>                      ]  179.4MB/310.8MB
+ faf1aa574af3 Extracting [=============================>                     ]  184.4MB/310.8MB
+ faf1aa574af3 Extracting [===============================>                   ]  193.3MB/310.8MB
+ faf1aa574af3 Extracting [===============================>                   ]  197.2MB/310.8MB
+ faf1aa574af3 Extracting [================================>                  ]  200.5MB/310.8MB
+ faf1aa574af3 Extracting [==================================>                ]  211.7MB/310.8MB
+ faf1aa574af3 Extracting [===================================>               ]  219.5MB/310.8MB
+ faf1aa574af3 Extracting [====================================>              ]  223.9MB/310.8MB
+ faf1aa574af3 Extracting [====================================>              ]  227.8MB/310.8MB
+ faf1aa574af3 Extracting [=====================================>             ]  235.6MB/310.8MB
+ faf1aa574af3 Extracting [======================================>            ]  241.2MB/310.8MB
+ faf1aa574af3 Extracting [=======================================>           ]  244.5MB/310.8MB
+ faf1aa574af3 Extracting [=======================================>           ]  247.9MB/310.8MB
+ faf1aa574af3 Extracting [=========================================>         ]  255.1MB/310.8MB
+ faf1aa574af3 Extracting [=========================================>         ]  257.4MB/310.8MB
+ faf1aa574af3 Extracting [=========================================>         ]  259.6MB/310.8MB
+ faf1aa574af3 Extracting [==========================================>        ]  265.2MB/310.8MB
+ faf1aa574af3 Extracting [===========================================>       ]  270.2MB/310.8MB
+ faf1aa574af3 Extracting [===========================================>       ]  273.5MB/310.8MB
+ faf1aa574af3 Extracting [============================================>      ]  276.9MB/310.8MB
+ faf1aa574af3 Extracting [=============================================>     ]  282.4MB/310.8MB
+ faf1aa574af3 Extracting [==============================================>    ]    288MB/310.8MB
+ faf1aa574af3 Extracting [==============================================>    ]  289.7MB/310.8MB
+ faf1aa574af3 Extracting [===============================================>   ]  295.8MB/310.8MB
+ faf1aa574af3 Extracting [================================================>  ]  301.4MB/310.8MB
+ faf1aa574af3 Extracting [=================================================> ]  304.7MB/310.8MB
+ faf1aa574af3 Extracting [=================================================> ]  306.9MB/310.8MB
+ faf1aa574af3 Extracting [=================================================> ]  309.7MB/310.8MB
+ faf1aa574af3 Extracting [==================================================>]  310.8MB/310.8MB
+ faf1aa574af3 Pull complete 
+ d75ced670bdd Extracting [>                                                  ]  393.2kB/38.85MB
+ d75ced670bdd Extracting [======>                                            ]  4.719MB/38.85MB
+ d75ced670bdd Extracting [===========>                                       ]  9.044MB/38.85MB
+ d75ced670bdd Extracting [=================>                                 ]  13.76MB/38.85MB
+ d75ced670bdd Extracting [=====================>                             ]  16.91MB/38.85MB
+ d75ced670bdd Extracting [===========================>                       ]  21.63MB/38.85MB
+ d75ced670bdd Extracting [=================================>                 ]  25.95MB/38.85MB
+ d75ced670bdd Extracting [=======================================>           ]  31.06MB/38.85MB
+ d75ced670bdd Extracting [============================================>      ]   34.6MB/38.85MB
+ d75ced670bdd Extracting [==================================================>]  38.85MB/38.85MB
+ d75ced670bdd Pull complete 
+ c36c602b5b79 Extracting [>                                                  ]  196.6kB/17.25MB
+ c36c602b5b79 Extracting [==============================>                    ]  10.62MB/17.25MB
+ c36c602b5b79 Extracting [==================================================>]  17.25MB/17.25MB
+ c36c602b5b79 Pull complete 
+ d3d91e696196 Extracting [==================================================>]     197B/197B
+ d3d91e696196 Extracting [==================================================>]     197B/197B
+ d3d91e696196 Pull complete 
+ testrunner Pulled 
+Using CPython 3.12.15 interpreter at: /home/bits/.pyenv/versions/3.12.15/bin/python3.12
+Creating virtual environment at: .cache/test-environments/95857972cb3e
+Using Python 3.12.15 environment at: .cache/test-environments/95857972cb3e
+Resolved 37 packages in 184ms
+   Building ddtrace @ file:///home/bits/project
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.0MiB)
+ Downloaded pydantic-core
+ Downloaded pygments
+      Built ddtrace @ file:///home/bits/project
+Prepared 37 packages in 3m 49s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 37 packages in 100ms
+ + annotated-types==0.7.0
+ + anthropic==0.117.0
+ + anyio==4.14.2
+ + attrs==26.1.0
+ + bytecode==0.19.1
+ + certifi==2026.10.19
+ + coverage==7.15.2
+ + ddtrace==4.18.0rc1 (from file:///home/bits/project)
+ + ddtrace-internal==0.2.0
+ + distro==1.9.0
+ + docstring-parser==0.18.0
+ + envier==0.6.1
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.27.2
+ + hypothesis==6.45.0
+ + idna==3.18
+ + iniconfig==2.3.0
+ + jiter==0.16.0
+ + mock==5.2.0
+ + opentelemetry-api==1.45.2
+ + packaging==26.2
+ + pluggy==1.6.0
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pygments==2.20.0
+ + pytest==9.1.1
+ + pytest-asyncio==1.4.0
+ + pytest-cov==7.1.0
+ + pytest-mock==3.15.1
+ + pyyaml==6.0.3
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.2
+ + vcrpy==8.3.0
+ + wrapt==2.2.2
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0 -- /home/bits/project/.cache/test-environments/95857972cb3e/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> suppress_health_check=[HealthCheck.too_slow], database=DirectoryBasedExampleDatabase('/home/bits/project/.hypothesis/examples')
+rootdir: /home/bits/project
+configfile: setup.cfg
+plugins: hypothesis-6.45.0, anyio-4.14.2, asyncio-1.4.0, cov-7.1.0, mock-3.15.1, ddtrace-4.18.0rc1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 124 items / 116 deselected / 8 selected
+
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12] FAILED [ 12%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12] PASSED [ 25%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12] FAILED [ 37%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12] PASSED [ 50%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12] FAILED [ 62%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12] PASSED [ 75%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12] FAILED [ 87%]
+tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12] PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12] _
+
+cache_creation = {'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0}
+expected_1h = 3000, expected_5m = 0, delta_has_input_usage = False
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+>       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 7}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 7,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3019,
+E          'output_tokens': 5,
+E          'total_tokens': 3024}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3019,
+E               'output_tokens': 5,
+E               'total_tokens': 3024,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 3000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 0,
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  +++
+E               'cache_read_input_tokens': 7,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError
+_ test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12] _
+
+cache_creation = {'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000}
+expected_1h = 1000, expected_5m = 2000, delta_has_input_usage = False
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+>       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 7}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 7,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3019,
+E          'output_tokens': 5,
+E          'total_tokens': 3024}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3019,
+E               'output_tokens': 5,
+E               'total_tokens': 3024,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 1000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 2000,
+E         ?                                  ^
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  ^
+E               'cache_read_input_tokens': 7,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError
+_ test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12] _
+
+cache_creation = {'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0}
+expected_1h = 3000, expected_5m = 0, delta_has_input_usage = True
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+>       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 8}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 8,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3021,
+E          'output_tokens': 5,
+E          'total_tokens': 3026}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3021,
+E               'output_tokens': 5,
+E               'total_tokens': 3026,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 3000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 0,
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  +++
+E               'cache_read_input_tokens': 8,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError
+_ test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12] _
+
+cache_creation = {'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000}
+expected_1h = 1000, expected_5m = 2000, delta_has_input_usage = True
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+>       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 8}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 8,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3021,
+E          'output_tokens': 5,
+E          'total_tokens': 3026}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3021,
+E               'output_tokens': 5,
+E               'total_tokens': 3026,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 1000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 2000,
+E         ?                                  ^
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  ^
+E               'cache_read_input_tokens': 8,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError
+- generated xml file: /home/bits/project/.cache/dd20873-evidence/regression.xml -
+============================= slowest 10 durations =============================
+0.04s teardown tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]
+0.01s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]
+0.00s call     tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]
+0.00s setup    tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]
+=========================== short test summary info ============================
+FAILED tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12] - AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 7}
+  
+  Common items:
+  {'cache_read_input_tokens': 7,
+   'cache_write_input_tokens': 3000,
+   'input_tokens': 3019,
+   'output_tokens': 5,
+   'total_tokens': 3024}
+  Differing items:
+  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+  
+  Full diff:
+    {
+        'input_tokens': 3019,
+        'output_tokens': 5,
+        'total_tokens': 3024,
+        'cache_write_input_tokens': 3000,
+  -     'ephemeral_1h_input_tokens': 3000,
+  ?                                  ---
+  +     'ephemeral_1h_input_tokens': 0,
+  -     'ephemeral_5m_input_tokens': 0,
+  +     'ephemeral_5m_input_tokens': 3000,
+  ?                                  +++
+        'cache_read_input_tokens': 7,
+    }
+FAILED tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12] - AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 7}
+  
+  Common items:
+  {'cache_read_input_tokens': 7,
+   'cache_write_input_tokens': 3000,
+   'input_tokens': 3019,
+   'output_tokens': 5,
+   'total_tokens': 3024}
+  Differing items:
+  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+  
+  Full diff:
+    {
+        'input_tokens': 3019,
+        'output_tokens': 5,
+        'total_tokens': 3024,
+        'cache_write_input_tokens': 3000,
+  -     'ephemeral_1h_input_tokens': 1000,
+  ?                                  ---
+  +     'ephemeral_1h_input_tokens': 0,
+  -     'ephemeral_5m_input_tokens': 2000,
+  ?                                  ^
+  +     'ephemeral_5m_input_tokens': 3000,
+  ?                                  ^
+        'cache_read_input_tokens': 7,
+    }
+FAILED tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12] - AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 8}
+  
+  Common items:
+  {'cache_read_input_tokens': 8,
+   'cache_write_input_tokens': 3000,
+   'input_tokens': 3021,
+   'output_tokens': 5,
+   'total_tokens': 3026}
+  Differing items:
+  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+  
+  Full diff:
+    {
+        'input_tokens': 3021,
+        'output_tokens': 5,
+        'total_tokens': 3026,
+        'cache_write_input_tokens': 3000,
+  -     'ephemeral_1h_input_tokens': 3000,
+  ?                                  ---
+  +     'ephemeral_1h_input_tokens': 0,
+  -     'ephemeral_5m_input_tokens': 0,
+  +     'ephemeral_5m_input_tokens': 3000,
+  ?                                  +++
+        'cache_read_input_tokens': 8,
+    }
+FAILED tests/contrib/anthropic/test_anthropic_llmobs.py::test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12] - AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 8}
+  
+  Common items:
+  {'cache_read_input_tokens': 8,
+   'cache_write_input_tokens': 3000,
+   'input_tokens': 3021,
+   'output_tokens': 5,
+   'total_tokens': 3026}
+  Differing items:
+  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+  
+  Full diff:
+    {
+        'input_tokens': 3021,
+        'output_tokens': 5,
+        'total_tokens': 3026,
+        'cache_write_input_tokens': 3000,
+  -     'ephemeral_1h_input_tokens': 1000,
+  ?                                  ---
+  +     'ephemeral_1h_input_tokens': 0,
+  -     'ephemeral_5m_input_tokens': 2000,
+  ?                                  ^
+  +     'ephemeral_5m_input_tokens': 3000,
+  ?                                  ^
+        'cache_read_input_tokens': 8,
+    }
+================= 4 failed, 4 passed, 116 deselected in 0.43s ==================
+
+ Container ddtracepy-e115a808-testagent-1  Stopping
+ Container ddtracepy-e115a808-testagent-1  Stopped
+ Container ddtracepy-e115a808-testagent-1  Removing
+ Container ddtracepy-e115a808-testagent-1  Removed
+ Network ddtracepy-e115a808_default  Removing
+ Network ddtracepy-e115a808_default  Removed
+
+🔨 Preparing test environment 95857972cb3e (Python 3.12)
+   ✅ Test environment synchronized successfully
+
+▶️  Executing 95857972cb3e: /home/runner/work/dd-trace-py/dd-trace-py/baseline/scripts/ddtest env CARGO_BUILD_JOBS=12 CMAKE_BUILD_PARALLEL_LEVEL=12 DD_CIVISIBILITY_BACKEND_API_TIMEOUT_MILLIS=2000 DD_CODE_ORIGIN_FOR_SPANS_ENABLED=false DD_INJECTION_ENABLED=1 DD_INJECT_FORCE=1 DD_PATCH_MODULES=unittest:false DD_REMOTE_CONFIGURATION_ENABLED=false DD_TESTING_RAISE=1 DD_TRACE_AGENT_URL=http://localhost:9126 PATH=/home/bits/project/.cache/test-environments/95857972cb3e/bin:/home/bits/.cargo/bin:/home/bits/.local/bin:/home/bits/.pyenv/shims:/home/bits/.pyenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TEST_SUITE=anthropic VIRTUAL_ENV=/home/bits/project/.cache/test-environments/95857972cb3e _DD_CIVISIBILITY_OUT_OF_SESSION_RETRIES_ENABLED=1 _DD_CIVISIBILITY_USE_CI_CONTEXT_PROVIDER=1 bash -c pytest -vv -k streamed_cache_creation_ttl_breakdown --junitxml=.cache/dd20873-evidence/regression.xml tests/contrib/anthropic
+❌ 95857972cb3e failed with exit code 1
+
+🛑 Stopping services: testagent
+
+❌ Suite 'llmobs::anthropic' failed. Stopping execution.

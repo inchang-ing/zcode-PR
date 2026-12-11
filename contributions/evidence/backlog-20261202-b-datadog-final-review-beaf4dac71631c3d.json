@@ -1,0 +1,177 @@
+{
+  "reviewed_at": "2026-12-02T14:01:37.551558+00:00",
+  "pull_request": "https://github.com/DataDog/dd-trace-py/pull/20877",
+  "status": "no_blocking_findings_for_signing_and_corrected_body",
+  "assessments": {
+    "signing_rewrite": "No blocking findings for the signing-only change. The formal head and proposed head reference the same tree.",
+    "proposed_body": "The exact proposed body and contribution record reflect the suite process exit, 270 distinct JUnit cases, two snapshot mismatches marked xfail, local snapshot mode, and the original workflow failure. The exact-body gate passed freshly on the signed candidate.",
+    "formal_publication": "Verify the original remote backup and use the exact old-SHA lease. Read the live head, signatures, and MergeGate after publication."
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "location": "body-proposed-exact.md:13",
+      "affected_local_records": [
+        "result.json:67",
+        "contributions/records/datadog--dd-trace-py--issue-20858.json:63",
+        "contributions/records/datadog--dd-trace-py--issue-20858.json:200"
+      ],
+      "issue": "The body calls the runtime xfails expected snapshot failures and presents terminal counts that can be read as 272 distinct cases.",
+      "evidence": "The suite has 270 unique JUnit case nodes, including 268 unmarked passes and two teardown snapshot mismatches marked pytest.xfail. Each mismatch compared one expected trace with eight received traces and reported seven unmatched ASGI spans. The terminal counts overlap because the snapshot fixture verifies after a passing call-phase report.",
+      "correction": "Report that the suite command exited 0 and its JUnit report contains 270 distinct cases, including two snapshot mismatches that the runner marked xfail. Disclose that the test agent was in local snapshot mode. Narrow any all-project pass flag to the exact commands and scope.",
+      "sources": [
+        "linux-evidence/candidate-asgi-suite.xml",
+        "linux-evidence/candidate-asgi-suite.log:1191",
+        "checkout/tests/conftest.py:339",
+        "checkout/tests/utils.py:1308",
+        "checkout/.gitlab/services.yml:20"
+      ],
+      "resolution_status": "verified_fixed_in_current_body_and_record",
+      "resolution": "The corrected body and current contribution claims use distinct JUnit cases. Historical claims remain archived under the superseded body hash. The receipt now uses exact commands and counts."
+    }
+  ],
+  "signing": {
+    "formal_remote_at_review": {
+      "branch": "fix-20858",
+      "sha": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+      "protected": false,
+      "fork_rulesets": [],
+      "source": "https://api.github.com/repos/inchang-ing/dd-trace-py/branches/fix-20858"
+    },
+    "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+    "same_tree": "e1e81d77300ea65f4f7627de869f42e436acb604",
+    "git_diff_exit_zero_and_empty": true,
+    "whitespace_check_against_reported_base_exit_zero": true,
+    "author_and_message_bytes_preserved": true,
+    "trees_and_other_unrelated_headers_preserved": true,
+    "ordered_merge_parents_preserved_after_mapping": true,
+    "reachability_changes": "Exactly three substitutions in the symmetric difference. 155 inherited commits in the reported-base comparison share their original IDs.",
+    "local_ssh_fingerprint": "SHA256:tN2QBUGcwwzIBVRn1XF4v6ygKOAHaz5oaAbJqDx/heQ",
+    "signatures": [
+      {
+        "old": "492fd0648c9fb0bdcd24b7022245c9af7ce28a8a",
+        "candidate": "319d2ceba21ce6be7ae4dd17b56c7a51058fb767",
+        "local_cryptographic_verification": "valid",
+        "github_verified": true,
+        "github_reason": "valid",
+        "github_verified_at": "2026-12-02T13:26:18Z",
+        "source": "https://api.github.com/repos/DataDog/dd-trace-py/commits/319d2ceba21ce6be7ae4dd17b56c7a51058fb767"
+      },
+      {
+        "old": "5904fe0899f48a4ff5b9c9038aa20a1d1fd2a5fb",
+        "candidate": "443124d3be92e539b2ee1d4d98fd756ab23f1af7",
+        "local_cryptographic_verification": "valid",
+        "github_verified": true,
+        "github_reason": "valid",
+        "github_verified_at": "2026-12-02T13:26:18Z",
+        "source": "https://api.github.com/repos/DataDog/dd-trace-py/commits/443124d3be92e539b2ee1d4d98fd756ab23f1af7"
+      },
+      {
+        "old": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+        "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+        "local_cryptographic_verification": "valid",
+        "github_verified": true,
+        "github_reason": "valid",
+        "github_verified_at": "2026-12-02T13:26:18Z",
+        "source": "https://api.github.com/repos/DataDog/dd-trace-py/commits/89210c34e95c9d7cd80f63ae1d25c00d38b517f3"
+      }
+    ],
+    "old_head_mergegate": "https://github.com/DataDog/dd-trace-py/runs/124573179449",
+    "required_backup": {
+      "ref": "refs/heads/codex/backup-dd20877-before-signing-20261202",
+      "sha": "65b5d0dacc386741ba575fe43dba475e1b292d21"
+    },
+    "required_lease": "refs/heads/fix-20858:65b5d0dacc386741ba575fe43dba475e1b292d21",
+    "historical_approval": {
+      "state": "APPROVED",
+      "head": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+      "submitted_at": "2026-11-03T09:00:47Z",
+      "source": "https://api.github.com/repos/DataDog/dd-trace-py/pulls/20877/reviews"
+    },
+    "backup_at_review": "GitHub's read of the intended ref returned 404. Create and confirm it before the formal branch update.",
+    "old_github_unsigned_commits": [
+      "492fd0648c9fb0bdcd24b7022245c9af7ce28a8a",
+      "5904fe0899f48a4ff5b9c9038aa20a1d1fd2a5fb"
+    ]
+  },
+  "runtime": {
+    "run": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46893000274",
+    "job": "https://github.com/inchang-ing/dd-trace-py/actions/runs/46893000274/job/143501824312",
+    "harness_sha": "fe2c1e5ebbbe989596ce32b6a2d21410e8c73e2f",
+    "base": "b2fc81914fd7026cbddba74bc18a70c0aaa695ea",
+    "test_only_baseline": "879264b5f62c54ae569cc9b28af61d0b624d01db",
+    "shared_test_blob": "d7d4cda3d96156411c74c3100c09b7f05036d38d",
+    "artifact_id": 15611128195,
+    "artifact_sha256": "da7fb302524b0b3666290488b47402ee522e72bbb8f70a08b194d89bade8a0f1",
+    "artifact_member_count": 17,
+    "shared_environment": {
+      "platform": "Linux",
+      "python": "3.12.15",
+      "asgiref": "3.9.1",
+      "lock_hash": "6f34ecc00ec2",
+      "lock_sha256": "dafb55ef0b92dd3b6a495588c7bf73ab0afad4e32d39e8d64774467e96f10cd8"
+    },
+    "baseline": {
+      "exit_code": 1,
+      "actual_depths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_depths": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "candidate": {
+      "exit_code": 0,
+      "passed": 1,
+      "deselected": 269
+    },
+    "suite": {
+      "exit_code": 0,
+      "unique_cases": 270,
+      "junit_passed": 268,
+      "junit_snapshot_xfails": 2,
+      "failure_or_error_tag_count": 0,
+      "test_agent_snapshot_ci_mode": 0,
+      "warnings": 47,
+      "snapshot_mismatches": [
+        "test_span_attribute_schema_service_name[None-None][py3.12]",
+        "test_span_attribute_schema_service_name[v0-None][py3.12]"
+      ]
+    },
+    "total_coverage_with_branch_measurement": {
+      "ddtrace/contrib/internal/asgi/middleware.py": "73%",
+      "ddtrace/internal/core/__init__.py": "27%"
+    },
+    "workflow": "Job failed at the original harness's bare-name assertion after the two regression commands ran. The archived parametrized name includes [py3.12]. The separately reported suite and artifact steps succeeded. The original workflow was not rerun.",
+    "local_sources": [
+      "dd20877-asgi-linux.zip",
+      "linux-artifact-metadata.json",
+      "linux-ci-receipt.json",
+      "linux-jobs.json",
+      "linux-harness-verifier.log",
+      "linux-evidence/baseline-regression.xml",
+      "linux-evidence/candidate-regression.xml",
+      "linux-evidence/candidate-asgi-suite.xml"
+    ]
+  },
+  "quality_gate": {
+    "reviewed_initial_body_sha256": "c86b624ad186cc16bbe9515db36669ba806eccb261ce71cfe9b4573b748e8b3b",
+    "initial_gate": "EVIDENCE_OK for two registered statements. The check verifies evidence bookkeeping and did not catch the snapshot wording.",
+    "public_human_review_claim": false,
+    "corrected_body_sha256": "8fc21d1a2f2eb95e630b30b31a5b0dd7776d1dab34f34a4a095cb5da9ac4c838",
+    "corrected_gate": "EVIDENCE_OK, exit 0, for two registered statements on the signed candidate, rerun by the independent reviewer."
+  },
+  "scope_limits": [
+    "One locked Linux ASGI test environment. Windows had native and fcntl limitations. Full project, other dependency and Python combinations, and upstream CI were outside this evidence.",
+    "The frozen signing-only delta changes zero source files. No new full SDK lens review of the inherited bug fix was performed in this review. No source-level signing regression can follow from identical trees. The original feature, release-note policy, and merge entitlement are outside this review.",
+    "The candidate MergeGate was unavailable on the formal branch at review time."
+  ]
+}

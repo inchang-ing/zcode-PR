@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 14222566175,
+      "name": "dd20873-oldest-locked",
+      "size_in_bytes": 64662,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222566175",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222566175/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:31:08Z",
+      "expires_at": "2026-11-23T11:31:07Z",
+      "updated_at": "2026-11-16T11:31:08Z",
+      "digest": "sha256:38945a95986956b01bbd650eaf9db6313130208a5615e740078c889c70144f9e",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    },
+    {
+      "id": 14222336567,
+      "name": "dd20873-newer-locked",
+      "size_in_bytes": 64197,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222336567",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14222336567/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:31:27Z",
+      "expires_at": "2026-11-23T11:31:26Z",
+      "updated_at": "2026-11-16T11:31:27Z",
+      "digest": "sha256:f3fa8665693a3a3300e16a5952f1c6c6b0c165a8e72fd3198edd64efabb9ee30",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    },
+    {
+      "id": 14220309588,
+      "name": "dd20873-linux-checks",
+      "size_in_bytes": 135273,
+      "url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14220309588",
+      "archive_download_url": "https://api.github.com/repos/inchang-ing/dd-trace-py/actions/artifacts/14220309588/zip",
+      "expired": false,
+      "created_at": "2026-11-16T11:22:41Z",
+      "expires_at": "2026-11-23T11:22:39Z",
+      "updated_at": "2026-11-16T11:22:41Z",
+      "digest": "sha256:36a82fcf7840714b5fd96926af3c2549f4fe629ef9c626888d977cb42787b6ec",
+      "workflow_run": {
+        "id": 43856923758,
+        "repository_id": 1402574480,
+        "head_repository_id": 1402574480,
+        "head_branch": "codex/dd20873-linux-validation-20261116",
+        "head_sha": "7fe377b5ca5b01d16ca1cc5c6ec44f0602e77d98"
+      }
+    }
+  ]
+}

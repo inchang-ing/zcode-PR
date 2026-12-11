@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261116\datadog\checkout\scripts\run-tests", line 24, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'

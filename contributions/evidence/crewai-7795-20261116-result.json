@@ -1,0 +1,176 @@
+{
+  "task": "crewAIInc/crewAI#7795",
+  "recorded_at": "2026-11-16T10:02:46.803968+00:00",
+  "status": "closed_after_explicit_user_approval",
+  "proposed_action": "Close PR #7795 as superseded by #9272, retaining its branch; do not push a redundant merge.",
+  "remote_pr_state": "CLOSED",
+  "remote_head": "3f451575e95e19f4e6c920121509d2f912badc19",
+  "original_branch": "fix-7791-gpt6-astra-multimodal",
+  "checkout": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout",
+  "checkout_state": "clean detached upstream main",
+  "local_preserved_branch": "codex/crewai-7795-followup-20261116",
+  "tested_main": "758b2c1d527e433750c46a06baa93708057d9d4d",
+  "superseding_pr": "https://github.com/crewAIInc/crewAI/pull/9272",
+  "superseding_commit": "ee707938a46f59736d7bf27ed200ee46de884278",
+  "attribution": "Upstream PR and its 3 commits are attributed to joaomdmoura with Claude Opus 5.5 coauthor; no inchang-ing attribution was found. #7795 is not merged and must not count as merged.",
+  "new_commits": [],
+  "new_production_diff": [],
+  "github_writes": [
+    {
+      "action": "close",
+      "at": "2026-11-16T10:05:13Z",
+      "authorization": "同意关闭 crewAI #7795，保留分支与证据",
+      "body_unchanged": true,
+      "branch_preserved": true
+    }
+  ],
+  "verification": {
+    "scope": "project",
+    "same_external_fixture": true,
+    "fixture_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+    "before": {
+      "ran_at": "2026-11-16T09:59:41.170278+00:00",
+      "commit": "97bbfb64811775a965304bda45c8ec0e8e4ef3a2",
+      "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\zcode-PR\\workspaces\\crewAI-venv\\Scripts\\python.exe",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "imports": {
+        "crewai": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+        "crewai_files": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-files\\src\\crewai_files\\__init__.py",
+        "crewai_core": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py",
+        "OpenAICompletion": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\llms\\providers\\openai\\completion.py"
+      },
+      "versions": {
+        "openai": "2.54.0",
+        "pypdf": "6.16.2",
+        "pydantic": "2.12.5",
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.3.0",
+        "httpx": "0.28.1"
+      },
+      "test_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+      "note": "Real source packages and installed dependencies; external connections blocked (loopback permitted for Windows asyncio), no library stubs or extracted production code.",
+      "exit_code": 1,
+      "summary": "12 target regression failures, 10 passed",
+      "log": {
+        "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\before.log",
+        "sha256": "1b56419c2f2b70dd9b506a4f050307a11bc935d221f2316da7f431628d7f0954"
+      }
+    },
+    "after": {
+      "ran_at": "2026-11-16T10:00:31.865755+00:00",
+      "commit": "758b2c1d527e433750c46a06baa93708057d9d4d",
+      "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\zcode-PR\\workspaces\\crewAI-venv\\Scripts\\python.exe",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "imports": {
+        "crewai": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+        "crewai_files": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-files\\src\\crewai_files\\__init__.py",
+        "crewai_core": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py",
+        "OpenAICompletion": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\llms\\providers\\openai\\completion.py"
+      },
+      "versions": {
+        "openai": "2.54.0",
+        "pypdf": "6.16.2",
+        "pydantic": "2.12.5",
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.3.0",
+        "httpx": "0.28.1"
+      },
+      "test_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+      "note": "Real source packages and installed dependencies; external connections blocked (loopback permitted for Windows asyncio), no library stubs or extracted production code.",
+      "exit_code": 0,
+      "summary": "22 passed",
+      "log": {
+        "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\after.log",
+        "sha256": "c0b274d0b98895244fefd8e2ba2db53d23e6f5d3b8db0221bdc081669af06a02"
+      }
+    },
+    "related_project_tests": {
+      "ran_at": "2026-11-16T10:00:52.004797+00:00",
+      "commit": "758b2c1d527e433750c46a06baa93708057d9d4d",
+      "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\zcode-PR\\workspaces\\crewAI-venv\\Scripts\\python.exe",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "imports": {
+        "crewai": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+        "crewai_files": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-files\\src\\crewai_files\\__init__.py",
+        "crewai_core": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py",
+        "OpenAICompletion": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\llms\\providers\\openai\\completion.py"
+      },
+      "versions": {
+        "openai": "2.54.0",
+        "pypdf": "6.16.2",
+        "pydantic": "2.12.5",
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.3.0",
+        "httpx": "0.28.1"
+      },
+      "test_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+      "note": "Real source packages and installed dependencies; external connections blocked (loopback permitted for Windows asyncio), no library stubs or extracted production code.",
+      "exit_code": 0,
+      "summary": "36 passed",
+      "log": {
+        "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\project-after.log",
+        "sha256": "a6bab3e17bf84cb3c03c66f4244f607336414dae0a92da104a74c41c312ff0d8"
+      }
+    },
+    "reproduction": "Use the executable and PYTEST_ARGS recorded in each log with run_verification.py; checkout the exact commit before each run. Real library import paths and versions are printed before pytest.",
+    "submission_gate": "not applicable: no new PR submission; upstream HEAD tested, not proposed PR head; external baseline tests were not committed into baseline"
+  },
+  "limitations": [
+    "Existing dependency environment; full uv.lock environment not synced (PyPDF 6.16.2 versus current manifest minimum 6.21.2).",
+    "Full test suite and live model API not tested.",
+    "Same-file open PR review was bounded to searched OpenAI area and selected file patches; a definite merged collision was found.",
+    "Eight existing-head workflows still action_required; CI was not approved and is not all green."
+  ],
+  "draft": {
+    "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\body.md",
+    "sha256": "0c296f84877e710847c279c6f3b24753212738a885d628bd2d8f7a7a1610484c"
+  },
+  "policy_collision_feedback": {
+    "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\policy-and-collision.md",
+    "sha256": "80dccdb84e92c18cee0165c27683a87bd48f21682f5dc843f9ce8ac43b93ee35"
+  },
+  "claim": {
+    "key": "crewaiinc/crewai#7795",
+    "retained": false,
+    "release": "Root released the delegated token after closure; RELEASED receipt observed."
+  },
+  "evidence": [
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\test_followup.py",
+      "sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\test_original_pr.py",
+      "sha256": "99798af490b079c95118d2864645caa24aca155aec546eadf95790d480556b3b"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\run_verification.py",
+      "sha256": "9651dfe13ca1a66cbcf04488a6ae1e909ef7ce19269d9db95f24a7bbe2eee7bf"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\pytest.ini",
+      "sha256": "d632ec71ee8c69038d33778f71a2d6190dab25b47caaab3529a566a994cfe808"
+    },
+    {
+      "path": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\environment.json",
+      "sha256": "4ea262aba75076d131f2b9ac3dfb943cf5c535b5b1879215e0070469cf7422d5"
+    }
+  ],
+  "root_finalization": {
+    "checked_at": "2026-11-16T10:05:14.202Z",
+    "url": "https://github.com/crewAIInc/crewAI/pull/7795",
+    "state": "closed",
+    "merged": false,
+    "closed_at": "2026-11-16T10:05:13Z",
+    "head": "3f451575e95e19f4e6c920121509d2f912badc19",
+    "branch": "fix-7791-gpt6-astra-multimodal",
+    "fork": "inchang-ing/crewAI",
+    "branch_preserved_sha": "3f451575e95e19f4e6c920121509d2f912badc19",
+    "authorization": "同意关闭 crewAI #7795，保留分支与证据",
+    "reason": "superseded by upstream #9272 / ee707938a46f59736d7bf27ed200ee46de884278; verified 22 same cases and 36 related tests on upstream main",
+    "body_unchanged": true
+  }
+}

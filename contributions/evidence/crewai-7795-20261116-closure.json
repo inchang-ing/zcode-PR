@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-16T10:05:14.202Z",
+  "url": "https://github.com/crewAIInc/crewAI/pull/7795",
+  "state": "closed",
+  "merged": false,
+  "closed_at": "2026-11-16T10:05:13Z",
+  "head": "3f451575e95e19f4e6c920121509d2f912badc19",
+  "branch": "fix-7791-gpt6-astra-multimodal",
+  "fork": "inchang-ing/crewAI",
+  "branch_preserved_sha": "3f451575e95e19f4e6c920121509d2f912badc19",
+  "authorization": "同意关闭 crewAI #7795，保留分支与证据",
+  "reason": "superseded by upstream #9272 / ee707938a46f59736d7bf27ed200ee46de884278; verified 22 same cases and 36 related tests on upstream main",
+  "body_unchanged": true
+}

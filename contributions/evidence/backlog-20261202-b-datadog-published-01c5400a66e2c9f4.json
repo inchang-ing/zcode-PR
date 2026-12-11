@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-02 14:07:54 UTC",
+  "url": "https://github.com/DataDog/dd-trace-py/pull/20877",
+  "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+  "old_head": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "body_exact_match": true,
+  "body_sha256": "8fc21d1a2f2eb95e630b30b31a5b0dd7776d1dab34f34a4a095cb5da9ac4c838",
+  "mergegate": [
+    {
+      "id": 143521324415,
+      "status": "completed",
+      "conclusion": "success",
+      "output": {
+        "title": "Merge Gate",
+        "summary": "Merge Gate status is success",
+        "text": "- [x] The pull request has an approval from someone other than the latest commit author.\n  <sub>Digest: `4f3b15d`</sub>\n- [x] No SOX or Redzone scoped files are changed.\n  <sub>Digest: `7fc3d56`</sub>\n- [x] Security checks passed.\n  <sub>Digest: `ab873fd`</sub>\n- [x] All applicable files are owned properly\n  <sub>Digest: `c3bce10`</sub>\n- [x] All required reviewers have approved\n  <sub>Digest: `d5f1aa5`</sub>\n- [x] All applicable commits are signed and verified\n  <sub>Digest: `ec1d3f4`</sub>\n\nif this seems incorrect, you can retrigger the evaluation of the MergeGate by clicking on this [link](https://mosaic.us1.ddbuild.io/devflow/submit/mergegate/trigger?pr=https://github.com/DataDog/dd-trace-py/pull/20877)",
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/DataDog/dd-trace-py/check-runs/143521324415/annotations"
+      },
+      "html_url": "https://github.com/DataDog/dd-trace-py/runs/143521324415"
+    }
+  ],
+  "checks": [
+    {
+      "id": 143521324415,
+      "name": "devflow/mergegate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DataDog/dd-trace-py/runs/143521324415"
+    },
+    {
+      "id": 143521263719,
+      "name": "Team freeze guard",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DataDog/dd-trace-py/actions/runs/46898482591/job/143521263719"
+    }
+  ]
+}

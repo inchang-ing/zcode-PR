@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "filenames": [
+      "ddtrace/aiguard/_listener.py",
+      "ddtrace/contrib/internal/anthropic/patch.py",
+      "releasenotes/notes/anthropic-bedrock-beta-messages-7251f91ecc52c226.yaml",
+      "tests/aiguard/anthropic/test_streaming.py",
+      "tests/contrib/anthropic/test_anthropic_llmobs.py",
+      "tests/contrib/anthropic/test_anthropic_patch.py"
+    ]
+  },
+  "isError": false
+}

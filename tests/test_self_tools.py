@@ -287,6 +287,28 @@ class RevivalScanTests(OfflineTests):
         dispositioned = [c for c in saved if c["key"] == "python/mypy#22159"]
         self.assertIn("reason", dispositioned[0]["dispositioned"])
 
+    def test_legacy_ts_only_disposition_does_not_crash_sweep(self):
+        # 11 historical dispositions use `ts` instead of `date`; the print path
+        # used to do seen['date'] and crashed the whole slice at the first one.
+        results = [{"ok": [
+            {"key": "o/r#1", "repo": "o/r", "num": 1,
+             "author_association": "OWNER", "age_days": 5,
+             "comments": 0, "title": "T", "url": "u"},
+        ]}]
+        legacy = {"o/r#1": {"reason": "old note", "ts": "2026-11-13T09:11:36Z"}}
+        with patch.object(maintainer_sweep, "build_pool", return_value=["o/r"]), \
+             patch.object(maintainer_sweep, "load_dispositions", return_value=legacy), \
+             patch.object(maintainer_sweep, "ThreadPoolExecutor") as ex, \
+             patch.object(maintainer_sweep, "atomic_write_json"), \
+             patch.object(maintainer_sweep.sys, "argv", ["x"]):
+            ex.return_value.__enter__.return_value.map.return_value = results
+            import io, contextlib
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                maintainer_sweep.main()
+        text = out.getvalue()
+        self.assertIn("[DISPOSITIONED 2026-11-13T09:11:36Z: old note]", text)
+
 
 class SessionClaimsTests(unittest.TestCase):
     def setUp(self):
@@ -329,6 +351,14 @@ class MonitorFreshPoolTests(unittest.TestCase):
             monitor_fresh._norm("aiohttp-libs/aiohttp"), "aio-libs/aiohttp")
         self.assertEqual(monitor_fresh._norm("wnblm/nox"), "wntrblm/nox")
         self.assertEqual(monitor_fresh._norm("pyjwt/jwt"), "jpadilla/pyjwt")
+        # 2026-11-11: POOL_E carried a 404 typo beside the correct slug; every
+        # --all round reported "boltons query incomplete" and maintainer_sweep
+        # emitted SKIP boltons. Map it back and let normalize_repos de-dupe.
+        from repository_pools import normalize_repos  # noqa: E402
+        self.assertEqual(monitor_fresh._norm("boltons/boltons"), "mahmoud/boltons")
+        self.assertEqual(
+            normalize_repos(["mahmoud/boltons", "boltons/boltons"]),
+            ["mahmoud/boltons"])
         self.assertIsNone(monitor_fresh._norm("hegel-ai/promptic"))
         self.assertIsNone(monitor_fresh._norm("psf/pycodestyle"))
         self.assertIsNone(monitor_fresh._norm("pallets/blinker"))  # blocked owner
@@ -341,10 +371,11 @@ class MonitorFreshPoolTests(unittest.TestCase):
         for dead in ("aiohttp-libs/aiohttp", "hegel-ai/promptic",
                      "portkey-ai/portkey-python", "wnblm/nox",
                      "pytest-dev/pytest-lazy-fixture", "psf/pycodestyle",
-                     "pallets/blinker"):
+                     "pallets/blinker", "boltons/boltons"):
             self.assertNotIn(dead, pool)
         self.assertIn("aio-libs/aiohttp", pool)
         self.assertIn("wntrblm/nox", pool)
+        self.assertIn("mahmoud/boltons", pool)
 
     def test_always_slice_rotation_covers_everything(self):
         always, rotating = monitor_fresh.build_tiers()
@@ -352,7 +383,11 @@ class MonitorFreshPoolTests(unittest.TestCase):
                   for i in range(monitor_fresh.ALWAYS_SLICES)]
         covered = slices[0] | slices[1]
         self.assertEqual(covered, set(always))
-        self.assertEqual(len(slices[0]), len(slices[1]))  # even split
+        # Halves stay balanced; after round 187 de-duped a renamed duplicate
+        # (embedchain/embedchain -> mem0ai/mem0) the always tier became
+        # odd-sized, so an exact 50/50 split is impossible. Rotation still
+        # covers every repo, which is the invariant that actually matters.
+        self.assertLessEqual(abs(len(slices[0]) - len(slices[1])), 1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________ test_indexed_set_pop_empty_raises_keyerror __________________
+
+    def test_indexed_set_pop_empty_raises_keyerror():
+        # MutableSet.pop() raises KeyError on an empty set; IndexedSet must match.
+        from collections.abc import MutableSet
+        assert isinstance(IndexedSet(), MutableSet)
+        with raises(KeyError):
+>           IndexedSet().pop()
+
+tests\test_setutils.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = IndexedSet([]), index = None
+
+    def pop(self, index=None):
+        "pop(index) -> remove the item at a given index (-1 by default)"
+        if index is not None:
+            index = operator.index(index)
+        item_index_map = self.item_index_map
+        len_self = len(item_index_map)
+        if index is None or index == -1 or index == len_self - 1:
+>           ret = self.item_list.pop()
+                  ^^^^^^^^^^^^^^^^^^^^
+E           IndexError: pop from empty list
+
+boltons\setutils.py:466: IndexError
+=========================== short test summary info ===========================
+FAILED tests/test_setutils.py::test_indexed_set_pop_empty_raises_keyerror - I...
+1 failed in 0.22s

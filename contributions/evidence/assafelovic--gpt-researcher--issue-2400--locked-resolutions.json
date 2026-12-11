@@ -1,0 +1,1945 @@
+{
+  "at": "2026-12-02T16:29:25.267994+00:00",
+  "head": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+  "base": "4c8ded3e60285a5f3203d8f0383e4f6904aaffc5",
+  "plugin_version_unchanged": "^10.0.1",
+  "all_locked_versions_resolved_integrity_unchanged": true,
+  "lock_metadata_changes": [
+    {
+      "package": "node_modules/@apideck/better-ajv-errors",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/compat-data",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/core",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-annotate-as-pure",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-compilation-targets",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-create-class-features-plugin",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-create-regexp-features-plugin",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-define-polyfill-provider",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-member-expression-to-functions",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-module-transforms",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-optimise-call-expression",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-plugin-utils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-remap-async-to-generator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-replace-supers",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-skip-transparent-expression-wrappers",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-validator-option",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helper-wrap-function",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/helpers",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-firefox-class-in-computed-class-key",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-safari-class-field-initializer-scope",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-safari-rest-destructuring-rhs-array",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-proposal-private-property-in-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-syntax-import-assertions",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-syntax-import-attributes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-syntax-unicode-sets-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-arrow-functions",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-async-generator-functions",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-async-to-generator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-block-scoped-functions",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-block-scoping",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-class-properties",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-class-static-block",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-classes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-computed-properties",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-destructuring",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-dotall-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-duplicate-keys",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-duplicate-named-capturing-groups-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-dynamic-import",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-explicit-resource-management",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-exponentiation-operator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-export-namespace-from",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-for-of",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-function-name",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-json-strings",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-literals",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-logical-assignment-operators",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-member-expression-literals",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-modules-amd",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-modules-commonjs",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-modules-systemjs",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-modules-umd",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-named-capturing-groups-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-new-target",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-nullish-coalescing-operator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-numeric-separator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-object-rest-spread",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-object-super",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-optional-catch-binding",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-optional-chaining",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-parameters",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-private-methods",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-private-property-in-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-property-literals",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-regenerator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-regexp-modifiers",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-reserved-words",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-shorthand-properties",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-spread",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-sticky-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-template-literals",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-typeof-symbol",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-unicode-escapes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-unicode-property-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-unicode-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/plugin-transform-unicode-sets-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/preset-env",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@babel/preset-modules",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@ducanh2912/next-pwa",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@ducanh2912/next-pwa/node_modules/semver",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@jridgewell/remapping",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@jridgewell/source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@nodelib/fs.scandir",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@nodelib/fs.stat",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@nodelib/fs.walk",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@rollup/plugin-terser",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@rollup/plugin-terser/node_modules/serialize-javascript",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@rollup/pluginutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@surma/rollup-plugin-off-main-thread",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@surma/rollup-plugin-off-main-thread/node_modules/magic-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@types/estree",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@types/resolve",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/@types/trusted-types",
+      "metadata_fields": [
+        "devOptional"
+      ]
+    },
+    {
+      "package": "node_modules/acorn",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/array-buffer-byte-length",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/arraybuffer.prototype.slice",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/async",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/async-function",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/at-least-node",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/available-typed-arrays",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/babel-plugin-polyfill-corejs2",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/babel-plugin-polyfill-corejs3",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/babel-plugin-polyfill-regenerator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/balanced-match",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/baseline-browser-mapping",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/brace-expansion",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/braces",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/browserslist",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/buffer-from",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/call-bind",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/call-bound",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/common-tags",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/concat-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/convert-source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/core-js-compat",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/crypto-random-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/data-view-buffer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/data-view-byte-length",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/data-view-byte-offset",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/deepmerge",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/define-data-property",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/define-properties",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/ejs",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/electron-to-chromium",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/es-abstract",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/es-abstract-get",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/es-to-primitive",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/escalade",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/estree-walker",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/esutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fast-deep-equal",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fast-glob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fast-glob/node_modules/glob-parent",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fast-json-stable-stringify",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fast-uri",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fastq",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/filelist",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/filelist/node_modules/brace-expansion",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/filelist/node_modules/minimatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fill-range",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/for-each",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fs.realpath",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/fsevents",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/function.prototype.name",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/functions-have-names",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/generator-function",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/gensync",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/get-own-enumerable-property-symbols",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/get-symbol-description",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/globalthis",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/has-bigints",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/has-property-descriptors",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/has-proto",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/idb",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/inflight",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/inherits",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/internal-slot",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-array-buffer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-async-function",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-bigint",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-boolean-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-callable",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-data-view",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-date-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-document.all",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-extglob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-finalizationregistry",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-generator-function",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-glob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-module",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-negative-zero",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-number",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-number-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-obj",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-regex",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-regexp",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-set",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-shared-array-buffer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-stream",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-symbol",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-typed-array",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-weakmap",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-weakref",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/is-weakset",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/isarray",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/jake",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/json5",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/jsonfile",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/jsonpointer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/leven",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/lodash",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/lodash.debounce",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/lru-cache",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/merge2",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/micromatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/micromatch/node_modules/picomatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/minimatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/node-releases",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/object-inspect",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/object-keys",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/object.assign",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/once",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/own-keys",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/path-is-absolute",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/picomatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/possible-typed-array-names",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/pretty-bytes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/queue-microtask",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/randombytes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/reflect.getprototypeof",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regenerate",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regenerate-unicode-properties",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regexp.prototype.flags",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regexpu-core",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regjsgen",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/regjsparser",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/require-from-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/reusify",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/rollup",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/run-parallel",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/safe-array-concat",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/safe-buffer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/safe-push-apply",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/safe-regex-test",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/semver",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/set-function-length",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/set-function-name",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/set-proto",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/side-channel",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/side-channel-list",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/side-channel-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/side-channel-weakmap",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/smob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/source-list-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/source-map-support",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/source-map-support/node_modules/source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/sourcemap-codec",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/stop-iteration-iterator",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/string.prototype.matchall",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/string.prototype.trim",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/string.prototype.trimend",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/string.prototype.trimstart",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/stringify-object",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/strip-comments",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/temp-dir",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/tempy",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/tempy/node_modules/type-fest",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/terser",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/terser/node_modules/commander",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/to-regex-range",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/typed-array-buffer",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/typed-array-byte-length",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/typed-array-byte-offset",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/typed-array-length",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unbox-primitive",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unicode-canonical-property-names-ecmascript",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unicode-match-property-ecmascript",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unicode-match-property-value-ecmascript",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unicode-property-aliases-ecmascript",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/unique-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/universalify",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/upath",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/update-browserslist-db",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/webpack-sources",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/webpack-sources/node_modules/source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/which-boxed-primitive",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/which-builtin-type",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/which-collection",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/which-typed-array",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-background-sync",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-broadcast-update",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@rollup/plugin-babel",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@rollup/plugin-babel/node_modules/@rollup/pluginutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@rollup/plugin-node-resolve",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@rollup/plugin-replace",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@rollup/plugin-replace/node_modules/@rollup/pluginutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/@types/estree",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/ajv",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/estree-walker",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/fs-extra",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/glob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/json-schema-traverse",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/magic-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/picomatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-build/node_modules/source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-cacheable-response",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-core",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-expiration",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-google-analytics",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-navigation-preload",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-precaching",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-range-requests",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-recipes",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-routing",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-strategies",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-streams",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-sw",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@rollup/plugin-babel",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@rollup/plugin-babel/node_modules/@rollup/pluginutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@rollup/plugin-node-resolve",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@rollup/plugin-replace",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@rollup/plugin-replace/node_modules/@rollup/pluginutils",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/@types/estree",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/ajv",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/estree-walker",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/fs-extra",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/glob",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/json-schema-traverse",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/magic-string",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/picomatch",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/source-map",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-webpack-plugin/node_modules/workbox-build",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/workbox-window",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/wrappy",
+      "metadata_fields": [
+        "dev"
+      ]
+    },
+    {
+      "package": "node_modules/yallist",
+      "metadata_fields": [
+        "dev"
+      ]
+    }
+  ],
+  "source_files": [
+    "frontend/nextjs/package-lock.json",
+    "frontend/nextjs/package.json"
+  ]
+}

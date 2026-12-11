@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-10-26T09:50:56.871170+00:00",
+  "base": "7b437102b60fe9b36e8aecdf751e8336d321d356",
+  "previous_pr_head": "1e8831022b3cd6cf38fc30bc1faa1630c2b99bfc",
+  "head": "8116caf17a22e86fbd73f74f015999ece9a827ba",
+  "before": {
+    "environment": {
+      "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+      "source": "E:\\zcode-PR\\work\\tortoise2307-before-20261026\\tortoise\\migrations\\graph.py",
+      "versions": {
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.4.0",
+        "coverage": "7.17.0",
+        "aiosqlite": "0.22.1",
+        "pypika-tortoise": "0.6.5"
+      }
+    },
+    "summary": "1 failed, 318 passed, 6 skipped, 3 warnings in 18.28s",
+    "coverage_log": {
+      "kind": "local",
+      "ref": "contributions/evidence/tortoise-2307-20261026-before-coverage.log",
+      "sha256": "a341bdab3055834bc6536487c83b1fe880b1288af56e690c0a35c84e470967bc"
+    },
+    "coverage_exit_code": 0
+  },
+  "after": {
+    "environment": {
+      "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+      "source": "E:\\zcode-PR\\work\\tortoise-2307-20261026\\tortoise\\migrations\\graph.py",
+      "versions": {
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.4.0",
+        "coverage": "7.17.0",
+        "aiosqlite": "0.22.1",
+        "pypika-tortoise": "0.6.5"
+      }
+    },
+    "summary": "319 passed, 6 skipped, 3 warnings in 16.63s",
+    "coverage_log": {
+      "kind": "local",
+      "ref": "contributions/evidence/tortoise-2307-20261026-after-coverage.log",
+      "sha256": "d13069107fca0d096b85a00f3913e209f5f602086c9bae60e5aaf81a532b8e39"
+    },
+    "coverage_exit_code": 0
+  },
+  "manual_conflict_files": [
+    "CHANGELOG.rst"
+  ],
+  "pr_diff_files": [
+    "CHANGELOG.rst",
+    "tests/migrations/test_migration_graph.py",
+    "tortoise/migrations/graph.py"
+  ],
+  "limitations": [
+    "Local verification used Windows and SQLite. PostgreSQL, MySQL, MSSQL, Linux CI, and the full make check were not rerun."
+  ]
+}

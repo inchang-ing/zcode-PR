@@ -1,0 +1,752 @@
+{
+  "observed_at": "2026-12-02T13:37:21.823Z",
+  "issue": {
+    "url": "https://github.com/deepset-ai/haystack/issues/13701",
+    "state": "open",
+    "title": "PipelineStreamHandle.aclose swallows the caller’s request timeout",
+    "assignees": [
+      "anakin87"
+    ],
+    "labels": [],
+    "comments": [],
+    "timeline": [
+      {
+        "event": "assigned",
+        "assignee": "anakin87",
+        "actor": "github-actions[bot]",
+        "created_at": "2026-11-11T18:11:46Z"
+      }
+    ]
+  },
+  "pull_request": {
+    "url": "https://github.com/deepset-ai/haystack/pull/13703",
+    "head": "04734bacc43aa4b3b1f12a225722e2525dd82bcb",
+    "human_notes": [
+      {
+        "url": "https://github.com/deepset-ai/haystack/pull/13703#discussion_r4585741084",
+        "author": "its-amann",
+        "body": "if the caller gets cancelled while waiting here, nobody ever reads the pipeline task's outcome, so a cleanup that fails later (component close raising after the cancel) ends up logged as \"Task exception was never retrieved\". the old wait_for path awaited it so this didn't happen. a done callback covers both the caller cancel and the timeout path:\n\n```suggestion\n        if not self._task.done():\n            # retrieve a late cleanup failure even if this caller stops waiting first\n            self._task.add_done_callback(lambda task: task.cancelled() or task.exception())\n            self._task.cancel()\n```\n\nfixed this plus a test in this commit, you can just cherry pick it instead of redoing it: https://github.com/its-amann/haystack/commit/478524c76cb641c2f1879406b13943db82a626ac\n"
+      },
+      {
+        "url": "https://github.com/deepset-ai/haystack/pull/13703#pullrequestreview-6012087040",
+        "author": "ptimizeroracle",
+        "body": "ran main's `pipeline.py` with this `aclose()` swapped in, on py 3.11 and 3.12. the issue case now raises `TimeoutError`, and a cleanup that swallows the second cancel no longer stretches `aclose()` to 3.0s, it returns at 1.0s.\n\none change on the caller-cancel path: `asyncio.wait` does not cancel what it waits on, so when the caller is cancelled the pipeline task never gets the second cancel. with a component whose cleanup awaits something that never resolves, the task is still pending 10s later (main interrupts it right away, the timeout path at 1s). the new tests end with `release.set()`, which hides it. re-arming the bound before re-raising fixed it in my run:\n\n```python\nexcept asyncio.CancelledError:\n    self._task.get_loop().call_later(self._CLEANUP_TIMEOUT_SECONDS, self._task.cancel)\n    raise\n```\n\nwith that, the stream tests, the 2 new ones and a test for this pass (23 passed).\n\n(ai-assisted, checked by me)\n"
+      }
+    ],
+    "other_notes": [
+      {
+        "url": "https://github.com/deepset-ai/haystack/pull/13703#issuecomment-6803632107",
+        "author": "vercel[bot]"
+      },
+      {
+        "url": "https://github.com/deepset-ai/haystack/pull/13703#issuecomment-6803826234",
+        "author": "github-actions[bot]"
+      }
+    ]
+  },
+  "collision": {
+    "matching_pr_search": [
+      13703
+    ],
+    "open_file_scan": [
+      {
+        "number": 14044,
+        "title": "feat: `FallbackChatGenerator` - add fallback for filtered or incomplete responses",
+        "url": "https://github.com/deepset-ai/haystack/pull/14044",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14042,
+        "title": "fix: keep omitted optional variables undefined in PromptBuilder and ChatPromptBuilder",
+        "url": "https://github.com/deepset-ai/haystack/pull/14042",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14039,
+        "title": "Fix malformed CSV parsing in row mode",
+        "url": "https://github.com/deepset-ai/haystack/pull/14039",
+        "overlap": [],
+        "count": 5,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14037,
+        "title": "fix: honor split_threshold in sentence-aware word splitting",
+        "url": "https://github.com/deepset-ai/haystack/pull/14037",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14031,
+        "title": "feat: add OpenAIModerationHook",
+        "url": "https://github.com/deepset-ai/haystack/pull/14031",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14029,
+        "title": "fix: name a failing tool output handler that has no __name__",
+        "url": "https://github.com/deepset-ai/haystack/pull/14029",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14021,
+        "title": "fix: raise SerializationError for functools.partial in serialize_callable",
+        "url": "https://github.com/deepset-ai/haystack/pull/14021",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14020,
+        "title": "docs: make MarkdownToDocument examples runnable",
+        "url": "https://github.com/deepset-ai/haystack/pull/14020",
+        "overlap": [],
+        "count": 2,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14019,
+        "title": "fix(pipeline): enforce the run limit for batched async components",
+        "url": "https://github.com/deepset-ai/haystack/pull/14019",
+        "overlap": [
+          "haystack/core/pipeline/pipeline.py"
+        ],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 14011,
+        "title": "feat: add extract_metadata option to HTMLToDocument",
+        "url": "https://github.com/deepset-ai/haystack/pull/14011",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13999,
+        "title": "fix: apply empty argument replacement in BlockingConfirmationStrategy",
+        "url": "https://github.com/deepset-ai/haystack/pull/13999",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13998,
+        "title": "fix: allow JSON response formats with non-strict OpenAI tools",
+        "url": "https://github.com/deepset-ai/haystack/pull/13998",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13997,
+        "title": "fix: show tool params as plain text in HITL console confirmation UIs",
+        "url": "https://github.com/deepset-ai/haystack/pull/13997",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13995,
+        "title": "fix: keep LinkContentFetcher's timeout off the connection-pool wait",
+        "url": "https://github.com/deepset-ai/haystack/pull/13995",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13994,
+        "title": "fix: accept an empty runtime tool list in Agent",
+        "url": "https://github.com/deepset-ai/haystack/pull/13994",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13993,
+        "title": "feat: add opt-in bounded concurrency to `LLMEvaluator.run_async`",
+        "url": "https://github.com/deepset-ai/haystack/pull/13993",
+        "overlap": [],
+        "count": 7,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13992,
+        "title": "fix: preserve variadic sockets in SuperComponent",
+        "url": "https://github.com/deepset-ai/haystack/pull/13992",
+        "overlap": [],
+        "count": 11,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13986,
+        "title": "fix: keep token_usage total_tokens complete across usage conventions",
+        "url": "https://github.com/deepset-ai/haystack/pull/13986",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13980,
+        "title": "fix: avoid deepcopy of live State when injecting tool arguments",
+        "url": "https://github.com/deepset-ai/haystack/pull/13980",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13973,
+        "title": "fix: honor encoding on JSONConverter sources",
+        "url": "https://github.com/deepset-ai/haystack/pull/13973",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13959,
+        "title": "fix: keep the text of tables nested in DOCX table cells",
+        "url": "https://github.com/deepset-ai/haystack/pull/13959",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13955,
+        "title": "fix: name document and field in metadata filter errors",
+        "url": "https://github.com/deepset-ai/haystack/pull/13955",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13951,
+        "title": "docs: add Harness Optimizer Agent page to Agent Pack docs",
+        "url": "https://github.com/deepset-ai/haystack/pull/13951",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13950,
+        "title": "fix: write non-dict tool results to state when outputs_to_state has no source",
+        "url": "https://github.com/deepset-ai/haystack/pull/13950",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13940,
+        "title": "fix: validate embedding_similarity_function in InMemoryDocumentStore",
+        "url": "https://github.com/deepset-ai/haystack/pull/13940",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13936,
+        "title": "fix: handle NaN meta values as missing in MetaFieldRanker",
+        "url": "https://github.com/deepset-ai/haystack/pull/13936",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13934,
+        "title": "fix: handle non-list statements in FaithfulnessEvaluator",
+        "url": "https://github.com/deepset-ai/haystack/pull/13934",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13908,
+        "title": "fix(validators): recover from malformed function calls",
+        "url": "https://github.com/deepset-ai/haystack/pull/13908",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13904,
+        "title": "fix: keep LLMEvaluator meta aligned with results",
+        "url": "https://github.com/deepset-ai/haystack/pull/13904",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13889,
+        "title": "fix: let FallbackChatGenerator skip children that fail to warm up",
+        "url": "https://github.com/deepset-ai/haystack/pull/13889",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13888,
+        "title": "fix(MarkdownHeaderSplitter): handle page_number=None and headers following page breaks (#13885, #13883)",
+        "url": "https://github.com/deepset-ai/haystack/pull/13888",
+        "overlap": [],
+        "count": 2,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13870,
+        "title": "fix: write date-only XLSX cells without a midnight time",
+        "url": "https://github.com/deepset-ai/haystack/pull/13870",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13868,
+        "title": "fix: keep closing tools, hooks and generators after one close raises",
+        "url": "https://github.com/deepset-ai/haystack/pull/13868",
+        "overlap": [],
+        "count": 21,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13862,
+        "title": "fix: keep trailing whitespace when splitting text into sentences",
+        "url": "https://github.com/deepset-ai/haystack/pull/13862",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13856,
+        "title": "fix(routers): normalize MIME types during routing",
+        "url": "https://github.com/deepset-ai/haystack/pull/13856",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13834,
+        "title": "fix: split Chinese and Japanese sentences at full-width terminators in DocumentSplitter",
+        "url": "https://github.com/deepset-ai/haystack/pull/13834",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13807,
+        "title": "fix: locate repeated overlapping custom splits in source order",
+        "url": "https://github.com/deepset-ai/haystack/pull/13807",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13789,
+        "title": "fix: serialize pydantic models in JSON mode in pipeline snapshots",
+        "url": "https://github.com/deepset-ai/haystack/pull/13789",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13756,
+        "title": "fix(components): keep template inputs reassigned by self-referencing {% set %}",
+        "url": "https://github.com/deepset-ai/haystack/pull/13756",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13752,
+        "title": "fix: keep statements that share a line in one PythonCodeSplitter chunk",
+        "url": "https://github.com/deepset-ai/haystack/pull/13752",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13749,
+        "title": "fix: warm only active MultiRetriever backends",
+        "url": "https://github.com/deepset-ai/haystack/pull/13749",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13721,
+        "title": "fix: preserve Unicode in recursive token splitting",
+        "url": "https://github.com/deepset-ai/haystack/pull/13721",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13707,
+        "title": "fix: close remaining pipeline components when one close() fails",
+        "url": "https://github.com/deepset-ai/haystack/pull/13707",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13703,
+        "title": "fix: propagate caller cancellation from PipelineStreamHandle.aclose()",
+        "url": "https://github.com/deepset-ai/haystack/pull/13703",
+        "overlap": [
+          "haystack/core/pipeline/pipeline.py",
+          "test/core/pipeline/test_async_pipeline_stream.py"
+        ],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13690,
+        "title": "fix(tools): keep dataclass default factories lazy",
+        "url": "https://github.com/deepset-ai/haystack/pull/13690",
+        "overlap": [],
+        "count": 6,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13618,
+        "title": "fix: raise FilterError for incomparable document values in range filters",
+        "url": "https://github.com/deepset-ai/haystack/pull/13618",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13592,
+        "title": "docs: correct MarkdownHeaderSplitter content exception types",
+        "url": "https://github.com/deepset-ai/haystack/pull/13592",
+        "overlap": [],
+        "count": 1,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13588,
+        "title": "docs: make the docs site readable by AI agents",
+        "url": "https://github.com/deepset-ai/haystack/pull/13588",
+        "overlap": [],
+        "count": 8,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13568,
+        "title": "docs: remove dead Haystack 1.x docs ZIP links and fix template example link",
+        "url": "https://github.com/deepset-ai/haystack/pull/13568",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13529,
+        "title": "fix: reject positional-only tool parameters at creation",
+        "url": "https://github.com/deepset-ai/haystack/pull/13529",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13485,
+        "title": "fix: always detect CSV files as text/csv on Windows",
+        "url": "https://github.com/deepset-ai/haystack/pull/13485",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13445,
+        "title": "docs: add VLLMSparseTextEmbedder and VLLMSparseDocumentEmbedder pages",
+        "url": "https://github.com/deepset-ai/haystack/pull/13445",
+        "overlap": [],
+        "count": 8,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13414,
+        "title": "fix: drain document tasks when asynchronous embedding splitting fails",
+        "url": "https://github.com/deepset-ai/haystack/pull/13414",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13310,
+        "title": "fix: keep literal N/A and NULL cells in CSVDocumentSplitter",
+        "url": "https://github.com/deepset-ai/haystack/pull/13310",
+        "overlap": [],
+        "count": 4,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13304,
+        "title": "fix: support typing.Annotated in type serialization",
+        "url": "https://github.com/deepset-ai/haystack/pull/13304",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13239,
+        "title": "feat: support a per-run store via hook_context in ToolResultOffloadCompactor",
+        "url": "https://github.com/deepset-ai/haystack/pull/13239",
+        "overlap": [],
+        "count": 11,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13164,
+        "title": "fix: read content controls in DOCXToDocument",
+        "url": "https://github.com/deepset-ai/haystack/pull/13164",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13093,
+        "title": "feat: support runtime progress bar overrides",
+        "url": "https://github.com/deepset-ai/haystack/pull/13093",
+        "overlap": [],
+        "count": 15,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 13025,
+        "title": "fix: CSVToDocument row mode handles CR-separated CSV input",
+        "url": "https://github.com/deepset-ai/haystack/pull/13025",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 12982,
+        "title": "fix: support Pydantic Field in Annotated tool parameters",
+        "url": "https://github.com/deepset-ai/haystack/pull/12982",
+        "overlap": [],
+        "count": 3,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 12796,
+        "title": "fix: drain sibling tasks when an async tool is cancelled",
+        "url": "https://github.com/deepset-ai/haystack/pull/12796",
+        "overlap": [],
+        "count": 5,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      },
+      {
+        "number": 12772,
+        "title": "fix: preserve literal NA values in CSVDocumentCleaner",
+        "url": "https://github.com/deepset-ai/haystack/pull/12772",
+        "overlap": [],
+        "count": 5,
+        "error": false,
+        "keys": [
+          "filenames"
+        ]
+      }
+    ],
+    "same_file_non_overlap": {
+      "filename": "haystack/core/pipeline/pipeline.py",
+      "patch": "@@ -1033,7 +1033,8 @@ async def process_results():\n                                 # alone), or DEFER (waiting for more inputs - we only schedule it once it becomes\n                                 # READY).\n                                 break\n-                            priority_queue.pop()\n+                            # Apply the same run limit to the rest of the batch as to its first component.\n+                            self._get_next_runnable_component(priority_queue, component_visits)\n                             self._schedule_component(\n                                 component_name=peek_name,\n                                 inputs=inputs,"
+    },
+    "stream_sibling": {
+      "number": 13702,
+      "merged_at": "2026-12-01T15:25:54Z",
+      "changed_scope": "stream() sentinel delivery"
+    }
+  },
+  "upstream_main": "602a49b12ce21311effebc1e2dd54e880bded842",
+  "local_prospective_merge_tree": "b1981430877b8c84b8d79b04abd23634c28b843a"
+}

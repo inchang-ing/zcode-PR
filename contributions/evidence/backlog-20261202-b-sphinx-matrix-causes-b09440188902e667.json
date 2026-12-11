@@ -1,0 +1,245 @@
+{
+  "observed_at": "2026-12-02 13:56:32 UTC",
+  "failed_jobs": [
+    {
+      "id": 134300561044,
+      "name": "Python 3.13t (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300561044",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:47.9949398Z [gw1] [ 23%] FAILED tests/test_builders/test_build_linkcheck.py::test_linkcheck_case_sensitivity[case_insensitive_pattern1-working-working-working] ",
+        "2026-11-17T19:20:23.9694485Z [gw2] [ 73%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:21:06.5975537Z FAILED tests/test_builders/test_build_linkcheck.py::test_linkcheck_case_sensitivity[case_insensitive_pattern1-working-working-working] - AssertionError: assert 'timeout' == 'working'",
+        "2026-11-17T19:21:06.5978928Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560661,
+      "name": "Python 3.15 (Docutils 0.22)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560661",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:07.8505111Z [gw2] [ 75%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:26.5314189Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560638,
+      "name": "Python 3.15t (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560638",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:45.1970366Z [gw2] [ 76%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:20:09.7889235Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560563,
+      "name": "Python 3.15t (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560563",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:20:22.2248021Z [gw2] [ 79%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:20:38.2909482Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560561,
+      "name": "Python 3.14 (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560561",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:32.8391793Z [gw2] [ 87%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:46.7453613Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560524,
+      "name": "Python 3.14t (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560524",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:08.5985724Z [gw2] [ 73%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:29.4933807Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560421,
+      "name": "Python 3.13t (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560421",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:47.6287490Z [gw2] [ 74%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:20:27.5057952Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560419,
+      "name": "Python 3.14t (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560419",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:07.9673620Z [gw2] [ 72%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:25.5507353Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560408,
+      "name": "Python 3.13 (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560408",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:17.5978792Z [gw3] [ 78%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:43.7416399Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560393,
+      "name": "Python 3.14 (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560393",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:42.8446600Z [gw2] [ 87%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:55.6257469Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560352,
+      "name": "Python 3.15 (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560352",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:25.4828340Z [gw2] [ 81%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:48.4968015Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560299,
+      "name": "Docutils HEAD",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560299",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:12.4512582Z [gw2] [ 76%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:33.3417604Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300560201,
+      "name": "Python 3.16 (Docutils 0.21)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560201",
+      "read_error": false,
+      "neato_missing": false,
+      "openssl_missing": false,
+      "failed_tests": [],
+      "package_setup_errors": [
+        "2026-11-17T19:18:22.0635362Z   PYTHONDEVMODE: 1",
+        "2026-11-17T19:18:23.3370052Z   PYTHONDEVMODE: 1",
+        "2026-11-17T19:18:23.3548878Z   PYTHONDEVMODE: 1",
+        "2026-11-17T19:20:10.5702147Z E: Failed to fetch https://ppa.launchpadcontent.net/deadsnakes/nightly/ubuntu/pool/main/p/python3.16/python3.16-dev_3.16.0%7ea2-92-g5e18bfcf3e-1%2bresolute1_amd64v3.deb  503  Service Unavailable [IP: 185.125.189.187 443]",
+        "2026-11-17T19:20:10.5703277Z E: Failed to fetch https://ppa.launchpadcontent.net/deadsnakes/nightly/ubuntu/pool/main/p/python3.16/python3.16-venv_3.16.0%7ea2-92-g5e18bfcf3e-1%2bresolute1_amd64v3.deb  503  Service Unavailable [IP: 185.125.189.187 443]",
+        "2026-11-17T19:20:10.5704081Z E: Unable to fetch some archives, maybe run apt update or try with --fix-missing?"
+      ]
+    },
+    {
+      "id": 134300560157,
+      "name": "Python 3.16 (Docutils 0.22)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560157",
+      "read_error": false,
+      "neato_missing": false,
+      "openssl_missing": false,
+      "failed_tests": [],
+      "package_setup_errors": [
+        "2026-11-17T19:18:05.6824480Z   PYTHONDEVMODE: 1",
+        "2026-11-17T19:18:31.2938931Z W: Failed to fetch https://ppa.launchpadcontent.net/deadsnakes/nightly/ubuntu/dists/resolute/InRelease  503  Service Unavailable [IP: 185.125.189.186 443]",
+        "2026-11-17T19:18:31.9373776Z E: Unable to locate package python3.16-dev",
+        "2026-11-17T19:18:31.9374268Z E: Couldn't find any package by glob 'python3.16-dev'",
+        "2026-11-17T19:18:31.9374661Z E: Couldn't find any package by regex 'python3.16-dev'",
+        "2026-11-17T19:18:31.9375694Z E: Unable to locate package python3.16-venv",
+        "2026-11-17T19:18:31.9376065Z E: Couldn't find any package by glob 'python3.16-venv'",
+        "2026-11-17T19:18:31.9376475Z E: Couldn't find any package by regex 'python3.16-venv'"
+      ]
+    },
+    {
+      "id": 134300560131,
+      "name": "Python 3.15 (Docutils 0.23)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300560131",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:12.1106675Z [gw2] [ 86%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:25.8024429Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300559944,
+      "name": "Oldest supported",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300559944",
+      "read_error": false,
+      "neato_missing": true,
+      "openssl_missing": false,
+      "failed_tests": [
+        "2026-11-17T19:19:08.1524403Z [gw2] [ 75%] FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html ",
+        "2026-11-17T19:19:31.2554374Z FAILED tests/test_extensions/test_ext_graphviz.py::test_graphviz_png_html - assert None"
+      ]
+    },
+    {
+      "id": 134300559831,
+      "name": "Python 3.16 (free-threaded)",
+      "url": "https://github.com/sphinx-doc/sphinx/actions/runs/44157074741/job/134300559831",
+      "read_error": false,
+      "neato_missing": false,
+      "openssl_missing": false,
+      "failed_tests": [],
+      "package_setup_errors": [
+        "2026-11-17T19:18:32.6907950Z E: Couldn't find any package by glob 'python3.16-dev'",
+        "2026-11-17T19:18:32.6908663Z E: Couldn't find any package by regex 'python3.16-dev'",
+        "2026-11-17T19:18:32.6910132Z E: Unable to locate package python3.16-venv",
+        "2026-11-17T19:18:32.6910731Z E: Couldn't find any package by glob 'python3.16-venv'",
+        "2026-11-17T19:18:32.6911355Z E: Couldn't find any package by regex 'python3.16-venv'",
+        "2026-11-17T19:18:32.6911946Z E: Unable to locate package python3.16-nogil",
+        "2026-11-17T19:18:32.6912529Z E: Couldn't find any package by glob 'python3.16-nogil'",
+        "2026-11-17T19:18:32.6913165Z E: Couldn't find any package by regex 'python3.16-nogil'"
+      ]
+    }
+  ],
+  "additional_directly_inspected": [
+    {
+      "id": 134300560337,
+      "cause": "Graphviz14.1.2 lacks neato plugin, reproduces at base035 and CImerge46e with shared environment."
+    },
+    {
+      "id": 134300560016,
+      "cause": "OpenSSL3.3.0 symbol missing before pytest collection in LaTeX container."
+    }
+  ],
+  "limitations": [
+    "Three Python3.16 setup failures occur before tests; no inference that their whole test matrix passes.",
+    "One 3.13t job additionally times out in linkcheck; original base workflow showed the same named linkcheck timeout, but runner versions differ.",
+    "Only Graphviz plus34 typing cases were rerun in shared Linux environment."
+  ]
+}

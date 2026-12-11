@@ -1,0 +1,78 @@
+diff --git a/autogpt_platform/backend/backend/api/external/v1/routes.py b/autogpt_platform/backend/backend/api/external/v1/routes.py
+index a1ba9b1..35318e9 100644
+--- a/autogpt_platform/backend/backend/api/external/v1/routes.py
++++ b/autogpt_platform/backend/backend/api/external/v1/routes.py
+@@ -23,6 +23,7 @@ from backend.data.auth.api_key import APIKeyInfo
+ from backend.data.auth.base import APIAuthorizationInfo
+ from backend.data.block import BlockInput, CompletedBlockOutput
+ from backend.data.execution import ExecutionContext, ExecutionTrigger
++from backend.data.model import USER_TIMEZONE_NOT_SET
+ from backend.executor.direct_block_execution import (
+     DirectBlockExecutionBusyError,
+     DirectBlockExecutionLimitError,
+@@ -178,7 +179,11 @@ async def _run_direct_block(
+     # timezone, so blocks that depend on those get correct data.
+     execution_context = ExecutionContext(
+         user_id=auth.user_id,
+-        user_timezone=get_user_timezone_or_utc(user_timezone),
++        user_timezone=(
++            user_timezone
++            if user_timezone == USER_TIMEZONE_NOT_SET
++            else get_user_timezone_or_utc(user_timezone)
++        ),
+         organization_id=auth.organization_id,
+         team_id=auth.team_id_restriction,
+     )
+diff --git a/autogpt_platform/backend/backend/api/features/graph_executions/review/service.py b/autogpt_platform/backend/backend/api/features/graph_executions/review/service.py
+index f4428cc..84d61cf 100644
+--- a/autogpt_platform/backend/backend/api/features/graph_executions/review/service.py
++++ b/autogpt_platform/backend/backend/api/features/graph_executions/review/service.py
+@@ -36,7 +36,6 @@ from backend.data.human_review import (
+     has_pending_reviews_for_graph_exec,
+     process_all_reviews_for_execution,
+ )
+-from backend.data.model import USER_TIMEZONE_NOT_SET
+ from backend.data.user import get_user_by_id
+ from backend.data.workspace import get_or_create_workspace
+ from backend.executor.utils import add_graph_execution
+@@ -372,9 +371,7 @@ async def _resume(
+             execution_context=ExecutionContext(
+                 human_in_the_loop_safe_mode=settings.human_in_the_loop_safe_mode,
+                 sensitive_action_safe_mode=settings.sensitive_action_safe_mode,
+-                user_timezone=(
+-                    user.timezone if user.timezone != USER_TIMEZONE_NOT_SET else "UTC"
+-                ),
++                user_timezone=user.timezone,
+                 workspace_id=workspace.id,
+             ),
+             organization_id=organization_id,
+diff --git a/autogpt_platform/backend/backend/copilot/tools/helpers.py b/autogpt_platform/backend/backend/copilot/tools/helpers.py
+index ade05e7..23876a0 100644
+--- a/autogpt_platform/backend/backend/copilot/tools/helpers.py
++++ b/autogpt_platform/backend/backend/copilot/tools/helpers.py
+@@ -42,7 +42,11 @@ from backend.data.db_accessors import (
+ )
+ from backend.data.execution import ExecutionContext
+ from backend.data.expert_spend import add_weekly_spend
+-from backend.data.model import CredentialsFieldInfo, CredentialsMetaInput
++from backend.data.model import (
++    USER_TIMEZONE_NOT_SET,
++    CredentialsFieldInfo,
++    CredentialsMetaInput,
++)
+ from backend.executor.auto_credentials import (
+     MissingAutoCredentialsError,
+     acquire_auto_credentials,
+@@ -389,9 +393,9 @@ async def execute_block(
+         # get_user_by_id raises ValueError on missing user; fall back to UTC
+         # so an orphaned-session block call still runs instead of crashing.
+         try:
+-            user_timezone = get_user_timezone_or_utc(
+-                (await user_db().get_user_by_id(user_id)).timezone
+-            )
++            user_timezone = (await user_db().get_user_by_id(user_id)).timezone
++            if user_timezone != USER_TIMEZONE_NOT_SET:
++                user_timezone = get_user_timezone_or_utc(user_timezone)
+         except ValueError:
+             user_timezone = "UTC"
+ 

@@ -1,0 +1,18 @@
+{
+  "started": "2026-12-03T02:51:44.937861+00:00",
+  "finished": "2026-12-03T02:51:55.425759+00:00",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "command": [
+    "D:/python/python.exe",
+    "-S",
+    "E:/zcode-PR/tools/repo_capacity.py",
+    "check",
+    "anthropics/anthropic-sdk-python"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 0,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "{\"allowed\": true, \"reason\": \"同仓现有 OPEN 少于 2 个；提交前仍须实时核验\", \"count\": 0, \"status\": \"ALLOW\"}\n",
+  "stderr_tail": ""
+}

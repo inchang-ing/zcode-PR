@@ -1,0 +1,28 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "filenames": [
+      "scripts/integration_registry/registry.yaml",
+      "supported_versions.json",
+      "tests/contrib/anthropic/test_anthropic.py",
+      "tests/contrib/anthropic/test_anthropic_llmobs.py",
+      "tests/contrib/anthropic/utils.py",
+      "tests/requirements_locks/1e28bfe0bda0.txt",
+      "tests/requirements_locks/1e393ee6675f.txt",
+      "tests/requirements_locks/36e42117612f.txt",
+      "tests/requirements_locks/4b30fbc0229f.txt",
+      "tests/requirements_locks/4d6d401fc32e.txt",
+      "tests/requirements_locks/4f5b5edb4ab8.txt",
+      "tests/requirements_locks/65dc301ce378.txt",
+      "tests/requirements_locks/95857972cb3e.txt",
+      "tests/requirements_locks/b35d00cc87a3.txt",
+      "tests/requirements_locks/e755790ca0d3.txt"
+    ]
+  },
+  "isError": false
+}

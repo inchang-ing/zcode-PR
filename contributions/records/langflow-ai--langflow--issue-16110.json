@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "langflow-ai--langflow--issue-16110",
+  "repo": "langflow-ai/langflow",
+  "issue": 16110,
+  "pr": 16113,
+  "title": "Preserve graph edge insertion order across processes",
+  "kind": "bug",
+  "problem_type": "nondeterminism",
+  "approach": "ordered-deduplication",
+  "created_at": "2026-11-03T07:56:31+00:00",
+  "policy": {
+    "status": "unverified",
+    "checked_at": null,
+    "summary": "",
+    "sources": []
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-04T14:08:29+00:00",
+    "summary": "原报告者Mart22052006于2026-11-02T23:47:16Z先开#16111，我方#16113晚约8小时；方案与目标实质重复，不再发布。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/langflow-ai/langflow/pull/16111"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/langflow-ai/langflow/issues/16110"
+      }
+    ]
+  },
+  "verification": {
+    "status": "unverified",
+    "case": "",
+    "summary": "局部返工证据已保存：最终SHA下真实Graph五个seed通过，Ruff/format通过；该补丁未发布。完整证据见provenance，未补造缺失运行时间字段。",
+    "method": "regression",
+    "base_commit": null,
+    "before": null,
+    "after": null
+  },
+  "feedback": {
+    "checked_at": null,
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "duplicate",
+    "summary": "用户明确同意后，本轮于2026-11-04T14:05:45Z关闭我方重复PR；本地d1c2c6f、分支与5-seed/Ruff日志保留，未推送。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/langflow-ai/langflow/pull/16111"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/langflow-ai/langflow/pull/16113"
+      }
+    ]
+  },
+  "next_actions": [],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/langflow-16113-20261104-result.json",
+      "sha256": "f998f82af5d3650bfb3a317eaa9c8293532281956f56ecf278d8f11d5cb7f66f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/langflow-16113-20261104-collision.json",
+      "sha256": "cb8ff7dea234d0600fbfa9a086b6f56182acbadc0c3d5494f3c4ff1135692e37"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/langflow-16113-20261104-ruff-before.log",
+      "sha256": "d377d584b4ece06de73038cceb2ca0719a3e19cf3636523b753e48d8fb27a7b7"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/langflow-16113-20261104-ruff-after.log",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/langflow-16113-20261104-seed-tests.log",
+      "sha256": "d9e4ce5a686ab656d38cda30e76a441fb25841816a1b6aaed94a001fbcc26ac8"
+    }
+  ]
+}

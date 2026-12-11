@@ -1,0 +1,13 @@
+3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+E:\zcode-PR\work\backlog-20261105\xarray-11759\xarray\__init__.py
+E:\zcode-PR\work\backlog-20261105\xarray-deps\dask\__init__.py
+2.5.4
+................................................................         [100%]
+============================== warnings summary ===============================
+..\..\..\.venv-dask\Lib\site-packages\_pytest\config\__init__.py:1464
+  E:\zcode-PR\.venv-dask\Lib\site-packages\_pytest\config\__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 3843 deselected, 1 warning in 8.24s

@@ -1,0 +1,2 @@
+command_exit=137
+tee_exit=0

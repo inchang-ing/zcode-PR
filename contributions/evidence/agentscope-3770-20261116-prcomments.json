@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "comments": [],
+    "url": "https://github.com/agentscope-ai/agentscope/pull/3770",
+    "title": "agentscope-ai/agentscope PR #3770 comments",
+    "display_url": "https://github.com/agentscope-ai/agentscope/pull/3770",
+    "display_title": "agentscope-ai/agentscope PR #3770 comments"
+  },
+  "isError": false
+}

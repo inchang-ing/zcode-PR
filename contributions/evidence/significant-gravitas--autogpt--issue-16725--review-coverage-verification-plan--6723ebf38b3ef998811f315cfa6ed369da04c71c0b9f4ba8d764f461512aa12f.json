@@ -1,0 +1,53 @@
+{
+  "prepared_at": "2026-11-16T12:12:51.335359+00:00",
+  "source_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "actual_failed_attempt": {
+    "log": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-diagnostic-evidence\\final\\focused-timezone.log",
+    "log_sha256": "04f6927e43db58d6ed86382a5c2f723d5a851f13da2d79b2efcce503888af659",
+    "exit_codes": "command_exit=137\ntee_exit=0\n",
+    "observed": "35 PASSED result lines ending at100%, then only a blank line. No final pytest summary, JUnit or coverage report exists. Process killed, exit137. This is not a successful test run."
+  },
+  "evidence": {
+    "ci_versions": {
+      "coverage": "7.13.5",
+      "pytest-cov": "7.1.0"
+    },
+    "official_source_excerpts": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-review\\coverage-primary-source-excerpts.json",
+    "source_urls": [
+      "https://github.com/coveragepy/coveragepy/blob/7.13.5/coverage/control.py",
+      "https://github.com/coveragepy/coveragepy/blob/7.13.5/coverage/inorout.py",
+      "https://github.com/coveragepy/coveragepy/blob/7.13.5/coverage/python.py",
+      "https://github.com/coveragepy/coveragepy/blob/7.13.5/coverage/report_core.py",
+      "https://github.com/pytest-dev/pytest-cov/blob/v7.1.0/src/pytest_cov/engine.py",
+      "https://github.com/pytest-dev/pytest-cov/blob/v7.1.0/src/pytest_cov/plugin.py"
+    ],
+    "tracked_backend_python_files": 3489,
+    "tracked_backend_python_bytes": 41883653,
+    "extent_limit": "Tracked-file count is an upper-bound inventory, not a measured count of coverage files. Coverage discovers importable files and applies three configured eval omissions."
+  },
+  "assessment": {
+    "plausible": "Full-backend post-test collection/reporting can require broad source discovery plus parsing/branch analysis. pytest-cov performs finish(stop/save/load/combine) after runtestloop, then an initial cov.report(total) before report heading. Requested term/xml/json generate further analyses; coverage7.13.5 _analyze and file-reporter caches retain only one item. Therefore no output after100% does not rule out expensive reporting.",
+    "not_proven": "No actual post-test Python stack, CPU profile or per-phase timing from the killed attempt identifies coverage analysis as the137 cause. Save/combine, fixture/session teardown or another finalizer remain possible. No assertion that3489 files actually consumed150 seconds."
+  },
+  "minimal_real_plan": [
+    {
+      "step": 1,
+      "script": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-review\\verify-final-original17-no-cov.sh",
+      "purpose": "Get true exact-final RED-to-GREEN counterpart to original17-case baseline, without adding reporting cost.",
+      "unchanged_obligation": "Same five real test function selectors expand to the identical17 baseline parameter IDs; no skips, xfails or altered fixtures. Require exit0 plus actual JUnit17passed/0failed/error/skipped.",
+      "interpretation": "If it hangs, broad coverage reporting is not necessary for that hang; capture global stack and retain failure. A successful run can support only the17 regression after evidence."
+    },
+    {
+      "step": 2,
+      "script": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-review\\verify-final35-targeted-coverage.sh",
+      "purpose": "Keep all35 tests and branch instrumentation while limiting measured/report source to exactly all6 production modules changed by the complete PR.",
+      "unchanged_obligation": "All original17 plus the complete18-case time_blocks module; mandatory and fullsix obligations remain separate and are not replaced.",
+      "report_selection": "Only JSON is requested. This removes repeated term and XML report generation, but pytest-cov still performs its initial total analysis and finish/save/combine.",
+      "acceptance": "Require real exit0, actual JUnit35passed/0errors/failures/skips, coverage meta.branch_coverage=true, exactly expected6 module files present, imported source path/SHA proof, and inspected added-line/branch outcomes. No whole-backend coverage claim.",
+      "interpretation": "Success only demonstrates this narrower measurement/report command completes. It is consistent with a broad reporting cost but does not alone identify the exact previous bottleneck."
+    }
+  ],
+  "optional_if_stage_location_needed": "Add a temporary external launcher that calls real pytest.main(args) and arms faulthandler.dump_traceback_later(30,repeat=True) around the entire invocation, including report/session exit. Do not patch backend, fixtures, clocks, sleeps, RPC, tests or pytest reporting hooks; preserve pytest return code and timeout status. This gives a real post-test stack whereas pytest faulthandler timer is scoped to tests.",
+  "full_six_limitation": "Retain all three bounded fullsix failures and exact missing-credentials node evidence. A targeted coverage success cannot be relabeled fullsix green or a successful entire diagnostic workflow.",
+  "actions": "Prepared local plan/command artifacts only. Did not run them, edit source/tests/workflow/PR/body, or change contribution verification.after from null."
+}

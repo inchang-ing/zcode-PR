@@ -1,0 +1,58 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issue": {
+      "url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+      "title": "[Bug]: WakeupDispatcher._loop: no reconnect or periodic drain; a silently dead subscription stops all run triggers",
+      "issue_number": 3753,
+      "body": "### Prerequisites\n\n- [x] I have searched the existing [issues](https://github.com/agentscope-ai/agentscope/issues) and [discussions](https://github.com/agentscope-ai/agentscope/discussions), and this is not a duplicate.\n- [x] This is a bug, not a usage question. (For questions, please use [Discussions](https://github.com/agentscope-ai/agentscope/discussions/new?category=general) instead.)\n\n### Background / Description\n\nA durable trigger queue backs run starts, and a wakeup pub/sub signal exists only to shorten latency: producers enqueue an entry durably and then publish a signal so the dispatcher drains the queue promptly. This works only as long as the dispatcher's subscription stays alive.\n\n`WakeupDispatcher._loop` subscribes once to the wakeup signal channel and drains the durable trigger queue only when a signal arrives. If that subscription silently stops yielding — a half-open connection, a broker-side pub/sub drop, or any end of the generator without an exception — the loop exits (or waits forever) and is never restarted. There is also no timer-driven drain independent of signals. Trigger entries keep accumulating in the durable queue, but nothing consumes them until the process restarts.\n\nThe affected code is `src/agentscope/app/_manager/_wakeup_dispatcher.py`:\n\n- `WakeupDispatcher._loop` — a one-shot `async for _signal in self._bus.subscribe(...)`. On an exception it logs a \"loop crashed\" message and returns; on a clean generator end it returns silently. Neither path resubscribes. No other task calls `_drain_and_dispatch` periodically.\n- `WakeupDispatcher._drain_and_dispatch` / `_dispatch_one` — invoked only from `_loop`'s per-signal body, plus the one startup drain in `__aenter__`.\n- `RedisMessageBus.subscribe` — yields broadcast payloads. An idle-read timeout is swallowed and polling continues, but a connection-level failure propagates out of the generator, and a half-open connection can simply block without raising.\n\nOn **v2.0.11** (`8af9d257`) this is the complete mechanism: one subscription, signal-driven drain, an initial drain at startup, and no reconnect.\n\nOn **official main** (`782bd43f`) `_loop` is still one-shot. A new `_fallback_loop` was added, but it only publishes to the *same* `wakeup_signal` channel periodically (and schedules queue recovery). Publishing to the same channel does not help when the subscriber's connection is silently dead: the `_loop` task has already ended (or is blocked), so nobody receives the periodic signal. `_fallback_loop` deliberately does not call `_drain_and_dispatch` itself, and there is still no forced resubscribe or loop supervision. The startup check in `__aenter__` only notices a dead loop during startup, not one that dies later.\n\nThe user-visible effect is that a request was accepted and durably queued, yet no run ever starts and no error is surfaced. Redis pub/sub does not retain messages for a disconnected subscriber, so every signal published during the gap is lost; the durable queue keeps accepting entries, but the only other drain point is `__aenter__` at process start, so the backlog clears only on a restart. The failure is silent — no error event and no \"not running\" indication that would prompt an operator to restart the process.\n\nExpected behavior: the subscription should be supervised, and durable entries should be drained on a timer as well as on signals. Specifically:\n\n- The subscription should be supervised: when it ends for any reason (exception, clean generator completion, or a detected dead connection), the dispatcher should resubscribe after a bounded backoff instead of abandoning the loop.\n- Independently of signal delivery, a periodic drain should run on a timer and call `_drain_and_dispatch`, so a lost pub/sub signal cannot indefinitely strand durable entries. Pub/sub is at-most-once; the durable queue is the source of truth and should be polled as a safety net.\n- The periodic drain and the signal-driven drain must not dispatch concurrently in a way that breaks the dispatcher's single-serial-consumer invariant. A per-process drain lock (or a single drain worker fed by both triggers) is sufficient.\n- A periodic drain is safe with respect to duplicate consumption because `queue_drain` removes entries atomically (XRANGE + XDEL in one Lua script); a timer-driven drain therefore cannot hand the same entry to two consumers. The remaining requirement is to serialize `_dispatch_one` calls, not to avoid draining off-signal.\n\n**Suggested fix:** Two independent safety nets, both small. First, supervise `_loop`: wrap the subscribe-and-drain body in a retry loop with bounded exponential backoff, treat both an exception and a normal generator exit as \"connection lost\", and resubscribe. Keep `on_ready` semantics for startup, but make readiness per-attempt (for example, a fresh event or a callback) so a resubscription after startup is still observable if desired. Second, add a periodic drain task: a retained background task calls `_drain_and_dispatch` every N seconds regardless of signals, serialized with the signal-driven path via an `asyncio.Lock` (or a single drain worker as the only caller) so the single-consumer spawn invariant is preserved. This second net covers the hard case where a subscription stops yielding without ever raising, where reconnect-on-exception alone would not fire. Optionally, add an active health check (periodic `PING` on the pub/sub connection, or a read deadline around the subscription poll) so a half-open connection is detected and turned into an exception that the supervisor can immediately retry; this is complementary to, not a replacement for, the periodic drain — a health check tells you the signal path is broken, while the periodic drain keeps correctness even before the check fires. The wakeup signal is already only a latency optimization, since the queue itself is durable and survives process restarts, which makes a signal-independent periodic drain a natural correctness backstop rather than a new design direction. The current code relies on the subscription staying alive forever, which a pub/sub channel cannot guarantee.\n\n\n### Error Messages\n\n```shell\nThere is no exception and no user-facing error. In the silent-death case the subscription generator simply stops yielding, so nothing is raised and nothing is logged. The only log path is the exception branch of `_loop`, which logs a \"loop crashed\" message and returns; a clean end of the subscription logs nothing at all. Because neither path is followed by a resubscribe or a timer-driven drain, no later message marks the dispatcher as dead, and no error event reaches the accepted-but-stalled request.\n```\n\n### Steps to Reproduce\n\nThe following harness uses a fake bus whose subscription completes its first delivery and then stops yielding *without raising* (a half-open connection). The dispatcher is started normally, then the subscription goes silent while a producer keeps enqueueing durable triggers.\n\n```python\nimport asyncio\n\nfrom agentscope.app._manager._wakeup_dispatcher import WakeupDispatcher\n\n\nclass HalfOpenBus:\n    \"\"\"Implements only what the dispatcher loop touches.\"\"\"\n\n    def __init__(self):\n        self.drain_calls = 0\n        self.published = 0\n\n    async def subscribe(self, key, *, on_ready=None):\n        if on_ready is not None:\n            on_ready()\n        yield {}                       # subscription looks alive once\n        await asyncio.Event().wait()   # then stops yielding, no exception\n\n    async def queue_drain(self, key, max_count=64):\n        self.drain_calls += 1\n        return []\n\n    async def publish(self, key, payload):\n        # Signals published after the subscription died go nowhere.\n        self.published += 1\n\n\nasync def main():\n    bus = HalfOpenBus()\n    # Storage / chat service / registry are not touched while the queue is empty.\n    dispatcher = WakeupDispatcher(bus, None, None, None)\n\n    async with dispatcher:\n        # Startup drain plus the first (and only) delivered signal.\n        await asyncio.sleep(0.1)\n        print(\"drains after startup:\", bus.drain_calls)   # 2\n\n        # Producers keep accepting requests, enqueueing durable entries and\n        # publishing signals; none of them reach the dispatcher.\n        await asyncio.sleep(35)                            # > main's fallback tick\n        print(\"drains after 35s:\", bus.drain_calls)        # still 2 on v2.0.11\n        print(\"signals published:\", bus.published)\n\n\nasyncio.run(main())\n```\n\nRun it with:\n\n```\npython repro.py\n```\n\nThis recipe targets v2.0.11. On main, `__aenter__` additionally starts queue-recovery work, so supply working storage/queue stubs (or exercise `_loop` directly) instead of the `None` placeholders above.\n\nExpected result (from code inspection): `drain_calls` does not increase after the subscription goes silent. On v2.0.11 no further drain is attempted at all; on main the periodic signal is published into the dead subscription and still produces no drain. A real producer's entry remains in the durable queue until the process restarts (where `__aenter__` performs one initial drain).\n\nNot executed; verified by code inspection against v2.0.11 (`8af9d257`) and the main snapshot (`782bd43f`). The synthetic recipe above was not run.\n\n\n### Environment\n\n- AgentScope Version: 2.0.11 (`8af9d257`)\n- Python Version: 3.11\n- OS: Linux\n- Version status: v2.0.11 (`8af9d257`) is affected, and the main snapshot `782bd43f` (2026-11-05) was verified by code inspection and still has the defect.",
+      "state": "open",
+      "user": {
+        "login": "llystar",
+        "name": "llystar",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/52446502?v=4",
+        "id": 52446502
+      },
+      "assignees": [
+        {
+          "login": "inchang-ing",
+          "name": "inchang-ing",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+          "id": 197932532
+        }
+      ],
+      "labels": [
+        {
+          "name": "Bug",
+          "color": "d73a4a",
+          "description": "Something doesn't work"
+        },
+        {
+          "name": "triage/confirmed",
+          "color": "d73a4a",
+          "description": "Verified: the reported defect exists"
+        }
+      ],
+      "milestone": null,
+      "state_reason": null,
+      "comments": 2,
+      "created_at": "2026-11-05T08:41:17Z",
+      "updated_at": "2026-11-05T10:19:13Z",
+      "closed_at": null,
+      "display_url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+      "display_title": "[Bug]: WakeupDispatcher._loop: no reconnect or periodic drain; a silently dead subscription stops all run triggers"
+    },
+    "url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+    "title": "[Bug]: WakeupDispatcher._loop: no reconnect or periodic drain; a silently dead subscription stops all run triggers",
+    "display_url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+    "display_title": "[Bug]: WakeupDispatcher._loop: no reconnect or periodic drain; a silently dead subscription stops all run triggers"
+  },
+  "isError": false
+}

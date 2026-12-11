@@ -1,0 +1,40 @@
+{
+  "url": "https://github.com/DataDog/dd-trace-py/pull/20873",
+  "observed_head": "ea97b4a0eedbeb3f90f4227920a8d9dd4250bcfc",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "commits": 1,
+  "changed_files": 3,
+  "additions": 82,
+  "deletions": 0,
+  "old_head": "3309440634c0f448a07fb8202d84499e1df5f255",
+  "backup": {
+    "branch": "codex/backup-dd20873-before-signing-20261116",
+    "sha": "3309440634c0f448a07fb8202d84499e1df5f255",
+    "verified_by": "git ls-remote --heads; both original backup and new PR branch matched exact SHAs"
+  },
+  "checks": [
+    {
+      "id": 133271062532,
+      "name": "devflow/mergegate",
+      "status": "in_progress",
+      "conclusion": null,
+      "title": "1 pending: 1 approval missing",
+      "summary": "Merge Gate status is pending",
+      "text": "- [x] All applicable commits are signed and verified\n  <sub>Digest: `0a982d0`</sub>\n- [x] All applicable files are owned properly\n  <sub>Digest: `0e503d4`</sub>\n- [ ] All required reviewers must approve this pull request before it can be merged. Learn more in [our FAQ](https://datadoghq.atlassian.net/wiki/spaces/DEVX/pages/5540774144/Troubleshoot+FAQ#Reviewers-Approval).\n- Needs approval from Team: [`ml-observability`](https://dd.slack.com/archives/C05BF5NSM5Z)\n\n  <sub>Questions about this check? Reach out in #dx-source-code-management on Slack.</sub>\n  <sub>Digest: `4e8e388`</sub>\n- [x] The pull request has an approval from someone other than the latest commit author.\n  <sub>Digest: `5d85a2f`</sub>\n- [x] Security checks passed.\n  <sub>Digest: `bd58e59`</sub>\n- [x] No SOX or Redzone scoped files are changed.\n  <sub>Digest: `cbd57d5`</sub>\n\nif this seems incorrect, you can retrigger the evaluation of the MergeGate by clicking on this [link](https://mosaic.us1.ddbuild.io/devflow/submit/mergegate/trigger?pr=https://github.com/DataDog/dd-trace-py/pull/20873)"
+    },
+    {
+      "id": 133271019130,
+      "name": "Team freeze guard",
+      "status": "completed",
+      "conclusion": "success",
+      "title": null,
+      "summary": null
+    }
+  ],
+  "body_sha256": "e74c800d62aac926479c36eace68953ff32d045be86959eff1077e31d8f4b8f0",
+  "body_exact_match": true,
+  "recorded_at": "2026-11-16T11:40:31.050326+00:00",
+  "authorization": "Existing PR maintenance authorized by user: 都处理了. Required signing correction, backed up original fork branch, exact old-SHA lease."
+}

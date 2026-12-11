@@ -1,0 +1,66 @@
+commit=00099ed605b5a111912d73c2874481da44c8044e
+command=E:\zcode-PR\work\backlog-20261202-b\wandb-env\Scripts\python.exe -m pytest -q tests/unit_tests/test_cli.py --timeout=45 --junitxml=E:\zcode-PR\work\backlog-20261202-b\wandb-full-cli.xml
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-8.4.2, pluggy-1.7.0 -- E:\zcode-PR\work\backlog-20261202-b\wandb-env\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'ci' -> max_examples=10, deadline=timedelta(milliseconds=1000)
+rootdir: E:\zcode-PR\work\backlog-20261202-b\wandb
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.27, platformdirs-4.14.9, pyfakefs-5.10.2, asyncio-1.2.0, cov-7.1.0, mock-3.17.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 45.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 43 items
+
+tests/unit_tests/test_cli.py::test_enable_on SKIPPED (Currently dont
+have on in cling)                                                       [ 1/43]
+tests/unit_tests/test_cli.py::test_enable_off SKIPPED (Currently dont
+have off in cling)                                                      [ 2/43]
+tests/unit_tests/test_cli.py::test_no_project_bad_command PASSED        [ 3/43]
+tests/unit_tests/test_cli.py::test_projects_with_sagemaker_credentials PASSED [ 4/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[run-id-expected0-command0] PASSED [ 5/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[run-id-expected0-command1] PASSED [ 6/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-project/run-id-expected1-command0] PASSED [ 7/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-project/run-id-expected1-command1] PASSED [ 8/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-project:run-id-expected2-command0] PASSED [ 9/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-project:run-id-expected2-command1] PASSED [10/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-entity/path-project/run-id-expected3-command0] PASSED [11/43]
+tests/unit_tests/test_cli.py::test_run_commands_resolve_path[path-entity/path-project/run-id-expected3-command1] PASSED [12/43]
+tests/unit_tests/test_cli.py::test_restore_config_can_be_loaded PASSED  [13/43]
+tests/unit_tests/test_cli.py::test_login_bad_host[https://app.wandb.ai-did you mean https://api.forge.coreweave.com] PASSED [14/43]
+tests/unit_tests/test_cli.py::test_login_bad_host[ftp://google.com-URL scheme should be 'http' or 'https'] PASSED [15/43]
+tests/unit_tests/test_cli.py::test_login_invalid_key_arg PASSED         [16/43]
+tests/unit_tests/test_cli.py::test_docker_run_digest PASSED             [17/43]
+tests/unit_tests/test_cli.py::test_docker_run_bad_image PASSED          [18/43]
+tests/unit_tests/test_cli.py::test_docker_run_no_nvidia PASSED          [19/43]
+tests/unit_tests/test_cli.py::test_docker_run_nvidia PASSED             [20/43]
+tests/unit_tests/test_cli.py::test_docker_run_api_key_not_in_args PASSED [21/43]
+tests/unit_tests/test_cli.py::test_docker PASSED                        [22/43]
+tests/unit_tests/test_cli.py::test_docker_basic PASSED                  [23/43]
+tests/unit_tests/test_cli.py::test_docker_sha PASSED                    [24/43]
+tests/unit_tests/test_cli.py::test_docker_no_dir PASSED                 [25/43]
+tests/unit_tests/test_cli.py::test_docker_no_interactive_custom_command PASSED [26/43]
+tests/unit_tests/test_cli.py::test_docker_jupyter PASSED                [27/43]
+tests/unit_tests/test_cli.py::test_docker_args PASSED                   [28/43]
+tests/unit_tests/test_cli.py::test_docker_api_key_not_in_args PASSED    [29/43]
+tests/unit_tests/test_cli.py::test_docker_digest PASSED                 [30/43]
+tests/unit_tests/test_cli.py::test_local_default PASSED                 [31/43]
+tests/unit_tests/test_cli.py::test_local_custom_port PASSED             [32/43]
+tests/unit_tests/test_cli.py::test_local_custom_env PASSED              [33/43]
+tests/unit_tests/test_cli.py::test_local_already_running XPASS (TODO:
+fix this test locally; it fails due to a recent docker fixture change)  [34/43]
+tests/unit_tests/test_cli.py::test_cli_debug_log_scoping PASSED         [35/43]
+tests/unit_tests/test_cli.py::test_purge_cache[172800-1d-True] PASSED   [36/43]
+tests/unit_tests/test_cli.py::test_purge_cache[3600-1d-False] PASSED    [37/43]
+tests/unit_tests/test_cli.py::test_purge_cache_no_cache_dir PASSED      [38/43]
+tests/unit_tests/test_cli.py::test_purge_cache_invalid_age PASSED       [39/43]
+tests/unit_tests/test_cli.py::test_purge_cache_subdirectories PASSED    [40/43]
+tests/unit_tests/test_cli.py::test_projects_with_empty_unsized_paginator PASSED [41/43]
+tests/unit_tests/test_cli.py::test_projects_with_populated_unsized_paginator PASSED [42/43]
+tests/unit_tests/test_cli.py::test_projects_display_false_returns_sized_collection PASSED [43/43]
+
+- generated xml file: E:\zcode-PR\work\backlog-20261202-b\wandb-full-cli.xml --
+================== 40 passed, 2 skipped, 1 xpassed in 4.25s ===================
+
+exit_code=0

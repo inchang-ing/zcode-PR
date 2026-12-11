@@ -1,0 +1,32 @@
+{
+  "archive": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-exit-diagnostic-evidence\\final17-no-cov.zip",
+  "sha256": "3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978",
+  "bytes": 6565,
+  "members": [
+    {
+      "name": "dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "name": "exit-diagnostic-exit-codes.txt",
+      "bytes": 26,
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "name": "exit-diagnostic.log",
+      "bytes": 13154,
+      "sha256": "20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8"
+    },
+    {
+      "name": "exit-diagnostic.xml",
+      "bytes": 3058,
+      "sha256": "832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767"
+    },
+    {
+      "name": "runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    }
+  ]
+}

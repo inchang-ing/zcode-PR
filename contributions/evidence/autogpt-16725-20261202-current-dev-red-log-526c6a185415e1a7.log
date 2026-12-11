@@ -1,0 +1,201 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.6.0 -- /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend
+configfile: pyproject.toml
+plugins: postmarker-1.0, anyio-4.15.1, mock-3.17.0, asyncio-1.4.0, Faker-40.63.0, cov-7.1.0, snapshot-0.9.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 42 items
+
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] FAILED [  2%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000] PASSED [  4%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [  7%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000] PASSED [  9%]
+backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900] PASSED [ 11%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York-America/New_York] PASSED [ 14%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set-not-set] FAILED [ 16%]
+backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[Invalid/Timezone-UTC] PASSED [ 19%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 21%]
+backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] FAILED [ 23%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris] PASSED [ 26%]
+backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] FAILED [ 28%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] FAILED [ 30%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530] PASSED [ 33%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000] PASSED [ 35%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000] PASSED [ 38%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000] PASSED [ 40%]
+backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900] PASSED [ 42%]
+backend/blocks/time_blocks_test.py::test_get_current_date_rejects_out_of_range_offset[9007199254740993] PASSED [ 45%]
+backend/blocks/time_blocks_test.py::test_get_current_date_rejects_out_of_range_offset[12345678901234567890] PASSED [ 47%]
+backend/blocks/time_blocks_test.py::test_get_current_date_rejects_out_of_range_offset[1000000] PASSED [ 50%]
+backend/blocks/time_blocks_test.py::test_get_current_date_rejects_out_of_range_offset[-3000000] PASSED [ 52%]
+backend/blocks/time_blocks_test.py::test_get_current_date_applies_offset[7-2026-11-24] PASSED [ 54%]
+backend/blocks/time_blocks_test.py::test_get_current_date_applies_offset[abc-2026-12-01] PASSED [ 57%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_excessive_duration PASSED [ 59%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_cumulative_duration_over_cap PASSED [ 61%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_negative_duration PASSED [ 64%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_zero_at_schema PASSED [ 66%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_over_max_at_schema PASSED [ 69%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth PASSED [ 71%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth PASSED [ 73%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_allows_duration_at_cap PASSED [ 76%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_execution_timeout_covers_max_duration PASSED [ 78%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_reports_per_field_bound_violations PASSED [ 80%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_clean_when_within_bounds PASSED [ 83%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_non_numeric_string_duration PASSED [ 85%]
+backend/blocks/time_blocks_test.py::test_countdown_timer_emits_one_message_per_repeat PASSED [ 88%]
+backend/blocks/time_blocks_test.py::test_validate_graph_surfaces_bound_violation_inline_on_field PASSED [ 90%]
+backend/blocks/time_blocks_test.py::test_validate_graph_skips_bound_check_when_field_is_linked PASSED [ 92%]
+backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set FAILED [ 95%]
+backend/blocks/time_blocks_test.py::test_get_timezone_prefers_user_timezone_when_set PASSED [ 97%]
+backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_when_user_timezone_missing PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] _
+backend/api/external/v1/routes_test.py:270: in test_execute_time_block_uses_the_profile_or_configured_timezone
+    assert response.json() == {"time": [expected_offset]}
+E   AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E     
+E     Differing items:
+E     {'time': ['+0000']} != {'time': ['+0900']}
+E     
+E     Full diff:
+E       {
+E           'time': [
+E     -         '+0900',
+E     ?            ^
+E     +         '+0000',
+E     ?            ^
+E           ],
+E       }
+_____ test_execute_graph_block_forwards_execution_context[not-set-not-set] _____
+backend/api/features/blocks/routes_test.py:280: in test_execute_graph_block_forwards_execution_context
+    assert ctx.user_timezone == expected_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC
+_ test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] _
+backend/api/features/graph_executions/review/resume_reads_test.py:56: in test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace
+    assert context.user_timezone == profile_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 09:46:55,131 [34mINFO[0m  Resumed execution x1
+------------------------------ Captured log call -------------------------------
+INFO     backend.api.features.graph_executions.review.service:service.py:397 Resumed execution x1
+_ test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] _
+backend/executor/run_start_reads_test.py:118: in test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace
+    assert context.user_timezone == profile_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 09:46:55,177 [34mINFO[0m  [GraphExecutorUtil] Created graph execution #run-1 for graph #graph-1 with 0 starting nodes 
+2026-12-02 09:46:55,179 [34mINFO[0m  [GraphExecutorUtil] Queueing execution run-1 
+2026-12-02 09:46:55,180 [34mINFO[0m  [GraphExecutorUtil] Published execution run-1 to RabbitMQ queue 
+2026-12-02 09:46:55,180 [34mINFO[0m  [GraphExecutorUtil] Published update for execution #run-1 to event bus 
+2026-12-02 09:46:55,181 [34mINFO[0m  [GraphExecutorUtil] Incremented user #user-1 onboarding runs for exec #run-1 
+------------------------------ Captured log call -------------------------------
+INFO     backend.executor.utils:utils.py:2099 [GraphExecutorUtil] Created graph execution #run-1 for graph #graph-1 with 0 starting nodes 
+INFO     backend.executor.utils:utils.py:2258 [GraphExecutorUtil] Queueing execution run-1 
+INFO     backend.executor.utils:utils.py:2319 [GraphExecutorUtil] Published execution run-1 to RabbitMQ queue 
+INFO     backend.executor.utils:utils.py:2348 [GraphExecutorUtil] Published update for execution #run-1 to event bus 
+INFO     backend.executor.utils:utils.py:2360 [GraphExecutorUtil] Incremented user #user-1 onboarding runs for exec #run-1
+_ test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] _
+backend/copilot/tools/helpers_test.py:232: in test_execute_time_block_uses_profile_or_configured_timezone
+    assert result.outputs == {"time": [expected_offset]}
+E   AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E     
+E     Differing items:
+E     {'time': ['+0000']} != {'time': ['+0900']}
+E     
+E     Full diff:
+E       {
+E           'time': [
+E     -         '+0900',
+E     ?            ^
+E     +         '+0000',
+E     ?            ^
+E           ],
+E       }
+_____ test_get_timezone_falls_back_to_block_timezone_when_profile_not_set ______
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zoneinfo/_common.py:12: in load_tzdata
+    return resources.files(package_name).joinpath(resource_name).open("rb")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/tzdata/zoneinfo/not-set'
+
+During handling of the above exception, another exception occurred:
+backend/blocks/time_blocks_test.py:215: in test_get_timezone_falls_back_to_block_timezone_when_profile_not_set
+    tz = _get_timezone(format_type, USER_TIMEZONE_NOT_SET)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/blocks/time_blocks.py:81: in _get_timezone
+    tz = ZoneInfo(user_timezone)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zoneinfo/_common.py:24: in load_tzdata
+    raise ZoneInfoNotFoundError(f"No time zone found with key {key}")
+E   zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key not-set'
+=============================== warnings summary ===============================
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SearchInterface(BaseModel):
+
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+backend/api/rest_api.py:50
+  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:50: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/regressions.xml -
+=========================== short test summary info ============================
+FAILED backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+  
+  Differing items:
+  {'time': ['+0000']} != {'time': ['+0900']}
+  
+  Full diff:
+    {
+        'time': [
+  -         '+0900',
+  ?            ^
+  +         '+0000',
+  ?            ^
+        ],
+    }
+FAILED backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set-not-set] - AssertionError: assert 'UTC' == 'not-set'
+  
+  - not-set
+  + UTC
+FAILED backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] - AssertionError: assert 'UTC' == 'not-set'
+  
+  - not-set
+  + UTC
+FAILED backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] - AssertionError: assert 'UTC' == 'not-set'
+  
+  - not-set
+  + UTC
+FAILED backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+  
+  Differing items:
+  {'time': ['+0000']} != {'time': ['+0900']}
+  
+  Full diff:
+    {
+        'time': [
+  -         '+0900',
+  ?            ^
+  +         '+0000',
+  ?            ^
+        ],
+    }
+FAILED backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set - zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key not-set'
+================== 6 failed, 36 passed, 3 warnings in 25.45s ===================

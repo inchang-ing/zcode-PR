@@ -1,0 +1,316 @@
+[
+  {
+    "cell": null,
+    "code": "UP035",
+    "end_location": {
+      "column": 54,
+      "row": 3
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import Annotated, Any, Optional\nfrom collections.abc import Sequence",
+          "end_location": {
+            "column": 54,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Import from `collections.abc`"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import from `collections.abc` instead: `Sequence`",
+    "name": "deprecated-import",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 24,
+      "row": 64
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "str | None",
+          "end_location": {
+            "column": 24,
+            "row": 64
+          },
+          "location": {
+            "column": 11,
+            "row": 64
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 11,
+      "row": 64
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 64,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 6,
+      "row": 82
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 80
+    },
+    "message": "Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 80,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 81
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 81
+    },
+    "message": "Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 81,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 6,
+      "row": 120
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 118
+    },
+    "message": "Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 59,
+      "row": 119
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 119
+    },
+    "message": "Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 119,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 6,
+      "row": 218
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 216
+    },
+    "message": "Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 216,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 89,
+      "row": 217
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 217
+    },
+    "message": "Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 217,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 6,
+      "row": 268
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 266
+    },
+    "message": "Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 266,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 59,
+      "row": 267
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 267
+    },
+    "message": "Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 267,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 316
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 316
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 316,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "UP045",
+    "end_location": {
+      "column": 43,
+      "row": 331
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "list[dict[str, str]] | None",
+          "end_location": {
+            "column": 43,
+            "row": 331
+          },
+          "location": {
+            "column": 13,
+            "row": 331
+          }
+        }
+      ],
+      "message": "Convert to `X | None`"
+    },
+    "location": {
+      "column": 13,
+      "row": 331
+    },
+    "message": "Use `X | None` for type annotations",
+    "name": "non-pep604-annotation-optional",
+    "noqa_row": 331,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 6,
+      "row": 346
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 344
+    },
+    "message": "Do not perform function call `Security` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 344,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 56,
+      "row": 345
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 345
+    },
+    "message": "Do not perform function call `require_permission` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 345,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  }
+]

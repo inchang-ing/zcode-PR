@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-03T01:41:27.088431+00:00",
+  "base": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+  "head": "d92a519356791d2dff31e8426c4b53520883fe4c",
+  "changed_files": [
+    "lib/crewai/tests/cli/test_cli.py"
+  ],
+  "pushed": false,
+  "production_code_changed": false,
+  "commit_output": "[codex/fix-10157-flow-reset-errors d92a519] test(cli): pin partial progress on flow reset errors\n Date: Thu Dec 3 09:36:48 2026 +0800\n 1 file changed, 50 insertions(+), 3 deletions(-)",
+  "unpublished_commit_replaced": "22bbe96be59f2ac8c2f4c30bb45668b4045a991d"
+}

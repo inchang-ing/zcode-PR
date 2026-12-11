@@ -1,0 +1,68 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_partition_docx_vmerge_origin_not_reused_across_column_gap ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-394/test_partition_docx_vmerge_ori0')
+
+    def test_partition_docx_vmerge_origin_not_reused_across_column_gap(tmp_path):
+        """A vMerge origin must not survive a row that omits its column (gridBefore/After).
+    
+        A resume cell (vMerge="continue") with no origin in the immediately preceding row is
+        malformed; it must emit an empty position (like the plain-text walkers), never a stale
+        origin from rows above and never its own text.
+        """
+        document = docx.Document()
+        table = document.add_table(rows=3, cols=2)
+        table.cell(0, 0).text = "OLD"
+        table.cell(0, 1).text = "A0"
+        table.cell(1, 1).text = "MID"
+        table.cell(2, 0).text = "CURRENT"
+        table.cell(2, 1).text = "A2"
+        # -- row 0 col 0 is the merge origin; row 2 col 0 is an orphan continuation --
+        table.rows[0]._tr.tc_lst[0].get_or_add_tcPr().append(
+            parse_xml(f'<w:vMerge {nsdecls("w")} w:val="restart"/>')
+        )
+        table.rows[2]._tr.tc_lst[0].get_or_add_tcPr().append(
+            parse_xml(f'<w:vMerge {nsdecls("w")}/>')
+        )
+        # -- row 1 omits column 0 (leading gap) --
+        tr1 = table.rows[1]._tr
+        tr1.get_or_add_trPr().append(parse_xml(f'<w:gridBefore {nsdecls("w")} w:val="1"/>'))
+        tr1.remove(tr1.tc_lst[0])
+        docx_path = tmp_path / "gap.docx"
+        document.save(str(docx_path))
+        elements = partition_docx(str(docx_path), infer_table_structure=True)
+        html = next(e for e in elements if isinstance(e, Table)).metadata.text_as_html
+        # -- The orphan continuation must not reuse the stale "OLD" origin (the regression),
+        # -- and must not surface its own text either: the plain-text and emphasis walkers skip
+        # -- every vMerge="continue" tc, so HTML emits an empty position to stay consistent.
+>       assert html.count("OLD") == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = <built-in method count of str object at 0x000001A7A8726470>('OLD')
+E        +    where <built-in method count of str object at 0x000001A7A8726470> = '<table><tr><td>OLD</td><td>A0</td></tr><tr><td/><td>MID</td></tr><tr><td>OLD</td><td>A2</td></tr></table>'.count
+
+test_unstructured\partition\test_docx.py:3114: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  unstructured:_usage_notice.py:67 Thank you for using Unstructured Open Source! Try Unstructured's commercial offering for improved output quality. 10,000 free pages to start. Learn more: https://transform.unstructured.io/?utm_source=unstructured_oss Hide this notice: UNSTRUCTURED_DISABLE_NOTICE=1
+____________ test_row_grid_width_normalizes_nonpositive_grid_span _____________
+
+    def test_row_grid_width_normalizes_nonpositive_grid_span():
+        """_row_grid_width must charge the same positions the HTML iterator emits.
+    
+        A gridSpan of 0 or less still expands to one position in iter_row_cells, so the
+        budget guard must count one position too; otherwise many such cells bypass
+        DOCX_TABLE_MAX_CELLS.
+        """
+        document = docx.Document()
+        table = document.add_table(rows=1, cols=1)
+        tc = table.rows[0]._tr.tc_lst[0]
+        tc.get_or_add_tcPr().append(parse_xml(f'<w:gridSpan {nsdecls("w")} w:val="0"/>'))
+>       assert _row_grid_width(table.rows[0]) == 1
+E       assert 0 == 1
+E        +  where 0 = _row_grid_width(<docx.table._Row object at 0x000001A7A87AA090>)
+
+test_unstructured\partition\test_docx.py:3131: AssertionError
+=========================== short test summary info ===========================
+FAILED test_unstructured/partition/test_docx.py::test_partition_docx_vmerge_origin_not_reused_across_column_gap
+FAILED test_unstructured/partition/test_docx.py::test_row_grid_width_normalizes_nonpositive_grid_span
+2 failed in 3.45s

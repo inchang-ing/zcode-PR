@@ -128,7 +128,10 @@ def main() -> None:
     dispositions = load_dispositions()
     for h in sorted(candidates, key=lambda h: h["key"]):
         seen = dispositions.get(h["key"])
-        tag = f" [DISPOSITIONED {seen['date']}: {seen['reason']}]" if seen else ""
+        # -- older disposition records use `ts` instead of `date`; tolerate both so a
+        # -- single legacy entry cannot crash the whole sweep at print time. --
+        seen_date = (seen.get("date") or seen.get("ts") or "date?") if seen else ""
+        tag = f" [DISPOSITIONED {seen_date}: {seen.get('reason', '')}]" if seen else ""
         print(f"{h['key']} [{h['author_association']},{h['age_days']}d,"
               f"{h['comments']}c] {h['title'][:90]}{tag}")
     if args.show_skips:

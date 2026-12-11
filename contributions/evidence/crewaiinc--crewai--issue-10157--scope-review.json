@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-02T17:52:41.225773+00:00",
+  "vet_status": "DROP",
+  "vet_reason": "timeline 有关联 PR [10161]",
+  "manual_scope_review": "The blanket timeline PR rule catches #10161. Its complete file list changes only crewai-files/cache/cleanup.py and its body only addresses uploaded-file cache eviction. This PR is explicitly limited to the disjoint Flow CLI reset helper and tests, the second issue subproblem; no rule/configuration was weakened. Full open PR/file pagination has no overlapping reset implementation or core CLI test file.",
+  "partial_issue": true
+}

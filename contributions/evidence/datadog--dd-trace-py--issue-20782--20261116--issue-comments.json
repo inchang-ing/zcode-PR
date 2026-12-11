@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/DataDog/dd-trace-py/issues/comments/6006663895",
+    "html_url": "https://github.com/DataDog/dd-trace-py/issues/20782#issuecomment-6006663895",
+    "issue_url": "https://api.github.com/repos/DataDog/dd-trace-py/issues/20782",
+    "id": 6006663895,
+    "node_id": "IC_kwDOA6uE5s8AAAABZgZq1w",
+    "user": {
+      "login": "roy-tong",
+      "id": 196586291,
+      "node_id": "U_kgDOC7erMw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/196586291?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/roy-tong",
+      "html_url": "https://github.com/roy-tong",
+      "followers_url": "https://api.github.com/users/roy-tong/followers",
+      "following_url": "https://api.github.com/users/roy-tong/following{/other_user}",
+      "gists_url": "https://api.github.com/users/roy-tong/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/roy-tong/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/roy-tong/subscriptions",
+      "organizations_url": "https://api.github.com/users/roy-tong/orgs",
+      "repos_url": "https://api.github.com/users/roy-tong/repos",
+      "events_url": "https://api.github.com/users/roy-tong/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/roy-tong/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-10-06T00:38:28Z",
+    "updated_at": "2026-10-06T00:38:28Z",
+    "body": "The distinction is worth more than a label fix, because the two TTL classes bill differently: Anthropic prices 5m cache writes at 1.25x input and 1h writes at 2x. A streamed span that reports a 1h write as `ephemeral_5m_input_tokens` underprices the reported cost by the 0.75x delta on every such token, and any budget or showback built on the span inherits the error silently.\n\nThe streaming path is the hard part: the TTL breakdown has to survive `cache_creation` aggregation, which means carrying `cache_creation_input_tokens` split by `ephemeral_5m`/`ephemeral_1h` (Anthropic sends `cache_creation: {ephemeral_5m_input_tokens, ephemeral_1h_input_tokens}` on usage) rather than a single summed field. Worth asserting in tests that a 1h-heavy stream prices as 2x on those tokens, not 1.25x — that is the regression that will otherwise recur.\n\nWe audit metering paths across AI SDKs and keep public conformance vectors for cache-basis and TTL-classification families at github.com/roy-tong/AgentMeasure/conformance; happy to pin this one if useful.\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/DataDog/dd-trace-py/issues/comments/6006663895/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

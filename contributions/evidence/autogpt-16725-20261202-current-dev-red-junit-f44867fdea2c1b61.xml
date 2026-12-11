@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="42" time="25.453" timestamp="2026-12-02T09:46:41.214516+00:00" hostname="runnervm3lb7s"><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]" time="0.150"><failure message="AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}&#10;  &#10;  Differing items:&#10;  {'time': ['+0000']} != {'time': ['+0900']}&#10;  &#10;  Full diff:&#10;    {&#10;        'time': [&#10;  -         '+0900',&#10;  ?            ^&#10;  +         '+0000',&#10;  ?            ^&#10;        ],&#10;    }">backend/api/external/v1/routes_test.py:270: in test_execute_time_block_uses_the_profile_or_configured_timezone
+    assert response.json() == {"time": [expected_offset]}
+E   AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E     
+E     Differing items:
+E     {'time': ['+0000']} != {'time': ['+0900']}
+E     
+E     Full diff:
+E       {
+E           'time': [
+E     -         '+0900',
+E     ?            ^
+E     +         '+0000',
+E     ?            ^
+E           ],
+E       }</failure></testcase><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]" time="0.014" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]" time="0.015" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]" time="0.014" /><testcase classname="backend.api.external.v1.routes_test" name="test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]" time="0.013" /><testcase classname="backend.api.features.blocks.routes_test" name="test_execute_graph_block_forwards_execution_context[America/New_York-America/New_York]" time="0.016" /><testcase classname="backend.api.features.blocks.routes_test" name="test_execute_graph_block_forwards_execution_context[not-set-not-set]" time="0.014"><failure message="AssertionError: assert 'UTC' == 'not-set'&#10;  &#10;  - not-set&#10;  + UTC">backend/api/features/blocks/routes_test.py:280: in test_execute_graph_block_forwards_execution_context
+    assert ctx.user_timezone == expected_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC</failure></testcase><testcase classname="backend.api.features.blocks.routes_test" name="test_execute_graph_block_forwards_execution_context[Invalid/Timezone-UTC]" time="0.015" /><testcase classname="backend.api.features.graph_executions.review.resume_reads_test" name="test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]" time="0.006" /><testcase classname="backend.api.features.graph_executions.review.resume_reads_test" name="test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]" time="0.006"><failure message="AssertionError: assert 'UTC' == 'not-set'&#10;  &#10;  - not-set&#10;  + UTC">backend/api/features/graph_executions/review/resume_reads_test.py:56: in test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace
+    assert context.user_timezone == profile_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC</failure></testcase><testcase classname="backend.executor.run_start_reads_test" name="test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]" time="0.026" /><testcase classname="backend.executor.run_start_reads_test" name="test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]" time="0.019"><failure message="AssertionError: assert 'UTC' == 'not-set'&#10;  &#10;  - not-set&#10;  + UTC">backend/executor/run_start_reads_test.py:118: in test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace
+    assert context.user_timezone == profile_timezone
+E   AssertionError: assert 'UTC' == 'not-set'
+E     
+E     - not-set
+E     + UTC</failure></testcase><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]" time="0.324"><failure message="AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}&#10;  &#10;  Differing items:&#10;  {'time': ['+0000']} != {'time': ['+0900']}&#10;  &#10;  Full diff:&#10;    {&#10;        'time': [&#10;  -         '+0900',&#10;  ?            ^&#10;  +         '+0000',&#10;  ?            ^&#10;        ],&#10;    }">backend/copilot/tools/helpers_test.py:232: in test_execute_time_block_uses_profile_or_configured_timezone
+    assert result.outputs == {"time": [expected_offset]}
+E   AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E     
+E     Differing items:
+E     {'time': ['+0000']} != {'time': ['+0900']}
+E     
+E     Full diff:
+E       {
+E           'time': [
+E     -         '+0900',
+E     ?            ^
+E     +         '+0000',
+E     ?            ^
+E           ],
+E       }</failure></testcase><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]" time="0.013" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]" time="0.010" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]" time="0.011" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]" time="0.011" /><testcase classname="backend.copilot.tools.helpers_test" name="test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]" time="0.010" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_rejects_out_of_range_offset[9007199254740993]" time="0.004" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_rejects_out_of_range_offset[12345678901234567890]" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_rejects_out_of_range_offset[1000000]" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_rejects_out_of_range_offset[-3000000]" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_applies_offset[7-2026-11-24]" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_current_date_applies_offset[abc-2026-12-01]" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_excessive_duration" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_cumulative_duration_over_cap" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_negative_duration" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_repeat_zero_at_schema" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_repeat_over_max_at_schema" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_run_rejects_repeat_zero_defense_in_depth" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_allows_duration_at_cap" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_execution_timeout_covers_max_duration" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_get_field_errors_reports_per_field_bound_violations" time="0.004" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_get_field_errors_clean_when_within_bounds" time="0.002" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_rejects_non_numeric_string_duration" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_countdown_timer_emits_one_message_per_repeat" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_validate_graph_surfaces_bound_violation_inline_on_field" time="9.639" /><testcase classname="backend.blocks.time_blocks_test" name="test_validate_graph_skips_bound_check_when_field_is_linked" time="0.004" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_timezone_falls_back_to_block_timezone_when_profile_not_set" time="0.003"><failure message="zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key not-set'">/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zoneinfo/_common.py:12: in load_tzdata
+    return resources.files(package_name).joinpath(resource_name).open("rb")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/tzdata/zoneinfo/not-set'
+
+During handling of the above exception, another exception occurred:
+backend/blocks/time_blocks_test.py:215: in test_get_timezone_falls_back_to_block_timezone_when_profile_not_set
+    tz = _get_timezone(format_type, USER_TIMEZONE_NOT_SET)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/blocks/time_blocks.py:81: in _get_timezone
+    tz = ZoneInfo(user_timezone)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zoneinfo/_common.py:24: in load_tzdata
+    raise ZoneInfoNotFoundError(f"No time zone found with key {key}")
+E   zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key not-set'</failure></testcase><testcase classname="backend.blocks.time_blocks_test" name="test_get_timezone_prefers_user_timezone_when_set" time="0.003" /><testcase classname="backend.blocks.time_blocks_test" name="test_get_timezone_falls_back_when_user_timezone_missing" time="0.005" /></testsuite></testsuites>

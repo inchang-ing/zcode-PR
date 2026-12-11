@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-03T01:46:39.526569+00:00",
+  "head": "d92a519356791d2dff31e8426c4b53520883fe4c",
+  "previous_remote": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+  "branch": "codex/fix-10157-flow-reset-errors",
+  "force": false,
+  "stdout": "",
+  "stderr": "To github.com:inchang-ing/crewAI.git\n   9701466..d92a519  HEAD -> codex/fix-10157-flow-reset-errors\n",
+  "public_comment_posted": false,
+  "pr_created": false
+}

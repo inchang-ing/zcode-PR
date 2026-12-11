@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-02 13:47:01 UTC",
+  "repository": "sphinx-doc/sphinx",
+  "pr": 14857,
+  "diagnostic_run": 46893596345,
+  "diagnostic_job": 143503927130,
+  "base": "035a07c32c3241fd3356f4d827800c1f88525272",
+  "tested_merge": "46e01cf50386537aabd241bed2b9bfa912a61b56",
+  "formal_head": "e1cb005921b70ebaf1ea0ab99d5ed81b9b52bb50",
+  "artifact": [
+    {
+      "id": 15610936816,
+      "name": "sphinx-14857-baseline-diagnosis",
+      "size": 14067,
+      "digest": "sha256:84f78eddab2b3b326f3cb699492b8a33877b41945d30157d9f8cf9700c317466"
+    }
+  ],
+  "status": [
+    {
+      "id": 143503927130,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Same environment, exact original CI merge versus its exact first parent. Both34pass/1sameGraphvizfailure, not full-matrix verification."
+}

@@ -1,0 +1,25 @@
+[0;32m✔ Running tests against http://127.0.0.1:4010[0m
+
+==> Running tests with Pydantic v2
+..................................                                       [100%]
+34 passed in 5.14s
+==> Running tests with Pydantic v1
+..................................                                       [100%]
+34 passed in 2.42s
+==> Running MCP tests with mcp v2
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.0.3, pluggy-1.6.0
+rootdir: E:\zcode-PR\work\mail-pr-20261203-u\anthropic2114\checkout
+configfile: pyproject.toml
+plugins: anyio-4.12.1, http-snapshot-0.1.9, hypothesis-6.167.1, inline-snapshot-0.32.5, asyncio-1.3.0, xdist-3.8.0, respx-0.22.0, time-machine-3.2.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collected 39 items
+
+tests\lib\tools\test_mcp_tool.py ....................................... [100%]
+
+============================= 39 passed in 3.04s ==============================
+
+STDERR
+Installed 93 packages in 2.61s
+Installed 75 packages in 2.29s
+Installed 93 packages in 4.05s

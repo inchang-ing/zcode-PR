@@ -1,0 +1,36 @@
+{
+  "ran_at": "2026-10-26T09:46:18.799491+00:00",
+  "commit": "725add3817a6a7cb36a06413191889ad6a4cb05a",
+  "environment": {
+    "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\zcode-PR\\workspaces\\markdown-it-py-venv\\Scripts\\python.exe",
+    "platform": "win32",
+    "dependencies": {
+      "pytest": "9.1.1",
+      "mdurl": "0.1.2"
+    }
+  },
+  "results": [
+    {
+      "test": "test_block_rule_guard_raises",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "test": "test_inline_tokenize_guard_raises",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "test": "test_inline_skip_token_guard_raises",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "test": "test_builtin_rules_still_advance",
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "exit_code": 0
+}

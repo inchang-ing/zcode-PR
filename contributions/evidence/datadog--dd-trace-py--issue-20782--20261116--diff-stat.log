@@ -1,0 +1,4 @@
+ ddtrace/contrib/internal/anthropic/_streaming.py   |  9 +++
+ ...hropic-streamed-cache-ttl-5256553a40860160.yaml |  5 ++
+ tests/contrib/anthropic/test_anthropic_llmobs.py   | 68 ++++++++++++++++++++++
+ 3 files changed, 82 insertions(+)

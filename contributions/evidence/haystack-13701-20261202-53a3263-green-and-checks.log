@@ -1,0 +1,1392 @@
+ran_at=2026-12-02T13:42:25.0069462Z
+commit=53a3263264b69c8cc8477d39915a0260815e2f93
+production_blob=6821d11dee53222a4dbdfec8f2e26ecb8079ab40
+test_blob=862f2a20f671cdc6780b14af355f462ed749a51d
+command=hatch run python -m pytest -q --basetemp=E:\zcode-PR\work\backlog-20261202-b\haystack13703/pytest-green --junitxml=E:\zcode-PR\work\backlog-20261202-b\haystack13703/green.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/test_async_pipeline_stream.py -k aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure
+
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_respects_caller_deadline PASSED [ 33%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[caller-cancelled] PASSED [ 66%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[cleanup-timeout] PASSED [100%]
+
+- generated xml file: E:\zcode-PR\work\backlog-20261202-b\haystack13703\green.xml -
+====================== 3 passed, 21 deselected in 1.76s =======================
+exit_code=0
+
+PIPELINE UNIT BASELINE
+ran_at=2026-12-02T13:41:39.7520397Z
+commit=7e770d00f7d2ee43c6a6973cf5e93c63403f9a4b
+production_blob=b78cd72a438613f0c129e29b6e77354b26d5b560
+test_blob=862f2a20f671cdc6780b14af355f462ed749a51d
+command=hatch run python -m pytest -q --basetemp=E:\zcode-PR\work\backlog-20261202-b\haystack13703/pytest-baseline --junitxml=E:\zcode-PR\work\backlog-20261202-b\haystack13703/baseline.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/ -m not integration -k not (aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure)
+
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_reentrance PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_in_sync_context PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_preserves_caller_input_data[run] PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_preserves_caller_input_data[run_async] PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_accepts_dict_valued_flat_input PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_with_invalid_concurrency_limit PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_component_with_empty_dict_as_output_appears_in_results PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test__run_component_async_warns_on_extra_output_keys 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1959 Component 'extra' (type: ExtraKeyComponent) returned output keys {'extra_key'} that are not declared in its output types. These keys will be ignored and not passed to downstream components. Make sure the component's output keys match its declared @component.output_types.
+PASSED                                                                   [  1%]
+test/core/pipeline/test_async_pipeline.py::test__run_component_async_no_warning_on_correct_output_keys PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_is_possibly_blocked_warning_message 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'second' (SimpleComponentTwoInputs)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [  2%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_ensure_inputs_are_deep_copied PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_does_not_corrupt_outputs PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_passes_variadic_inputs_in_connection_order_on_every_loop_iteration PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_to_the_retrievers_in_connection_order[dense_first] PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_to_the_retrievers_in_connection_order[sparse_first] PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_in_connection_order_when_an_optional_filter_branch_is_skipped PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_runs_component_and_yields_output PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_runs_greedy_component_consuming_single_input PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_drains_in_flight_tasks_before_running PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_skips_when_component_already_scheduled PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_distributes_outputs_downstream_and_prunes_consumed PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_include_outputs_from_yields_even_when_consumed PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestInFlightTaskCleanupOnError::test_sibling_tasks_cancelled_when_a_component_errors PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestInFlightTaskCleanupOnError::test_in_flight_tasks_cancelled_when_generator_iteration_is_abandoned PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_sync_component_run_in_thread_receives_contextvars PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_raises_when_multi_element_list_is_unwrapped_at_runtime PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_does_not_double_wrap_a_nested_pipeline_runtime_error PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_lets_a_nested_breakpoint_exception_bubble_up PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_and_returns_result PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[False] PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[True] PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_with_flat_input PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_accepts_dict_valued_flat_input PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_composes_with_init_streaming_callback PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_runtime_callback_overrides_init PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_warns_on_sync_runtime_callback 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.dataclasses.streaming_chunk:streaming_chunk.py:262 A sync streaming callback was provided at runtime for use in an async context. It will run synchronously on the event loop and may block it.
+PASSED                                                                   [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_detects_streaming_callback_declared_via_set_input_type PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_streams_all_components_by_default PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_filters_to_selected_components PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_unknown_component_in_filter PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_non_streaming_component_in_filter PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_propagates_pipeline_exception_during_iteration PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_failing_callback_does_not_drop_chunk PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_reraises_original_failure PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_raises_when_pipeline_not_finished PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_cancels_pipeline_and_result_reports_cancelled PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_consumer_cancellation_cancels_pipeline PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_cancel_on_abandon_false_lets_pipeline_finish PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_propagates_caller_cancellation PASSED [ 10%]
+test/core/pipeline/test_breakpoint.py::test_transform_json_structure_unwraps_sender_value PASSED [ 10%]
+test/core/pipeline/test_breakpoint.py::test_transform_json_structure_handles_nested_structures PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_load_pipeline_snapshot_loads_valid_snapshot PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_load_state_handles_invalid_state PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_breakpoint_saves_intermediate_outputs PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_failed_resume_does_not_modify_snapshot_or_prevent_retry PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_with_pipeline_snapshot_steps_through_pipeline PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_on_earlier_component_than_pipeline_snapshot_never_triggers 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.pipeline:pipeline.py:539 The given breakpoint Breakpoint(component_name='comp1', visit_count=0, snapshot_file_path=None) was never triggered. This is because:
+1. The provided component is not a part of the pipeline execution path.
+2. The component did not reach the visit count specified in the pipeline_breakpoint
+PASSED                                                                   [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_resume_rejects_pipeline_with_added_component PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_matching_pipeline_snapshot_break_point_raises PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[0] PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[1] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[2] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[3] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_snapshot_preserves_sockets_whose_sender_produced_no_output PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromLegacyPipelineSnapshot::test_resume_from_legacy_snapshot_without_sender_information PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromLegacyPipelineSnapshot::test_resume_from_legacy_snapshot_into_a_loop PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_all_fields PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_with_dataclasses_in_pipeline_outputs PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_non_serializable_inputs 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize the inputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of the inputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize original input data for `pipeline.run`. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of original input data for `pipeline.run`. The field will be omitted from the snapshot. Error: Cannot serialize
+PASSED                                                                   [ 14%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_non_serializable_inputs_snapshot_is_resumable 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize the inputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of the inputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize original input data for `pipeline.run`. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of original input data for `pipeline.run`. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize outputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of outputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+PASSED                                                                   [ 15%]
+test/core/pipeline/test_breakpoint.py::test_save_pipeline_snapshot_raises_on_failure 
+-------------------------------- live log call --------------------------------
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:218 Failed to save pipeline snapshot to 'E:\zcode-PR\work\backlog-20261202-b\haystack13703\pytest-baseline\test_save_pipeline_snapshot_ra0\not_a_dir\snapshots\comp2_0_2026_12_02_21_41_51.json'. Error: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+Traceback (most recent call last):
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir\\snapshots'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 210, in _save_pipeline_snapshot
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:218 Failed to save pipeline snapshot to 'E:\zcode-PR\work\backlog-20261202-b\haystack13703\pytest-baseline\test_save_pipeline_snapshot_ra0\not_a_dir\snapshots\comp2_0_2026_12_02_21_41_51.json'. Error: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+Traceback (most recent call last):
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir\\snapshots'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 210, in _save_pipeline_snapshot
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-baseline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+PASSED                                                                   [ 15%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_with_callback_no_file_created PASSED [ 15%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_callback_returns_none_no_file_created PASSED [ 15%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_without_callback_creates_file PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_callback_raises_exception_no_file_created 
+-------------------------------- live log call --------------------------------
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:184 Failed to handle pipeline snapshot with custom callback. Error: Database connection failed
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 180, in _save_pipeline_snapshot
+    result = snapshot_callback(pipeline_snapshot)
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_breakpoint.py", line 652, in failing_callback
+    raise RuntimeError("Database connection failed")
+RuntimeError: Database connection failed
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:184 Failed to handle pipeline snapshot with custom callback. Error: Database connection failed
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 180, in _save_pipeline_snapshot
+    result = snapshot_callback(pipeline_snapshot)
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_breakpoint.py", line 652, in failing_callback
+    raise RuntimeError("Database connection failed")
+RuntimeError: Database connection failed
+PASSED                                                                   [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_pipeline_run_with_snapshot_callback PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_pipeline_run_without_snapshot_callback_saves_file PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_default PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[true] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[TRUE] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[True] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[1] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[false] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[FALSE] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[False] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[0] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_save_pipeline_snapshot_disabled_via_env_var PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_save_pipeline_snapshot_enabled_via_env_var PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_callback_still_invoked_when_env_var_disables_saving PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_pipeline_run_with_env_var_disabled PASSED [ 19%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_all_mandatory_inputs_and_trigger PASSED [ 19%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_missing_mandatory_input PASSED [ 19%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_sockets_with_ambiguous_truth_value PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_no_trigger_but_all_inputs PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_multiple_visits PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_no_inputs_first_visit PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_triggered_on_second_visit_with_new_input PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_from_predecessor PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_from_user_first_visit PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_no_trigger_from_user_after_first_visit PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_without_inputs_first_visit PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_no_trigger_without_inputs_after_first_visit PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_all_mandatory_sockets_filled PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_missing_mandatory_socket PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_variadic_socket_with_input PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_greedy_variadic_socket PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_greedy_variadic_socket_and_missing_mandatory PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_variadic_socket_no_input PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_mandatory_and_optional_sockets PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_empty_inputs PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_no_mandatory_sockets PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_multiple_mandatory_sockets PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_with_predecessor PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_no_predecessor PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_with_no_output PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_empty_inputs PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[valid_input] PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[no_output] PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[user_input] PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[mixed_inputs] PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[empty_list] PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_with_user_input PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_without_user_input PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_empty_inputs PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_with_no_output PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_no_senders PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_with_senders PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_mixed_senders PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_predecessor_executed PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_predecessor_not_executed PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_with_wrong_predecessor PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_all_predecessors_executed PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_partial_execution PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_with_user_input PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_no_execution PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_with_value PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_with_no_output PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_mixed_inputs PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_empty_list PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestNoOutputProduced::test_markers_are_interchangeable PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestNoOutputProduced::test_the_marker_survives_serialization PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_all_inputs_received PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_partial_inputs PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_with_no_output PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_with_user_input PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_empty_inputs PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_lazy_socket PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_greedy_socket PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_regular_socket PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_complete PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_incomplete PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_no_inputs PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_all_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_partial_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_with_no_output PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_one_input PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_multiple_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_no_valid_inputs PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_complete PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_partial PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_with_user_input PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_multiple_inputs_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_not_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_no_inputs PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_with_user_input PASSED [ 35%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_does_not_edit_graph PASSED [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_applies_timeout PASSED [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_failing_request 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:317 Failed to draw the pipeline: https://mermaid.ink returned status 429
+WARNING  haystack.core.pipeline.draw:draw.py:323 No pipeline diagram will be saved.
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://mermaid.ink (test_to_mermaid_image_failing_request.<locals>.raise_for_status() missing 1 required positional argument: 'self')
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_text PASSED             [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_text_does_not_edit_graph PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_format PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_scale PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_scale_without_dimensions PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_server_error 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:317 Failed to draw the pipeline: https://mermaid.ink returned status 500
+WARNING  haystack.core.pipeline.draw:draw.py:323 No pipeline diagram will be saved.
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://mermaid.ink (test_to_mermaid_image_server_error.<locals>.raise_for_status() missing 1 required positional argument: 'self')
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_server_url 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://invalid.server ([SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032))
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params0-\x89PNG\r\n\x1a\nrest-image/png] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params1-\xff\xd8\xffrest-image/jpeg] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params2-RIFF\x00\x00\x00\x00WEBPrest-image/webp] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params3-<?xml version="1.0"?><svg></svg>-image/svg+xml] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params4-<svg xmlns='...'></svg>-image/svg+xml] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params5-%PDF-1.7\nrest-application/pdf] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_rejects_empty_body PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_rejects_mismatched_body PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_warns_on_spoofed_content_type_but_relies_on_body 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:233 The Mermaid server returned an unexpected Content-Type 'text/html' (expected PNG image).
+PASSED                                                                   [ 40%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_rejects_non_image_response PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_thread_safety PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_prepare_component_inputs PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_success PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_fail PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_component_error PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_component_with_empty_dict_as_output_appears_in_results PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_warns_on_extra_output_keys 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1959 Component 'extra' (type: ExtraKeyComponent) returned output keys {'extra_key'} that are not declared in its output types. These keys will be ignored and not passed to downstream components. Make sure the component's output keys match its declared @component.output_types.
+PASSED                                                                   [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_no_warning_on_correct_output_keys PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_is_possibly_blocked_warning_message 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'second' (SimpleComponentTwoInputs)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_ensure_inputs_are_deep_copied PASSED [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_does_not_corrupt_outputs PASSED [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_auto_variadic_connection_to_agent PASSED [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_list_str_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_chat_message_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_to_list_chat_message PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_chat_message_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_and_list_chat_message_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_connect_rejects_list_of_documents_to_single_document PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_raises_when_multi_element_list_is_unwrapped_at_runtime PASSED [ 45%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_single_element_list_unwrap_still_works PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_invalid_component_name PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_component_to_different_pipelines PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_same_component_with_same_name_is_no_op PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_different_component_with_same_name_raises PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_same_component_with_different_name_raises PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_is_idempotent PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_checks_all_components_before_adding_any PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_with_existing_name_does_not_add_new_components PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_rejects_same_instance_under_different_names PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_equality PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_eq_no_crash_on_non_pipeline_types PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_equality_subclasses PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_dumps PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_loads_invalid_data PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_dump PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_load PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_show_in_notebook PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_show_not_in_notebook PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_draw PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_raises_if_invalid_component_name PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_removes_component_and_its_edges PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_middle_of_chain_removal PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_fan_out PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_fan_in PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_variadic_multi_sender PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_multiple_connections_to_same_neighbor PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_allows_you_to_reuse_the_component PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_resets_auto_variadic_socket_mutation PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_preserves_declared_variadic_socket[Annotated0] PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_preserves_declared_variadic_socket[Annotated1] PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_get_component_name PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_get_component_name_not_added_to_pipeline PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_repr PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_to_dict PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_only_no_inputs_components PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_some_components_with_no_inputs PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_all_components_have_inputs PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_output_multiple_possible PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_output_single PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_no_outputs PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_walk_pipeline_with_no_cycles PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_walk_pipeline_with_cycles PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_connected_inputs PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_run_with_dict_valued_flat_input PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_component_qualified_dict_input PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_preserves_unknown_component_error PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_connected_dict_valued_socket 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1288 Inputs ['payload'] were not matched to any component inputs, please check your run parameters.
+PASSED                                                                   [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_non_existing_input 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1288 Inputs ['input_name'] were not matched to any component inputs, please check your run parameters.
+PASSED                                                                   [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[no-defaults] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[only-default] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[mixed-default] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[variadic-default] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[multiple_defaults] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__find_receivers_from PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['previous_component'], wrap_input_in_list=True)}}-{'optional_input': [{'sender': 'previous_component', 'value': 'test'}]}-BLOCKED-Component should be BLOCKED when mandatory input is missing] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 1, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{'mandatory_input': [{'sender': None, 'value': 42}]}-BLOCKED-Component should be BLOCKED when there's no new trigger after first visit] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'greedy_input': InputSocket(name='greedy_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=True, senders=['component1'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['component2'], wrap_input_in_list=True)}}-{'greedy_input': [{'sender': 'component1', 'value': 42}], 'normal_input': [{'sender': 'component2', 'value': 'test'}]}-HIGHEST-Component should have HIGHEST priority when greedy socket has valid input] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'greedy_input': InputSocket(name='greedy_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=True, senders=['component1'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='test', is_lazy_variadic=False, is_greedy=False, senders=['component2'], wrap_input_in_list=True)}}-{'greedy_input': [{'sender': 'component1', 'value': 42}]}-DEFER-Component should DEFER when greedy socket has valid input but expected optional input is missing] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['previous_component'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['another_component'], wrap_input_in_list=True)}}-{'mandatory_input': [{'sender': 'previous_component', 'value': 42}], 'optional_input': [{'sender': 'another_component', 'value': 'test'}]}-READY-Component should be READY when all predecessors have executed] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'variadic_input': InputSocket(name='variadic_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=True, is_greedy=False, senders=['component1', 'component2'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['component3'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['component4'], wrap_input_in_list=True)}}-{'variadic_input': [{'sender': 'component1', 'value': 'test'}, {'sender': 'component2', 'value': <haystack.core.pipeline.component_checks._NoOutputProduced object at 0x000001E2687FFD90>}], 'normal_input': [{'sender': 'component3', 'value': 'test'}]}-DEFER-Component should DEFER when all lazy variadic sockets are resolved] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'variadic_input': InputSocket(name='variadic_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=True, is_greedy=False, senders=['component1', 'component2'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{'variadic_input': [{'sender': 'component1', 'value': 42}], 'normal_input': [{'sender': 'component3', 'value': 'test'}]}-DEFER-Component should be DEFER when not all variadic senders have produced output] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{}-READY-Component should be READY on first visit when it has no input sockets] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 1, 'input_sockets': {'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{}-BLOCKED-Component should be BLOCKED on subsequent visits when it has no input sockets] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[empty_input] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[single_component_multiple_inputs] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[multiple_components] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[regular-new] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[regular-existing] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[variadic-new] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[variadic-existing] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[prune-consumed] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[keep-all] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[no-outputs] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[int] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[none] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[no-output] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[string] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[float] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_dont_overwrite_with_no_output PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[single-receiver] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[two-receivers] PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[three-receivers] PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_conversion_chat_message PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_conversion_chat_message_no_text PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_empty PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_max_visits PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_max_visits_blocked PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_ready PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[empty-queue] PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[ready-component] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[deferred-component] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_fill_queue PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[regular-socket] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[regular-with-user-input] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[greedy-variadic] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[lazy-variadic] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[lazy-variadic-same-sender] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[mixed-sockets] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[no-output-filtering] PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs_with_df PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_has_expected_outputs PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_missing_expected_outputs PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_no_expected_outputs PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_tiebreak_defer_components PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_tiebreak_defer_components_in_a_loop PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_to_dict_from_dict_round_trip_keeps_variadic_connection_order PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_callbacks PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_empty_dict PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_components_instances PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_component_type PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_registered_component_type PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_rejects_untrusted_component_module PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_unsafe_bypasses_allowlist PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_allowed_modules_kwarg PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_invalid_type PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_correct_import_but_invalid_type PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_connection_sender PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_connection_receiver PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_with_empty_list PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_is_idempotent PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_stops_after_first_error PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_already_connected PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_cross_socket_edge PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_and_receiver_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_not_in_pipeline PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_socket_name_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_socket_name_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_no_matching_types_and_same_names PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_sender_connections_with_same_type_and_differing_name PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_receiver_connections_with_same_type_and_differing_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_list_output_to_iterable_input PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_list_output_to_list_or_iterable_input_is_ambiguous PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_sender_connections_with_same_type_and_same_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_receiver_connections_with_same_type_and_same_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_multiple_outputs_to_non_variadic_input PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_multiple_outputs_to_variadic_input PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_same_component_as_sender_and_receiver PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_nonexistent_output_socket_name PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_no_output_sockets PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_pep_604_union_type PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_optional_list PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_with_conversion_str_to_list_str PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_with_conversion_str_and_list_str_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_and_chat_message_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_to_list_chat_message PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_and_chat_message_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_and_list_chat_message_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_chat_message_to_str PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_list_unwrap PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_wrap PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_prioritizes_strict_connections PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[list-list-list] PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type1-list-list] PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type2-list-list] PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type3-list-list] PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_raises_error_all_int PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_input_wrong_comp_name PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_missing_mandatory_input PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_wrong_input_name PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_multiple_connections_to_non_variadic_input PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_multiple_connections_to_auto_variadic_input PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_missing_input 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'comp2' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_blocked_components_linear 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'comp2' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_blocking_components_from_two_branches 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'a_comp3' (FakeComponent)
+  - 'blocking_comp' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 83%]
+test/core/pipeline/test_pipeline_crash_regular_pipeline_snapshot_is_raised.py::TestPipelineOutputsRaisedInException::test_hybrid_rag_pipeline_crash_on_embedding_retriever PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_run_async_uses_warm_up_async PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_warm_up_async_falls_back_to_sync_warm_up PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_sync_run_uses_sync_warm_up PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_pipeline_close_calls_sync_close_only PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_pipeline_close_async_calls_async_close_only PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_close_async_falls_back_to_sync_close PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_run_does_not_auto_close PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_lifecycle_methods_are_optional PASSED [ 85%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_loop_bound_client_rejects_other_loop PASSED [ 85%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_async_client_bound_to_run_loop PASSED [ 85%]
+test/core/pipeline/test_telemetry_tagging.py::test_pipeline_run_reports_tagged_event_name PASSED [ 85%]
+test/core/pipeline/test_tracing.py::TestTracing::test_with_enabled_tracing PASSED [ 85%]
+test/core/pipeline/test_tracing.py::TestTracing::test_with_enabled_content_tracing PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[True-False] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[True-True] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[False-False] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[False-True] PASSED [ 87%]
+test/core/pipeline/test_tracing.py::TestTracing::test_span_input_not_affected_by_component_mutation[False] PASSED [ 87%]
+test/core/pipeline/test_tracing.py::TestTracing::test_span_input_not_affected_by_component_mutation[True] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_type_syntax_compatibility[producer0-consumer0] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_type_syntax_compatibility[producer1-consumer1] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_non_pep604_pipeline PASSED [ 88%]
+test/core/pipeline/test_utils.py::test_parse_connection PASSED           [ 88%]
+test/core/pipeline/test_utils.py::test_empty_queue_initialization PASSED [ 88%]
+test/core/pipeline/test_utils.py::test_push_single_item PASSED           [ 88%]
+test/core/pipeline/test_utils.py::test_push_multiple_items_different_priorities PASSED [ 88%]
+test/core/pipeline/test_utils.py::test_push_multiple_items_same_priority PASSED [ 89%]
+test/core/pipeline/test_utils.py::test_mixed_priority_and_fifo PASSED    [ 89%]
+test/core/pipeline/test_utils.py::test_peek_behavior PASSED              [ 89%]
+test/core/pipeline/test_utils.py::test_get_behavior PASSED               [ 89%]
+test/core/pipeline/test_utils.py::test_pop_empty_queue PASSED            [ 90%]
+test/core/pipeline/test_utils.py::test_peek_empty_queue PASSED           [ 90%]
+test/core/pipeline/test_utils.py::test_length_updates PASSED             [ 90%]
+test/core/pipeline/test_utils.py::test_bool_conversion PASSED            [ 90%]
+test/core/pipeline/test_utils.py::test_large_number_of_items PASSED      [ 90%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items0] PASSED [ 91%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items1] PASSED [ 91%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items2] PASSED [ 91%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_copyable PASSED [ 91%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_not_copyable_error 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 91%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_mixed_copyable_list 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_mixed_copyable_tuple 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_tool PASSED [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_component PASSED [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_namedtuple PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[None] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[True] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[3] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[2.5] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[(1+2j)] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[text] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[bytes] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_copies_subclass_of_immutable_builtin PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_warning_with_positional_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_warning_with_mixed_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_no_warning_with_default_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_no_warning_with_keyword_args PASSED [ 95%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_no_input PASSED [ 95%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_one_input PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_two_inputs_same_component PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_some_inputs_different_components PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_variable_input_nodes_in_the_pipeline PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_output_no_output PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_output_one_output PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_some_outputs_same_component PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_some_outputs_different_components PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_pipeline_with_no_inputs PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_pipeline_with_no_inputs_no_outputs PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_unknown_component PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_all_necessary_input_is_present PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_all_necessary_input_is_present_considering_defaults PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_falsy PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_falsy_input_present PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_falsy_input_missing PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_including_unknown_names PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_and_defaults_dont_interfere PASSED [100%]
+
+============================== warnings summary ===============================
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_sockets_with_ambiguous_truth_value
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_component_checks.py:155: Pandas4Warning: Passing a list to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+    inputs = {"mandatory_input": [{"sender": "previous_component", "value": DataFrame.from_dict([{"value": 42}])}]}
+
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_ensure_inputs_are_deep_copied
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_pipeline.py:336: Warning: Mutating attribute 'content' on an instance of 'Document' can lead to unexpected behavior by affecting other parts of the pipeline that use the same dataclass instance. Use `dataclasses.replace(instance, content=new_value)` instead. See https://docs.haystack.deepset.ai/docs/custom-components#requirements for details.
+    document.content = "modified"
+
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_does_not_corrupt_outputs
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_pipeline.py:374: Warning: Mutating attribute 'content' on an instance of 'Document' can lead to unexpected behavior by affecting other parts of the pipeline that use the same dataclass instance. Use `dataclasses.replace(instance, content=new_value)` instead. See https://docs.haystack.deepset.ai/docs/custom-components#requirements for details.
+    doc.content = "mutated"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: E:\zcode-PR\work\backlog-20261202-b\haystack13703\baseline.xml -
+=============== 462 passed, 158 deselected, 3 warnings in 8.52s ===============
+exit_code=0
+
+PIPELINE UNIT HEAD
+ran_at=2026-12-02T13:42:26.1219961Z
+commit=53a3263264b69c8cc8477d39915a0260815e2f93
+production_blob=6821d11dee53222a4dbdfec8f2e26ecb8079ab40
+test_blob=862f2a20f671cdc6780b14af355f462ed749a51d
+command=hatch run python -m pytest -q --basetemp=E:\zcode-PR\work\backlog-20261202-b\haystack13703/pytest-pipeline --junitxml=E:\zcode-PR\work\backlog-20261202-b\haystack13703/pipeline.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/ -m not integration
+
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_reentrance PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_in_sync_context PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_preserves_caller_input_data[run] PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_preserves_caller_input_data[run_async] PASSED [  0%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_accepts_dict_valued_flat_input PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_with_invalid_concurrency_limit PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_component_with_empty_dict_as_output_appears_in_results PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test__run_component_async_warns_on_extra_output_keys 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1959 Component 'extra' (type: ExtraKeyComponent) returned output keys {'extra_key'} that are not declared in its output types. These keys will be ignored and not passed to downstream components. Make sure the component's output keys match its declared @component.output_types.
+PASSED                                                                   [  1%]
+test/core/pipeline/test_async_pipeline.py::test__run_component_async_no_warning_on_correct_output_keys PASSED [  1%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_is_possibly_blocked_warning_message 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'second' (SimpleComponentTwoInputs)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [  2%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_ensure_inputs_are_deep_copied PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_async_pipeline_does_not_corrupt_outputs PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_passes_variadic_inputs_in_connection_order_on_every_loop_iteration PASSED [  2%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_to_the_retrievers_in_connection_order[dense_first] PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_to_the_retrievers_in_connection_order[sparse_first] PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_applies_document_joiner_weights_in_connection_order_when_an_optional_filter_branch_is_skipped PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_runs_component_and_yields_output PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_runs_greedy_component_consuming_single_input PASSED [  3%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_drains_in_flight_tasks_before_running PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_skips_when_component_already_scheduled PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_distributes_outputs_downstream_and_prunes_consumed PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestRunComponentInIsolation::test_include_outputs_from_yields_even_when_consumed PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestInFlightTaskCleanupOnError::test_sibling_tasks_cancelled_when_a_component_errors PASSED [  4%]
+test/core/pipeline/test_async_pipeline.py::TestInFlightTaskCleanupOnError::test_in_flight_tasks_cancelled_when_generator_iteration_is_abandoned PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_sync_component_run_in_thread_receives_contextvars PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_raises_when_multi_element_list_is_unwrapped_at_runtime PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_does_not_double_wrap_a_nested_pipeline_runtime_error PASSED [  5%]
+test/core/pipeline/test_async_pipeline.py::test_run_async_lets_a_nested_breakpoint_exception_bubble_up PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_and_returns_result PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[False] PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[True] PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_with_flat_input PASSED [  6%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_accepts_dict_valued_flat_input PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_composes_with_init_streaming_callback PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_runtime_callback_overrides_init PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_warns_on_sync_runtime_callback 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.dataclasses.streaming_chunk:streaming_chunk.py:262 A sync streaming callback was provided at runtime for use in an async context. It will run synchronously on the event loop and may block it.
+PASSED                                                                   [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_detects_streaming_callback_declared_via_set_input_type PASSED [  7%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_streams_all_components_by_default PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_filters_to_selected_components PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_unknown_component_in_filter PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_non_streaming_component_in_filter PASSED [  8%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_propagates_pipeline_exception_during_iteration PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_failing_callback_does_not_drop_chunk PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_reraises_original_failure PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_raises_when_pipeline_not_finished PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_cancels_pipeline_and_result_reports_cancelled PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_consumer_cancellation_cancels_pipeline PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_cancel_on_abandon_false_lets_pipeline_finish PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_propagates_caller_cancellation PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_respects_caller_deadline PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[caller-cancelled] PASSED [ 10%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[cleanup-timeout] PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_transform_json_structure_unwraps_sender_value PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_transform_json_structure_handles_nested_structures PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_load_pipeline_snapshot_loads_valid_snapshot PASSED [ 11%]
+test/core/pipeline/test_breakpoint.py::test_load_state_handles_invalid_state PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::test_breakpoint_saves_intermediate_outputs PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_failed_resume_does_not_modify_snapshot_or_prevent_retry PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_with_pipeline_snapshot_steps_through_pipeline PASSED [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_on_earlier_component_than_pipeline_snapshot_never_triggers 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.pipeline:pipeline.py:541 The given breakpoint Breakpoint(component_name='comp1', visit_count=0, snapshot_file_path=None) was never triggered. This is because:
+1. The provided component is not a part of the pipeline execution path.
+2. The component did not reach the visit count specified in the pipeline_breakpoint
+PASSED                                                                   [ 12%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_resume_rejects_pipeline_with_added_component PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_matching_pipeline_snapshot_break_point_raises PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[0] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[1] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[2] PASSED [ 13%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_break_point_in_loop_resumes_on_any_visit[3] PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromPipelineSnapshot::test_snapshot_preserves_sockets_whose_sender_produced_no_output PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromLegacyPipelineSnapshot::test_resume_from_legacy_snapshot_without_sender_information PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestResumeFromLegacyPipelineSnapshot::test_resume_from_legacy_snapshot_into_a_loop PASSED [ 14%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_all_fields PASSED [ 15%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_with_dataclasses_in_pipeline_outputs PASSED [ 15%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_non_serializable_inputs 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize the inputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of the inputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize original input data for `pipeline.run`. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of original input data for `pipeline.run`. The field will be omitted from the snapshot. Error: Cannot serialize
+PASSED                                                                   [ 15%]
+test/core/pipeline/test_breakpoint.py::TestCreatePipelineSnapshot::test_create_pipeline_snapshot_non_serializable_inputs_snapshot_is_resumable 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize the inputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of the inputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize original input data for `pipeline.run`. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of original input data for `pipeline.run`. The field will be omitted from the snapshot. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:146 Failed to serialize outputs of the current pipeline state. Haystack will omit only the non-serializable fields when possible. Error: Cannot serialize
+WARNING  haystack.utils.base_serialization:base_serialization.py:161 Failed to serialize the 'comp1' field of outputs of the current pipeline state. The field will be omitted from the snapshot. Error: Cannot serialize
+PASSED                                                                   [ 15%]
+test/core/pipeline/test_breakpoint.py::test_save_pipeline_snapshot_raises_on_failure 
+-------------------------------- live log call --------------------------------
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:218 Failed to save pipeline snapshot to 'E:\zcode-PR\work\backlog-20261202-b\haystack13703\pytest-pipeline\test_save_pipeline_snapshot_ra0\not_a_dir\snapshots\comp2_0_2026_12_02_21_42_38.json'. Error: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+Traceback (most recent call last):
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir\\snapshots'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 210, in _save_pipeline_snapshot
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:218 Failed to save pipeline snapshot to 'E:\zcode-PR\work\backlog-20261202-b\haystack13703\pytest-pipeline\test_save_pipeline_snapshot_ra0\not_a_dir\snapshots\comp2_0_2026_12_02_21_42_38.json'. Error: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+Traceback (most recent call last):
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir\\snapshots'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 210, in _save_pipeline_snapshot
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.workbuddy\binaries\python\versions\3.13.12\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'E:\\zcode-PR\\work\\backlog-20261202-b\\haystack13703\\pytest-pipeline\\test_save_pipeline_snapshot_ra0\\not_a_dir'
+PASSED                                                                   [ 15%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_with_callback_no_file_created PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_callback_returns_none_no_file_created PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_without_callback_creates_file PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_save_pipeline_snapshot_callback_raises_exception_no_file_created 
+-------------------------------- live log call --------------------------------
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:184 Failed to handle pipeline snapshot with custom callback. Error: Database connection failed
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 180, in _save_pipeline_snapshot
+    result = snapshot_callback(pipeline_snapshot)
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_breakpoint.py", line 652, in failing_callback
+    raise RuntimeError("Database connection failed")
+RuntimeError: Database connection failed
+ERROR    haystack.core.pipeline.breakpoint:breakpoint.py:184 Failed to handle pipeline snapshot with custom callback. Error: Database connection failed
+Traceback (most recent call last):
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\breakpoint.py", line 180, in _save_pipeline_snapshot
+    result = snapshot_callback(pipeline_snapshot)
+  File "E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_breakpoint.py", line 652, in failing_callback
+    raise RuntimeError("Database connection failed")
+RuntimeError: Database connection failed
+PASSED                                                                   [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_pipeline_run_with_snapshot_callback PASSED [ 16%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotCallback::test_pipeline_run_without_snapshot_callback_saves_file PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_default PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[true] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[TRUE] PASSED [ 17%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[True] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_truthy_values[1] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[false] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[FALSE] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[False] PASSED [ 18%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_is_snapshot_save_enabled_falsy_values[0] PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_save_pipeline_snapshot_disabled_via_env_var PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_save_pipeline_snapshot_enabled_via_env_var PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_callback_still_invoked_when_env_var_disables_saving PASSED [ 19%]
+test/core/pipeline/test_breakpoint.py::TestSnapshotSaveEnabled::test_pipeline_run_with_env_var_disabled PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_all_mandatory_inputs_and_trigger PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_missing_mandatory_input PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_sockets_with_ambiguous_truth_value PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_no_trigger_but_all_inputs PASSED [ 20%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_multiple_visits PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_with_no_inputs_first_visit PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_component_triggered_on_second_visit_with_new_input PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_from_predecessor PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_from_user_first_visit PASSED [ 21%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_no_trigger_from_user_after_first_visit PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_trigger_without_inputs_first_visit PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestHasAnyTrigger::test_no_trigger_without_inputs_after_first_visit PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_all_mandatory_sockets_filled PASSED [ 22%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_missing_mandatory_socket PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_variadic_socket_with_input PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_greedy_variadic_socket PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_greedy_variadic_socket_and_missing_mandatory PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_variadic_socket_no_input PASSED [ 23%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_mandatory_and_optional_sockets PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_empty_inputs PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_no_mandatory_sockets PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestAllMandatorySocketsReady::test_multiple_mandatory_sockets PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_with_predecessor PASSED [ 24%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_no_predecessor PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_with_no_output PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestPredecessorInputDetection::test_any_predecessors_provided_input_empty_inputs PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[valid_input] PASSED [ 25%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[no_output] PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[user_input] PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[mixed_inputs] PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestSocketValueFromPredecessor::test_any_socket_value_from_predecessor_received[empty_list] PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_with_user_input PASSED [ 26%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_without_user_input PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_empty_inputs PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestUserInputDetection::test_has_user_input_with_no_output PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_no_senders PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_with_senders PASSED [ 27%]
+test/core/pipeline/test_component_checks.py::TestPipelineInputCapability::test_cannot_receive_inputs_mixed_senders PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_predecessor_executed PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_predecessor_not_executed PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_regular_socket_with_wrong_predecessor PASSED [ 28%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_all_predecessors_executed PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_partial_execution PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_with_user_input PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketExecutionStatus::test_variadic_socket_no_execution PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_with_value PASSED [ 29%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_with_no_output PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_mixed_inputs PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestSocketInputReceived::test_any_socket_input_received_empty_list PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestNoOutputProduced::test_markers_are_interchangeable PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestNoOutputProduced::test_the_marker_survives_serialization PASSED [ 30%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_all_inputs_received PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_partial_inputs PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_with_no_output PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_with_user_input PASSED [ 31%]
+test/core/pipeline/test_component_checks.py::TestLazyVariadicSocket::test_lazy_variadic_empty_inputs PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_lazy_socket PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_greedy_socket PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketTypeDetection::test_is_socket_lazy_variadic_with_regular_socket PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_complete PASSED [ 32%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_incomplete PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_regular_socket_no_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_all_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_partial_inputs PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_lazy_variadic_socket_with_no_output PASSED [ 33%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_one_input PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_multiple_inputs PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestSocketInputCompletion::test_greedy_variadic_socket_no_valid_inputs PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_complete PASSED [ 34%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_partial PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestPredecessorExecution::test_all_predecessors_executed_with_user_input PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_multiple_inputs_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_not_ready PASSED [ 35%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_no_inputs PASSED [ 36%]
+test/core/pipeline/test_component_checks.py::TestGreedySocketReadiness::test_greedy_socket_with_user_input PASSED [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_does_not_edit_graph PASSED [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_applies_timeout PASSED [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_failing_request 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:317 Failed to draw the pipeline: https://mermaid.ink returned status 429
+WARNING  haystack.core.pipeline.draw:draw.py:323 No pipeline diagram will be saved.
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://mermaid.ink (test_to_mermaid_image_failing_request.<locals>.raise_for_status() missing 1 required positional argument: 'self')
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 36%]
+test/core/pipeline/test_draw.py::test_to_mermaid_text PASSED             [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_text_does_not_edit_graph PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_format PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_scale PASSED [ 37%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_scale_without_dimensions PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_server_error 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:317 Failed to draw the pipeline: https://mermaid.ink returned status 500
+WARNING  haystack.core.pipeline.draw:draw.py:323 No pipeline diagram will be saved.
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://mermaid.ink (test_to_mermaid_image_server_error.<locals>.raise_for_status() missing 1 required positional argument: 'self')
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 38%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_invalid_server_url 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:327 Failed to draw the pipeline: could not connect to https://invalid.server ([SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032))
+WARNING  haystack.core.pipeline.draw:draw.py:331 No pipeline diagram will be saved.
+PASSED                                                                   [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params0-\x89PNG\r\n\x1a\nrest-image/png] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params1-\xff\xd8\xffrest-image/jpeg] PASSED [ 38%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params2-RIFF\x00\x00\x00\x00WEBPrest-image/webp] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params3-<?xml version="1.0"?><svg></svg>-image/svg+xml] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params4-<svg xmlns='...'></svg>-image/svg+xml] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_accepts_expected_formats[params5-%PDF-1.7\nrest-application/pdf] PASSED [ 39%]
+test/core/pipeline/test_draw.py::test_validate_image_response_rejects_empty_body PASSED [ 40%]
+test/core/pipeline/test_draw.py::test_validate_image_response_rejects_mismatched_body PASSED [ 40%]
+test/core/pipeline/test_draw.py::test_validate_image_response_warns_on_spoofed_content_type_but_relies_on_body 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.draw:draw.py:233 The Mermaid server returned an unexpected Content-Type 'text/html' (expected PNG image).
+PASSED                                                                   [ 40%]
+test/core/pipeline/test_draw.py::test_to_mermaid_image_rejects_non_image_response PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_thread_safety PASSED [ 40%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_prepare_component_inputs PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_success PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_fail PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_component_error PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_component_with_empty_dict_as_output_appears_in_results PASSED [ 41%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_warns_on_extra_output_keys 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1959 Component 'extra' (type: ExtraKeyComponent) returned output keys {'extra_key'} that are not declared in its output types. These keys will be ignored and not passed to downstream components. Make sure the component's output keys match its declared @component.output_types.
+PASSED                                                                   [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test__run_component_no_warning_on_correct_output_keys PASSED [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_is_possibly_blocked_warning_message 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'second' (SimpleComponentTwoInputs)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_ensure_inputs_are_deep_copied PASSED [ 42%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_does_not_corrupt_outputs PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_auto_variadic_connection_to_agent PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_list_str_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_to_list_str PASSED [ 43%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_chat_message_to_list_str PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_str_and_chat_message_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_auto_variadic_chat_message_and_list_chat_message_to_list_chat_message PASSED [ 44%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_connect_rejects_list_of_documents_to_single_document PASSED [ 45%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_raises_when_multi_element_list_is_unwrapped_at_runtime PASSED [ 45%]
+test/core/pipeline/test_pipeline.py::TestPipeline::test_run_single_element_list_unwrap_still_works PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_invalid_component_name PASSED [ 45%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_component_to_different_pipelines PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_same_component_with_same_name_is_no_op PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_different_component_with_same_name_raises PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponent::test_add_same_component_with_different_name_raises PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components PASSED [ 46%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_is_idempotent PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_checks_all_components_before_adding_any PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_with_existing_name_does_not_add_new_components PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineAddComponents::test_add_components_rejects_same_instance_under_different_names PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_equality PASSED [ 47%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_eq_no_crash_on_non_pipeline_types PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_equality_subclasses PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_dumps PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_loads_invalid_data PASSED [ 48%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_dump PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_pipeline_load PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_show_in_notebook PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_show_not_in_notebook PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_draw PASSED [ 49%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_raises_if_invalid_component_name PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_removes_component_and_its_edges PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_middle_of_chain_removal PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_fan_out PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_fan_in PASSED [ 50%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_variadic_multi_sender PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_multiple_connections_to_same_neighbor PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_allows_you_to_reuse_the_component PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_resets_auto_variadic_socket_mutation PASSED [ 51%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_preserves_declared_variadic_socket[Annotated0] PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_remove_component_preserves_declared_variadic_socket[Annotated1] PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_get_component_name PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_get_component_name_not_added_to_pipeline PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_repr PASSED [ 52%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_to_dict PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_only_no_inputs_components PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_some_components_with_no_inputs PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_input_all_components_have_inputs PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_output_multiple_possible PASSED [ 53%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_output_single PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_describe_no_outputs PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_walk_pipeline_with_no_cycles PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_walk_pipeline_with_cycles PASSED [ 54%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_connected_inputs PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_run_with_dict_valued_flat_input PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_component_qualified_dict_input PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_preserves_unknown_component_error PASSED [ 55%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_connected_dict_valued_socket 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1288 Inputs ['payload'] were not matched to any component inputs, please check your run parameters.
+PASSED                                                                   [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__prepare_component_input_data_with_non_existing_input 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1288 Inputs ['input_name'] were not matched to any component inputs, please check your run parameters.
+PASSED                                                                   [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[no-defaults] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[only-default] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[mixed-default] PASSED [ 56%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[variadic-default] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__add_missing_defaults[multiple_defaults] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__find_receivers_from PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['previous_component'], wrap_input_in_list=True)}}-{'optional_input': [{'sender': 'previous_component', 'value': 'test'}]}-BLOCKED-Component should be BLOCKED when mandatory input is missing] PASSED [ 57%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 1, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{'mandatory_input': [{'sender': None, 'value': 42}]}-BLOCKED-Component should be BLOCKED when there's no new trigger after first visit] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'greedy_input': InputSocket(name='greedy_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=True, senders=['component1'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['component2'], wrap_input_in_list=True)}}-{'greedy_input': [{'sender': 'component1', 'value': 42}], 'normal_input': [{'sender': 'component2', 'value': 'test'}]}-HIGHEST-Component should have HIGHEST priority when greedy socket has valid input] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'greedy_input': InputSocket(name='greedy_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=True, senders=['component1'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='test', is_lazy_variadic=False, is_greedy=False, senders=['component2'], wrap_input_in_list=True)}}-{'greedy_input': [{'sender': 'component1', 'value': 42}]}-DEFER-Component should DEFER when greedy socket has valid input but expected optional input is missing] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'mandatory_input': InputSocket(name='mandatory_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['previous_component'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['another_component'], wrap_input_in_list=True)}}-{'mandatory_input': [{'sender': 'previous_component', 'value': 42}], 'optional_input': [{'sender': 'another_component', 'value': 'test'}]}-READY-Component should be READY when all predecessors have executed] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'variadic_input': InputSocket(name='variadic_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=True, is_greedy=False, senders=['component1', 'component2'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=['component3'], wrap_input_in_list=True), 'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=['component4'], wrap_input_in_list=True)}}-{'variadic_input': [{'sender': 'component1', 'value': 'test'}, {'sender': 'component2', 'value': <haystack.core.pipeline.component_checks._NoOutputProduced object at 0x000001E8F516FC50>}], 'normal_input': [{'sender': 'component3', 'value': 'test'}]}-DEFER-Component should DEFER when all lazy variadic sockets are resolved] PASSED [ 58%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'variadic_input': InputSocket(name='variadic_input', type=<class 'int'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=True, is_greedy=False, senders=['component1', 'component2'], wrap_input_in_list=True), 'normal_input': InputSocket(name='normal_input', type=<class 'str'>, default_value=<class 'haystack.core.component.types._empty'>, is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{'variadic_input': [{'sender': 'component1', 'value': 42}], 'normal_input': [{'sender': 'component3', 'value': 'test'}]}-DEFER-Component should be DEFER when not all variadic senders have produced output] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 0, 'input_sockets': {'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{}-READY-Component should be READY on first visit when it has no input sockets] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__calculate_priority[{'instance': 'mock_instance', 'visits': 1, 'input_sockets': {'optional_input': InputSocket(name='optional_input', type=<class 'str'>, default_value='default', is_lazy_variadic=False, is_greedy=False, senders=[], wrap_input_in_list=True)}}-{}-BLOCKED-Component should be BLOCKED on subsequent visits when it has no input sockets] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[empty_input] PASSED [ 59%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[single_component_multiple_inputs] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__convert_to_internal_format[multiple_components] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[regular-new] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[regular-existing] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[variadic-new] PASSED [ 60%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_sockets[variadic-existing] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[prune-consumed] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[keep-all] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_output_pruning[no-outputs] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[int] PASSED [ 61%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[none] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[no-output] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[string] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_different_output_values[float] PASSED [ 62%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_dont_overwrite_with_no_output PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[single-receiver] PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[two-receivers] PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_multiple_receivers[three-receivers] PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_conversion_chat_message PASSED [ 63%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__write_component_outputs_conversion_chat_message_no_text PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_empty PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_max_visits PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_max_visits_blocked PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__get_next_runnable_component_ready PASSED [ 64%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[empty-queue] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[ready-component] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__is_queue_stale[deferred-component] PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_fill_queue PASSED [ 65%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[regular-socket] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[regular-with-user-input] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[greedy-variadic] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[lazy-variadic] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[lazy-variadic-same-sender] PASSED [ 66%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[mixed-sockets] PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs[no-output-filtering] PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test__consume_component_inputs_with_df PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_has_expected_outputs PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_missing_expected_outputs PASSED [ 67%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_is_pipeline_possibly_blocked_no_expected_outputs PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_tiebreak_defer_components PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBase::test_tiebreak_defer_components_in_a_loop PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict PASSED [ 68%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_to_dict_from_dict_round_trip_keeps_variadic_connection_order PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_callbacks PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_empty_dict PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_components_instances PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_component_type PASSED [ 69%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_registered_component_type PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_rejects_untrusted_component_module PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_unsafe_bypasses_allowlist PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_allowed_modules_kwarg PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_invalid_type PASSED [ 70%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_with_correct_import_but_invalid_type PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_connection_sender PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineBaseFromDict::test_from_dict_without_connection_receiver PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many PASSED [ 71%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_with_empty_list PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_is_idempotent PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnectMany::test_connect_many_stops_after_first_error PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_already_connected PASSED [ 72%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_cross_socket_edge PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_and_receiver_component_name PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_not_in_pipeline PASSED [ 73%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_sender_socket_name_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_receiver_socket_name_not_in_pipeline PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_no_matching_types_and_same_names PASSED [ 74%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_sender_connections_with_same_type_and_differing_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_receiver_connections_with_same_type_and_differing_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_list_output_to_iterable_input PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_list_output_to_list_or_iterable_input_is_ambiguous PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_sender_connections_with_same_type_and_same_name PASSED [ 75%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_multiple_receiver_connections_with_same_type_and_same_name PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_multiple_outputs_to_non_variadic_input PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_multiple_outputs_to_variadic_input PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_same_component_as_sender_and_receiver PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_nonexistent_output_socket_name PASSED [ 76%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_no_output_sockets PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_pep_604_union_type PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_optional_list PASSED [ 77%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_with_conversion_str_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_with_conversion_str_and_list_str_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_and_chat_message_to_list_str PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_to_list_chat_message PASSED [ 78%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_str_and_chat_message_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_auto_variadic_chat_message_and_list_chat_message_to_list_chat_message PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_chat_message_to_str PASSED [ 79%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_list_unwrap PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_with_conversion_wrap PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestPipelineConnect::test_connect_prioritizes_strict_connections PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[list-list-list] PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type1-list-list] PASSED [ 80%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type2-list-list] PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_successful[receiver_type3-list-list] PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestMakeSocketAutoVariadic::test_raises_error_all_int PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_input_wrong_comp_name PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_missing_mandatory_input PASSED [ 81%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_wrong_input_name PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_multiple_connections_to_non_variadic_input PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestValidateInput::test_validate_multiple_connections_to_auto_variadic_input PASSED [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_missing_input 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'comp2' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 82%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_blocked_components_linear 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'comp2' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 83%]
+test/core/pipeline/test_pipeline_base.py::TestFindComponentsBlockingPipeline::test_blocking_components_from_two_branches 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.core.pipeline.base:base.py:1659 Cannot run pipeline - the pipeline appears to be blocked.
+The following components could not be run and may be waiting on inputs that will never arrive:
+  - 'a_comp3' (FakeComponent)
+  - 'blocking_comp' (FakeComponent)
+Note that some of these components may be intentionally inactive due to conditional branching. If this is unexpected, check the connections to these components and ensure all required inputs are provided.
+PASSED                                                                   [ 83%]
+test/core/pipeline/test_pipeline_crash_regular_pipeline_snapshot_is_raised.py::TestPipelineOutputsRaisedInException::test_hybrid_rag_pipeline_crash_on_embedding_retriever PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_run_async_uses_warm_up_async PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_warm_up_async_falls_back_to_sync_warm_up PASSED [ 83%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_sync_run_uses_sync_warm_up PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_pipeline_close_calls_sync_close_only PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_pipeline_close_async_calls_async_close_only PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_close_async_falls_back_to_sync_close PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_run_does_not_auto_close PASSED [ 84%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_lifecycle_methods_are_optional PASSED [ 85%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_loop_bound_client_rejects_other_loop PASSED [ 85%]
+test/core/pipeline/test_pipeline_lifecycle.py::test_async_client_bound_to_run_loop PASSED [ 85%]
+test/core/pipeline/test_telemetry_tagging.py::test_pipeline_run_reports_tagged_event_name PASSED [ 85%]
+test/core/pipeline/test_tracing.py::TestTracing::test_with_enabled_tracing PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_with_enabled_content_tracing PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[True-False] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[True-True] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[False-False] PASSED [ 86%]
+test/core/pipeline/test_tracing.py::TestTracing::test_pipeline_output_data_trace_tag[False-True] PASSED [ 87%]
+test/core/pipeline/test_tracing.py::TestTracing::test_span_input_not_affected_by_component_mutation[False] PASSED [ 87%]
+test/core/pipeline/test_tracing.py::TestTracing::test_span_input_not_affected_by_component_mutation[True] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_type_syntax_compatibility[producer0-consumer0] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_type_syntax_compatibility[producer1-consumer1] PASSED [ 87%]
+test/core/pipeline/test_type_syntax_compatibility.py::TestTypeSyntaxCompatibility::test_non_pep604_pipeline PASSED [ 88%]
+test/core/pipeline/test_utils.py::test_parse_connection PASSED           [ 88%]
+test/core/pipeline/test_utils.py::test_empty_queue_initialization PASSED [ 88%]
+test/core/pipeline/test_utils.py::test_push_single_item PASSED           [ 88%]
+test/core/pipeline/test_utils.py::test_push_multiple_items_different_priorities PASSED [ 89%]
+test/core/pipeline/test_utils.py::test_push_multiple_items_same_priority PASSED [ 89%]
+test/core/pipeline/test_utils.py::test_mixed_priority_and_fifo PASSED    [ 89%]
+test/core/pipeline/test_utils.py::test_peek_behavior PASSED              [ 89%]
+test/core/pipeline/test_utils.py::test_get_behavior PASSED               [ 89%]
+test/core/pipeline/test_utils.py::test_pop_empty_queue PASSED            [ 90%]
+test/core/pipeline/test_utils.py::test_peek_empty_queue PASSED           [ 90%]
+test/core/pipeline/test_utils.py::test_length_updates PASSED             [ 90%]
+test/core/pipeline/test_utils.py::test_bool_conversion PASSED            [ 90%]
+test/core/pipeline/test_utils.py::test_large_number_of_items PASSED      [ 90%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items0] PASSED [ 91%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items1] PASSED [ 91%]
+test/core/pipeline/test_utils.py::test_queue_ordering_parametrized[items2] PASSED [ 91%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_copyable PASSED [ 91%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_not_copyable_error 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_mixed_copyable_list 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_mixed_copyable_tuple 
+-------------------------------- live log call --------------------------------
+INFO     haystack.core.pipeline.utils:utils.py:64 Deepcopy failed for object of type 'NotCopyable'. Error: This object cannot be deepcopied.. Returning original object instead.
+PASSED                                                                   [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_tool PASSED [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_component PASSED [ 92%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_namedtuple PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[None] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[True] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[3] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[2.5] PASSED [ 93%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[(1+2j)] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[text] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_matches_deepcopy_for_immutable_builtins[bytes] PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestDeepcopyWithFallback::test_deepcopy_with_fallback_copies_subclass_of_immutable_builtin PASSED [ 94%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_warning_with_positional_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_warning_with_mixed_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_no_warning_with_default_args PASSED [ 95%]
+test/core/pipeline/test_utils.py::TestArgsDeprecated::test_no_warning_with_keyword_args PASSED [ 95%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_no_input PASSED [ 95%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_one_input PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_two_inputs_same_component PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_input_some_inputs_different_components PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_variable_input_nodes_in_the_pipeline PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_output_no_output PASSED [ 96%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_output_one_output PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_some_outputs_same_component PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_find_pipeline_some_outputs_different_components PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_pipeline_with_no_inputs PASSED [ 97%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_pipeline_with_no_inputs_no_outputs PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_unknown_component PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_all_necessary_input_is_present PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_all_necessary_input_is_present_considering_defaults PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present PASSED [ 98%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_falsy PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_falsy_input_present PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_falsy_input_missing PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_including_unknown_names PASSED [ 99%]
+test/core/pipeline/test_validation_pipeline_io.py::test_validate_pipeline_input_only_expected_input_is_present_and_defaults_dont_interfere PASSED [100%]
+
+============================== warnings summary ===============================
+test/core/pipeline/test_component_checks.py::TestCanComponentRun::test_sockets_with_ambiguous_truth_value
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_component_checks.py:155: Pandas4Warning: Passing a list to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+    inputs = {"mandatory_input": [{"sender": "previous_component", "value": DataFrame.from_dict([{"value": 42}])}]}
+
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_ensure_inputs_are_deep_copied
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_pipeline.py:336: Warning: Mutating attribute 'content' on an instance of 'Document' can lead to unexpected behavior by affecting other parts of the pipeline that use the same dataclass instance. Use `dataclasses.replace(instance, content=new_value)` instead. See https://docs.haystack.deepset.ai/docs/custom-components#requirements for details.
+    document.content = "modified"
+
+test/core/pipeline/test_pipeline.py::TestPipeline::test_pipeline_does_not_corrupt_outputs
+  E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\test\core\pipeline\test_pipeline.py:374: Warning: Mutating attribute 'content' on an instance of 'Document' can lead to unexpected behavior by affecting other parts of the pipeline that use the same dataclass instance. Use `dataclasses.replace(instance, content=new_value)` instead. See https://docs.haystack.deepset.ai/docs/custom-components#requirements for details.
+    doc.content = "mutated"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: E:\zcode-PR\work\backlog-20261202-b\haystack13703\pipeline.xml -
+=============== 465 passed, 155 deselected, 3 warnings in 9.47s ===============
+exit_code=0
+
+FORMAT AND LINT
+ran_at=2026-12-02T13:42:27.1993396Z
+commit=53a3263264b69c8cc8477d39915a0260815e2f93
+production_blob=6821d11dee53222a4dbdfec8f2e26ecb8079ab40
+test_blob=862f2a20f671cdc6780b14af355f462ed749a51d
+command=hatch run fmt-check haystack/core/pipeline/pipeline.py test/core/pipeline/test_async_pipeline_stream.py
+All checks passed!
+2 files already formatted
+exit_code=0
+
+EDGE PROBE
+commit=53a3263264b69c8cc8477d39915a0260815e2f93
+command=hatch run python edge_probe.py
+E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\pipeline.py
+Early completion cancelled its timer, repeated close was a no-op, and result re-raised the original failure.
+aclose() returned within its bound even when cleanup remained pending after the second cancel.
+exit_code=0
+
+COVERAGE SCOPE
+{
+  "PipelineStreamHandle.aclose": {
+    "executed_lines": [
+      112,
+      113,
+      115,
+      117,
+      119,
+      124,
+      126
+    ],
+    "summary": {
+      "covered_lines": 7,
+      "num_statements": 7,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 2,
+      "num_partial_branches": 0,
+      "covered_branches": 2,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    },
+    "missing_lines": [],
+    "excluded_lines": [],
+    "executed_branches": [
+      [
+        112,
+        113
+      ],
+      [
+        112,
+        115
+      ]
+    ],
+    "missing_branches": []
+  },
+  "PipelineStreamHandle.aclose._on_cleanup_done": {
+    "executed_lines": [
+      120,
+      121,
+      122
+    ],
+    "summary": {
+      "covered_lines": 3,
+      "num_statements": 3,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 2,
+      "num_partial_branches": 0,
+      "covered_branches": 2,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    },
+    "missing_lines": [],
+    "excluded_lines": [],
+    "executed_branches": [
+      [
+        121,
+        -119
+      ],
+      [
+        121,
+        122
+      ]
+    ],
+    "missing_branches": []
+  }
+}

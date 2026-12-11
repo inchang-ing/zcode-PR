@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-16T10:03:59.479318+00:00",
+  "main": "2fb8607ac7def17735467636190ce75b4546b827",
+  "files": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING_zh.md"
+  ],
+  "agent_files": [],
+  "summary": "AI assistance is welcomed. Human authors must read and understand the diff before push; no human review is asserted here. Keep atomic changes, conventional commits, tests and optional lazy imports. Existing issue remains assigned solely to inchang-ing; the assignment bot says an existing PR preserves the claim. No new issue or claim is being requested.",
+  "assignment": "https://github.com/agentscope-ai/agentscope/issues/3753#issuecomment-6655481395",
+  "human_author_review": "pending; automated independent review does not satisfy a human attestation"
+}

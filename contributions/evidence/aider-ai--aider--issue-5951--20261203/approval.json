@@ -1,0 +1,18 @@
+{
+  "status": "executed_and_verified",
+  "pr": 5952,
+  "close_approved": true,
+  "body_update_approved": true,
+  "proposed_body": "withdrawal-body.md",
+  "body_sha256": "b0fb9eaa47065ae429fd12d351ed8cd1ab9ce85294998dde8a31a054718c3b1a",
+  "branch_delete_proposed": false,
+  "branch_retained": true,
+  "published_fix": false,
+  "at": "2026-12-03T01:11:20.832834+00:00",
+  "user_reply": "同意关闭并替换正文，保留分支与证据",
+  "authorized_at": "2026-12-03T01:14:45.801696+00:00",
+  "gh_approved": true,
+  "gh_user_reply": "允许现有 gh 执行已批准操作",
+  "gh_authorized_at": "2026-12-03T01:16:33.210820+00:00",
+  "closure_receipt": "closure-receipt.json"
+}

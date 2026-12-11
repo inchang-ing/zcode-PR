@@ -1,0 +1,270 @@
+{
+  "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806",
+  "run_id": 46926271806,
+  "harness": "8bd56329590ae1ab36609aa4d1e5584d24c4d33e",
+  "phases": {
+    "candidate": {
+      "commit": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+      "exit_code": 0,
+      "ran_at": "2026-12-02T16:31:58Z",
+      "artifact_id": 15632450037,
+      "artifact_sha256": "2615f87ef2e0b7feb5c605771b55948b4d6ad0f31b51104f90400670aaf6c01e",
+      "members": {
+        "runtime.log": "090dfece275ada06924f6ceceb07cf5af04fcafdda8176d8198958699bc22e08",
+        "source.txt": "dbc8cd3321c114d8c6c167fbfa97364c0122b0cbe2763d1689fcffcbc634d13b",
+        "inputs.sha256": "9827a2fb39b8601d50b5c49b09897acfb4052027c447c84107cd6fe7f7229f6c",
+        "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "prune-working-tree.log": "d07aef9ce30d36bc83b6ec85821601c71a632d2c1c17b5b45910c9217629fd7d",
+        "docker-build.log": "a830429b6545f568a9198a39a47d42db537da08d8c98ac7b8782020fdb48671c",
+        "docker-build-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "frontend-image.json": "23da753c452ec0493f12792463ca79d23d3b174923e34bf00312a58d3f1c7561",
+        "container-id.txt": "03f2e7f63ebae093d2f7b92ae942f4c76891459dc0606fba9212b0939d6f509a",
+        "response-headers.txt": "fb8fb79b4cffae550472ca4acc7bda32279cc82fc96f4b590554edde8b241507",
+        "http-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "container.log": "0a1dc4045b26553e6fa55e7615ca1e6838da3125117e23b1d1f0a161dfba2e0b",
+        "container-state.json": "06cb6f42b61782ceedd16b86351609565fa3f1c30649310b52053a925b8849cb",
+        "homepage.html": "25ea6c6546b0ffd2404b15b2556c85efaa6f7a4d9644dba85b97acd62c8eb9ff"
+      }
+    },
+    "baseline": {
+      "commit": "4c8ded3e60285a5f3203d8f0383e4f6904aaffc5",
+      "exit_code": 1,
+      "ran_at": "2026-12-02T16:31:59Z",
+      "artifact_id": 15628869902,
+      "artifact_sha256": "2cae3a6b131aa9cfb77902074fbfd613b44ae373693dd284a9047b94074a29f2",
+      "members": {
+        "runtime.log": "5fa21049b2df32106b2280facfac36311f70afc7161862e923280a1c1ff84a2b",
+        "inputs.sha256": "f8f63b2319b7ea1e9978aa0a38b57064a588576c273d249b2c018d852bfe9b6e",
+        "source.txt": "5df1b3ba19d4cc3d772d5e1cb03256f9f0f2d1474d693ed95aa8c7b8995de365",
+        "exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "prune-working-tree.log": "d913c09f1bc35bed5749ffdd4ee1af13f2ad20ddff6bcc03dfd956a33ca60337"
+      }
+    }
+  },
+  "jobs": [
+    {
+      "id": 143621854324,
+      "run_id": 46926271806,
+      "workflow_name": "Frontend production dependency comparison",
+      "head_branch": "codex/verify-gpt2400-runtime",
+      "run_url": "https://api.github.com/repos/inchang-ing/gpt-researcher/actions/runs/46926271806",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWEYYxM8AAAAhcIeUdA",
+      "head_sha": "8bd56329590ae1ab36609aa4d1e5584d24c4d33e",
+      "url": "https://api.github.com/repos/inchang-ing/gpt-researcher/actions/jobs/143621854324",
+      "html_url": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806/job/143621854324",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T16:31:27Z",
+      "started_at": "2026-12-02T16:31:29Z",
+      "completed_at": "2026-12-02T16:32:02Z",
+      "name": "baseline",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T16:31:30Z",
+          "completed_at": "2026-12-02T16:31:31Z"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T16:31:31Z",
+          "completed_at": "2026-12-02T16:31:32Z"
+        },
+        {
+          "name": "Verify exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T16:31:32Z",
+          "completed_at": "2026-12-02T16:31:32Z"
+        },
+        {
+          "name": "Actual production installation and config entrypoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T16:31:32Z",
+          "completed_at": "2026-12-02T16:31:59Z"
+        },
+        {
+          "name": "Build actual frontend Dockerfile",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-02T16:31:59Z",
+          "completed_at": "2026-12-02T16:31:59Z"
+        },
+        {
+          "name": "Start actual image and fetch homepage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-02T16:31:59Z",
+          "completed_at": "2026-12-02T16:31:59Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T16:31:59Z",
+          "completed_at": "2026-12-02T16:32:00Z"
+        },
+        {
+          "name": "Stop temporary test container",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-02T16:32:00Z",
+          "completed_at": "2026-12-02T16:32:00Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T16:32:00Z",
+          "completed_at": "2026-12-02T16:32:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T16:32:01Z",
+          "completed_at": "2026-12-02T16:32:01Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/inchang-ing/gpt-researcher/check-runs/143621854324",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001889,
+      "runner_name": "GitHub Actions 1000001889",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143621854678,
+      "run_id": 46926271806,
+      "workflow_name": "Frontend production dependency comparison",
+      "head_branch": "codex/verify-gpt2400-runtime",
+      "run_url": "https://api.github.com/repos/inchang-ing/gpt-researcher/actions/runs/46926271806",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWEYYxM8AAAAhcIeV1g",
+      "head_sha": "8bd56329590ae1ab36609aa4d1e5584d24c4d33e",
+      "url": "https://api.github.com/repos/inchang-ing/gpt-researcher/actions/jobs/143621854678",
+      "html_url": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806/job/143621854678",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T16:31:27Z",
+      "started_at": "2026-12-02T16:31:29Z",
+      "completed_at": "2026-12-02T16:34:29Z",
+      "name": "candidate",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T16:31:30Z",
+          "completed_at": "2026-12-02T16:31:30Z"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T16:31:30Z",
+          "completed_at": "2026-12-02T16:31:32Z"
+        },
+        {
+          "name": "Verify exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T16:31:32Z",
+          "completed_at": "2026-12-02T16:31:32Z"
+        },
+        {
+          "name": "Actual production installation and config entrypoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T16:31:32Z",
+          "completed_at": "2026-12-02T16:31:58Z"
+        },
+        {
+          "name": "Build actual frontend Dockerfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T16:31:58Z",
+          "completed_at": "2026-12-02T16:34:22Z"
+        },
+        {
+          "name": "Start actual image and fetch homepage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T16:34:22Z",
+          "completed_at": "2026-12-02T16:34:26Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T16:34:26Z",
+          "completed_at": "2026-12-02T16:34:27Z"
+        },
+        {
+          "name": "Stop temporary test container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T16:34:27Z",
+          "completed_at": "2026-12-02T16:34:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T16:34:27Z",
+          "completed_at": "2026-12-02T16:34:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T16:34:27Z",
+          "completed_at": "2026-12-02T16:34:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/inchang-ing/gpt-researcher/check-runs/143621854678",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001890,
+      "runner_name": "GitHub Actions 1000001890",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "container_started_and_running": true,
+  "homepage_status": 200,
+  "docker_build_exit": 0,
+  "image_id": "sha256:e4f351d4558bd51f17d8b84ac9846cbd685674ed0df2d9a595d198f220bc59e9",
+  "container_id": "6f7cbb81008d088275b63eddf1324206a71190b901eae9bac09250c1ae3e6151",
+  "locked_package_versions_unchanged": true,
+  "formal_head": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+  "scope": "Actual Linux amd64 frontend dependency/config entrypoint and Docker build/startup; no backend/provider/other-architecture run."
+}

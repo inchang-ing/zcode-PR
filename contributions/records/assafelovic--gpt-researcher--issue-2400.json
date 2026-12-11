@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "assafelovic--gpt-researcher--issue-2400",
+  "repo": "assafelovic/gpt-researcher",
+  "issue": 2400,
+  "pr": 2401,
+  "title": "Keep the PWA plugin available in the frontend production image",
+  "kind": "bug",
+  "problem_type": "runtime-dependencies",
+  "approach": "dependency-classification",
+  "created_at": "2026-12-02T16:38:41+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-02T16:38:41.664023+00:00",
+    "summary": "Read current CONTRIBUTING at tested upstream revision; tested bugfixes welcome, fork from main. No autonomous-contribution or personal-review declaration requirement found in applicable contribution files. AI assistance disclosed accurately.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/CONTRIBUTING.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--collision.json",
+        "sha256": "9481cfd4b667454aa1df9f7bfdc972b4a0e60ee681ae2a6c646ab8594725d536"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-02T16:38:41.664023+00:00",
+    "summary": "Live issue/comments/timeline without owner or implementation claim; number, keyword and error searches have no competing current fix. Complete openPR/file pagination covers39PRs; zero overlap for four affected frontend paths. Fresh pre-publication recheck still required.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/assafelovic/gpt-researcher/issues/2400"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--collision.json",
+        "sha256": "9481cfd4b667454aa1df9f7bfdc972b4a0e60ee681ae2a6c646ab8594725d536"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--open-pr-files.json",
+        "sha256": "bc10df446f7eb4a5b1636658c8162a93dd42e60272834b675c6b6410c94e09ab"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "frontend-production-configuration-after-prune",
+    "summary": "Real pinned Linux production install/prune/config check fails on test-only baseline with missing PWA import and passes at exact final head. Same-matrix repeat agrees. Candidate actual Dockerfile builds successfully; its matching running container returns HTTP200 HTML through npm run start.",
+    "method": "regression",
+    "base_commit": null,
+    "before": {
+      "commit": "4c8ded3e60285a5f3203d8f0383e4f6904aaffc5",
+      "command": "npm ci --legacy-peer-deps --no-audit --no-fund; npm prune --production --no-audit --no-fund; NODE_ENV=production node next.config.mjs",
+      "environment": "Linux amd64; node:18.17.0-alpine@sha256:58878e9e1ed3911bdd675d576331ed8838fc851607aed3bb91e25dfaffab3267; Node18.17.0/npm9.6.7; committed lockfile at each tested revision with identical locked package resolutions",
+      "test_case": "frontend-production-configuration-after-prune",
+      "ran_at": "2026-12-02T16:26:21Z",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--before-log.log",
+        "sha256": "0e7ae1e3fc74428e6b17aa0ca3a20e9af119165b0d8dfcbc17ccc90b5aaf2c32"
+      }
+    },
+    "after": {
+      "commit": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+      "command": "npm ci --legacy-peer-deps --no-audit --no-fund; npm prune --production --no-audit --no-fund; NODE_ENV=production node next.config.mjs",
+      "environment": "Linux amd64; node:18.17.0-alpine@sha256:58878e9e1ed3911bdd675d576331ed8838fc851607aed3bb91e25dfaffab3267; Node18.17.0/npm9.6.7; committed lockfile at each tested revision with identical locked package resolutions",
+      "test_case": "frontend-production-configuration-after-prune",
+      "ran_at": "2026-12-02T16:31:58Z",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--after-log.log",
+        "sha256": "090dfece275ada06924f6ceceb07cf5af04fcafdda8176d8198958699bc22e08"
+      }
+    },
+    "docker_startup": {
+      "run": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806",
+      "source": {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--comparison.json",
+        "sha256": "b6a7411b13737d64f1e6be920cb004bd0a815fb018d22aad367d46a3988c0ac8"
+      },
+      "artifact": {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--comparison-candidate-raw.zip",
+        "sha256": "2615f87ef2e0b7feb5c605771b55948b4d6ad0f31b51104f90400670aaf6c01e"
+      },
+      "image_id": "sha256:e4f351d4558bd51f17d8b84ac9846cbd685674ed0df2d9a595d198f220bc59e9",
+      "container_id": "6f7cbb81008d088275b63eddf1324206a71190b901eae9bac09250c1ae3e6151",
+      "http_status": 200
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-12-02T16:47:52.916585+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Published reviewed exact head7469f5a3 through GitHub connector; independent readback matches exact body/head. Actual Linux config RED→GREEN, Docker build/startup and homepageHTTP200 validated. No upstream merge performed. Official PR checks must be observed separately. Final direct readback remainsOPEN and mergeable; tracked CI is no-checks. No upstream CI or merge success claimed.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/assafelovic/gpt-researcher/pull/2401"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--published.json",
+        "sha256": "3abd7a9e32a4ba50dfdd69782233cad1d8016e39b883184a75673259ab631984"
+      }
+    ]
+  },
+  "next_actions": [
+    "Wait for initial upstream CI scheduling and maintainer review at exact head7469f5a3; respond to actionable feedback. No upstream check run/status is available yet."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/assafelovic/gpt-researcher/issues/2400"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/inchang-ing/gpt-researcher/actions/runs/46926271806"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--initial-red.json",
+      "sha256": "cd86b699631d882599072e3d795c4e68d2380cc158fd34341dbf9b1b64052d08"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--initial-red-raw.zip",
+      "sha256": "01b5808f8d782ec9b78394482d20e6f15277a46652923e98a4ae55f8d96a649e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--before-log.log",
+      "sha256": "0e7ae1e3fc74428e6b17aa0ca3a20e9af119165b0d8dfcbc17ccc90b5aaf2c32"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--after-log.log",
+      "sha256": "090dfece275ada06924f6ceceb07cf5af04fcafdda8176d8198958699bc22e08"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--comparison.json",
+      "sha256": "b6a7411b13737d64f1e6be920cb004bd0a815fb018d22aad367d46a3988c0ac8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--comparison-baseline-raw.zip",
+      "sha256": "2cae3a6b131aa9cfb77902074fbfd613b44ae373693dd284a9047b94074a29f2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--comparison-candidate-raw.zip",
+      "sha256": "2615f87ef2e0b7feb5c605771b55948b4d6ad0f31b51104f90400670aaf6c01e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--collision.json",
+      "sha256": "9481cfd4b667454aa1df9f7bfdc972b4a0e60ee681ae2a6c646ab8594725d536"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--open-pr-files.json",
+      "sha256": "bc10df446f7eb4a5b1636658c8162a93dd42e60272834b675c6b6410c94e09ab"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--locked-resolutions.json",
+      "sha256": "6d81f64936d2d7a533d65b8a4132ea14761413d4f2d4b8366ca901cc8d540a40"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--independent-review.json",
+      "sha256": "140f241f84b73845081a02f1bc758c9d60da010a233c13951e1a8e489431de24"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--published.json",
+      "sha256": "3abd7a9e32a4ba50dfdd69782233cad1d8016e39b883184a75673259ab631984"
+    }
+  ],
+  "submission": {
+    "head": "7469f5a396eb1eb7d2b541b4169d4245e0542a85",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/assafelovic--gpt-researcher--issue-2400--body-31a1280f2ba133696082e477d354c23810cfa6997adfcc054a21f705160e4352.md",
+      "sha256": "31a1280f2ba133696082e477d354c23810cfa6997adfcc054a21f705160e4352"
+    },
+    "claims": [
+      {
+        "text": "The same production install, prune, and configuration check fails with the missing PWA module on the test-only baseline and passes on the fixed commit.",
+        "run": "after"
+      },
+      {
+        "text": "The actual frontend Dockerfile builds successfully, and its resulting container stays running while the home page returns HTTP 200.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Validation covers the frontend on Linux amd64; backend/provider integrations and other architectures were not run."
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "at": "2026-12-02T10:17:41.079204+00:00",
+  "candidate": "afb077da785d2cbccd0a95a3fb1bbdf16e945888",
+  "verdict": "Exact-candidate Linux results corroborated. No evidence discrepancies in the reviewed results.",
+  "findings": [],
+  "final_regressions": {
+    "source": "afb077da785d2cbccd0a95a3fb1bbdf16e945888",
+    "artifact_id": 15592955741,
+    "artifact_sha256": "7370ee946c4af0782ffe0ac94249ac1c3efb7d2eefaeef07b3b352f1fa95de21",
+    "raw_job_log_sha256": "57f2e5cd08c2132d06b96ba17784044718959ade43c92ea936ab648e10d5b308",
+    "junit": {
+      "tests": 42,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "passed": 42
+    },
+    "exits": {
+      "command_exit": "0",
+      "tee_exit": "0",
+      "json_report_exit": "0"
+    },
+    "run_id": 46857630373,
+    "job_id": 143378194837
+  },
+  "mandatory_suite": {
+    "source": "afb077da785d2cbccd0a95a3fb1bbdf16e945888",
+    "artifact_id": 15591641902,
+    "artifact_sha256": "dfb6f55afe7ffe465ca9a15627357bad26f21027723bfe2a6c7e5b7d31ca6330",
+    "raw_job_log_sha256": "8b903ad9c1ee3894d274baed1a5b7031efe2bc7d0842c801b7faf86997a61521",
+    "junit": {
+      "tests": 4551,
+      "failure": 0,
+      "error": 0,
+      "skipped": 84,
+      "passed": 4467
+    },
+    "exits": {
+      "command_exit": "0",
+      "tee_exit": "0"
+    },
+    "run_id": 46855365921,
+    "job_id": 143370418182
+  },
+  "review_baseline": {
+    "source": "6190687e60bb13e10ede7fb75b690e8ff173e4e8",
+    "artifact_id": 15590915211,
+    "artifact_sha256": "5a6d76fec0391852d8d84f588a2f958dabed5cd6cac2b77f60b0a7b1a82fbcd2",
+    "raw_job_log_sha256": "6c755835f1dc2a46a4a6995621fe748aeb02504c1c85a309d2ce59382231bd54",
+    "junit": {
+      "tests": 42,
+      "failure": 1,
+      "error": 0,
+      "skipped": 0,
+      "passed": 41
+    },
+    "exits": {
+      "command_exit": "1",
+      "tee_exit": "0",
+      "json_report_exit": "0"
+    },
+    "expected_failure_ids": [
+      "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[Invalid/Timezone-UTC]"
+    ]
+  },
+  "dev_baseline": {
+    "source": "bcc3c4bd35e28275980d0e27150820c7a83bbc68",
+    "artifact_id": 15589184461,
+    "artifact_sha256": "ba1af83c9dd875ff69216f565b06af75612d5a31b349ea251bae153521234b89",
+    "raw_job_log_sha256": "fdba2d60a0a240c79e88d89c3f54b1f6f3e6c1f9e03578685e8f62899a74c969",
+    "junit": {
+      "tests": 42,
+      "failure": 6,
+      "error": 0,
+      "skipped": 0,
+      "passed": 36
+    },
+    "exits": {
+      "command_exit": "1",
+      "tee_exit": "0",
+      "json_report_exit": "0"
+    },
+    "expected_failure_ids": [
+      "backend.api.external.v1.routes_test::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+      "backend.api.features.blocks.routes_test::test_execute_graph_block_forwards_execution_context[not-set-not-set]",
+      "backend.api.features.graph_executions.review.resume_reads_test::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+      "backend.executor.run_start_reads_test::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+      "backend.copilot.tools.helpers_test::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+      "backend.blocks.time_blocks_test::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set"
+    ]
+  },
+  "case_identity": {
+    "equal_across_final_and_both_baselines": true,
+    "unique_junit_ids": 42,
+    "junit_id_pairs_sha256": "6d9592f5589708f48304555e896225bafe1f9700b384a926d55456f3b537e8b7",
+    "equal_regression_test_blobs_across_all_three_commits": {
+      "autogpt_platform/backend/backend/api/external/v1/routes_test.py": "fa2fc8346e2ce1571048e8f6c0f4882d65de0acb",
+      "autogpt_platform/backend/backend/api/features/blocks/routes_test.py": "a9d87b735b4813ae4c9b761597ea8e81249da7cc",
+      "autogpt_platform/backend/backend/api/features/graph_executions/review/resume_reads_test.py": "6bebc435fd2ce1d3abdd53932705be6bfcdda36e",
+      "autogpt_platform/backend/backend/blocks/time_blocks_test.py": "49b0ef513af172c90a7f1054e376d087aeb6fd2e",
+      "autogpt_platform/backend/backend/copilot/tools/helpers_test.py": "6525bef2ea40ebe6efeabf4f934a22d3b7a018ff",
+      "autogpt_platform/backend/backend/executor/run_start_reads_test.py": "7b34c78f7139abfafe44dd84d09fee06704c0303"
+    }
+  },
+  "branch_measurement": {
+    "backend/api/external/v1/routes.py": {
+      "executed_enclosing_line": 184,
+      "timezone_conditional_line": 188,
+      "executed_conditional_arcs": [],
+      "whole_file_branch_totals": {
+        "num_branches": 26,
+        "covered_branches": 4,
+        "missing_branches": 22
+      }
+    },
+    "backend/api/features/blocks/routes.py": {
+      "executed_enclosing_line": 178,
+      "timezone_conditional_line": 182,
+      "executed_conditional_arcs": [],
+      "whole_file_branch_totals": {
+        "num_branches": 18,
+        "covered_branches": 3,
+        "missing_branches": 15
+      }
+    },
+    "backend/api/features/graph_executions/review/service.py": {
+      "executed_enclosing_line": 381,
+      "timezone_conditional_line": null,
+      "executed_conditional_arcs": [],
+      "whole_file_branch_totals": {
+        "num_branches": 50,
+        "covered_branches": 0,
+        "missing_branches": 50
+      }
+    },
+    "backend/blocks/time_blocks.py": {
+      "executed_enclosing_line": 83,
+      "timezone_conditional_line": 83,
+      "executed_conditional_arcs": [
+        [
+          83,
+          88
+        ],
+        [
+          83,
+          91
+        ]
+      ],
+      "whole_file_branch_totals": {
+        "num_branches": 20,
+        "covered_branches": 13,
+        "missing_branches": 7
+      }
+    },
+    "backend/copilot/tools/helpers.py": {
+      "executed_enclosing_line": 418,
+      "timezone_conditional_line": 410,
+      "executed_conditional_arcs": [
+        [
+          410,
+          411
+        ],
+        [
+          410,
+          415
+        ]
+      ],
+      "whole_file_branch_totals": {
+        "num_branches": 206,
+        "covered_branches": 13,
+        "missing_branches": 193
+      }
+    },
+    "backend/executor/utils.py": {
+      "executed_enclosing_line": 2133,
+      "timezone_conditional_line": null,
+      "executed_conditional_arcs": [],
+      "whole_file_branch_totals": {
+        "num_branches": 378,
+        "covered_branches": 27,
+        "missing_branches": 351
+      }
+    }
+  },
+  "observed_context_results": {
+    "external": "Both ternary outcomes are exercised by the JUnit inputs and expected output assertions, including unset versus explicit UTC, invalid/missing UTC fallback and opt-out.",
+    "internal": "Both ternary outcomes are exercised by the JUnit context assertions for unset, valid and invalid profile values.",
+    "copilot": "Both statement-level conditional arcs executed. JUnit confirms unset, valid, UTC, invalid/missing and opt-out block results.",
+    "graph_contexts": "Resume and new-run JUnit assertions verify valid and unset values at the forwarded context. Coverage records their enclosing call/constructor at 381/2133."
+  },
+  "limitations": [
+    "Coverage.py does not report standalone ternary arcs at external line 188 or internal line 182. Their behavior is corroborated by parameterized JUnit assertions.",
+    "The multiline timezone arguments themselves are not listed as independent executed statements, including resume line 388 and executor line 2147. Whole-file branch coverage is partial.",
+    "The initial mandatory job has a failed extra lint step because default-heap Pyright ran out of memory. Its independent required pytest command succeeded. In the final job project lint without Pyright and separate Pyright with an 8192 MiB heap completed. The latter retained a configuration notice about the missing checkout-local .venv. Runtime provenance records Poetry’s external virtualenv.",
+    "The mandatory suite retained 84 skips. Official PR checks are outside this local artifact corroboration."
+  ]
+}

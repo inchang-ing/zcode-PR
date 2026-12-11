@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "tobymao--sqlglot--issue-8955",
+  "repo": "tobymao/sqlglot",
+  "issue": 8955,
+  "pr": 8959,
+  "title": "DuckDB: transpiling nested INITCAP raises ParseError",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "generator-parse-dialect",
+  "created_at": "2026-11-09T17:43:55+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-09T17:44:25+00:00",
+    "summary": "CONTRIBUTING.md 的 LLM-assisted contributions 节允许 AI 协助投稿，要求作者担责、正文自行撰写、并在 PR 标题末尾标注模型 [CLAUDE, CODEX 等]；文件首行 HTML 注释亦明确该要求。该仓无 assign/ready 标签门禁，无 DCO、无标准 CLA 签署要求；policy_reason 返回空。本账号在该仓已有多个已合并 PR（非 first-time contributor）。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/tobymao/sqlglot/blob/main/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/tobymao/sqlglot/blob/main/AGENTS.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-09T17:44:25+00:00",
+    "summary": "issue 8955 五查全清：timeline 0 cross-referenced、0 评论、无 assignee、无标签、claim_check 报 CLEAR；作者 IAMVENEETH 在该仓无任何 PR（--state all 查空）；同仓 open PR 仅 3 个，标题/分支名均无 INITCAP/8955/CAPITALIZ 命中；最近 30 个 merged PR 无 INITCAP 相关；base 759651535 上 _build_capitalization_sql 仍为旧 CONCAT 形式（上游未修）；session_claims --claim 原子认领成功。该仓我方在飞 0 个。另：同批 #8956（TO_CHAR 映射）涉语义定调，本轮不碰。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/tobymao/sqlglot/issues/8955"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb (5 source dialects + 4 nesting shapes; asserts inner rewrite embedded verbatim and generated SQL reparses under duckdb)",
+    "summary": "两次提交建立判别链：先仅提交回归测试（d155fe77），9 个 subTest 全部以 ParseError 'Expecting )' 报错；再提交源码修复（d61247dd），9/9 通过。修后另跑既有 test_initcap/test_initcap_custom_delimiter_warning 2 passed、test_dialect+test_duckdb 177 passed、全量单测 1599 passed/60 skipped、ruff 0.9.9 check 与 format 均干净。另以函数级对照实验验证：normal 与 pretty 两种模式下单层输出逐字不变（48/60 场景逐字一致，其余 10 个为原本抛 ParseError 的嵌套场景、2 个为脚本转义构造问题经单独复测原版同样结果），嵌套生成 SQL 可被 duckdb 方言重解析。",
+    "base_commit": "7596515356d860199df3dab8b673e5e48fa05cdb",
+    "before": {
+      "commit": "d155fe7725114c2d8eef1440fe0a9b660e927367",
+      "command": "SKIP_INTEGRATION=1 PYTHONPATH=E:/zcode-PR/sqlglot-src python -m unittest tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb",
+      "environment": "Windows (Git Bash), Python 3.13.14, pure-Python sqlglot checkout at origin/main 7596515356d860199df3dab8b673e5e48fa05cdb, SKIP_INTEGRATION=1",
+      "test_case": "tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb (5 source dialects + 4 nesting shapes; asserts inner rewrite embedded verbatim and generated SQL reparses under duckdb)",
+      "ran_at": "2026-11-09T17:41:10+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/sqlglot--issue-8955--before.log",
+        "sha256": "364a611827eb41b8fb59a56e8ff53702d76e34ab608a4b8816e42613f6a20bbf"
+      }
+    },
+    "after": {
+      "commit": "d61247dd7fc74590312d9ac21edfeeee17c82c97",
+      "command": "SKIP_INTEGRATION=1 PYTHONPATH=E:/zcode-PR/sqlglot-src python -m unittest (full suite) + targeted new/existing initcap tests + 177 dialect tests + ruff check/format",
+      "environment": "Windows (Git Bash), Python 3.13.14, pure-Python sqlglot checkout at origin/main 7596515356d860199df3dab8b673e5e48fa05cdb, SKIP_INTEGRATION=1",
+      "test_case": "tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb (5 source dialects + 4 nesting shapes; asserts inner rewrite embedded verbatim and generated SQL reparses under duckdb)",
+      "ran_at": "2026-11-09T17:43:50+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/sqlglot--issue-8955--after.log",
+        "sha256": "13c8d0bb6e5d3ff078a8e9670e4e81d78007f18104ee770239b878caa142f903"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-09T17:44:25+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "观察首次投稿批准与维护者评审；如要求补充 pretty 模式或更多嵌套形态证据，按具体请求回应。"
+  ],
+  "provenance": [],
+  "submission": {
+    "head": "d61247dd7fc74590312d9ac21edfeeee17c82c97",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/tobymao--sqlglot--issue-8955--body-90b02e4d15c5fd2649376ade2a57a2f5a1e8a5958e959f320b4399aeadc1bf2a.md",
+      "sha256": "90b02e4d15c5fd2649376ade2a57a2f5a1e8a5958e959f320b4399aeadc1bf2a"
+    },
+    "claims": [
+      {
+        "text": "The new nested-INITCAP regression test passes for all 9 subtests (default, postgres, snowflake, bigquery, duckdb, plus deeper nesting shapes); before the source change all 9 errored with `ParseError`.",
+        "run": "after"
+      },
+      {
+        "text": "`tests.dialects.test_dialect` and `tests.dialects.test_duckdb` pass (177 tests).",
+        "run": "after"
+      },
+      {
+        "text": "The full unit suite (`SKIP_INTEGRATION=1 python -m unittest`) passes: 1599 tests, 60 skipped.",
+        "run": "after"
+      },
+      {
+        "text": "Ruff check and format (repo config) are clean on both touched files.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Verification is by generation + re-parsing the emitted SQL with the DuckDB dialect; no live DuckDB engine was used to execute the query.",
+      "Integration tests (which require external services) were not run locally."
+    ],
+    "feedback": []
+  }
+}

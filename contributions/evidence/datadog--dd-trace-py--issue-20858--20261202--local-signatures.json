@@ -1,0 +1,64 @@
+{
+  "head": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+  "ref": "refs/heads/codex/dd20877-signature-verification-20261202",
+  "commits": [
+    {
+      "original": "492fd0648c9fb0bdcd24b7022245c9af7ce28a8a",
+      "tree": "f2bd46cb8321bb3910ed5a3c0fd2708eb7658c5c",
+      "original_parents": [
+        "8e5af8d8b932fe45a442dcde2b3cdd3aaf94704a"
+      ],
+      "author": [
+        "change",
+        "16744641+inchange@user.noreply.gitee.com",
+        "1791448334 +0800"
+      ],
+      "candidate": "319d2ceba21ce6be7ae4dd17b56c7a51058fb767",
+      "candidate_parents": [
+        "8e5af8d8b932fe45a442dcde2b3cdd3aaf94704a"
+      ],
+      "local_verification": "Good \"git\" signature for inchang-ing@github-signing with ED25519 key SHA256:tN2QBUGcwwzIBVRn1XF4v6ygKOAHaz5oaAbJqDx/heQ"
+    },
+    {
+      "original": "5904fe0899f48a4ff5b9c9038aa20a1d1fd2a5fb",
+      "tree": "813f22f734ec5733aa65fa0dbaa82989a72c5d92",
+      "original_parents": [
+        "492fd0648c9fb0bdcd24b7022245c9af7ce28a8a",
+        "c84efe1db2927f8f03d4a6d105865f2067654821"
+      ],
+      "author": [
+        "inchang-ing",
+        "291394088@qq.com",
+        "1793095964 +0800"
+      ],
+      "candidate": "443124d3be92e539b2ee1d4d98fd756ab23f1af7",
+      "candidate_parents": [
+        "319d2ceba21ce6be7ae4dd17b56c7a51058fb767",
+        "c84efe1db2927f8f03d4a6d105865f2067654821"
+      ],
+      "local_verification": "Good \"git\" signature for inchang-ing@github-signing with ED25519 key SHA256:tN2QBUGcwwzIBVRn1XF4v6ygKOAHaz5oaAbJqDx/heQ"
+    },
+    {
+      "original": "65b5d0dacc386741ba575fe43dba475e1b292d21",
+      "tree": "e1e81d77300ea65f4f7627de869f42e436acb604",
+      "original_parents": [
+        "5904fe0899f48a4ff5b9c9038aa20a1d1fd2a5fb",
+        "b2fc81914fd7026cbddba74bc18a70c0aaa695ea"
+      ],
+      "author": [
+        "inchang-ing",
+        "197932532+inchang-ing@users.noreply.github.com",
+        "1793459342 +0800"
+      ],
+      "candidate": "89210c34e95c9d7cd80f63ae1d25c00d38b517f3",
+      "candidate_parents": [
+        "443124d3be92e539b2ee1d4d98fd756ab23f1af7",
+        "b2fc81914fd7026cbddba74bc18a70c0aaa695ea"
+      ],
+      "local_verification": "Good \"git\" signature for inchang-ing@github-signing with ED25519 key SHA256:tN2QBUGcwwzIBVRn1XF4v6ygKOAHaz5oaAbJqDx/heQ"
+    }
+  ],
+  "tree_equal": true,
+  "author_and_message_bytes_equal": true,
+  "committer": "inchang-ing <197932532+inchang-ing@users.noreply.github.com>"
+}

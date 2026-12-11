@@ -1,0 +1,7 @@
+WARN `--no-project` was provided, but no project was found
+Downloading anthropic (2.3MiB)
+ Downloaded anthropic
+Installed 16 packages in 1.96s
+scope=sdk_compatibility_only; ddtrace is not imported
+anthropic 2.8.0 E:\zcode-PR\work\backlog-20261116\datadog\uv-cache\archive-v0\9H1SYJhk_BudcKEL\Lib\site-packages\anthropic\__init__.py
+SDK_SHAPES_OK: 8 parameter combinations constructed with the real SDK

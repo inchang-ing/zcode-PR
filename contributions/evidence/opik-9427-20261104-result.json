@@ -1,0 +1,112 @@
+{
+  "pr": "https://github.com/comet-ml/opik/pull/9427",
+  "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427",
+  "base_commit": "552983ec9729b20ed851fc31e8984b5032aba841",
+  "final_commit": "15a4bacc08a45f7e91ecacb6dcd16c879380f217",
+  "changed_files": [
+    "sdks/python/src/opik/api_objects/dataset/dataset.py",
+    "sdks/python/tests/unit/api_objects/dataset/test_dataset_client.py"
+  ],
+  "file_sha256": {
+    "sdks/python/src/opik/api_objects/dataset/dataset.py": "95c84a700470b4ee5555c9597a18ba5f72cd5ab89043b10bdb8d692e95177689",
+    "sdks/python/tests/unit/api_objects/dataset/test_dataset_client.py": "6d8b4727d798298d2422ddc75aa719bb2e0f70af0efc7d9440c03b7efc6b11fe"
+  },
+  "environment": {
+    "platform": "win32",
+    "versions_and_import_path": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]\nE:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python\\src\\opik\\__init__.py\n{'pytest': '9.1.1', 'httpx': '0.28.1', 'pydantic': '2.14.1', 'numpy': '2.5.4', 'deepdiff': '8.4.2', 'ruff': '0.14.14', 'mypy': '1.19.1', 'coverage': '7.17.1'}\n",
+    "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python\\src;E:\\zcode-PR\\work\\backlog-20261104\\opik-test-deps"
+  },
+  "before": {
+    "commit": "73cf162603ada40b8aeaff0c8e548042cee58976",
+    "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427-test-baseline",
+    "ran_at": "2026-11-04T14:02:39.444022+00:00",
+    "ended_at": "2026-11-04T14:03:01.435272+00:00",
+    "command": [
+      "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/unit/api_objects/dataset/test_dataset_client.py",
+      "-q",
+      "-k",
+      "upload_failure_retry",
+      "--basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-before-committed"
+    ],
+    "cwd": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427-test-baseline\\sdks\\python",
+    "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427-test-baseline\\sdks\\python\\src;E:\\zcode-PR\\work\\backlog-20261104\\opik-test-deps",
+    "exit_code": 1,
+    "result": "2 failed, 6 passed, 47 deselected",
+    "log": "E:\\zcode-PR\\work\\backlog-20261104\\reviews\\opik-before-committed.log",
+    "log_sha256": "4ae0e5e6f52664d341b98eb37298efb44cd535062c9934633021248d67419c6a",
+    "parent_commit": "552983ec9729b20ed851fc31e8984b5032aba841",
+    "note": "A clean test-only committed baseline: parent is the fetched PR head; its only changed file is the final regression test file. dataset.py is byte-identical in Git to the fetched head."
+  },
+  "after": {
+    "commit": "15a4bacc08a45f7e91ecacb6dcd16c879380f217",
+    "checkout": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427",
+    "ran_at": "2026-11-04T14:03:01.602455+00:00",
+    "ended_at": "2026-11-04T14:03:10.185059+00:00",
+    "command": [
+      "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/unit/api_objects/dataset/test_dataset_client.py",
+      "tests/unit/api_objects/dataset/test_dataset_streaming.py",
+      "-q",
+      "--basetemp=E:\\zcode-PR\\work\\backlog-20261104\\opik-pytest-after-final-commit"
+    ],
+    "cwd": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python",
+    "PYTHONPATH": "E:\\zcode-PR\\work\\backlog-20261104\\opik-9427\\sdks\\python\\src;E:\\zcode-PR\\work\\backlog-20261104\\opik-test-deps",
+    "exit_code": 0,
+    "result": "96 passed, 1 skipped",
+    "log": "E:\\zcode-PR\\work\\backlog-20261104\\reviews\\opik-after-final-commit.log",
+    "log_sha256": "470eef22bd6b8e953ae67d591f27843f8d86b5f1373045e932321a2912da3c5c",
+    "note": "New deduplication true/false exception branches both executed; coverage JSON retained. pandas integration case skipped because pandas is absent.",
+    "coverage_log": "E:\\zcode-PR\\work\\backlog-20261104\\reviews\\opik-after-suite.log",
+    "coverage_json": "E:\\zcode-PR\\work\\backlog-20261104\\reviews\\opik-coverage.json"
+  },
+  "quality_checks": [
+    {
+      "command": [
+        "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src/opik/api_objects/dataset/dataset.py",
+        "tests/unit/api_objects/dataset/test_dataset_client.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src/opik/api_objects/dataset/dataset.py",
+        "tests/unit/api_objects/dataset/test_dataset_client.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "E:\\zcode-PR\\opik-venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--config-file",
+        "pyproject.toml",
+        "--disable-error-code",
+        "misc",
+        "src/opik/api_objects/dataset/dataset.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "quality_log": "E:\\zcode-PR\\work\\backlog-20261104\\reviews\\opik-quality.log",
+  "limits": [
+    "No live backend; HTTP uploads captured by the existing project fixture and backend hash rows returned through the generated REST stream seam.",
+    "No push, GitHub comment, thread resolution, CI rerun, or PR edit performed.",
+    "Repository policy requires real human review before public submission; none claimed here."
+  ],
+  "test_only_baseline_commit": "73cf162603ada40b8aeaff0c8e548042cee58976"
+}

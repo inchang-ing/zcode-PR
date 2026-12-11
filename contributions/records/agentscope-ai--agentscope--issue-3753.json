@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "agentscope-ai--agentscope--issue-3753",
+  "repo": "agentscope-ai/agentscope",
+  "issue": 3753,
+  "pr": 3770,
+  "title": "Re-establish wakeup signal subscriptions after stream termination",
+  "kind": "bug",
+  "problem_type": "correctness",
+  "approach": "reconnect",
+  "created_at": "2026-11-16T09:58:04+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-16T10:03:59.479318+00:00",
+    "summary": "AI assistance is welcomed. Human authors must read and understand the diff before push; no human review is asserted here. Keep atomic changes, conventional commits, tests and optional lazy imports. Existing issue remains assigned solely to inchang-ing; the assignment bot says an existing PR preserves the claim. No new issue or claim is being requested.",
+    "labels": [
+      "Bug",
+      "triage/confirmed"
+    ],
+    "assignees": [
+      "inchang-ing"
+    ],
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/agentscope-3770-20261116-policy-evidence.json",
+        "sha256": "d30c97231c3d597b12ed54566f2f3be6d1d9f30ea8d6b447ae00691539c75628"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/agentscope-ai/agentscope/blob/2fb8607ac7def17735467636190ce75b4546b827/CONTRIBUTING.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/agentscope-ai/agentscope/issues/3753#issuecomment-6655481395"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-16T10:03:59.479318+00:00",
+    "summary": "All five collision checks performed. No equivalent reconnect fix on main or in inspected PRs; same-file per-entry failure-isolation work is recorded, not treated as an unclaimed issue. CLI pagination limitation disclosed.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/agentscope-3770-20261116-collision-evidence.json",
+        "sha256": "48aa36af4606f0623941c100370a17d5f259d50eace09d810f2f7e3bc12708c6"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/agentscope-ai/agentscope/pull/3766"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/agentscope-ai/agentscope/issues/3753"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "method": "regression",
+    "case": "tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe",
+    "summary": "Original reconnect baseline31e511d:3 failed/1 passed. Lifecycle test-only commit54535b4:2 failed/5 passed, proving stale serving state hides second-entry subscription failure. Reset _serving at every __aenter__; final6f9c531 five related suites203 passed/56 subtests. Real checkout imports and branch coverage recorded.",
+    "base_commit": "2fb8607ac7def17735467636190ce75b4546b827",
+    "before": {
+      "commit": "54535b4c185d0555bf2fbc89c8593b4389f7bc6e",
+      "command": "E:\\zcode-PR\\work\\ag_venv\\Scripts\\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe -q --tb=short -p no:cacheprovider",
+      "environment": "Windows 11 AMD64, CPython 3.12.4, ag_venv real dependencies plus local test-deps; PYTHONPATH selects this checkout/src",
+      "ran_at": "2026-11-16T10:08:38.592535+00:00",
+      "exit_code": 1,
+      "scope": "project",
+      "test_case": "tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe",
+      "result": "regression_failed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-lifecycle-before.log",
+        "sha256": "dd45b40e732eaef357da9e01f4fd40bd2907b59cb8bc1ef21824c0ff235d8f35"
+      }
+    },
+    "after": {
+      "commit": "6f9c53135678bc98cec3349bceb2d97c3e301292",
+      "command": "E:\\zcode-PR\\work\\ag_venv\\Scripts\\python.exe -m coverage run --branch --source=src/agentscope/app/_manager -m pytest tests/service_wakeup_dispatcher_test.py tests/chat_input_queue_test.py tests/service_chat_run_context_test.py tests/in_memory_message_bus_test.py tests/service_message_bus_test.py -q --tb=short -p no:cacheprovider",
+      "environment": "Windows 11 AMD64, CPython 3.12.4, ag_venv real dependencies plus local test-deps; PYTHONPATH selects this checkout/src",
+      "ran_at": "2026-11-16T10:10:35.366822+00:00",
+      "exit_code": 0,
+      "scope": "project",
+      "test_case": "tests/service_wakeup_dispatcher_test.py::TestWakeupDispatcherResubscribe",
+      "result": "passed",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-lifecycle-final.log",
+        "sha256": "e394c52960cd27223a1b3f636df7575dd2382792417fb649fcd83e64844ef712"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-16T10:03:59.479318+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "",
+    "sources": []
+  },
+  "next_actions": [
+    "Human author line-by-line review required by upstream policy before push.",
+    "Root to independently inspect changes and refresh remote head/policy/collision state before any non-force push.",
+    "Maintainer approval required to execute three GitHub workflows."
+  ],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-pr.json",
+      "sha256": "ce4944df87a6eafe63a3c700067b0d7d12b2b5b70495b355891976f7a111baf1"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-issue-current.json",
+      "sha256": "0d692837446535ce44abdd0c2d18c8ff0ccf8ad7f630f342bf2b38edbda84bd4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-comments.json",
+      "sha256": "ec92a7a13ceba2602a14df527e9a0e403f1b42d3c70837e336f80ab4d8ed3de8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-reviews.json",
+      "sha256": "2ae9b8216f60108d6f74a29193eab72e52c03af67a708280ef86b62bb27a7e36"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-threads.json",
+      "sha256": "1edcbf73f303d8d045009d8f5e0ab496ca12cd5d9b9cfdf625a75b414c27a914"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-prcomments.json",
+      "sha256": "88acfe91be441c7810b79e699d0bf2da2264a2e9765a19053f6fac33598fabb8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-runs.json",
+      "sha256": "cb75b97c464bc91dddcba41fb9f765b381e45cd6a96a1d98831c3ccdd5f9fc64"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-black-final.log",
+      "sha256": "42952929f98ff284b84ffc33f5fca4e517620f9b2ceb3fca1375e504affa8195"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-flake8-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-mypy-final.log",
+      "sha256": "72e6a6f517512a293df7c4b5468d41e1e34a25e9f1688409a83eab5ac30123c3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-pylint-final.log",
+      "sha256": "ee98ecd460a6d694137b98854552e5ffedf22832f9f6e77efa157a7107e59238"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-full-collection.log",
+      "sha256": "709790457d265412d6d7afdf229b60b47314e63ff2bcece882225e776e67e4d5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-black-latest.log",
+      "sha256": "42952929f98ff284b84ffc33f5fca4e517620f9b2ceb3fca1375e504affa8195"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-flake8-latest.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-lifecycle-before.metadata.json",
+      "sha256": "a872d5c320e0c6de58a5f6df6ee0a93718534b7f4be64c0abacb4c3fef16ade9"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-lifecycle-final.metadata.json",
+      "sha256": "0f70b2229ec24a9fd81424aa66b945d6da1dd8b5a048703408c63621e69c6f13"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-black-stable.log",
+      "sha256": "42952929f98ff284b84ffc33f5fca4e517620f9b2ceb3fca1375e504affa8195"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-flake8-stable.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-mypy-final.log",
+      "sha256": "72e6a6f517512a293df7c4b5468d41e1e34a25e9f1688409a83eab5ac30123c3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-pylint-final.log",
+      "sha256": "46d98330ba1645ef4187e78c7d28891fc392be4292555d8b6d139516a821dce4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-3770-20261116-lifecycle-lint-metadata.json",
+      "sha256": "9932aa44752509f701f54c3f8f389789af0ecb948354bd45d8087363689b52cb"
+    }
+  ],
+  "submission": {
+    "head": "6f9c53135678bc98cec3349bceb2d97c3e301292",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/agentscope-ai--agentscope--issue-3753--body-47b3b733d66ef5732e3491a555e2b21d7ad7710addbdca0da7ca5f6d7bc29ebb.md",
+      "sha256": "47b3b733d66ef5732e3491a555e2b21d7ad7710addbdca0da7ca5f6d7bc29ebb"
+    },
+    "claims": [
+      {
+        "text": "203 passed, 56 subtests passed.",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "The full suite was not run; full collection stops with 12 missing-optional-dependency errors.",
+      "No live Redis broker, Linux run or complete pre-commit hook run was validated locally.",
+      "A subscription that remains open forever without yielding or raising is outside this patch; it does not add an independent periodic drain.",
+      "The three GitHub workflows on the existing head require maintainer approval (`action_required`), so CI is not green."
+    ],
+    "feedback": []
+  },
+  "submission_history": [
+    {
+      "head": "65e72faf1b1ed503fe6c819f60dd3cf0751e8905",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/agentscope-ai--agentscope--issue-3753--body-acf007328223b1b9c103bc875ebef145e124ee466a5ef3881e9069514955fc5c.md",
+        "sha256": "acf007328223b1b9c103bc875ebef145e124ee466a5ef3881e9069514955fc5c"
+      },
+      "claims": [
+        {
+          "text": "200 passed, 56 subtests passed.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The full suite was not run; full collection stops with 12 missing-optional-dependency errors.",
+        "No live Redis broker, Linux run or complete pre-commit hook run was validated locally.",
+        "A subscription that remains open forever without yielding or raising is outside this patch; it does not add an independent periodic drain.",
+        "The three GitHub workflows on the existing head require maintainer approval (`action_required`), so CI is not green."
+      ],
+      "feedback": []
+    }
+  ]
+}

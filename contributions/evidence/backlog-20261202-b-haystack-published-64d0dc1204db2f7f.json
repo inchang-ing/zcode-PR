@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-02T13:49:50.612197+00:00",
+  "url": "https://github.com/deepset-ai/haystack/pull/13703",
+  "head": "53a3263264b69c8cc8477d39915a0260815e2f93",
+  "body_exact_match": true,
+  "body_sha256": "167ab170b8c86c5452afbdaa8274f533ce3073e22f73aa786d17841f002c63e9",
+  "body_channel": "existing gh",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "raw_quality_gate_preserved": true,
+  "ownership_adjudication": "ownership-adjudication.json"
+}

@@ -1,0 +1,14 @@
+2026-12-02T14:31:05.7018633Z head 88802b135d02cb858d7fbd79e3ede322fc4859f2
+Windows-11-10.0.26100-SP0 Python 3.12.4 Helm v4.3.1+gc0d08d0
+PyYAML 6.0.3 YAMLrocks 0.7.0
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\head\helm\dagster --show-only templates/deployment-daemon.yaml
+daemon PyYAML command {"dagster-daemon": ["/bin/bash", "-c", "dagster-daemon run -w /dagster-workspace/workspace.yaml"]}
+daemon YAMLrocks accepted the Helm output with identical command argv
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\head\helm\dagster --show-only templates/deployment-webserver.yaml
+webserver PyYAML command {"dagster-dagster-webserver": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml"]}
+webserver YAMLrocks accepted the Helm output with identical command argv
+E:\zcode-PR\work\backlog-20261202-c\dagster34406\helm.exe template dagster E:\zcode-PR\work\backlog-20261202-c\dagster34406\head\helm\dagster --show-only templates/deployment-webserver.yaml --set dagsterWebserver.enableReadOnly=true
+read-only-enabled PyYAML command {"dagster-dagster-webserver": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml"], "dagster-dagster-webserver-read-only": ["/bin/bash", "-c", "dagster-webserver -h 0.0.0.0 -p 80 -w /dagster-workspace/workspace.yaml --read-only"]}
+read-only-enabled YAMLrocks accepted the Helm output with identical command argv
+exit_code=0
+All four deployment command vectors byte-identical after JSON serialization: C18DABF92F2D43417160E975D7AE318226353528B8C35C80BB23FD37EB85EEAE

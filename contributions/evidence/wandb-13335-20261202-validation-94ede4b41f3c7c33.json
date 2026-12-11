@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-02T13:11:54.939396+00:00",
+  "head": "00099ed605b5a111912d73c2874481da44c8044e",
+  "old_head": "5419069e1ecfcd35747c49689f0c7f6d25458607",
+  "base": "64d671476d46f9dee0d83bd579bcd9bddb5cecc9",
+  "before": {
+    "commit": "74108d9c631f480bde2a3e0b84d837650f303d47",
+    "command": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-env\\Scripts\\python.exe -m pytest -q tests/unit_tests/test_cli.py::test_projects_with_empty_unsized_paginator tests/unit_tests/test_cli.py::test_projects_with_populated_unsized_paginator tests/unit_tests/test_cli.py::test_projects_display_false_returns_sized_collection --timeout=45 --cov=wandb.cli.cli --cov-branch --cov-report=json:E:\\zcode-PR\\work\\backlog-20261202-b\\working-coverage.json --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\working-junit.xml",
+    "ran_at": "2026-12-02T13:11:15.846406+00:00",
+    "exit_code": 1,
+    "cases": {
+      "tests.unit_tests.test_cli::test_projects_with_empty_unsized_paginator": "failed",
+      "tests.unit_tests.test_cli::test_projects_with_populated_unsized_paginator": "failed",
+      "tests.unit_tests.test_cli::test_projects_display_false_returns_sized_collection": "failed"
+    },
+    "log": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-before.log"
+  },
+  "after": {
+    "commit": "00099ed605b5a111912d73c2874481da44c8044e",
+    "command": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-env\\Scripts\\python.exe -m pytest -q tests/unit_tests/test_cli.py::test_projects_with_empty_unsized_paginator tests/unit_tests/test_cli.py::test_projects_with_populated_unsized_paginator tests/unit_tests/test_cli.py::test_projects_display_false_returns_sized_collection --timeout=45 --cov=wandb.cli.cli --cov-branch --cov-report=json:E:\\zcode-PR\\work\\backlog-20261202-b\\working-coverage.json --junitxml=E:\\zcode-PR\\work\\backlog-20261202-b\\working-junit.xml",
+    "ran_at": "2026-12-02T13:11:31.960911+00:00",
+    "exit_code": 0,
+    "cases": {
+      "tests.unit_tests.test_cli::test_projects_with_empty_unsized_paginator": "passed",
+      "tests.unit_tests.test_cli::test_projects_with_populated_unsized_paginator": "passed",
+      "tests.unit_tests.test_cli::test_projects_display_false_returns_sized_collection": "passed"
+    },
+    "log": "E:\\zcode-PR\\work\\backlog-20261202-b\\wandb-after.log"
+  },
+  "same_three_ids": true,
+  "same_test_blob": "6d59a024aa961b8647fe5b53592f16b10d44240f",
+  "environment": "Windows Windows-11-10.0.26100-SP0; CPython3.12.4; isolated uv environment, runtime dependencies from current pyproject; actual checkout module paths and full dependency snapshot archived.",
+  "full_cli_exit": 0,
+  "whole_project_checks": "not run; two changed Python files only"
+}

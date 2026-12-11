@@ -1,0 +1,120 @@
+{
+  "checked_at": "2026-11-16T09:49:45.193Z",
+  "base_commit": "83f6ce5776ce5b0dbd44675f4728f52ba4550af9",
+  "pr_head": "ba7417993c987db84301a8c8898d81cfd7057f25",
+  "workflow": ".github/workflows/platform-backend-ci.yml",
+  "jobs": [
+    {
+      "id": 129921330029,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/42842561731/job/129921330029",
+      "full_log_read": true,
+      "full_log_characters": 568621,
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "﻿2026-11-10T15:16:09.8518825Z Current runner version: '2.338.2'\n2026-11-10T15:16:09.8542258Z ##[group]Runner Image Provisioner\n2026-11-10T15:16:09.8543023Z Hosted Compute Agent\n2026-11-10T15:16:09.8543568Z Version: 20261028.624\n2026-11-10T15:16:09.8544112Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe\n2026-11-10T15:16:09.8544737Z Build Date: 2026-10-28T21:51:42Z\n2026-11-10T15:16:09.8545354Z Worker ID: {d65aa12b-0fc5-43a8-8950-1c262a085d80}\n2026-11-10T15:16:09.8545980Z Region: westus2\n2026-11-10T15:16:09.8546471Z Cloud: Azure"
+        },
+        {
+          "line": 2,
+          "text": "﻿2026-11-10T15:16:09.8518825Z Current runner version: '2.338.2'\n2026-11-10T15:16:09.8542258Z ##[group]Runner Image Provisioner\n2026-11-10T15:16:09.8543023Z Hosted Compute Agent\n2026-11-10T15:16:09.8543568Z Version: 20261028.624\n2026-11-10T15:16:09.8544112Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe\n2026-11-10T15:16:09.8544737Z Build Date: 2026-10-28T21:51:42Z\n2026-11-10T15:16:09.8545354Z Worker ID: {d65aa12b-0fc5-43a8-8950-1c262a085d80}\n2026-11-10T15:16:09.8545980Z Region: westus2\n2026-11-10T15:16:09.8546471Z Cloud: Azure\n2026-11-10T15:16:09.8547213Z ##[endgroup]"
+        },
+        {
+          "line": 16,
+          "text": "2026-11-10T15:16:09.8549523Z 26.04.1\n2026-11-10T15:16:09.8550028Z LTS\n2026-11-10T15:16:09.8550473Z ##[endgroup]\n2026-11-10T15:16:09.8550928Z ##[group]Runner Image\n2026-11-10T15:16:09.8551529Z Image: ubuntu-26.04\n2026-11-10T15:16:09.8552011Z Version: 20261101.186.1\n2026-11-10T15:16:09.8553117Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md\n2026-11-10T15:16:09.8554417Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186\n2026-11-10T15:16:09.8555333Z ##[endgroup]\n2026-11-10T15:16:09.8556304Z ##[group]GITHUB_TOKEN Permissions\n2026-11-10T15:16:09.8558241Z Contents: read\n2026-11-10T15:16:09.8558747Z Metadata: read"
+        },
+        {
+          "line": 2215,
+          "text": "2026-11-10T15:16:55.8913837Z Pulling pgvector/pgvector:pg15 (attempt 1/5)\n2026-11-10T15:16:55.8963724Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065\n2026-11-10T15:16:55.8964059Z with:\n2026-11-10T15:16:55.8964240Z   python-version: 3.11\n2026-11-10T15:16:55.8964430Z   check-latest: false\n2026-11-10T15:16:55.8966271Z   token: ***\n2026-11-10T15:16:55.8966461Z   update-environment: true\n2026-11-10T15:16:55.8966666Z   allow-prereleases: false\n2026-11-10T15:16:55.8966857Z   freethreaded: false\n2026-11-10T15:16:55.8967272Z env:\n2026-11-10T15:16:55.8967425Z   CI: true\n2026-11-10T15:16:55.8967592Z   PLAIN_OUTPUT: true"
+        },
+        {
+          "line": 4281,
+          "text": "2026-11-10T15:32:47.2417526Z ........................................................................ [ 99%]\n2026-11-10T15:34:57.9830404Z .............................................                            [100%]\n2026-11-10T15:34:57.9832129Z =================================== FAILURES ===================================\n2026-11-10T15:34:57.9833027Z ______________________ test_roster_routines_are_declared _______________________\n2026-11-10T15:34:57.9833496Z \n2026-11-10T15:34:57.9834566Z real_roster = [{'avatar_url': '/autogpt-characters/v2.1/expert-alex/neutral/128.webp', 'bio': \"I'm Alex, your product manager. Bring...outdated-dependency-review', 'vulnerability-triage', 'cve-stack-relevance', 'dependency-upgrade-plan', ...], ...}, ...]\n2026-11-10T15:34:57.9835858Z \n2026-11-10T15:34:57.9836040Z     def test_roster_routines_are_declared(real_roster):\n2026-11-10T15:34:57.9836737Z >       assert {\n2026-11-10T15:34:57.9837234Z             (entry[\"name\"], routine[\"key\"])\n2026-11-10T15:34:57.9837625Z             for entry in real_roster\n2026-11-10T15:34:57.9838004Z             for routine in entry[\"routines\"]"
+        },
+        {
+          "line": 4285,
+          "text": "2026-11-10T15:34:57.9833496Z \n2026-11-10T15:34:57.9834566Z real_roster = [{'avatar_url': '/autogpt-characters/v2.1/expert-alex/neutral/128.webp', 'bio': \"I'm Alex, your product manager. Bring...outdated-dependency-review', 'vulnerability-triage', 'cve-stack-relevance', 'dependency-upgrade-plan', ...], ...}, ...]\n2026-11-10T15:34:57.9835858Z \n2026-11-10T15:34:57.9836040Z     def test_roster_routines_are_declared(real_roster):\n2026-11-10T15:34:57.9836737Z >       assert {\n2026-11-10T15:34:57.9837234Z             (entry[\"name\"], routine[\"key\"])\n2026-11-10T15:34:57.9837625Z             for entry in real_roster\n2026-11-10T15:34:57.9838004Z             for routine in entry[\"routines\"]\n2026-11-10T15:34:57.9838390Z         } == EXPECTED_ROSTER_ROUTINES\n2026-11-10T15:34:57.9838961Z E       AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T15:34:57.9839495Z E         \n2026-11-10T15:34:57.9839759Z E         Extra items in the left set:"
+        },
+        {
+          "line": 4294,
+          "text": "2026-11-10T15:34:57.9838961Z E       AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T15:34:57.9839495Z E         \n2026-11-10T15:34:57.9839759Z E         Extra items in the left set:\n2026-11-10T15:34:57.9840102Z E         ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T15:34:57.9840438Z E         \n2026-11-10T15:34:57.9840678Z E         Full diff:\n2026-11-10T15:34:57.9840944Z E           {\n2026-11-10T15:34:57.9841173Z E               (\n2026-11-10T15:34:57.9841405Z E                   'Alex',\n2026-11-10T15:34:57.9841709Z E                   'competitor-watch',\n2026-11-10T15:34:57.9842030Z E               ),\n2026-11-10T15:34:57.9842272Z E               ("
+        },
+        {
+          "line": 4404,
+          "text": "2026-11-10T15:34:57.9902149Z E               ),\n2026-11-10T15:34:57.9902361Z E               (\n2026-11-10T15:34:57.9902586Z E         +         'Max',\n2026-11-10T15:34:57.9902869Z E         +         'weekly-perfect-fit-leads',\n2026-11-10T15:34:57.9903193Z E         +     ),\n2026-11-10T15:34:57.9903409Z E         +     (\n2026-11-10T15:34:57.9903637Z E                   'Maya',\n2026-11-10T15:34:57.9903929Z E                   'marketing-competitor-watch',\n2026-11-10T15:34:57.9904242Z E               ),\n2026-11-10T15:34:57.9904458Z E               (\n2026-11-10T15:34:57.9904690Z E                   'Maya',\n2026-11-10T15:34:57.9905005Z E                   'marketing-content-pipeline-check',"
+        },
+        {
+          "line": 4711,
+          "text": "2026-11-10T15:35:12.6166755Z _______________ coverage: platform linux, python 3.11.18-final-0 _______________\n2026-11-10T15:35:12.6167233Z \n2026-11-10T15:35:12.6167423Z Coverage XML written to file coverage-remainder.xml\n2026-11-10T15:35:12.6167934Z =========================== short test summary info ============================\n2026-11-10T15:35:12.6168656Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T15:35:12.6169264Z   \n2026-11-10T15:35:12.6169453Z   Extra items in the left set:\n2026-11-10T15:35:12.6169693Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T15:35:12.6169913Z   \n2026-11-10T15:35:12.6170074Z   Full diff:\n2026-11-10T15:35:12.6170243Z     {\n2026-11-10T15:35:12.6170401Z         ("
+        },
+        {
+          "line": 4712,
+          "text": "2026-11-10T15:35:12.6167233Z \n2026-11-10T15:35:12.6167423Z Coverage XML written to file coverage-remainder.xml\n2026-11-10T15:35:12.6167934Z =========================== short test summary info ============================\n2026-11-10T15:35:12.6168656Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T15:35:12.6169264Z   \n2026-11-10T15:35:12.6169453Z   Extra items in the left set:\n2026-11-10T15:35:12.6169693Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T15:35:12.6169913Z   \n2026-11-10T15:35:12.6170074Z   Full diff:\n2026-11-10T15:35:12.6170243Z     {\n2026-11-10T15:35:12.6170401Z         (\n2026-11-10T15:35:12.6170567Z             'Alex',"
+        },
+        {
+          "line": 4715,
+          "text": "2026-11-10T15:35:12.6168656Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T15:35:12.6169264Z   \n2026-11-10T15:35:12.6169453Z   Extra items in the left set:\n2026-11-10T15:35:12.6169693Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T15:35:12.6169913Z   \n2026-11-10T15:35:12.6170074Z   Full diff:\n2026-11-10T15:35:12.6170243Z     {\n2026-11-10T15:35:12.6170401Z         (\n2026-11-10T15:35:12.6170567Z             'Alex',\n2026-11-10T15:35:12.6170765Z             'competitor-watch',\n2026-11-10T15:35:12.6170965Z         ),\n2026-11-10T15:35:12.6171123Z         ("
+        },
+        {
+          "line": 4825,
+          "text": "2026-11-10T15:35:12.6189544Z         ),\n2026-11-10T15:35:12.6189699Z         (\n2026-11-10T15:35:12.6189850Z   +         'Max',\n2026-11-10T15:35:12.6190037Z   +         'weekly-perfect-fit-leads',\n2026-11-10T15:35:12.6190260Z   +     ),\n2026-11-10T15:35:12.6190413Z   +     (\n2026-11-10T15:35:12.6190570Z             'Maya',\n2026-11-10T15:35:12.6190762Z             'marketing-competitor-watch',\n2026-11-10T15:35:12.6190981Z         ),\n2026-11-10T15:35:12.6191140Z         (\n2026-11-10T15:35:12.6191289Z             'Maya',\n2026-11-10T15:35:12.6191490Z             'marketing-content-pipeline-check',"
+        }
+      ]
+    },
+    {
+      "id": 130057610711,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/actions/runs/42881199630/job/130057610711",
+      "full_log_read": true,
+      "full_log_characters": 569574,
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "﻿2026-11-10T19:02:19.4142056Z Current runner version: '2.338.2'\n2026-11-10T19:02:19.4166906Z ##[group]Runner Image Provisioner\n2026-11-10T19:02:19.4167693Z Hosted Compute Agent\n2026-11-10T19:02:19.4168299Z Version: 20261028.624\n2026-11-10T19:02:19.4168877Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe\n2026-11-10T19:02:19.4169602Z Build Date: 2026-10-28T21:51:42Z\n2026-11-10T19:02:19.4170243Z Worker ID: {f737cfb6-ead3-44ec-8fe4-8d4eb7fe782e}\n2026-11-10T19:02:19.4170874Z Region: eastus3\n2026-11-10T19:02:19.4171415Z Cloud: Azure"
+        },
+        {
+          "line": 2,
+          "text": "﻿2026-11-10T19:02:19.4142056Z Current runner version: '2.338.2'\n2026-11-10T19:02:19.4166906Z ##[group]Runner Image Provisioner\n2026-11-10T19:02:19.4167693Z Hosted Compute Agent\n2026-11-10T19:02:19.4168299Z Version: 20261028.624\n2026-11-10T19:02:19.4168877Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe\n2026-11-10T19:02:19.4169602Z Build Date: 2026-10-28T21:51:42Z\n2026-11-10T19:02:19.4170243Z Worker ID: {f737cfb6-ead3-44ec-8fe4-8d4eb7fe782e}\n2026-11-10T19:02:19.4170874Z Region: eastus3\n2026-11-10T19:02:19.4171415Z Cloud: Azure\n2026-11-10T19:02:19.4171904Z ##[endgroup]"
+        },
+        {
+          "line": 16,
+          "text": "2026-11-10T19:02:19.4174412Z 26.04.1\n2026-11-10T19:02:19.4174904Z LTS\n2026-11-10T19:02:19.4175375Z ##[endgroup]\n2026-11-10T19:02:19.4175926Z ##[group]Runner Image\n2026-11-10T19:02:19.4176507Z Image: ubuntu-26.04\n2026-11-10T19:02:19.4177481Z Version: 20261101.186.1\n2026-11-10T19:02:19.4178690Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md\n2026-11-10T19:02:19.4180420Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186\n2026-11-10T19:02:19.4181343Z ##[endgroup]\n2026-11-10T19:02:19.4182340Z ##[group]GITHUB_TOKEN Permissions\n2026-11-10T19:02:19.4184655Z Contents: read\n2026-11-10T19:02:19.4185198Z Metadata: read"
+        },
+        {
+          "line": 2227,
+          "text": "2026-11-10T19:02:58.1429081Z Pulling pgvector/pgvector:pg15 (attempt 1/5)\n2026-11-10T19:02:58.1489564Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065\n2026-11-10T19:02:58.1489992Z with:\n2026-11-10T19:02:58.1490195Z   python-version: 3.11\n2026-11-10T19:02:58.1490420Z   check-latest: false\n2026-11-10T19:02:58.1493196Z   token: ***\n2026-11-10T19:02:58.1493418Z   update-environment: true\n2026-11-10T19:02:58.1493678Z   allow-prereleases: false\n2026-11-10T19:02:58.1493918Z   freethreaded: false\n2026-11-10T19:02:58.1494137Z env:\n2026-11-10T19:02:58.1494315Z   CI: true\n2026-11-10T19:02:58.1494501Z   PLAIN_OUTPUT: true"
+        },
+        {
+          "line": 4270,
+          "text": "2026-11-10T19:21:45.7529496Z ........................................................................ [ 99%]\n2026-11-10T19:24:09.8959462Z ................................................                         [100%]\n2026-11-10T19:24:09.8960373Z =================================== FAILURES ===================================\n2026-11-10T19:24:09.8961125Z ______________________ test_roster_routines_are_declared _______________________\n2026-11-10T19:24:09.8961524Z \n2026-11-10T19:24:09.8962734Z real_roster = [{'avatar_url': '/autogpt-characters/v2.1/expert-alex/neutral/128.webp', 'bio': \"I'm Alex, your product manager. Bring...outdated-dependency-review', 'vulnerability-triage', 'cve-stack-relevance', 'dependency-upgrade-plan', ...], ...}, ...]\n2026-11-10T19:24:09.8964469Z \n2026-11-10T19:24:09.8964723Z     def test_roster_routines_are_declared(real_roster):\n2026-11-10T19:24:09.8965302Z >       assert {\n2026-11-10T19:24:09.8965703Z             (entry[\"name\"], routine[\"key\"])\n2026-11-10T19:24:09.8966226Z             for entry in real_roster\n2026-11-10T19:24:09.8966915Z             for routine in entry[\"routines\"]"
+        },
+        {
+          "line": 4274,
+          "text": "2026-11-10T19:24:09.8961524Z \n2026-11-10T19:24:09.8962734Z real_roster = [{'avatar_url': '/autogpt-characters/v2.1/expert-alex/neutral/128.webp', 'bio': \"I'm Alex, your product manager. Bring...outdated-dependency-review', 'vulnerability-triage', 'cve-stack-relevance', 'dependency-upgrade-plan', ...], ...}, ...]\n2026-11-10T19:24:09.8964469Z \n2026-11-10T19:24:09.8964723Z     def test_roster_routines_are_declared(real_roster):\n2026-11-10T19:24:09.8965302Z >       assert {\n2026-11-10T19:24:09.8965703Z             (entry[\"name\"], routine[\"key\"])\n2026-11-10T19:24:09.8966226Z             for entry in real_roster\n2026-11-10T19:24:09.8966915Z             for routine in entry[\"routines\"]\n2026-11-10T19:24:09.8967439Z         } == EXPECTED_ROSTER_ROUTINES\n2026-11-10T19:24:09.8968143Z E       AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T19:24:09.8968860Z E         \n2026-11-10T19:24:09.8969191Z E         Extra items in the left set:"
+        },
+        {
+          "line": 4283,
+          "text": "2026-11-10T19:24:09.8968143Z E       AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T19:24:09.8968860Z E         \n2026-11-10T19:24:09.8969191Z E         Extra items in the left set:\n2026-11-10T19:24:09.8969631Z E         ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T19:24:09.8970137Z E         \n2026-11-10T19:24:09.8970396Z E         Full diff:\n2026-11-10T19:24:09.8970786Z E           {\n2026-11-10T19:24:09.8971094Z E               (\n2026-11-10T19:24:09.8971428Z E                   'Alex',\n2026-11-10T19:24:09.8971843Z E                   'competitor-watch',\n2026-11-10T19:24:09.8972285Z E               ),\n2026-11-10T19:24:09.8972596Z E               ("
+        },
+        {
+          "line": 4393,
+          "text": "2026-11-10T19:24:09.9008659Z E               ),\n2026-11-10T19:24:09.9008964Z E               (\n2026-11-10T19:24:09.9009289Z E         +         'Max',\n2026-11-10T19:24:09.9009672Z E         +         'weekly-perfect-fit-leads',\n2026-11-10T19:24:09.9010092Z E         +     ),\n2026-11-10T19:24:09.9010380Z E         +     (\n2026-11-10T19:24:09.9010675Z E                   'Maya',\n2026-11-10T19:24:09.9011055Z E                   'marketing-competitor-watch',\n2026-11-10T19:24:09.9011473Z E               ),\n2026-11-10T19:24:09.9011766Z E               (\n2026-11-10T19:24:09.9012055Z E                   'Maya',\n2026-11-10T19:24:09.9012504Z E                   'marketing-content-pipeline-check',"
+        },
+        {
+          "line": 4700,
+          "text": "2026-11-10T19:24:21.2849523Z _______________ coverage: platform linux, python 3.11.18-final-0 _______________\n2026-11-10T19:24:21.2849847Z \n2026-11-10T19:24:21.2850025Z Coverage XML written to file coverage-remainder.xml\n2026-11-10T19:24:21.2850469Z =========================== short test summary info ============================\n2026-11-10T19:24:21.2851392Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T19:24:21.2852194Z   \n2026-11-10T19:24:21.2852434Z   Extra items in the left set:\n2026-11-10T19:24:21.2852758Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T19:24:21.2853062Z   \n2026-11-10T19:24:21.2853272Z   Full diff:\n2026-11-10T19:24:21.2853505Z     {\n2026-11-10T19:24:21.2853713Z         ("
+        },
+        {
+          "line": 4701,
+          "text": "2026-11-10T19:24:21.2849847Z \n2026-11-10T19:24:21.2850025Z Coverage XML written to file coverage-remainder.xml\n2026-11-10T19:24:21.2850469Z =========================== short test summary info ============================\n2026-11-10T19:24:21.2851392Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T19:24:21.2852194Z   \n2026-11-10T19:24:21.2852434Z   Extra items in the left set:\n2026-11-10T19:24:21.2852758Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T19:24:21.2853062Z   \n2026-11-10T19:24:21.2853272Z   Full diff:\n2026-11-10T19:24:21.2853505Z     {\n2026-11-10T19:24:21.2853713Z         (\n2026-11-10T19:24:21.2853923Z             'Alex',"
+        },
+        {
+          "line": 4704,
+          "text": "2026-11-10T19:24:21.2851392Z FAILED backend/api/features/experts/routines_test.py::test_roster_routines_are_declared - AssertionError: assert {('Alex', 'co...ntdown'), ...} == {('Alex', 'co...ntdown'), ...}\n2026-11-10T19:24:21.2852194Z   \n2026-11-10T19:24:21.2852434Z   Extra items in the left set:\n2026-11-10T19:24:21.2852758Z   ('Max', 'weekly-perfect-fit-leads')\n2026-11-10T19:24:21.2853062Z   \n2026-11-10T19:24:21.2853272Z   Full diff:\n2026-11-10T19:24:21.2853505Z     {\n2026-11-10T19:24:21.2853713Z         (\n2026-11-10T19:24:21.2853923Z             'Alex',\n2026-11-10T19:24:21.2854175Z             'competitor-watch',\n2026-11-10T19:24:21.2854456Z         ),\n2026-11-10T19:24:21.2854669Z         ("
+        },
+        {
+          "line": 4814,
+          "text": "2026-11-10T19:24:21.2891112Z         ),\n2026-11-10T19:24:21.2891310Z         (\n2026-11-10T19:24:21.2891515Z   +         'Max',\n2026-11-10T19:24:21.2906511Z   +         'weekly-perfect-fit-leads',\n2026-11-10T19:24:21.2907243Z   +     ),\n2026-11-10T19:24:21.2907540Z   +     (\n2026-11-10T19:24:21.2907766Z             'Maya',\n2026-11-10T19:24:21.2908054Z             'marketing-competitor-watch',\n2026-11-10T19:24:21.2908371Z         ),\n2026-11-10T19:24:21.2908582Z         (\n2026-11-10T19:24:21.2908791Z             'Maya',\n2026-11-10T19:24:21.2909121Z             'marketing-content-pipeline-check',"
+        }
+      ]
+    }
+  ]
+}

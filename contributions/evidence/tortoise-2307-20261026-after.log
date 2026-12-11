@@ -1,0 +1,20 @@
+...................................ss...ssss............................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+.....................................                                    [100%]
+============================== warnings summary ===============================
+tests\migrations\test_operations_database.py:36
+  E:\zcode-PR\work\tortoise-2307-20261026\tests\migrations\test_operations_database.py:36: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_operations_database.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+tests\migrations\test_schema_editor_backends.py:21
+  E:\zcode-PR\work\tortoise-2307-20261026\tests\migrations\test_schema_editor_backends.py:21: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_schema_editor_backends.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+tests\migrations\test_schema_editor_constraints.py:20
+  E:\zcode-PR\work\tortoise-2307-20261026\tests\migrations\test_schema_editor_constraints.py:20: PytestCollectionWarning: cannot collect test class 'TestSchemaEditor' because it has a __init__ constructor (from: tests/migrations/test_schema_editor_constraints.py)
+    class TestSchemaEditor(BaseSchemaEditor):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+319 passed, 6 skipped, 3 warnings in 16.63s

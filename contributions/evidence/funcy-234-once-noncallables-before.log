@@ -1,0 +1,34 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________________ test_once_non_function_callables _______________________
+
+    def test_once_non_function_callables():
+        # `once` has no argnames, so it must not introspect __code__ when wrapping.
+        calls = []
+    
+        def initialize(mode):
+            calls.append(mode)
+    
+>       initialized = once(partial(initialize, 'configured'))
+
+tests\test_flow.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+funcy\flow.py:219: in once
+    get_arg = arggetter(func)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = functools.partial(<function test_once_non_function_callables.<locals>.initialize at 0x000001B92369DD00>, 'configured')
+_cache = {}
+
+    def arggetter(func, _cache={}):
+        if func in _cache:
+            return _cache[func]
+    
+        original = getattr(func, '__original__', None) or unwrap(func)
+>       code = original.__code__
+E       AttributeError: 'functools.partial' object has no attribute '__code__'. Did you mean: '__call__'?
+
+funcy\decorators.py:122: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_flow.py::test_once_non_function_callables - AttributeError:...
+1 failed, 37 deselected in 0.18s

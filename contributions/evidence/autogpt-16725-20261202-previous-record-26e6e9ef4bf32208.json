@@ -1,0 +1,1621 @@
+{
+  "schema_version": 1,
+  "id": "significant-gravitas--autogpt--issue-16725",
+  "repo": "Significant-Gravitas/AutoGPT",
+  "issue": 16725,
+  "pr": 16726,
+  "title": "Preserve unset profile timezone through time block execution paths",
+  "kind": "bug",
+  "problem_type": "context-propagation",
+  "approach": "preserve-unset-sentinel",
+  "created_at": "2026-11-16T11:23:54+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-11-16T11:37:33+00:00",
+    "summary": "Read AGENTS.md, autogpt_platform/AGENTS.md, backend/AGENTS.md and PR template from prior default-branch snapshot 0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5. Root lines 5-7 explicitly limit Linear workflow to core team and direct outside contributors to the GitHub issue. Root lines 122-147 require truthful model/platform Co-authored-by trailers, complete template and AI disclosure. Backend lines 7, 89-94 require Poetry, boundary mocks and mandatory architecture/block harness. Platform lines 100-108 require test first; baseline was committed test-only and exercised as real failures (rather than xfail) before production changes. Current new commits preserve GPT-6 (Codex) attribution. Required final tests are pending; no policy or human approval is inferred. Independently fetched live default branch master at 657153887ea25aca92014ee713f9ceb344378e74 on 2026-11-16T11:37:33Z; all four policy/template blob SHAs exactly match the archived 0e498 snapshot.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--policy-0e4985a0eaf1--AGENTS.md",
+        "sha256": "bd4daaf185a71f4892d03e9a4cb941bcaf9691b27a237214a9b0bb185e0e6000"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5/AGENTS.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--policy-0e4985a0eaf1--autogpt_platform_AGENTS.md",
+        "sha256": "9ad72132d5ceac62ca4f83026c68dfeb839e2b594ad0e549c05ce2c430fc7ff8"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5/autogpt_platform/AGENTS.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--policy-0e4985a0eaf1--autogpt_platform_backend_AGENTS.md",
+        "sha256": "813dc3fb2331c1f1b3bd6883912a389c66c9d496a04d0003b896e77f3ee30e5c"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5/autogpt_platform/backend/AGENTS.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--policy-0e4985a0eaf1--.github_PULL_REQUEST_TEMPLATE.md",
+        "sha256": "1ec6f3f8ba0277622453baaed724353b8149f6768234bd6c459b1904514d6edc"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5/.github/PULL_REQUEST_TEMPLATE.md"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--policy-default-master-65715388.json",
+        "sha256": "82e983c7cdd3530e650f4c95cfff58be5f17a541f14c9f71fbc5712bfb0a3e94"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/AGENTS.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/autogpt_platform/AGENTS.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/autogpt_platform/backend/AGENTS.md"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/blob/657153887ea25aca92014ee713f9ceb344378e74/.github/PULL_REQUEST_TEMPLATE.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-11-16T11:31:13+00:00",
+    "summary": "Bounded search/timeline evidence originally queried 2026-11-16T10:38:07Z: four GitHub PR searches and issue #16725 timeline. Counts returned/total: issue 2/2; timezone not-set 100/121; open timezone 18/18; ZoneInfoNotFoundError 5/5; timeline 2 entries. Independently fetched first-page full file metadata for #16728 (10 files), #15180 (45), #16060 (27), #14900 (2), all below page size 100; none touches the six production paths in this PR. No competing same-issue implementation found in that bounded evidence. The 100/121 keyword result is truncated; this is not exhaustive repository-wide duplicate proof or proof of absence of semantic/dependency overlap.",
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--collision-original--3ac3c284977a9432297f9c6acabc4e159ebaac8b99fec6d7c7db984618f4502a.json",
+        "sha256": "3ac3c284977a9432297f9c6acabc4e159ebaac8b99fec6d7c7db984618f4502a"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--collision-files-feedback-refresh--13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6.json",
+        "sha256": "13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--related-16481-20261116.json",
+        "sha256": "9d1043e57a3612f17d84879d3bae88fea73ad881a5eef605088297aa30f38416"
+      }
+    ]
+  },
+  "verification": {
+    "status": "recorded",
+    "case": "autogpt-16725-timezone-execution-context-17-cases",
+    "method": "regression",
+    "base_commit": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+    "summary": "Real Linux same17 RED-to-GREEN: test-only dbfe175 has3 intended sentinel assertion failures/14passed/0errors/skips; exact final623b2ca has17passed/0failures/errors/skips with actual command exit0 and saved JUnit. Final35 noCov additionally passes all17 plus the complete18-case time-block suite (exit0/JUnit35). Runtime/dependencies are byte-identical and all6 test blobs unchanged. Mandatory separate exact-final suite confirms4175pass84skip, architecture119 across10files allpassed and12 previous scanner failures nowpassed with realClamAV. Fullsix remains incomplete: originalPR/test-only/final allhang at the unchanged missing-credentials test and exit137; old35-minute run cancelled. Initial broad-coverage35 command also exit137 after35PASSED stdout; it is not GREEN. Quantitative changed-branch coverage remains unverified. No entire diagnostic run or complete backend suite is claimed successful. The final six-module coverage mode has actual exit4 before collection with NumPy cannot-load-module-more-than-once ImportError; no tests/JUnit/coverage report, so quantified branch coverage stays unverified. The whole exit-diagnostic workflow is failure while its17/35 noCov jobs are success.",
+    "before": {
+      "commit": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+      "command": "poetry run pytest -q --tb=long backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone --junitxml=linux-validation/regressions.xml",
+      "environment": "GitHub Actions Ubuntu 26.04.1 / ubuntu-26.04 image 20261111.196.1; Python 3.12.16; Poetry project dependencies with backend poetry.lock blob 623ecdff71719948eda2ccb7bca047dfd0970bad; actual project backend/prisma imports; regression boundary mocks as committed.",
+      "test_case": "autogpt-16725-timezone-execution-context-17-cases",
+      "ran_at": "2026-11-16T10:39:29.145784+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-regressions.log--3b40f091161bdf3d48625aa5d33e8c03261412ea43aefd17d38f5f7c284cfb38.log",
+        "sha256": "3b40f091161bdf3d48625aa5d33e8c03261412ea43aefd17d38f5f7c284cfb38"
+      },
+      "junit": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-regressions.xml--f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad.xml",
+        "sha256": "f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad"
+      },
+      "job_log": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-job.log--76e0f37577c8aa6c982d86d6032241e7f1907cd5c659d68c8f4b85c74d03ee3e.log",
+        "sha256": "76e0f37577c8aa6c982d86d6032241e7f1907cd5c659d68c8f4b85c74d03ee3e"
+      },
+      "workflow_harness_sha": "3930a9f652c1f0ede356d29fe5c8f8ced5d17fca"
+    },
+    "after": {
+      "commit": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "command": "timeout --signal=INT --kill-after=15s 180s poetry run python -c 'import faulthandler,sys,pytest;faulthandler.dump_traceback_later(30,repeat=True);raise SystemExit(pytest.main(sys.argv[1:]))' -vv --tb=short -o faulthandler_timeout=0 --junitxml=linux-validation/exit-diagnostic.xml 'backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]' 'backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]' 'backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]' 'backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]' 'backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]' 'backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]' 'backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]' 'backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]' 'backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]' 'backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]' 'backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]' 'backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]'",
+      "environment": "GitHub Actions Ubuntu 26.04.1 / ubuntu-26.04 image 20261111.196.1; Python 3.12.16; Poetry project dependencies with backend poetry.lock blob 623ecdff71719948eda2ccb7bca047dfd0970bad; actual project backend/prisma imports; regression boundary mocks as committed.",
+      "test_case": "autogpt-16725-timezone-execution-context-17-cases",
+      "ran_at": "2026-11-16T12:14:48.078288+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic--20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8.log",
+        "sha256": "20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8"
+      },
+      "junit": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic--832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767.xml",
+        "sha256": "832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767"
+      },
+      "exit_codes": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic-exit-codes--bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07.txt",
+        "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+      },
+      "workflow_harness_sha": "ad3558e2c5d1007a874c1a5ed529fd2ebd4b718f",
+      "run_id": 43864500643,
+      "job_id": 133289456789,
+      "entrypoint_note": "Real pytest.main with original project collection/config/fixtures and unchanged assertions; only global diagnostic faulthandler timer added, per-test diagnostic timer disabled, and no coverage requested. Real process status0 is preserved; no timeout status is overridden.",
+      "workflow_job_conclusion": "success",
+      "overall_workflow_conclusion": "failure (separate coverage-mode collection error)"
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-16T12:33:41+00:00",
+    "items": [
+      {
+        "kind": "fact",
+        "summary": "CodeRabbit bot (not a human maintainer), discussion_r4529356752: external direct execution normalizes not-set to UTC before the time block can fall back; preserve sentinel and test real external route-to-block output with non-UTC block setting while retaining invalid-value fallback.",
+        "observed_at": "2026-11-16T11:31:13+00:00",
+        "author": {
+          "login": "coderabbitai[bot]",
+          "type": "Bot"
+        },
+        "published_at": "2026-11-10T19:14:18Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356752"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--feedback-original--2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55.json",
+            "sha256": "2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--collision-files-feedback-refresh--13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6.json",
+            "sha256": "13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "CodeRabbit bot (not a human maintainer), discussion_r4529356778: review resumption still converts the unset profile sentinel to UTC in _resume; forward the raw timezone and preserve configured-profile behavior.",
+        "observed_at": "2026-11-16T11:31:13+00:00",
+        "author": {
+          "login": "coderabbitai[bot]",
+          "type": "Bot"
+        },
+        "published_at": "2026-11-10T19:14:18Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356778"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--feedback-original--2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55.json",
+            "sha256": "2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--collision-files-feedback-refresh--13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6.json",
+            "sha256": "13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6"
+          }
+        ]
+      },
+      {
+        "kind": "fact",
+        "summary": "CodeRabbit bot review 5847847122: add ExecutionContext.user_timezone propagation tests for unset profiles in internal direct-block and new graph execution; retain configured-timezone context tests. Helper-only tests do not prove producer propagation.",
+        "observed_at": "2026-11-16T11:31:13+00:00",
+        "author": {
+          "login": "coderabbitai[bot]",
+          "type": "Bot"
+        },
+        "published_at": "2026-11-10T19:14:19Z",
+        "sources": [
+          {
+            "kind": "url",
+            "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#pullrequestreview-5847847122"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--feedback-original--2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55.json",
+            "sha256": "2f8c2af33e60e211994cc60af2a6c82099dd61b8e1bce5fa4b458d5dc77c1f55"
+          },
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--collision-files-feedback-refresh--13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6.json",
+            "sha256": "13f46663496777e8ab63d9376ff12ec2bc29235f543dbfc018a688810ce80fc6"
+          }
+        ]
+      },
+      {
+        "kind": "interpretation",
+        "summary": "Independent Codex review found a third sentinel-loss path in copilot.tools.helpers.execute_block, reached by run_capability and resume_capability. This was our own code finding, not wording attributed to CodeRabbit or a human maintainer. The same real time-block regression now covers sentinel, configured/UTC, invalid/None and use_user_timezone=False.",
+        "observed_at": "2026-11-16T11:31:13+00:00",
+        "sources": [
+          {
+            "kind": "local",
+            "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--record-provenance-prepared--2c9e2c6b49a0897122b429159b75657b3ca6d36148a49db5fdbad5b3f5ce8b00.json",
+            "sha256": "2c9e2c6b49a0897122b429159b75657b3ca6d36148a49db5fdbad5b3f5ce8b00"
+          },
+          {
+            "kind": "url",
+            "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726"
+          }
+        ]
+      }
+    ],
+    "refresh_summary": "Fresh complete first pages:1 CodeRabbit review,2 CodeRabbit inline comments,3 discussion/status comments (CLA,CodeRabbit,Codecov); no new actionable review item. Bot feedback is not human-maintainer review.",
+    "refresh_sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-feedback-refresh--0c74e2a25db729b188eecd5216259272950f219fee5a936a1f292be352be3486.json",
+        "sha256": "0c74e2a25db729b188eecd5216259272950f219fee5a936a1f292be352be3486"
+      }
+    ]
+  },
+  "outcome": {
+    "reason_category": "unknown",
+    "summary": "Published final623b2ca by ordinary fast-forward after real17 regression GREEN, related35 GREEN, mandatory4175pass84skip and exact quality check. Remote body and SHA match; CLA success. Official new-head CI/review is pending and Vercel needs authorization. Fullsix/coverage limitations are disclosed; no whole-run or human review claim. Bounded official follow-up confirms lint, all three type-check versions, CodeQL and CodeRabbit successful; backend shards remain pending, with no new failure observed at the saved cutoff. Latest automated summary has no new actionable comment; this is not human approval.",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--published-20261116.json",
+        "sha256": "f2c55649b33fd96f001789a0047deca6968dfc8518d3cbed46914967793c3eb3"
+      }
+    ]
+  },
+  "next_actions": [
+    "Observe new-head official CI and maintainer review; distinguish new failures from the archived baseline roster issue.",
+    "Vercel deployment authorization remains with the repository/account owner."
+  ],
+  "provenance": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/Significant-Gravitas/AutoGPT/issues/16725"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--record-provenance-prepared--2c9e2c6b49a0897122b429159b75657b3ca6d36148a49db5fdbad5b3f5ce8b00.json",
+      "sha256": "2c9e2c6b49a0897122b429159b75657b3ca6d36148a49db5fdbad5b3f5ce8b00"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-result--9b2721bde4287382ccb504a08d2a08021846a9dec58118b991c57fc22f5323da.json",
+      "sha256": "9b2721bde4287382ccb504a08d2a08021846a9dec58118b991c57fc22f5323da"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact.zip--cfd4dfdd9ece8142fef4c0ac6a98f98f8049e54bd123ae58006f826faf39f3cc.zip",
+      "sha256": "cfd4dfdd9ece8142fef4c0ac6a98f98f8049e54bd123ae58006f826faf39f3cc"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-job.log--76e0f37577c8aa6c982d86d6032241e7f1907cd5c659d68c8f4b85c74d03ee3e.log",
+      "sha256": "76e0f37577c8aa6c982d86d6032241e7f1907cd5c659d68c8f4b85c74d03ee3e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-mandatory.log--ee2d984041d6ae1a332db3ce6618af50be898656064d906b2f389329f1eb3895.log",
+      "sha256": "ee2d984041d6ae1a332db3ce6618af50be898656064d906b2f389329f1eb3895"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-mandatory.xml--6d0406bdd5a021b8a5818c66e07d4964b7d6a1db473042796617224670f7c645.xml",
+      "sha256": "6d0406bdd5a021b8a5818c66e07d4964b7d6a1db473042796617224670f7c645"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-regressions.log--3b40f091161bdf3d48625aa5d33e8c03261412ea43aefd17d38f5f7c284cfb38.log",
+      "sha256": "3b40f091161bdf3d48625aa5d33e8c03261412ea43aefd17d38f5f7c284cfb38"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-regressions.xml--f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad.xml",
+      "sha256": "f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-result--2beb601d993e4ecfa0ef7c32c94f1a1a9fe6f2f092796fa6730c22b10a05d63c.json",
+      "sha256": "2beb601d993e4ecfa0ef7c32c94f1a1a9fe6f2f092796fa6730c22b10a05d63c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-affected.log--fa19a0eb2070ff650728a58f2a00a421080be28b47f5538e0dabdba812a4ed0f.log",
+      "sha256": "fa19a0eb2070ff650728a58f2a00a421080be28b47f5538e0dabdba812a4ed0f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-mandatory.log--e167c5204c49c60b3d0efa0aab4d7aa8781b62b8a0c739eabfb4ee671cf386f8.log",
+      "sha256": "e167c5204c49c60b3d0efa0aab4d7aa8781b62b8a0c739eabfb4ee671cf386f8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-mandatory.xml--45a6106c18e760658cc3e054699b984ae26a83774c1f5a076b3f72d176db7b1e.xml",
+      "sha256": "45a6106c18e760658cc3e054699b984ae26a83774c1f5a076b3f72d176db7b1e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-metadata.json--e213d741158ced7ca9b16d94d3240de02d945ce65110561d0817ff816e79b3a0.json",
+      "sha256": "e213d741158ced7ca9b16d94d3240de02d945ce65110561d0817ff816e79b3a0"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact.zip--2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88.zip",
+      "sha256": "2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-browser-live-log-excerpt.txt--a2ca5944c2a161ca17fa390c42c21fdb174a90743d6faf7a8d6562e0eadead80.txt",
+      "sha256": "a2ca5944c2a161ca17fa390c42c21fdb174a90743d6faf7a8d6562e0eadead80"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-job-timings.json--619706306c6414be49e466599f862cc370800641bad462e3787fdabbccb176c7.json",
+      "sha256": "619706306c6414be49e466599f862cc370800641bad462e3787fdabbccb176c7"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-job.log--78f9ba21141414610c3f2544e00d131ba0329d9e5658e05732d9b74c81f1cb22.log",
+      "sha256": "78f9ba21141414610c3f2544e00d131ba0329d9e5658e05732d9b74c81f1cb22"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-jobs-completed.json--9ad537e3647245b0533a135ea2d95fdbd21e826ed80f38f323ff060b775b0d7e.json",
+      "sha256": "9ad537e3647245b0533a135ea2d95fdbd21e826ed80f38f323ff060b775b0d7e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-jobs-timeout-cleanup.json--2287c88fb10fe05724fbfaef19a37e490f1630f1c71887b084b501b181a819eb.json",
+      "sha256": "2287c88fb10fe05724fbfaef19a37e490f1630f1c71887b084b501b181a819eb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-precompletion-diagnostics.json--615e0b117498a69825e6c8b70ecddd3890313801cf9b8b7b814fe11572e0e573.json",
+      "sha256": "615e0b117498a69825e6c8b70ecddd3890313801cf9b8b7b814fe11572e0e573"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-target-source-diff.patch--6aada32ac66d1be8f84a694f5e817bb6614b019824033402c277823346daea84.patch",
+      "sha256": "6aada32ac66d1be8f84a694f5e817bb6614b019824033402c277823346daea84"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-workflow.yml--9c3083608c829cf9d6377588f4ee3290dd951a32ff533c4da3a39d4e01634d0c.yml",
+      "sha256": "9c3083608c829cf9d6377588f4ee3290dd951a32ff533c4da3a39d4e01634d0c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-final-format-lint--0a56fb571e32c5421b2ccabf038024dddd65760e97d9f3342d5720db2fdd640e.json",
+      "sha256": "0a56fb571e32c5421b2ccabf038024dddd65760e97d9f3342d5720db2fdd640e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-ruff-baseline-comparison--340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5.json",
+      "sha256": "340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-coverage-targets--65a131520018490d4a9d09a5f784ea6f6e7debf440cf5bcb612ec9e2ec6512cc.json",
+      "sha256": "65a131520018490d4a9d09a5f784ea6f6e7debf440cf5bcb612ec9e2ec6512cc"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-hang-diagnosis--b3e834033227fdc65fe52520812665a512baff5ed78a19f19382c6f65f9a1d1a.json",
+      "sha256": "b3e834033227fdc65fe52520812665a512baff5ed78a19f19382c6f65f9a1d1a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-workflow-body-review--8fd22f688f0349324818afd714ce31d15f5303d7c4ff147429e0ca7f80c99b7f.json",
+      "sha256": "8fd22f688f0349324818afd714ce31d15f5303d7c4ff147429e0ca7f80c99b7f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-black-check--555e1c5b96b9a5560a570bc43c0342f9785f5038e526f64aa1848a84cb357132.log",
+      "sha256": "555e1c5b96b9a5560a570bc43c0342f9785f5038e526f64aa1848a84cb357132"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-black-version--0f9e77f6e02c609f63f87cfdc6b0c7adcc7fbd3388640f36888c5a8246124e1f.log",
+      "sha256": "0f9e77f6e02c609f63f87cfdc6b0c7adcc7fbd3388640f36888c5a8246124e1f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-isort-check--e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-isort-version--f983abf896a29710de69eac0d49d74cfa8af004955e297c88a8edd41e53fc71d.log",
+      "sha256": "f983abf896a29710de69eac0d49d74cfa8af004955e297c88a8edd41e53fc71d"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-poetry-version--06fa6ff1d769bcd78c820932665814628ac7f0febacc4d96380088409e941bde.log",
+      "sha256": "06fa6ff1d769bcd78c820932665814628ac7f0febacc4d96380088409e941bde"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-ruff-check--0a892960885119de67fa20ac42c494e2f7333fd783965e2797ddc0f1447a6a44.log",
+      "sha256": "0a892960885119de67fa20ac42c494e2f7333fd783965e2797ddc0f1447a6a44"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-ruff-version--027fa459f46a02ce06da5b43de9da2bdcccf90a32acecdce930b4c1739fc4814.log",
+      "sha256": "027fa459f46a02ce06da5b43de9da2bdcccf90a32acecdce930b4c1739fc4814"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-runtime-version--7f77048c6527c127d39f9dfed69fa25b285f3d77ee997719638813b423e9900c.log",
+      "sha256": "7f77048c6527c127d39f9dfed69fa25b285f3d77ee997719638813b423e9900c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-baseline-comparison--340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5.json",
+      "sha256": "340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_external_v1_routes.py--2e2e588b42ab2b85c8476e69696523349332fa967d3bb12b5c47abb4fc95d2ea.json",
+      "sha256": "2e2e588b42ab2b85c8476e69696523349332fa967d3bb12b5c47abb4fc95d2ea"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_external_v1_routes_test.py--4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c.json",
+      "sha256": "4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_graph_executions_review_service.py--faaf4f7cda95bc355a1ed800fb4f8483e36507a8feef7c2711be5b56de458231.json",
+      "sha256": "faaf4f7cda95bc355a1ed800fb4f8483e36507a8feef7c2711be5b56de458231"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_copilot_tools_helpers.py--8ddea51e4215e6789416df82a124cbe4b8d1dc91259eb0cc3e7e865197a90ced.json",
+      "sha256": "8ddea51e4215e6789416df82a124cbe4b8d1dc91259eb0cc3e7e865197a90ced"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_copilot_tools_helpers_test.py--ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881.json",
+      "sha256": "ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_external_v1_routes.py--58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2.json",
+      "sha256": "58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_external_v1_routes_test.py--1a0a52208d9c6997e8a4a3805ee3c6d3ed5d31485bb2cb80044123c36f90fb76.json",
+      "sha256": "1a0a52208d9c6997e8a4a3805ee3c6d3ed5d31485bb2cb80044123c36f90fb76"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_graph_executions_review_service.py--fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6.json",
+      "sha256": "fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_copilot_tools_helpers.py--8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f.json",
+      "sha256": "8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_copilot_tools_helpers_test.py--5ae331d6f31554307d1126962532eb3d0b69472cc4cd9b3ce85c31edc8e739d3.json",
+      "sha256": "5ae331d6f31554307d1126962532eb3d0b69472cc4cd9b3ce85c31edc8e739d3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_external_v1_routes.py--58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2.json",
+      "sha256": "58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_external_v1_routes_test.py--4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c.json",
+      "sha256": "4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_graph_executions_review_service.py--fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6.json",
+      "sha256": "fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_copilot_tools_helpers.py--8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f.json",
+      "sha256": "8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_copilot_tools_helpers_test.py--ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881.json",
+      "sha256": "ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--official-roster-base-comparison--6aa1d76baecc2e4268864af21509a0202de9bc3149ca4a2b0e41d4e090d9fc42.json",
+      "sha256": "6aa1d76baecc2e4268864af21509a0202de9bc3149ca4a2b0e41d4e090d9fc42"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-dependencies--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic-exit-codes--bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07.txt",
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic--20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8.log",
+      "sha256": "20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-exit-diagnostic--832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767.xml",
+      "sha256": "832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-runtime--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-zip--3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978.zip",
+      "sha256": "3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-job-log--eaa8cf1d13d3b64ca01354c4a111eede6dc396cb2cb1e6d9224bd89e76756f94.log",
+      "sha256": "eaa8cf1d13d3b64ca01354c4a111eede6dc396cb2cb1e6d9224bd89e76756f94"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final17-no-cov-manifest-json--3345552b8893e35f6bae2cc72aff803520f37a2f6ce4a918623a69e0db3e36a2.json",
+      "sha256": "3345552b8893e35f6bae2cc72aff803520f37a2f6ce4a918623a69e0db3e36a2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-dependencies--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-exit-diagnostic-exit-codes--bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07.txt",
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-exit-diagnostic--781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1.log",
+      "sha256": "781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-exit-diagnostic--bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76.xml",
+      "sha256": "bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-runtime--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-zip--e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a.zip",
+      "sha256": "e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-job-log--c30af2296a3299dbd11c613ef428cedce6f2162ae8e537a162e3a0b4fae7ad52.log",
+      "sha256": "c30af2296a3299dbd11c613ef428cedce6f2162ae8e537a162e3a0b4fae7ad52"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-manifest-json--d0d89cef88bf1adb8b239475900f1a014a58c92c19ee9a14dfbd7296905dd3a3.json",
+      "sha256": "d0d89cef88bf1adb8b239475900f1a014a58c92c19ee9a14dfbd7296905dd3a3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-workflow--1e173837954f961c1b16ac2fc3ad283fb5823c4ffbcb1835b40c56995065dc15.yml",
+      "sha256": "1e173837954f961c1b16ac2fc3ad283fb5823c4ffbcb1835b40c56995065dc15"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-runs-initial--06af4873fe107d2609098cfe0d9035370578b446e373f5f8079df9c7dee831f2.json",
+      "sha256": "06af4873fe107d2609098cfe0d9035370578b446e373f5f8079df9c7dee831f2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-jobs-initial--ef8feee4a30fa1a4703af6f69dae77bd62d2ba89ca4d37dfcd956f6df3ba0763.json",
+      "sha256": "ef8feee4a30fa1a4703af6f69dae77bd62d2ba89ca4d37dfcd956f6df3ba0763"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-independent-exit-job-steps--bbf87b154ff4164cbf84386b473da0eac69e3e19ca2a2cadcac86984d134f2b4.json",
+      "sha256": "bbf87b154ff4164cbf84386b473da0eac69e3e19ca2a2cadcac86984d134f2b4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-coverage-source-evidence--5f7d5cfeabbdb597c99638acb5884b0d8fede5e59df1a05f01d28d0183bf74e9.json",
+      "sha256": "5f7d5cfeabbdb597c99638acb5884b0d8fede5e59df1a05f01d28d0183bf74e9"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-coverage-primary-source-excerpts--a58ecee64209a3966d32f84afa7e005e305b99e29d134fe9ad130dc3a8112be5.json",
+      "sha256": "a58ecee64209a3966d32f84afa7e005e305b99e29d134fe9ad130dc3a8112be5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-coverage-verification-plan--6723ebf38b3ef998811f315cfa6ed369da04c71c0b9f4ba8d764f461512aa12f.json",
+      "sha256": "6723ebf38b3ef998811f315cfa6ed369da04c71c0b9f4ba8d764f461512aa12f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-result--09a8ae3bb1682361db38a9ce704544aeb8b38d5d31e75a8640f242e39e270ec7.json",
+      "sha256": "09a8ae3bb1682361db38a9ce704544aeb8b38d5d31e75a8640f242e39e270ec7"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-artifacts-final.json--e8a28de7e439bc9676b4e270db24b0458250a36979caf77ce0c890f58251dfbb.json",
+      "sha256": "e8a28de7e439bc9676b4e270db24b0458250a36979caf77ce0c890f58251dfbb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-final-job.log--1799b5bce042da92f801ddf0e9218be2d4aee442e31357aef4947fe21bfe80b1.log",
+      "sha256": "1799b5bce042da92f801ddf0e9218be2d4aee442e31357aef4947fe21bfe80b1"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-jobs-final.json--0acfeec204028136aed5a0571e48751820fa2d9b7ab9a33a4f2e0bfb66595557.json",
+      "sha256": "0acfeec204028136aed5a0571e48751820fa2d9b7ab9a33a4f2e0bfb66595557"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-jobs-initial.json--f81997495187da7e351c8d8e1dc52e79542ca76f481e978c9d9838290e261a71.json",
+      "sha256": "f81997495187da7e351c8d8e1dc52e79542ca76f481e978c9d9838290e261a71"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-original-pr-job.log--9a396450df2f10631e0ad5d29b93f0d968bc41fe1409554bef58f06103d8ace5.log",
+      "sha256": "9a396450df2f10631e0ad5d29b93f0d968bc41fe1409554bef58f06103d8ace5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-run-final.json--b39984e908da6b705dcd00b946620dfceef10011d2a5b24ebb47cce5a51b7bb2.json",
+      "sha256": "b39984e908da6b705dcd00b946620dfceef10011d2a5b24ebb47cce5a51b7bb2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-runs-initial.json--836da333cbbf4af9c0ebc131d90e082bc2e8cd16b45706774b389fa60b2a065b.json",
+      "sha256": "836da333cbbf4af9c0ebc131d90e082bc2e8cd16b45706774b389fa60b2a065b"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-test-only-job.log--2b04eab250904b29b66aa4d191356c9d0cb19081f68d08298d1da780400da1a5.log",
+      "sha256": "2b04eab250904b29b66aa4d191356c9d0cb19081f68d08298d1da780400da1a5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-.staging-workflow.yml--3aecb0c83434887e68b47298d80cf3592f9b78fd3d8438d84709bdc06024cbdb.yml",
+      "sha256": "3aecb0c83434887e68b47298d80cf3592f9b78fd3d8438d84709bdc06024cbdb"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-artifacts-final.json--174124951840e5e8f793408aee7e9402a2199a01d0cf420babc1958fdeda2c3c.json",
+      "sha256": "174124951840e5e8f793408aee7e9402a2199a01d0cf420babc1958fdeda2c3c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-focused-timezone-exit-codes.txt--99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79.txt",
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-focused-timezone.log--04f6927e43db58d6ed86382a5c2f723d5a851f13da2d79b2efcce503888af659.log",
+      "sha256": "04f6927e43db58d6ed86382a5c2f723d5a851f13da2d79b2efcce503888af659"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-full-six-exit-codes.txt--99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79.txt",
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-full-six.log--295fc44fc0d07960c777ab0aba32467df3fcd78a7bcd394fdc063c309c0a2775.log",
+      "sha256": "295fc44fc0d07960c777ab0aba32467df3fcd78a7bcd394fdc063c309c0a2775"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-job.log--50e21a6c46cda74e5c36112e45dc001d934e499e9a8d8c004a2abeff65eca6b4.log",
+      "sha256": "50e21a6c46cda74e5c36112e45dc001d934e499e9a8d8c004a2abeff65eca6b4"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final-manifest.json--86b661ab1397316a3a3fb9f59b80631d5bcfb4e3574109b4044ed5c2aaebfb02.json",
+      "sha256": "86b661ab1397316a3a3fb9f59b80631d5bcfb4e3574109b4044ed5c2aaebfb02"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-final.zip--71074b3da032b6ffba6b5cfe50525c96759bfd9ce08d156be5e5e71590fbafae.zip",
+      "sha256": "71074b3da032b6ffba6b5cfe50525c96759bfd9ce08d156be5e5e71590fbafae"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-jobs-final.json--c9e4ce9a6d585d722dfc81f12c94884edd9cc274b5409ebe1e0f6335b9813bfd.json",
+      "sha256": "c9e4ce9a6d585d722dfc81f12c94884edd9cc274b5409ebe1e0f6335b9813bfd"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-jobs-initial.json--fe2859ccbd27472325c5841c93a029fb7d175ec30c9c42edaff931640346e1fc.json",
+      "sha256": "fe2859ccbd27472325c5841c93a029fb7d175ec30c9c42edaff931640346e1fc"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-full-six-exit-codes.txt--99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79.txt",
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-full-six.log--8355f4d3ab7e9b91d37d4527261169da18dead2da96744cae8c04d93f0def99c.log",
+      "sha256": "8355f4d3ab7e9b91d37d4527261169da18dead2da96744cae8c04d93f0def99c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-job.log--b5dbad0dc025590d6cdd07cdfb0c4be20fede49c4c901cdf44e8c98338b04261.log",
+      "sha256": "b5dbad0dc025590d6cdd07cdfb0c4be20fede49c4c901cdf44e8c98338b04261"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr-manifest.json--717a7b979ad2c751fd296efafc7549995cba05fee9697f7cbf5eac841f50ebb0.json",
+      "sha256": "717a7b979ad2c751fd296efafc7549995cba05fee9697f7cbf5eac841f50ebb0"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-original-pr.zip--b090d23fea36e2e60a26bc81126b2c12db35be68dd293cc45af3f53c005e8b20.zip",
+      "sha256": "b090d23fea36e2e60a26bc81126b2c12db35be68dd293cc45af3f53c005e8b20"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-run-final.json--cacfb51830fa700a18044cf0c1a9b8a328aa2036485a9c39b9ec6514b5fed97a.json",
+      "sha256": "cacfb51830fa700a18044cf0c1a9b8a328aa2036485a9c39b9ec6514b5fed97a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-runs-initial.json--9efbc4d2c15d4a2f2b8b74dd09c2f217d3935c7964ace240cabc7ccd3b14318a.json",
+      "sha256": "9efbc4d2c15d4a2f2b8b74dd09c2f217d3935c7964ace240cabc7ccd3b14318a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-full-six-exit-codes.txt--99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79.txt",
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-full-six.log--f12c8ce2b692b01ec558496f813f9072761516e0174b6b24d65f813236eea1c5.log",
+      "sha256": "f12c8ce2b692b01ec558496f813f9072761516e0174b6b24d65f813236eea1c5"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-runtime.log--7e26d57d66fefb8dd98c127d3d8773ff2e72a060c6ae8de5509ad21ac35443fe.log",
+      "sha256": "7e26d57d66fefb8dd98c127d3d8773ff2e72a060c6ae8de5509ad21ac35443fe"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-job.log--3d03ae6d7eb5afd17f92abf41c856df7ea968b74a28a66bc6673bfcb5302ec27.log",
+      "sha256": "3d03ae6d7eb5afd17f92abf41c856df7ea968b74a28a66bc6673bfcb5302ec27"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only-manifest.json--8620b1e49f78ad51760fde3c39b44aa27a3bc48c3fdbbc9f524751e290c6c110.json",
+      "sha256": "8620b1e49f78ad51760fde3c39b44aa27a3bc48c3fdbbc9f524751e290c6c110"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-test-only.zip--3b8d91c67a52caec9a7ee5e66dc8ee2d385f9065d956e6d611d41d3867534b66.zip",
+      "sha256": "3b8d91c67a52caec9a7ee5e66dc8ee2d385f9065d956e6d611d41d3867534b66"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--three-source-diagnostic-workflow.yml--7939f819085ac654e862efed7c1dd982ea2a256363d233e941494d2988b4d6df.yml",
+      "sha256": "7939f819085ac654e862efed7c1dd982ea2a256363d233e941494d2988b4d6df"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--real-regression-comparison--b82865182a4945dca4ed8f6fa3ad7fc611f60b68c1051bd894716932f8d55e58.json",
+      "sha256": "b82865182a4945dca4ed8f6fa3ad7fc611f60b68c1051bd894716932f8d55e58"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/inchang-ing/AutoGPT/actions/runs/43864500643/job/133289456789"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-feedback-refresh--0c74e2a25db729b188eecd5216259272950f219fee5a936a1f292be352be3486.json",
+      "sha256": "0c74e2a25db729b188eecd5216259272950f219fee5a936a1f292be352be3486"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-result--c9ef20669203d7d6876a521f0a18612a8f7faf712c8f1e57380044484535a400.json",
+      "sha256": "c9ef20669203d7d6876a521f0a18612a8f7faf712c8f1e57380044484535a400"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-artifacts-final.json--c74400911b3530e701d80be0435ce67509bb57f1fa387389420662000eb00bed.json",
+      "sha256": "c74400911b3530e701d80be0435ce67509bb57f1fa387389420662000eb00bed"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-final17-no-cov-job.log--d4518364f29c76ce9f94089b393e337b95a52b66c23f2930a87ae48e862fe551.log",
+      "sha256": "d4518364f29c76ce9f94089b393e337b95a52b66c23f2930a87ae48e862fe551"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-final35-focused-cov-job.log--848f188d27ed6129cb39a2c917ca87a82262085c4ec9ffab791e7416b60d142f.log",
+      "sha256": "848f188d27ed6129cb39a2c917ca87a82262085c4ec9ffab791e7416b60d142f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-final35-no-cov-job.log--da2b580f45603d2cbd71a8f2e8d51519de4cd3842c27bae57e28d7cc1b2d9c2c.log",
+      "sha256": "da2b580f45603d2cbd71a8f2e8d51519de4cd3842c27bae57e28d7cc1b2d9c2c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-jobs-final.json--cd52001558d7ea211f3fc5607618ed195600149fd70cfc090ffd83a527438409.json",
+      "sha256": "cd52001558d7ea211f3fc5607618ed195600149fd70cfc090ffd83a527438409"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-jobs-initial.json--538115118a98579331ba1f48f0306c1b735ecae6969c00d743e405472f21c168.json",
+      "sha256": "538115118a98579331ba1f48f0306c1b735ecae6969c00d743e405472f21c168"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-run-final.json--eb862d32cbcac876d27122a69c3b62c28c3a72a3b0ae64775438c4015a8a13fd.json",
+      "sha256": "eb862d32cbcac876d27122a69c3b62c28c3a72a3b0ae64775438c4015a8a13fd"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-runs-initial.json--6e74d2f8ef055565410cdcf31aa47c3a8e6100661e9cb2a405efb7ca57cf2e5f.json",
+      "sha256": "6e74d2f8ef055565410cdcf31aa47c3a8e6100661e9cb2a405efb7ca57cf2e5f"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-.staging-workflow.yml--26309e6d6362ab8d3cf3bb97caec32926df863fb7493a8ff4fea66c757df18a7.yml",
+      "sha256": "26309e6d6362ab8d3cf3bb97caec32926df863fb7493a8ff4fea66c757df18a7"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-artifacts-final.json--ba9a75c9749a94554f2b88a2425ba37f0af9113d1f3bf62300a2aac80db8995e.json",
+      "sha256": "ba9a75c9749a94554f2b88a2425ba37f0af9113d1f3bf62300a2aac80db8995e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-exit-diagnostic-exit-codes.txt--bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07.txt",
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-exit-diagnostic.log--20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8.log",
+      "sha256": "20615de81b1a7b8e818177324559d294774cf60af76ee66966fddb01ef8387a8"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-exit-diagnostic.xml--832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767.xml",
+      "sha256": "832511fe594837d26743b164e1b1c5e5c6fbcb27a20278d2b600baf13564a767"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-job.log--eaa8cf1d13d3b64ca01354c4a111eede6dc396cb2cb1e6d9224bd89e76756f94.log",
+      "sha256": "eaa8cf1d13d3b64ca01354c4a111eede6dc396cb2cb1e6d9224bd89e76756f94"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov-manifest.json--3345552b8893e35f6bae2cc72aff803520f37a2f6ce4a918623a69e0db3e36a2.json",
+      "sha256": "3345552b8893e35f6bae2cc72aff803520f37a2f6ce4a918623a69e0db3e36a2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final17-no-cov.zip--3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978.zip",
+      "sha256": "3797a7fbde60816abe5297975f937c6d5282f28b11548361b16dd129ce973978"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-exit-diagnostic-exit-codes.txt--6f864dea592935a239f2e5c340e9f898ba5cb3e18d2358b37ab64fcbfdc4df54.txt",
+      "sha256": "6f864dea592935a239f2e5c340e9f898ba5cb3e18d2358b37ab64fcbfdc4df54"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-exit-diagnostic.log--bff06610d1b08bf7abd2293fbab0f0272f92f321f6fc158239a7815ebe948b2b.log",
+      "sha256": "bff06610d1b08bf7abd2293fbab0f0272f92f321f6fc158239a7815ebe948b2b"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-job.log--4a03ec4c0c7785de2d51b8e3563b49e190cfbbc779c3ba05f3295cea6bac41ae.log",
+      "sha256": "4a03ec4c0c7785de2d51b8e3563b49e190cfbbc779c3ba05f3295cea6bac41ae"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov-manifest.json--8f13cbbb9e1165b94f0c0fe84b3837ae5205ec4a41072ae56ea8ae0584b3bc26.json",
+      "sha256": "8f13cbbb9e1165b94f0c0fe84b3837ae5205ec4a41072ae56ea8ae0584b3bc26"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-focused-cov.zip--02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571.zip",
+      "sha256": "02cb37861bf2290085c75246f2468acdc37966a72b2b6fe8c10ed2e8bf78d571"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-exit-diagnostic-exit-codes.txt--bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07.txt",
+      "sha256": "bf55d4479fcfbc254fb89bbe20a0baf8552d51302ed14ba2d55f77f667d4fd07"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-exit-diagnostic.log--781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1.log",
+      "sha256": "781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-exit-diagnostic.xml--bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76.xml",
+      "sha256": "bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-job.log--c30af2296a3299dbd11c613ef428cedce6f2162ae8e537a162e3a0b4fae7ad52.log",
+      "sha256": "c30af2296a3299dbd11c613ef428cedce6f2162ae8e537a162e3a0b4fae7ad52"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov-manifest.json--d0d89cef88bf1adb8b239475900f1a014a58c92c19ee9a14dfbd7296905dd3a3.json",
+      "sha256": "d0d89cef88bf1adb8b239475900f1a014a58c92c19ee9a14dfbd7296905dd3a3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-final35-no-cov.zip--e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a.zip",
+      "sha256": "e0263ed6a3cb53a6ce9be5a3cb6bdce82b36eecff2703819c4d971eb7e29740a"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-jobs-final.json--382afd2b468bcca3104e8aecdbdcfcbe0264133456895c5fc248bc26094c051e.json",
+      "sha256": "382afd2b468bcca3104e8aecdbdcfcbe0264133456895c5fc248bc26094c051e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-jobs-initial.json--ef8feee4a30fa1a4703af6f69dae77bd62d2ba89ca4d37dfcd956f6df3ba0763.json",
+      "sha256": "ef8feee4a30fa1a4703af6f69dae77bd62d2ba89ca4d37dfcd956f6df3ba0763"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-run-final.json--306b4f2c1e5cd10cc4e52ba4fc91d858d2c0f27bafa50cd810daf8b6a8af51da.json",
+      "sha256": "306b4f2c1e5cd10cc4e52ba4fc91d858d2c0f27bafa50cd810daf8b6a8af51da"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-runs-initial.json--06af4873fe107d2609098cfe0d9035370578b446e373f5f8079df9c7dee831f2.json",
+      "sha256": "06af4873fe107d2609098cfe0d9035370578b446e373f5f8079df9c7dee831f2"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-thread-dumps.json--5b1a1beb1b666ff8079825394d0b59a575ee2af1b2a6eda15fe4717380ce3b1e.json",
+      "sha256": "5b1a1beb1b666ff8079825394d0b59a575ee2af1b2a6eda15fe4717380ce3b1e"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--exit-diagnostic-completed-workflow.yml--1e173837954f961c1b16ac2fc3ad283fb5823c4ffbcb1835b40c56995065dc15.yml",
+      "sha256": "1e173837954f961c1b16ac2fc3ad283fb5823c4ffbcb1835b40c56995065dc15"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--published-20261116.json",
+      "sha256": "f2c55649b33fd96f001789a0047deca6968dfc8518d3cbed46914967793c3eb3"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--official-ci-followup-20261116.json",
+      "sha256": "84cb904e883789cfa3c3220245f422c5ff08008f17ba7678505176b94bae86b7"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--post-review-feedback-20261116.json",
+      "sha256": "434d594d2c377f289dc05f4be4f62cec8ae191a4d5c76ee22f6f3f91f8523abc"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--related-16481-20261116.json",
+      "sha256": "9d1043e57a3612f17d84879d3bae88fea73ad881a5eef605088297aa30f38416"
+    }
+  ],
+  "human_reviewed": false,
+  "additional_validation": {
+    "recorded_at": "2026-11-16T12:05:30.185912+00:00",
+    "mandatory": {
+      "source_commit": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "counts": {
+        "passed": 4175,
+        "skipped": 84,
+        "failed": 0,
+        "error": 0
+      },
+      "architecture_cases": 119,
+      "architecture_files": 10,
+      "old_clamav_failures_now_passed": [
+        "backend/blocks/test/test_block.py::test_available_blocks[AIImageCustomizerBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIImageGeneratorBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIVideoGeneratorBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIImageEditorBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[CreateTalkingAvatarVideoBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[FileReadBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[GetTelegramFileBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[BannerbearTextOverlayBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AgentFileInputBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIShortformVideoCreatorBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIAdMakerVideoCreatorBlock]",
+        "backend/blocks/test/test_block.py::test_available_blocks[AIScreenshotToVideoAdBlock]"
+      ],
+      "suite_timestamp": "2026-11-16T11:24:54.442630+00:00",
+      "run_id": 43857314218,
+      "job_id": 133264787286,
+      "overall_job_conclusion": "cancelled",
+      "limit": "Mandatory test command passed. Overall job hit its 35-minute timeout and is not green."
+    },
+    "full_six_old_run": {
+      "source_commit": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "result": "incomplete; job cancelled at limit",
+      "complete_xml": false,
+      "coverage": false,
+      "reported_completed_test_progress": 119,
+      "not_claimed": "No same17 final GREEN or target branch result can be established from this incomplete run."
+    },
+    "local_eight_file_checks": {
+      "isort": "exit0;9.0.2",
+      "black": "exit0;24.10.0",
+      "ruff": "exit1;0.17.1;46 diagnostics all already present in original PR and test-only sources, zero new",
+      "scope": "Windows Python3.12.4/Poetry2.5.1; formatting/static lint only, no Linux runtime pass inferred."
+    },
+    "sources": [
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-result--2beb601d993e4ecfa0ef7c32c94f1a1a9fe6f2f092796fa6730c22b10a05d63c.json",
+        "sha256": "2beb601d993e4ecfa0ef7c32c94f1a1a9fe6f2f092796fa6730c22b10a05d63c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-affected.log--fa19a0eb2070ff650728a58f2a00a421080be28b47f5538e0dabdba812a4ed0f.log",
+        "sha256": "fa19a0eb2070ff650728a58f2a00a421080be28b47f5538e0dabdba812a4ed0f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-dependencies.txt--aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17.txt",
+        "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-mandatory.log--e167c5204c49c60b3d0efa0aab4d7aa8781b62b8a0c739eabfb4ee671cf386f8.log",
+        "sha256": "e167c5204c49c60b3d0efa0aab4d7aa8781b62b8a0c739eabfb4ee671cf386f8"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-mandatory.xml--45a6106c18e760658cc3e054699b984ae26a83774c1f5a076b3f72d176db7b1e.xml",
+        "sha256": "45a6106c18e760658cc3e054699b984ae26a83774c1f5a076b3f72d176db7b1e"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-runtime.log--dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c.log",
+        "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact-metadata.json--e213d741158ced7ca9b16d94d3240de02d945ce65110561d0817ff816e79b3a0.json",
+        "sha256": "e213d741158ced7ca9b16d94d3240de02d945ce65110561d0817ff816e79b3a0"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-artifact.zip--2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88.zip",
+        "sha256": "2f23c92bff93729b3ad92b94a325a2ec38c0ea213d83433eb6bcd29d33b8ac88"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-browser-live-log-excerpt.txt--a2ca5944c2a161ca17fa390c42c21fdb174a90743d6faf7a8d6562e0eadead80.txt",
+        "sha256": "a2ca5944c2a161ca17fa390c42c21fdb174a90743d6faf7a8d6562e0eadead80"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-job-timings.json--619706306c6414be49e466599f862cc370800641bad462e3787fdabbccb176c7.json",
+        "sha256": "619706306c6414be49e466599f862cc370800641bad462e3787fdabbccb176c7"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-job.log--78f9ba21141414610c3f2544e00d131ba0329d9e5658e05732d9b74c81f1cb22.log",
+        "sha256": "78f9ba21141414610c3f2544e00d131ba0329d9e5658e05732d9b74c81f1cb22"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-jobs-completed.json--9ad537e3647245b0533a135ea2d95fdbd21e826ed80f38f323ff060b775b0d7e.json",
+        "sha256": "9ad537e3647245b0533a135ea2d95fdbd21e826ed80f38f323ff060b775b0d7e"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-jobs-timeout-cleanup.json--2287c88fb10fe05724fbfaef19a37e490f1630f1c71887b084b501b181a819eb.json",
+        "sha256": "2287c88fb10fe05724fbfaef19a37e490f1630f1c71887b084b501b181a819eb"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-precompletion-diagnostics.json--615e0b117498a69825e6c8b70ecddd3890313801cf9b8b7b814fe11572e0e573.json",
+        "sha256": "615e0b117498a69825e6c8b70ecddd3890313801cf9b8b7b814fe11572e0e573"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-target-source-diff.patch--6aada32ac66d1be8f84a694f5e817bb6614b019824033402c277823346daea84.patch",
+        "sha256": "6aada32ac66d1be8f84a694f5e817bb6614b019824033402c277823346daea84"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-incomplete-final-workflow.yml--9c3083608c829cf9d6377588f4ee3290dd951a32ff533c4da3a39d4e01634d0c.yml",
+        "sha256": "9c3083608c829cf9d6377588f4ee3290dd951a32ff533c4da3a39d4e01634d0c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-final-format-lint--0a56fb571e32c5421b2ccabf038024dddd65760e97d9f3342d5720db2fdd640e.json",
+        "sha256": "0a56fb571e32c5421b2ccabf038024dddd65760e97d9f3342d5720db2fdd640e"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-ruff-baseline-comparison--340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5.json",
+        "sha256": "340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-coverage-targets--65a131520018490d4a9d09a5f784ea6f6e7debf440cf5bcb612ec9e2ec6512cc.json",
+        "sha256": "65a131520018490d4a9d09a5f784ea6f6e7debf440cf5bcb612ec9e2ec6512cc"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-hang-diagnosis--b3e834033227fdc65fe52520812665a512baff5ed78a19f19382c6f65f9a1d1a.json",
+        "sha256": "b3e834033227fdc65fe52520812665a512baff5ed78a19f19382c6f65f9a1d1a"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--review-workflow-body-review--8fd22f688f0349324818afd714ce31d15f5303d7c4ff147429e0ca7f80c99b7f.json",
+        "sha256": "8fd22f688f0349324818afd714ce31d15f5303d7c4ff147429e0ca7f80c99b7f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-black-check--555e1c5b96b9a5560a570bc43c0342f9785f5038e526f64aa1848a84cb357132.log",
+        "sha256": "555e1c5b96b9a5560a570bc43c0342f9785f5038e526f64aa1848a84cb357132"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-black-version--0f9e77f6e02c609f63f87cfdc6b0c7adcc7fbd3388640f36888c5a8246124e1f.log",
+        "sha256": "0f9e77f6e02c609f63f87cfdc6b0c7adcc7fbd3388640f36888c5a8246124e1f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-isort-check--e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-isort-version--f983abf896a29710de69eac0d49d74cfa8af004955e297c88a8edd41e53fc71d.log",
+        "sha256": "f983abf896a29710de69eac0d49d74cfa8af004955e297c88a8edd41e53fc71d"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-poetry-version--06fa6ff1d769bcd78c820932665814628ac7f0febacc4d96380088409e941bde.log",
+        "sha256": "06fa6ff1d769bcd78c820932665814628ac7f0febacc4d96380088409e941bde"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-ruff-check--0a892960885119de67fa20ac42c494e2f7333fd783965e2797ddc0f1447a6a44.log",
+        "sha256": "0a892960885119de67fa20ac42c494e2f7333fd783965e2797ddc0f1447a6a44"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-ruff-version--027fa459f46a02ce06da5b43de9da2bdcccf90a32acecdce930b4c1739fc4814.log",
+        "sha256": "027fa459f46a02ce06da5b43de9da2bdcccf90a32acecdce930b4c1739fc4814"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final-623b2ca-runtime-version--7f77048c6527c127d39f9dfed69fa25b285f3d77ee997719638813b423e9900c.log",
+        "sha256": "7f77048c6527c127d39f9dfed69fa25b285f3d77ee997719638813b423e9900c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-baseline-comparison--340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5.json",
+        "sha256": "340db811dc134257ab5245bfe7973ffff12bdd7ff58a2bf40dfc5c3f4b11ebd5"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_external_v1_routes.py--2e2e588b42ab2b85c8476e69696523349332fa967d3bb12b5c47abb4fc95d2ea.json",
+        "sha256": "2e2e588b42ab2b85c8476e69696523349332fa967d3bb12b5c47abb4fc95d2ea"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_external_v1_routes_test.py--4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c.json",
+        "sha256": "4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_api_features_graph_executions_review_service.py--faaf4f7cda95bc355a1ed800fb4f8483e36507a8feef7c2711be5b56de458231.json",
+        "sha256": "faaf4f7cda95bc355a1ed800fb4f8483e36507a8feef7c2711be5b56de458231"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_copilot_tools_helpers.py--8ddea51e4215e6789416df82a124cbe4b8d1dc91259eb0cc3e7e865197a90ced.json",
+        "sha256": "8ddea51e4215e6789416df82a124cbe4b8d1dc91259eb0cc3e7e865197a90ced"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_copilot_tools_helpers_test.py--ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881.json",
+        "sha256": "ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-final-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_external_v1_routes.py--58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2.json",
+        "sha256": "58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_external_v1_routes_test.py--1a0a52208d9c6997e8a4a3805ee3c6d3ed5d31485bb2cb80044123c36f90fb76.json",
+        "sha256": "1a0a52208d9c6997e8a4a3805ee3c6d3ed5d31485bb2cb80044123c36f90fb76"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_api_features_graph_executions_review_service.py--fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6.json",
+        "sha256": "fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_copilot_tools_helpers.py--8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f.json",
+        "sha256": "8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_copilot_tools_helpers_test.py--5ae331d6f31554307d1126962532eb3d0b69472cc4cd9b3ce85c31edc8e739d3.json",
+        "sha256": "5ae331d6f31554307d1126962532eb3d0b69472cc4cd9b3ce85c31edc8e739d3"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-original-pr-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_external_v1_routes.py--58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2.json",
+        "sha256": "58f9da719cde081259e26ccae439417856d10c5d62da3b3d4efb20f2696f33b2"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_external_v1_routes_test.py--4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c.json",
+        "sha256": "4edbcd04c959a6a6e09e52512624b947f385df3e0f0f7b0b109dd0e58d69910c"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_blocks_routes_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_graph_executions_review_resume_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_api_features_graph_executions_review_service.py--fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6.json",
+        "sha256": "fc5e4164f3ec094511ba9d04e0bb507003ba4dbdc57087b3c2e85537f05103f6"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_copilot_tools_helpers.py--8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f.json",
+        "sha256": "8c0cf2339690f68578507d6ef43074b3a5d26f6f1e76d3fd6f9901629b08e21f"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_copilot_tools_helpers_test.py--ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881.json",
+        "sha256": "ec229ea25e2928c816497fdedbcfaf5ad0846152454a4552aec78f869bff9881"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--ruff-test-only-backend_executor_run_start_reads_test.py--4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--official-roster-base-comparison--6aa1d76baecc2e4268864af21509a0202de9bc3149ca4a2b0e41d4e090d9fc42.json",
+        "sha256": "6aa1d76baecc2e4268864af21509a0202de9bc3149ca4a2b0e41d4e090d9fc42"
+      }
+    ],
+    "final35_no_coverage": {
+      "source_commit": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+      "job_id": 133289457109,
+      "counts": {
+        "passed": 35,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "junit_started_at": "2026-11-16T12:14:43.017321+00:00",
+      "same17_subset": [
+        "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+        "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+        "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+        "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+        "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+        "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+        "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+        "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+        "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+        "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]"
+      ],
+      "extra18": [
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_allows_duration_at_cap",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_emits_one_message_per_repeat",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_execution_timeout_covers_max_duration",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_clean_when_within_bounds",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_get_field_errors_reports_per_field_bound_violations",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_cumulative_duration_over_cap",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_excessive_duration",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_negative_duration",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_non_numeric_string_duration",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_over_max_at_schema",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_rejects_repeat_zero_at_schema",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_over_max_defense_in_depth",
+        "backend/blocks/time_blocks_test.py::test_countdown_timer_run_rejects_repeat_zero_defense_in_depth",
+        "backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_to_block_timezone_when_profile_not_set",
+        "backend/blocks/time_blocks_test.py::test_get_timezone_falls_back_when_user_timezone_missing",
+        "backend/blocks/time_blocks_test.py::test_get_timezone_prefers_user_timezone_when_set",
+        "backend/blocks/time_blocks_test.py::test_validate_graph_skips_bound_check_when_field_is_linked",
+        "backend/blocks/time_blocks_test.py::test_validate_graph_surfaces_bound_violation_inline_on_field"
+      ],
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-exit-diagnostic--781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1.log",
+        "sha256": "781724a7c1ddf32332d4711b59fef50e437e6b9317ab2ead7efef458822542f1"
+      },
+      "junit": {
+        "kind": "local",
+        "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--final35-no-cov-exit-diagnostic--bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76.xml",
+        "sha256": "bad10aac699610bf40deaf2c77e40df8786ed1586e3aab9a8b79dffd385cad76"
+      }
+    },
+    "three_source_full_six": {
+      "source_shas": [
+        "ba7417993c987db84301a8c8898d81cfd7057f25",
+        "dbfe17569532353448e9577b2f62d1150ac79ee8",
+        "623b2cac752f85ff4e79e7b202a9e969d5291da7"
+      ],
+      "all_command_exit": [
+        137,
+        137,
+        137
+      ],
+      "same_existing_hung_node": "backend/copilot/tools/helpers_test.py::test_prepare_block_missing_credentials",
+      "complete_suite_green": false,
+      "cause_limit": "Independent static review links the MagicMock prep session expert_id to an unmocked credential-hint DB/RPC path. The repeated raw-node/timeout evidence proves the common existing hang; it does not by itself identify the suspended coroutine or prove every downstream cause."
+    },
+    "changed_branch_coverage": {
+      "status": "unverified",
+      "command_exit": 4,
+      "job_id": 133289457250,
+      "failure_phase": "Initial conftest import before test collection",
+      "error": "ImportError: cannot load module more than once per process",
+      "tests_executed": 0,
+      "coverage_report": false,
+      "limit": "Six-module branch attempt failed while loading conftest with NumPy ImportError cannot load module more than once per process, before test collection. No measured branch percentage, line or arc hit result is claimed. Real17/35 noCov assertions exercise the input outcomes but do not substitute for an instrumented report."
+    }
+  },
+  "submission": {
+    "head": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--body-b9c7ccd9792dab4ed02759b3b00556373e625435cd39dc5453c65af72fa6685c.md",
+      "sha256": "b9c7ccd9792dab4ed02759b3b00556373e625435cd39dc5453c65af72fa6685c"
+    },
+    "claims": [
+      {
+        "text": "The same 17 regression cases passed on final source `623b2ca` (17 passed, exit 0).",
+        "run": "after"
+      }
+    ],
+    "limitations": [
+      "Coverage reporting is unverified.",
+      "The complete six-file run stalls at the existing `test_prepare_block_missing_credentials` on the original PR, test-only and final sources.",
+      "Live deployment and a complete backend-suite pass have not been verified.",
+      "Ruff reports the same 46 diagnostics on the original, test-only and final sources, with no new diagnostics."
+    ],
+    "feedback": [
+      {
+        "fingerprint": "64a1bac0522c2bbece6f80efee0d2e8038413f4cd78eb09eb26419350bdf82ae",
+        "request": "CodeRabbit bot (not a human maintainer), discussion_r4529356752: external direct execution normalizes not-set to UTC before the time block can fall back; preserve sentinel and test real external route-to-block output with non-UTC block setting while retaining invalid-value fallback.",
+        "status": "addressed",
+        "summary": "External direct execution now preserves only the not-set sentinel and otherwise retains the existing timezone normalizer. Five real route-to-GetCurrentTimeBlock cases cover sentinel, explicit UTC, invalid/missing profile values and opt-out. The sentinel case is one of the three real RED failures and passes in the identical final17 set.",
+        "test_case": "autogpt-16725-timezone-execution-context-17-cases"
+      },
+      {
+        "fingerprint": "904fff005312484126d070909fee7a815564d3a9fcf48a55ee82c85181438b1d",
+        "request": "CodeRabbit bot (not a human maintainer), discussion_r4529356778: review resumption still converts the unset profile sentinel to UTC in _resume; forward the raw timezone and preserve configured-profile behavior.",
+        "status": "addressed",
+        "summary": "Review resumption forwards user.timezone unchanged. Both not-set and Europe/Paris context assertions run in the same17 set; the not-set assertion fails on test-only dbfe175 and passes on final623b2ca.",
+        "test_case": "autogpt-16725-timezone-execution-context-17-cases"
+      },
+      {
+        "fingerprint": "56f56ceddd738a63749f1fda0151ef158489ce62d71c040aa7eda37a9695919d",
+        "request": "CodeRabbit bot review 5847847122: add ExecutionContext.user_timezone propagation tests for unset profiles in internal direct-block and new graph execution; retain configured-timezone context tests. Helper-only tests do not prove producer propagation.",
+        "status": "addressed",
+        "summary": "Parametrized internal direct-block and new graph-run tests assert ExecutionContext.user_timezone for both the original configured timezone and the unset sentinel. All four producer cases are retained in the final17 project run with real process exit0 and saved JUnit.",
+        "test_case": "autogpt-16725-timezone-execution-context-17-cases"
+      }
+    ]
+  }
+}

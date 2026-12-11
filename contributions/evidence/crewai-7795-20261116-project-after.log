@@ -1,0 +1,44 @@
+{
+  "ran_at": "2026-11-16T10:00:52.004797+00:00",
+  "commit": "758b2c1d527e433750c46a06baa93708057d9d4d",
+  "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "E:\\zcode-PR\\workspaces\\crewAI-venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "imports": {
+    "crewai": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\__init__.py",
+    "crewai_files": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-files\\src\\crewai_files\\__init__.py",
+    "crewai_core": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai-core\\src\\crewai_core\\__init__.py",
+    "OpenAICompletion": "E:\\zcode-PR\\work\\backlog-20261116\\crewai\\checkout\\lib\\crewai\\src\\crewai\\llms\\providers\\openai\\completion.py"
+  },
+  "versions": {
+    "openai": "2.54.0",
+    "pypdf": "6.16.2",
+    "pydantic": "2.12.5",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.3.0",
+    "httpx": "0.28.1"
+  },
+  "test_sha256": "8060da1325d2df31718a26d7a8c9ccec33e9db762b2ff21887a778e8222a2777",
+  "note": "Real source packages and installed dependencies; external connections blocked (loopback permitted for Windows asyncio), no library stubs or extracted production code."
+}
+PYTEST_ARGS ["-c", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/pyproject.toml", "-o", "addopts=-q --tb=short --allow-hosts=127.0.0.1,::1", "--confcutdir=E:/zcode-PR/work/backlog-20261116/crewai/checkout", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/lib/crewai/tests/llms/test_multimodal.py::TestOpenAIMultimodal", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/lib/crewai/tests/llms/test_multimodal.py::TestBaseLLMMultimodal", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/lib/crewai/tests/llms/test_multimodal.py::TestMultipleFilesFormatting", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/lib/crewai/tests/tools/agent_tools/test_read_file_tool.py", "E:/zcode-PR/work/backlog-20261116/crewai/checkout/lib/crewai/tests/utilities/test_file_store.py"]
+....................................                                     [100%]
+============================== warnings summary ===============================
+..\..\..\..\workspaces\crewAI-venv\Lib\site-packages\_pytest\config\__init__.py:1345
+  E:\zcode-PR\workspaces\crewAI-venv\Lib\site-packages\_pytest\config\__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+lib/crewai/tests/llms/test_multimodal.py::TestOpenAIMultimodal::test_the_default_agent_model_takes_input_files
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:455: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if self.function_calling_llm and not isinstance(
+
+lib/crewai/tests/llms/test_multimodal.py::TestOpenAIMultimodal::test_the_default_agent_model_takes_input_files
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:463: DeprecationWarning: deprecated
+    if self.allow_code_execution:
+
+lib/crewai/tests/llms/test_multimodal.py::TestOpenAIMultimodal::test_the_default_agent_model_takes_input_files
+  E:\zcode-PR\work\backlog-20261116\crewai\checkout\lib\crewai\src\crewai\agent\core.py:474: DeprecationWarning: deprecated
+    if self.reasoning and self.planning_config is None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 4 warnings in 3.07s

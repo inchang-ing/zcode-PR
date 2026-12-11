@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-02T10:10:24.542088+00:00",
+  "observation": {
+    "state": "MERGED",
+    "reviewDecision": "APPROVED",
+    "mergeable": "UNKNOWN",
+    "updatedAt": "2026-12-02T09:53:18Z",
+    "url": "https://github.com/agentscope-ai/agentscope/pull/3925",
+    "headRefOid": "349fbd61b64e87858624f6f1125d6ca752063cda",
+    "createdAt": "2026-11-10T23:12:36Z",
+    "mergedAt": "2026-12-02T09:53:15Z",
+    "closedAt": "2026-12-02T09:53:15Z",
+    "checked_at": "2026-12-02T10:10:24+00:00",
+    "ci": "9✓/0✗/0…/0ERR/1SKIP/0UNKNOWN",
+    "ci_head_oid": "349fbd61b64e87858624f6f1125d6ca752063cda",
+    "ci_fingerprint": "ab1afd69808cfb49930636f320fffeaa7ef7624bab113767f85261391926a3ec",
+    "ci_checked_at": "2026-12-02T10:10:24+00:00",
+    "title": "fix(tracing): don't record early stream close or cancellation as span ERROR"
+  },
+  "action": "done",
+  "source": "https://github.com/agentscope-ai/agentscope/pull/3925",
+  "note": "Upstream PR is MERGED; approval and Linux/Windows/macOS tests succeeded. This session did not issue a merge request, public message or code change.",
+  "public_writes": false
+}

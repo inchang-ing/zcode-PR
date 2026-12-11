@@ -1,0 +1,361 @@
+# pre-fix run, commit 1caaf8e27ba94ff6c23d379a3ac95ea450c04345
+# python -m pytest tests/test_config.py -q -p no:cacheprovider
+
+SSHConfig
+
+    init
+    from text
+    from file
+    from path
+    parse config
+    host config[irc.danger.com-values0]
+    host config[irc.example.com-values1]
+    host config[spoo.example.com-values2]
+    fabric issue 33
+    proxycommand config equals parsing
+    proxycommand interpolation
+    proxycommand tilde expansion
+    proxyjump token expansion
+    controlpath token expansion
+    negation
+    proxycommand
+    identityfile
+    config addressfamily and lazy fqdn
+    config dos crlf succeeds
+    get hostnames
+    quoted host names
+    quoted params in config
+    inline comments are not part of values[admin # backup-admin]
+    inline comments are not part of values[admin #-admin]
+    inline comments are not part of values[admin\t# backup-admin]
+    inline comments are not part of values["ad # min" # tail-ad # min]
+    inline comments are not part of values["ad # min"-ad # min]
+    inline comments are not part of values[admin#frag-admin#frag]
+    inline comments are not part of values[a#b c#d-a#b c#d]
+    inline comments are not part of values[admin-admin]
+    inline comments are not part of values[foo bar=biz baz-foo bar=biz baz]
+    inline comments are not part of values[~/.ssh/id rsa-~/.ssh/id rsa]
+    inline comment on host line is dropped
+    inline comment stripping keeps multi word and quoted values
+    quoted host in config
+    invalid line format excepts
+    proxycommand none issue 415
+    proxycommand none masking
+    hostname tokenization
+
+SSHConfigDict
+
+    SSHConfigDict construct empty
+    SSHConfigDict construct from list
+    SSHConfigDict construct from dict
+    SSHConfigDict as bool true ish[yes]
+    SSHConfigDict as bool true ish[YES]
+    SSHConfigDict as bool true ish[Yes]
+    SSHConfigDict as bool true ish[True]
+    SSHConfigDict as bool[no]
+    SSHConfigDict as bool[NO]
+    SSHConfigDict as bool[No]
+    SSHConfigDict as bool[False]
+    SSHConfigDict as int[42 0]
+    SSHConfigDict as int[42 1]
+    SSHConfigDict as int failures[not an int]
+    SSHConfigDict as int failures[None]
+    SSHConfigDict as int failures[non int2]
+    SSHConfig host dicts are SSHConfigDict instances
+    SSHConfig wildcard host dicts are SSHConfigDict instances
+
+HostnameCanonicalization
+
+    off by default
+    explicit no same as default
+    canonicalization base cases[canon]
+    canonicalization base cases[canon-always]
+    canonicalization base cases[canon-local]
+    canonicalization base cases[canon-local-always]
+    uses getaddrinfo when AddressFamily given
+    CanonicalDomains may be set to space separated list
+    canonicalization applies to single dot by default
+    canonicalization not applied to two dots by default
+    hostname depth controllable with max dots directive
+    max dots may be zero
+    fallback yes does not canonicalize or error
+    fallback no causes errors for unresolvable names
+    identityfile continues being appended to
+
+MatchAll
+
+    always matches
+    may not mix with non canonical keywords
+    may come after canonical
+    may not come before canonical
+    after canonical not loaded when non canonicalized
+
+MatchExec
+
+    raises invoke ImportErrors at runtime
+    accepts single possibly quoted argument[unquoted-rando]
+    accepts single possibly quoted argument[quoted-benjamin]
+    accepts single possibly quoted argument[quoted spaced-neil]
+    does not match nonzero exit codes
+    tokenizes argument
+    works with canonical
+    may be negated
+    requires an argument
+    works with tokenized hostname
+
+MatchHost
+
+    matches target name when no hostname
+    matches hostname from global setting
+    matches hostname from earlier match
+    may be globbed
+    may be comma separated list
+    comma separated list may have internal negation
+    matches canonicalized name
+    works with canonical keyword
+    may be negated
+    requires an argument
+
+MatchOriginalHost
+
+    matches target host not hostname
+    matches target host not canonicalized name
+    may be globbed
+    may be comma separated list
+    comma separated list may have internal negation
+    may be negated
+    requires an argument
+
+MatchUser
+
+    matches configured username
+    matches local username by default
+    may be globbed
+    may be comma separated list
+    comma separated list may have internal negation
+    may be negated
+    requires an argument
+
+MatchLocalUser
+
+    matches local username
+    may be globbed
+    may be comma separated list
+    comma separated list may have internal negation
+    may be negated
+    requires an argument
+
+ComplexMatching
+
+    originalhost host
+    originalhost localuser
+    everything but all
+    everything but all with some negated
+    negated canonical
+
+FinalMatching
+
+    finally
+    default port
+    negated
+
+================================== FAILURES ===================================
+_ TestSSHConfig.test_inline_comments_are_not_part_of_values[admin # backup-admin] _
+
+self = <tests.test_config.TestSSHConfig object at 0x00000199654DAAD0>
+value = 'admin # backup', expected = 'admin'
+
+    @mark.parametrize(
+        "value,expected",
+        (
+            # A trailing comment starts at a token boundary and is dropped.
+            ("admin # backup", "admin"),
+            ("admin #", "admin"),
+            ("admin\t# backup", "admin"),
+            # Quotes protect an embedded '#'; the surrounding quotes are
+            # removed as before, and the trailing comment is dropped.
+            ('"ad # min" # tail', "ad # min"),
+            ('"ad # min"', "ad # min"),
+            # A '#' inside a token is literal, not a comment marker.
+            ("admin#frag", "admin#frag"),
+            ("a#b c#d", "a#b c#d"),
+            # Values that contain no comment are left untouched.
+            ("admin", "admin"),
+            ("foo bar=biz baz", "foo bar=biz baz"),
+            ("~/.ssh/id_rsa", "~/.ssh/id_rsa"),
+        ),
+    )
+    def test_inline_comments_are_not_part_of_values(self, value, expected):
+        config = SSHConfig.from_text(f"Host web\n    User {value}\n")
+>       assert config.lookup("web")["user"] == expected
+E       AssertionError: assert 'admin # backup' == 'admin'
+E         
+E         - admin
+E         + admin # backup
+
+tests\test_config.py:459: AssertionError
+__ TestSSHConfig.test_inline_comments_are_not_part_of_values[admin #-admin] ___
+
+self = <tests.test_config.TestSSHConfig object at 0x00000199655971C0>
+value = 'admin #', expected = 'admin'
+
+    @mark.parametrize(
+        "value,expected",
+        (
+            # A trailing comment starts at a token boundary and is dropped.
+            ("admin # backup", "admin"),
+            ("admin #", "admin"),
+            ("admin\t# backup", "admin"),
+            # Quotes protect an embedded '#'; the surrounding quotes are
+            # removed as before, and the trailing comment is dropped.
+            ('"ad # min" # tail', "ad # min"),
+            ('"ad # min"', "ad # min"),
+            # A '#' inside a token is literal, not a comment marker.
+            ("admin#frag", "admin#frag"),
+            ("a#b c#d", "a#b c#d"),
+            # Values that contain no comment are left untouched.
+            ("admin", "admin"),
+            ("foo bar=biz baz", "foo bar=biz baz"),
+            ("~/.ssh/id_rsa", "~/.ssh/id_rsa"),
+        ),
+    )
+    def test_inline_comments_are_not_part_of_values(self, value, expected):
+        config = SSHConfig.from_text(f"Host web\n    User {value}\n")
+>       assert config.lookup("web")["user"] == expected
+E       AssertionError: assert 'admin #' == 'admin'
+E         
+E         - admin
+E         + admin #
+E         ?      ++
+
+tests\test_config.py:459: AssertionError
+_ TestSSHConfig.test_inline_comments_are_not_part_of_values[admin\t# backup-admin] _
+
+self = <tests.test_config.TestSSHConfig object at 0x0000019965597380>
+value = 'admin\t# backup', expected = 'admin'
+
+    @mark.parametrize(
+        "value,expected",
+        (
+            # A trailing comment starts at a token boundary and is dropped.
+            ("admin # backup", "admin"),
+            ("admin #", "admin"),
+            ("admin\t# backup", "admin"),
+            # Quotes protect an embedded '#'; the surrounding quotes are
+            # removed as before, and the trailing comment is dropped.
+            ('"ad # min" # tail', "ad # min"),
+            ('"ad # min"', "ad # min"),
+            # A '#' inside a token is literal, not a comment marker.
+            ("admin#frag", "admin#frag"),
+            ("a#b c#d", "a#b c#d"),
+            # Values that contain no comment are left untouched.
+            ("admin", "admin"),
+            ("foo bar=biz baz", "foo bar=biz baz"),
+            ("~/.ssh/id_rsa", "~/.ssh/id_rsa"),
+        ),
+    )
+    def test_inline_comments_are_not_part_of_values(self, value, expected):
+        config = SSHConfig.from_text(f"Host web\n    User {value}\n")
+>       assert config.lookup("web")["user"] == expected
+E       AssertionError: assert 'admin\t# backup' == 'admin'
+E         
+E         - admin
+E         + admin	# backup
+
+tests\test_config.py:459: AssertionError
+_ TestSSHConfig.test_inline_comments_are_not_part_of_values["ad # min" # tail-ad # min] _
+
+self = <tests.test_config.TestSSHConfig object at 0x00000199653DB3B0>
+value = '"ad # min" # tail', expected = 'ad # min'
+
+    @mark.parametrize(
+        "value,expected",
+        (
+            # A trailing comment starts at a token boundary and is dropped.
+            ("admin # backup", "admin"),
+            ("admin #", "admin"),
+            ("admin\t# backup", "admin"),
+            # Quotes protect an embedded '#'; the surrounding quotes are
+            # removed as before, and the trailing comment is dropped.
+            ('"ad # min" # tail', "ad # min"),
+            ('"ad # min"', "ad # min"),
+            # A '#' inside a token is literal, not a comment marker.
+            ("admin#frag", "admin#frag"),
+            ("a#b c#d", "a#b c#d"),
+            # Values that contain no comment are left untouched.
+            ("admin", "admin"),
+            ("foo bar=biz baz", "foo bar=biz baz"),
+            ("~/.ssh/id_rsa", "~/.ssh/id_rsa"),
+        ),
+    )
+    def test_inline_comments_are_not_part_of_values(self, value, expected):
+        config = SSHConfig.from_text(f"Host web\n    User {value}\n")
+>       assert config.lookup("web")["user"] == expected
+E       assert '"ad # min" # tail' == 'ad # min'
+E         
+E         - ad # min
+E         + "ad # min" # tail
+
+tests\test_config.py:459: AssertionError
+__________ TestSSHConfig.test_inline_comment_on_host_line_is_dropped __________
+
+self = <tests.test_config.TestSSHConfig object at 0x0000019964D6E710>
+
+        def test_inline_comment_on_host_line_is_dropped(self):
+            config = SSHConfig.from_text(
+                """
+    Host web # staging
+        User deploy
+    """
+            )
+            assert config.lookup("web")["user"] == "deploy"
+>           assert config.get_hostnames() == {"*", "web"}
+E           AssertionError: assert {'#', '*', 'staging', 'web'} == {'*', 'web'}
+E             
+E             Extra items in the left set:
+E             '#'
+E             'staging'
+E             Use -v to get more diff
+
+tests\test_config.py:469: AssertionError
+_ TestSSHConfig.test_inline_comment_stripping_keeps_multi_word_and_quoted_values _
+
+self = <tests.test_config.TestSSHConfig object at 0x0000019964D6DF40>
+
+        def test_inline_comment_stripping_keeps_multi_word_and_quoted_values(self):
+            config = SSHConfig.from_text(
+                """
+    Host web
+        Crazy something dumb
+        ProxyCommand ssh jump-relay -N # relay
+        IdentityFile "test rsa key" # main key
+    """
+            )
+            result = config.lookup("web")
+            assert result["crazy"] == "something dumb"
+>           assert result["proxycommand"] == "ssh jump-relay -N"
+E           AssertionError: assert 'ssh jump-relay -N # relay' == 'ssh jump-relay -N'
+E             
+E             - ssh jump-relay -N
+E             + ssh jump-relay -N # relay
+E             ?                  ++++++++
+
+tests\test_config.py:482: AssertionError
+============================== warnings summary ===============================
+..\pmk_venv\Lib\site-packages\pytest_relaxed\plugin.py:40
+  E:\zcode-PR\work\tmp\pmk_venv\Lib\site-packages\pytest_relaxed\plugin.py:40: PytestRemovedIn10Warning: The hookimpl pytest_configure uses old-style configuration options (marks or attributes).
+  Please use the pytest.hookimpl(trylast=True) decorator instead
+   to configure the hooks.
+   See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+    @pytest.mark.trylast  # So we can be sure builtin terminalreporter exists
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values[admin # backup-admin]
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values[admin #-admin]
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values[admin\t# backup-admin]
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comments_are_not_part_of_values["ad # min" # tail-ad # min]
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comment_on_host_line_is_dropped
+FAILED tests/test_config.py::TestSSHConfig::test_inline_comment_stripping_keeps_multi_word_and_quoted_values
+6 failed, 119 passed, 7 skipped, 1 warning in 0.63s
+PYTEST_EXIT=1

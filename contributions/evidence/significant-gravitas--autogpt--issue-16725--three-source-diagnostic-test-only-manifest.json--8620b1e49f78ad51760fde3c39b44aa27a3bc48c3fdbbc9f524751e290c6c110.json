@@ -1,0 +1,27 @@
+{
+  "archive": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-diagnostic-evidence\\test-only.zip",
+  "sha256": "3b8d91c67a52caec9a7ee5e66dc8ee2d385f9065d956e6d611d41d3867534b66",
+  "bytes": 7305,
+  "members": [
+    {
+      "name": "dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "name": "full-six-exit-codes.txt",
+      "bytes": 28,
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "name": "full-six.log",
+      "bytes": 27102,
+      "sha256": "f12c8ce2b692b01ec558496f813f9072761516e0174b6b24d65f813236eea1c5"
+    },
+    {
+      "name": "runtime.log",
+      "bytes": 513,
+      "sha256": "7e26d57d66fefb8dd98c127d3d8773ff2e72a060c6ae8de5509ad21ac35443fe"
+    }
+  ]
+}

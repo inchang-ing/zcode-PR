@@ -1,0 +1,61 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "comments": [
+      {
+        "url": "https://github.com/agentscope-ai/agentscope/issues/3753#issuecomment-6655469768",
+        "body": "Claiming. `_loop` treats the signal subscription as one-shot: when `subscribe()` ends — cleanly or by raising on a dropped connection — it logs and returns, so the durable trigger queue has no consumer until restart. `_fallback_loop` already publishes a periodic signal, so only reconnection is missing.\n\nPlan: re-subscribe inside `_loop` with capped exponential backoff, reset on each successful SUBSCRIBE; a subscription that ends before `__aenter__` reports success stays a startup failure.\n\nVerified on `782bd43`: a bus that drops the subscription mid-run dispatches nothing more today; with the change both triggers arrive; dispatcher suite green (54 tests + 3 new).\n",
+        "user": {
+          "login": "inchang-ing",
+          "name": "inchang-ing",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/197932532?v=4",
+          "id": 197932532
+        },
+        "id": 6655469768,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": null,
+        "updated_at": null,
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Claiming. <code class=\"notranslate\">_loop</code> treats the signal subscription as one-shot: when <code class=\"notranslate\">subscribe()</code> ends — cleanly or by raising on a dropped connection — it logs and returns, so the durable trigger queue has no consumer until restart. <code class=\"notranslate\">_fallback_loop</code> already publishes a periodic signal, so only reconnection is missing.</p>\n<p dir=\"auto\">Plan: re-subscribe inside <code class=\"notranslate\">_loop</code> with capped exponential backoff, reset on each successful SUBSCRIBE; a subscription that ends before <code class=\"notranslate\">__aenter__</code> reports success stays a startup failure.</p>\n<p dir=\"auto\">Verified on <code class=\"notranslate\">782bd43</code>: a bus that drops the subscription mid-run dispatches nothing more today; with the change both triggers arrive; dispatcher suite green (54 tests + 3 new).</p>"
+      },
+      {
+        "url": "https://github.com/agentscope-ai/agentscope/issues/3753#issuecomment-6655481395",
+        "body": "It's yours, @inchang-ing. If there is no pull request and no word from you by 2026-11-19 the claim is released so nobody is blocked — a comment here renews it.",
+        "user": {
+          "login": "github-actions[bot]",
+          "name": "github-actions[bot]",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+          "id": 41898282
+        },
+        "id": 6655481395,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": null,
+        "updated_at": null,
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It's yours, <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/inchang-ing/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/inchang-ing\">@inchang-ing</a>. If there is no pull request and no word from you by 2026-11-19 the claim is released so nobody is blocked — a comment here renews it.</p>"
+      }
+    ],
+    "url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+    "title": "agentscope-ai/agentscope Issue #3753 comments",
+    "display_url": "https://github.com/agentscope-ai/agentscope/issues/3753",
+    "display_title": "agentscope-ai/agentscope Issue #3753 comments"
+  },
+  "isError": false
+}

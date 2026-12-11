@@ -1,0 +1,200 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_bare_host_url_is_parsed_as_authority __________________
+
+    def test_bare_host_url_is_parsed_as_authority():
+        # A bare Docker Compose service name (no dot, no scheme) must be treated
+        # as the host, not as a URL scheme (regression: #1712).
+>       client = QdrantClient(url="qdrant:6333", check_compatibility=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_qdrant_client.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+qdrant_client\qdrant_client.py:137: in __init__
+    self._client = QdrantRemote(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <qdrant_client.qdrant_remote.QdrantRemote object at 0x000002A1A1B3D6A0>
+url = 'qdrant:6333', port = 6333, grpc_port = 6334, prefer_grpc = False
+https = None, api_key = None, prefix = None, timeout = None, host = None
+grpc_options = None, auth_token_provider = None, check_compatibility = False
+pool_size = None, headers = None, kwargs = {}
+
+    def __init__(
+        self,
+        url: str | None = None,
+        port: int | None = 6333,
+        grpc_port: int = 6334,
+        prefer_grpc: bool = False,
+        https: bool | None = None,
+        api_key: str | None = None,
+        prefix: str | None = None,
+        timeout: int | None = None,
+        host: str | None = None,
+        grpc_options: dict[str, Any] | None = None,
+        auth_token_provider: Callable[[], str] | Callable[[], Awaitable[str]] | None = None,
+        check_compatibility: bool = True,
+        pool_size: int | None = None,
+        headers: dict[str, str] | None = None,
+        **kwargs: Any,
+    ):
+        super().__init__(**kwargs)
+        self._prefer_grpc = prefer_grpc
+        self._grpc_port = grpc_port
+        self._grpc_options = grpc_options or {}
+        self._https = https if https is not None else api_key is not None
+        self._scheme = "https" if self._https else "http"
+    
+        # Pool size to use. This value should not be accessed directly; use _get_grpc_pool_size() instead.
+        self._pool_size: int | None = None
+    
+        if pool_size is not None:
+            pool_size = max(1, pool_size)  # Ensure pool_size is always > 0
+            self._pool_size = pool_size
+    
+        self._prefix = prefix or ""
+        if len(self._prefix) > 0 and self._prefix[0] != "/":
+            self._prefix = f"/{self._prefix}"
+    
+        if url is not None and host is not None:
+            raise ValueError(f"Only one of (url, host) can be set. url is {url}, host is {host}")
+    
+        if host is not None and (host.startswith("http://") or host.startswith("https://")):
+            raise ValueError(
+                f"`host` param is not expected to contain protocol (http:// or https://). "
+                f"Try to use `url` parameter instead."
+            )
+    
+        elif url:
+            if url.startswith("localhost"):
+                # Handle for a special case when url is localhost:port
+                # Which is not parsed correctly by urllib
+                url = f"//{url}"
+    
+            parsed_url: Url = parse_url(url)
+            self._host, self._port = parsed_url.host, parsed_url.port
+    
+            if parsed_url.scheme:
+                self._https = parsed_url.scheme == "https"
+                self._scheme = parsed_url.scheme
+    
+            self._port = self._port if self._port else port
+    
+            if self._prefix and parsed_url.path:
+                raise ValueError(
+                    "Prefix can be set either in `url` or in `prefix`. "
+                    f"url is {url}, prefix is {parsed_url.path}"
+                )
+            elif parsed_url.path:
+                self._prefix = parsed_url.path
+    
+            if self._scheme not in ("http", "https"):
+>               raise ValueError(f"Unknown scheme: {self._scheme}")
+E               ValueError: Unknown scheme: qdrant
+
+qdrant_client\qdrant_remote.py:122: ValueError
+__________________ test_bare_host_url_is_parsed_as_authority __________________
+
+    def test_bare_host_url_is_parsed_as_authority():
+>       client = AsyncQdrantClient(url="qdrant:6333", check_compatibility=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_async_qdrant_client.py:652: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+qdrant_client\async_qdrant_client.py:132: in __init__
+    self._client = AsyncQdrantRemote(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <qdrant_client.async_qdrant_remote.AsyncQdrantRemote object at 0x000002A1A1B3DBE0>
+url = 'qdrant:6333', port = 6333, grpc_port = 6334, prefer_grpc = False
+https = None, api_key = None, prefix = None, timeout = None, host = None
+grpc_options = None, auth_token_provider = None, check_compatibility = False
+pool_size = None, headers = None, kwargs = {}
+
+    def __init__(
+        self,
+        url: str | None = None,
+        port: int | None = 6333,
+        grpc_port: int = 6334,
+        prefer_grpc: bool = False,
+        https: bool | None = None,
+        api_key: str | None = None,
+        prefix: str | None = None,
+        timeout: int | None = None,
+        host: str | None = None,
+        grpc_options: dict[str, Any] | None = None,
+        auth_token_provider: Callable[[], str] | Callable[[], Awaitable[str]] | None = None,
+        check_compatibility: bool = True,
+        pool_size: int | None = None,
+        headers: dict[str, str] | None = None,
+        **kwargs: Any,
+    ):
+        super().__init__(**kwargs)
+        self._prefer_grpc = prefer_grpc
+        self._grpc_port = grpc_port
+        self._grpc_options = grpc_options or {}
+        self._https = https if https is not None else api_key is not None
+        self._scheme = "https" if self._https else "http"
+        self._pool_size: int | None = None
+        if pool_size is not None:
+            pool_size = max(1, pool_size)
+            self._pool_size = pool_size
+        self._prefix = prefix or ""
+        if len(self._prefix) > 0 and self._prefix[0] != "/":
+            self._prefix = f"/{self._prefix}"
+        if url is not None and host is not None:
+            raise ValueError(f"Only one of (url, host) can be set. url is {url}, host is {host}")
+        if host is not None and (host.startswith("http://") or host.startswith("https://")):
+            raise ValueError(
+                f"`host` param is not expected to contain protocol (http:// or https://). Try to use `url` parameter instead."
+            )
+        elif url:
+            if url.startswith("localhost"):
+                url = f"//{url}"
+            parsed_url: Url = parse_url(url)
+            self._host, self._port = (parsed_url.host, parsed_url.port)
+            if parsed_url.scheme:
+                self._https = parsed_url.scheme == "https"
+                self._scheme = parsed_url.scheme
+            self._port = self._port if self._port else port
+            if self._prefix and parsed_url.path:
+                raise ValueError(
+                    f"Prefix can be set either in `url` or in `prefix`. url is {url}, prefix is {parsed_url.path}"
+                )
+            elif parsed_url.path:
+                self._prefix = parsed_url.path
+            if self._scheme not in ("http", "https"):
+>               raise ValueError(f"Unknown scheme: {self._scheme}")
+E               ValueError: Unknown scheme: qdrant
+
+qdrant_client\async_qdrant_remote.py:105: ValueError
+============================== warnings summary ===============================
+tests\test_async_qdrant_client.py:20
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:268
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:268: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:475
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:475: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:564
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:564: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:601
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:601: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+tests\test_async_qdrant_client.py:627
+  E:\zcode-PR\work\qdrant-client\tests\test_async_qdrant_client.py:627: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_qdrant_client.py::test_bare_host_url_is_parsed_as_authority
+FAILED tests/test_async_qdrant_client.py::test_bare_host_url_is_parsed_as_authority
+2 failed, 6 warnings in 2.94s

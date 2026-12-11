@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "id": "aider-ai--aider--issue-5951",
+  "repo": "aider-ai/aider",
+  "issue": 5951,
+  "pr": 5952,
+  "title": "Give assistant_output the same ASCII fallback as _tool_message",
+  "kind": "bug",
+  "problem_type": "legacy Windows 控制台（cp1252）下 rich 的 legacy 渲染器对模型输出中的不可编码字符（如 U+25BA）抛 UnicodeEncodeError，assistant_output 无守卫，一个字符毁掉整个会话",
+  "approach": "原公开补丁在console.print外层重试仍会触发Rich失败缓冲回放；已按用户授权作为重复PR关闭。仅本地保留写入边界修正版及验证证据，未继续竞争投稿。",
+  "created_at": "2026-11-05T20:56:03+00:00",
+  "policy": {
+    "status": "verified",
+    "checked_at": "2026-12-03T01:11:20.832834+00:00",
+    "summary": "当前 CONTRIBUTING 已读：允许小型 PR，无 AI 禁令、无 DCO；需 CLA。未替用户声明本人审阅。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Aider-AI/aider/blob/main/CONTRIBUTING.md"
+      }
+    ]
+  },
+  "collision": {
+    "status": "verified",
+    "checked_at": "2026-12-03T01:11:20.832834+00:00",
+    "summary": "编号/关键词/时间线及同文件补查发现 #5159 于2026-05-21更早处理同一 Rich 缓冲重放问题；我方2026-11-05提交。完整差异确认范围重复，停止推送，拟撤回。更早 PR 仍 OPEN，不声称其测试由我方验证。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Aider-AI/aider/pull/5159"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/aider-ai--aider--issue-5951--20261203/collision-5159.json",
+        "sha256": "2b9d1951cd488e1c9dd2cb005e721ec53d41485bb0fbb9bcea463aa128bfe4df"
+      }
+    ]
+  },
+  "verification": {
+    "status": "unverified",
+    "method": "regression",
+    "case": "issue #5951 场景：console.print 抛 UnicodeEncodeError('cp1252', ...)（与 issue 回溯逐字一致）时 assistant_output 的 Text 路径与 Markdown/pretty 路径均不外逃；tests/basic/test_io.py 全量",
+    "summary": "原 mock-only 历史 before/after 保留供追溯，但当前公开 db36771 在真实 Win32 cp1252 的5条输出路径仍失败，不能计作已修复。本地未提交候选35测试通过、3子用例通过及30原生对照检查完成；它不是当前 PR 的 after.commit，不把本地通过计到公开 head。",
+    "base_commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+    "before": {
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "command": "pytest tests/basic/test_io.py -k 'assistant_output_unicode_fallback or assistant_output_markdown'",
+      "environment": "Windows 10 (Git Bash), Python 3.12.4 venv, aider deps",
+      "test_case": "issue #5951 场景：console.print 抛 UnicodeEncodeError('cp1252', ...)（与 issue 回溯逐字一致）时 assistant_output 的 Text 路径与 Markdown/pretty 路径均不外逃；tests/basic/test_io.py 全量",
+      "ran_at": "2026-11-05T20:56:45+00:00",
+      "exit_code": 1,
+      "result": "regression_failed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/aider--issue-5951--prefix-pytest.txt",
+        "sha256": "8bc3c8e0502e641a0880012ee02fe37c756c805ade24109a0c58666c11bb87ae"
+      }
+    },
+    "after": {
+      "commit": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+      "command": "pytest tests/basic/test_io.py",
+      "environment": "Windows 10 (Git Bash), Python 3.12.4 venv, aider deps",
+      "test_case": "issue #5951 场景：console.print 抛 UnicodeEncodeError('cp1252', ...)（与 issue 回溯逐字一致）时 assistant_output 的 Text 路径与 Markdown/pretty 路径均不外逃；tests/basic/test_io.py 全量",
+      "ran_at": "2026-11-05T23:56:31+00:00",
+      "exit_code": 0,
+      "result": "passed",
+      "scope": "project",
+      "log": {
+        "kind": "local",
+        "ref": "contributions/evidence/aider--issue-5951--postfix-pytest.txt",
+        "sha256": "b096904851add7d623dc1c0a2ff888d62ddb76979ec700ed6ae7475c372c088e"
+      }
+    }
+  },
+  "feedback": {
+    "checked_at": "2026-11-05T23:57:19+00:00",
+    "items": []
+  },
+  "outcome": {
+    "reason_category": "duplicate",
+    "summary": "经用户逐项授权后于2026-12-03T01:16:37Z自关5952，未合并。更早5159同题；公开db36771缓冲重放缺陷另有实机证据。本地候选未发布，原分支及完整证据保留。连接器403已停止，现有gh替代通道另获明确授权。",
+    "sources": [
+      {
+        "kind": "url",
+        "ref": "https://github.com/Aider-AI/aider/pull/5952"
+      },
+      {
+        "kind": "url",
+        "ref": "https://github.com/Aider-AI/aider/pull/5159"
+      },
+      {
+        "kind": "local",
+        "ref": "contributions/evidence/aider-ai--aider--issue-5951--20261203/closure-receipt.json",
+        "sha256": "93b6ed20bea711d91830126cec8f14181f49868b6374ee852b68d3747acece33"
+      }
+    ]
+  },
+  "next_actions": [],
+  "provenance": [
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/aider--issue-5951--provenance.txt",
+      "sha256": "f2502d63c5753a611a46bba170e7524d16f59206347a9ad8b7e9100ac4c1d5f9"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/aider-ai--aider--issue-5951--20261203/preservation.json",
+      "sha256": "cf844e379b5d9a6a34edd1c8d5b8f33c53a72f841b9aef869e621f0502c39c0b"
+    },
+    {
+      "kind": "local",
+      "ref": "contributions/evidence/aider-ai--aider--issue-5951--20261203/closure-receipt.json",
+      "sha256": "93b6ed20bea711d91830126cec8f14181f49868b6374ee852b68d3747acece33"
+    }
+  ],
+  "submission": {
+    "head": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+    "body": {
+      "kind": "local",
+      "ref": "contributions/evidence/aider-ai--aider--issue-5951--20261203/withdrawal-body.md",
+      "sha256": "b0fb9eaa47065ae429fd12d351ed8cd1ab9ce85294998dde8a31a054718c3b1a"
+    },
+    "claims": [],
+    "limitations": [
+      "This is a duplicate withdrawal, not a claim that this PR was merged or that the earlier PR's tests were independently verified."
+    ],
+    "feedback": []
+  },
+  "submission_history": [
+    {
+      "head": "bbd8b8954c1a11cef021468d9ffb335bf3069587",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/aider-ai--aider--issue-5951--body-67b96c8766e94378601b38c65b8b4ea989fb5daee32850915ca5b04af5c3cecd.md",
+        "sha256": "67b96c8766e94378601b38c65b8b4ea989fb5daee32850915ca5b04af5c3cecd"
+      },
+      "claims": [
+        {
+          "text": "**Both fail on unpatched code (verified via stash A/B), 25/25 pass with the fix.**",
+          "run": "after"
+        },
+        {
+          "text": "Pinned lint clean on both touched files: `black 23.3.0 --line-length 100 --preview`, `flake8 7.1.0`, `isort 5.12.0` (the repo's pre-commit pins).",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The legacy-Windows render path itself (`legacy_windows_render` → `LegacyWindowsTerm`) only activates on a real legacy console, which CI's Linux runners (and this PR's test suite) do not exercise; the tests target the guard that survives it, and the mocked exception matches the issue's traceback byte-for-byte.",
+        "Other `console.print` call sites (`tool_output` and friends) have the same theoretical exposure; this PR keeps to the reported path to stay atomic."
+      ],
+      "feedback": []
+    },
+    {
+      "head": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/aider-ai--aider--issue-5951--body-5bd22dfe4ef646bf09a6a128468f3bd4c954f778b0aee8d296d71f8c83c36ff2.md",
+        "sha256": "5bd22dfe4ef646bf09a6a128468f3bd4c954f778b0aee8d296d71f8c83c36ff2"
+      },
+      "claims": [
+        {
+          "text": "**Both fail on unpatched code (verified via stash A/B), 25/25 pass with the fix.**",
+          "run": "after"
+        },
+        {
+          "text": "Pinned lint clean on both touched files: `black 23.3.0 --line-length 100 --preview`, `flake8 7.1.0`, `isort 5.12.0` (the repo's pre-commit pins).",
+          "run": "after"
+        },
+        {
+          "text": "the same fallback now guards that site too, with its own regression test.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The legacy-Windows render path itself (`legacy_windows_render` → `LegacyWindowsTerm`) only activates on a real legacy console, which CI's Linux runners (and this PR's test suite) do not exercise; the tests target the guard that survives it, and the mocked exception matches the issues' tracebacks byte-for-byte.",
+        "Remaining `console.print` call sites have the same theoretical exposure; the PR keeps to the two reported paths (assistant_output, tool_output) to stay atomic."
+      ],
+      "feedback": []
+    },
+    {
+      "head": "db36771be8d7df48df5c4cf915d78a23b63198a6",
+      "body": {
+        "kind": "local",
+        "ref": "contributions/evidence/aider-ai--aider--issue-5951--body-6bb0d4713f0f548a25bc66c7a3e27ea7778ffdf90abaafdf588d17ca1eed3e25.md",
+        "sha256": "6bb0d4713f0f548a25bc66c7a3e27ea7778ffdf90abaafdf588d17ca1eed3e25"
+      },
+      "claims": [
+        {
+          "text": "**Both fail on unpatched code (verified via stash A/B), 25/25 pass with the fix.**",
+          "run": "after"
+        },
+        {
+          "text": "Pinned lint clean on both touched files: `black 23.3.0 --line-length 100 --preview`, `flake8 7.1.0`, `isort 5.12.0` (the repo's pre-commit pins).",
+          "run": "after"
+        },
+        {
+          "text": "the same fallback now guards that site too, with its own regression test.",
+          "run": "after"
+        }
+      ],
+      "limitations": [
+        "The legacy-Windows render path itself (`legacy_windows_render` → `LegacyWindowsTerm`) only activates on a real legacy console, which CI's Linux runners (and this PR's test suite) do not exercise; the tests target the guard that survives it, and the mocked exceptions match the issues' tracebacks byte-for-byte.",
+        "Remaining `console.print` call sites have the same theoretical exposure; the PR keeps to the two reported paths (`assistant_output`, `tool_output`) to stay atomic."
+      ],
+      "feedback": []
+    }
+  ]
+}

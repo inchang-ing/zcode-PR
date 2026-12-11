@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="8" time="0.327" timestamp="2026-11-16T11:26:05.766391+00:00" hostname="runnervm8axu0"><properties><property name="randomly.seed" value="-1" /><property name="test.environment.id" value="65dc301ce378" /><property name="test.python.version" value="3.12" /></properties><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[False-cache_creation0-3000-0][py3.12]" time="0.009"><failure message="AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 7}&#10;  &#10;  Common items:&#10;  {'cache_read_input_tokens': 7,&#10;   'cache_write_input_tokens': 3000,&#10;   'input_tokens': 3019,&#10;   'output_tokens': 5,&#10;   'total_tokens': 3024}&#10;  Differing items:&#10;  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}&#10;  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}&#10;  &#10;  Full diff:&#10;    {&#10;        'input_tokens': 3019,&#10;        'output_tokens': 5,&#10;        'total_tokens': 3024,&#10;        'cache_write_input_tokens': 3000,&#10;  -     'ephemeral_1h_input_tokens': 3000,&#10;  ?                                  ---&#10;  +     'ephemeral_1h_input_tokens': 0,&#10;  -     'ephemeral_5m_input_tokens': 0,&#10;  +     'ephemeral_5m_input_tokens': 3000,&#10;  ?                                  +++&#10;        'cache_read_input_tokens': 7,&#10;    }">cache_creation = {'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0}
+expected_1h = 3000, expected_5m = 0, delta_has_input_usage = False
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+&gt;       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 7}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 7,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3019,
+E          'output_tokens': 5,
+E          'total_tokens': 3024}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3019,
+E               'output_tokens': 5,
+E               'total_tokens': 3024,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 3000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 0,
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  +++
+E               'cache_read_input_tokens': 7,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError</failure></testcase><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[False-cache_creation1-0-3000][py3.12]" time="0.001" /><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[False-cache_creation2-1000-2000][py3.12]" time="0.001"><failure message="AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 7}&#10;  &#10;  Common items:&#10;  {'cache_read_input_tokens': 7,&#10;   'cache_write_input_tokens': 3000,&#10;   'input_tokens': 3019,&#10;   'output_tokens': 5,&#10;   'total_tokens': 3024}&#10;  Differing items:&#10;  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}&#10;  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}&#10;  &#10;  Full diff:&#10;    {&#10;        'input_tokens': 3019,&#10;        'output_tokens': 5,&#10;        'total_tokens': 3024,&#10;        'cache_write_input_tokens': 3000,&#10;  -     'ephemeral_1h_input_tokens': 1000,&#10;  ?                                  ---&#10;  +     'ephemeral_1h_input_tokens': 0,&#10;  -     'ephemeral_5m_input_tokens': 2000,&#10;  ?                                  ^&#10;  +     'ephemeral_5m_input_tokens': 3000,&#10;  ?                                  ^&#10;        'cache_read_input_tokens': 7,&#10;    }">cache_creation = {'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000}
+expected_1h = 1000, expected_5m = 2000, delta_has_input_usage = False
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+&gt;       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 7} == {'input_tokens': 3019, 'output_tokens': 5, 'total_tokens': 3024, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 7}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 7,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3019,
+E          'output_tokens': 5,
+E          'total_tokens': 3024}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3019,
+E               'output_tokens': 5,
+E               'total_tokens': 3024,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 1000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 2000,
+E         ?                                  ^
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  ^
+E               'cache_read_input_tokens': 7,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError</failure></testcase><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[False-None-0-3000][py3.12]" time="0.001" /><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[True-cache_creation0-3000-0][py3.12]" time="0.001"><failure message="AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 8}&#10;  &#10;  Common items:&#10;  {'cache_read_input_tokens': 8,&#10;   'cache_write_input_tokens': 3000,&#10;   'input_tokens': 3021,&#10;   'output_tokens': 5,&#10;   'total_tokens': 3026}&#10;  Differing items:&#10;  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}&#10;  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}&#10;  &#10;  Full diff:&#10;    {&#10;        'input_tokens': 3021,&#10;        'output_tokens': 5,&#10;        'total_tokens': 3026,&#10;        'cache_write_input_tokens': 3000,&#10;  -     'ephemeral_1h_input_tokens': 3000,&#10;  ?                                  ---&#10;  +     'ephemeral_1h_input_tokens': 0,&#10;  -     'ephemeral_5m_input_tokens': 0,&#10;  +     'ephemeral_5m_input_tokens': 3000,&#10;  ?                                  +++&#10;        'cache_read_input_tokens': 8,&#10;    }">cache_creation = {'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0}
+expected_1h = 3000, expected_5m = 0, delta_has_input_usage = True
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+&gt;       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 3000, 'ephemeral_5m_input_tokens': 0, 'cache_read_input_tokens': 8}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 8,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3021,
+E          'output_tokens': 5,
+E          'total_tokens': 3026}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 0}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 3000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3021,
+E               'output_tokens': 5,
+E               'total_tokens': 3026,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 3000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 0,
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  +++
+E               'cache_read_input_tokens': 8,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError</failure></testcase><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[True-cache_creation1-0-3000][py3.12]" time="0.001" /><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[True-cache_creation2-1000-2000][py3.12]" time="0.001"><failure message="AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 8}&#10;  &#10;  Common items:&#10;  {'cache_read_input_tokens': 8,&#10;   'cache_write_input_tokens': 3000,&#10;   'input_tokens': 3021,&#10;   'output_tokens': 5,&#10;   'total_tokens': 3026}&#10;  Differing items:&#10;  {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}&#10;  {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}&#10;  &#10;  Full diff:&#10;    {&#10;        'input_tokens': 3021,&#10;        'output_tokens': 5,&#10;        'total_tokens': 3026,&#10;        'cache_write_input_tokens': 3000,&#10;  -     'ephemeral_1h_input_tokens': 1000,&#10;  ?                                  ---&#10;  +     'ephemeral_1h_input_tokens': 0,&#10;  -     'ephemeral_5m_input_tokens': 2000,&#10;  ?                                  ^&#10;  +     'ephemeral_5m_input_tokens': 3000,&#10;  ?                                  ^&#10;        'cache_read_input_tokens': 8,&#10;    }">cache_creation = {'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000}
+expected_1h = 1000, expected_5m = 2000, delta_has_input_usage = True
+
+    @pytest.mark.parametrize(
+        "cache_creation,expected_1h,expected_5m",
+        [
+            ({"ephemeral_1h_input_tokens": 3000, "ephemeral_5m_input_tokens": 0}, 3000, 0),
+            ({"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 3000}, 0, 3000),
+            ({"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 2000}, 1000, 2000),
+            (None, 0, 3000),
+        ],
+    )
+    @pytest.mark.parametrize("delta_has_input_usage", [False, True])
+    def test_streamed_cache_creation_ttl_breakdown(cache_creation, expected_1h, expected_5m, delta_has_input_usage):
+        """Preserve the reported TTL split when final output usage is merged into message_start."""
+        from unittest.mock import MagicMock
+    
+        from ddtrace.contrib.internal.anthropic._streaming import _construct_message
+        from ddtrace.llmobs._integrations.anthropic import AnthropicIntegration
+    
+        usage = Usage(
+            input_tokens=12,
+            output_tokens=0,
+            cache_creation_input_tokens=3000,
+            cache_read_input_tokens=7,
+            cache_creation=cache_creation,
+        )
+        message = Message(
+            id="msg_1",
+            type="message",
+            role="assistant",
+            model="claude-sonnet-4-5",
+            content=[TextBlock(type="text", text="hi")],
+            stop_reason="end_turn",
+            stop_sequence=None,
+            usage=usage,
+        )
+        delta_usage = {"output_tokens": 5}
+        if delta_has_input_usage:
+            delta_usage.update(input_tokens=13, cache_creation_input_tokens=3000, cache_read_input_tokens=8)
+        chunks = [
+            RawMessageStartEvent(
+                type="message_start",
+                message=message.model_copy(update={"content": [], "usage": usage}),
+            ),
+            RawMessageDeltaEvent(
+                type="message_delta",
+                delta=Delta(stop_reason="end_turn", stop_sequence=None),
+                usage=MessageDeltaUsage(**delta_usage),
+            ),
+        ]
+    
+        integration = AnthropicIntegration(MagicMock())
+        streamed_metrics = integration._extract_usage(None, _construct_message(chunks)["usage"])
+        non_streamed_metrics = integration._extract_usage(None, usage.model_copy(update=delta_usage))
+    
+&gt;       assert streamed_metrics == non_streamed_metrics
+E       AssertionError: assert {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 3000, 'cache_read_input_tokens': 8} == {'input_tokens': 3021, 'output_tokens': 5, 'total_tokens': 3026, 'cache_write_input_tokens': 3000, 'ephemeral_1h_input_tokens': 1000, 'ephemeral_5m_input_tokens': 2000, 'cache_read_input_tokens': 8}
+E         
+E         Common items:
+E         {'cache_read_input_tokens': 8,
+E          'cache_write_input_tokens': 3000,
+E          'input_tokens': 3021,
+E          'output_tokens': 5,
+E          'total_tokens': 3026}
+E         Differing items:
+E         {'ephemeral_5m_input_tokens': 3000} != {'ephemeral_5m_input_tokens': 2000}
+E         {'ephemeral_1h_input_tokens': 0} != {'ephemeral_1h_input_tokens': 1000}
+E         
+E         Full diff:
+E           {
+E               'input_tokens': 3021,
+E               'output_tokens': 5,
+E               'total_tokens': 3026,
+E               'cache_write_input_tokens': 3000,
+E         -     'ephemeral_1h_input_tokens': 1000,
+E         ?                                  ---
+E         +     'ephemeral_1h_input_tokens': 0,
+E         -     'ephemeral_5m_input_tokens': 2000,
+E         ?                                  ^
+E         +     'ephemeral_5m_input_tokens': 3000,
+E         ?                                  ^
+E               'cache_read_input_tokens': 8,
+E           }
+
+tests/contrib/anthropic/test_anthropic_llmobs.py:2203: AssertionError</failure></testcase><testcase classname="tests.contrib.anthropic.test_anthropic_llmobs" name="test_streamed_cache_creation_ttl_breakdown[True-None-0-3000][py3.12]" time="0.026" /></testsuite></testsuites>

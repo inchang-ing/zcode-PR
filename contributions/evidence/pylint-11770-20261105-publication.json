@@ -1,0 +1,177 @@
+{
+  "done": true,
+  "checked_at": "2026-11-05T05:37:17.491Z",
+  "local_head": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+  "remote_head": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+  "body_matches": true,
+  "remote_file_blobs_match": true,
+  "files": [
+    {
+      "path": "doc/whatsnew/fragments/11769.false_positive",
+      "blob": "6ef5938a446a9eec4d0429d645a5b2c6acfc256c",
+      "changes": 5,
+      "status": "added"
+    },
+    {
+      "path": "pylint/checkers/variables.py",
+      "blob": "03f8b3574a61346ccc7d54cfa5482ae8f0dca39e",
+      "changes": 42,
+      "status": "modified"
+    },
+    {
+      "path": "tests/functional/u/used/used_before_assignment_ternary.py",
+      "blob": "420b4363f3baab770272d64cd4b13cc0710025ab",
+      "changes": 95,
+      "status": "modified"
+    },
+    {
+      "path": "tests/functional/u/used/used_before_assignment_ternary.txt",
+      "blob": "77435287ef19c3b4c90db2df8521fade3779fe26",
+      "changes": 8,
+      "status": "modified"
+    }
+  ],
+  "quality_gate": "EVIDENCE_OK; exact final head and actual body",
+  "user_authorization": "允许用现有 gh 保存正文并继续推进",
+  "body_channel": "existing gh login; used after explicit user authorization following connector403",
+  "push": "ordinary fast-forward 6282dd16..4d6c810e on existing fix/walrus-nested-dict-fp; no force",
+  "state": "open",
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "ci": {
+    "at": "2026-11-05T05:37:17.491Z",
+    "checks": [
+      {
+        "name": "Prepare base dependencies",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.11 / batch index 1",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.11 / batch index 3",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.15 / batch index 2",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "prepare / 3.15 / Linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.12 / ubuntu-latest",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.11 / batch index 2",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.15 / batch index 1",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.11 / ubuntu-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "prepare / 3.11 / Linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.11 / batch index 0",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.14 / ubuntu-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.15 / batch index 3",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.15 / ubuntu-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "prepare / 3.14 / Linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.13 / ubuntu-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "prepare / 3.13 / Linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / 3.11 / macos-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "run / pypy-3.11-v7.3.20 / ubuntu-latest",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run / 3.15 / batch index 0",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "prepare / 3.12 / Linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Analyze (python)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Changelog Entry Check",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "status": "pending"
+  },
+  "github_writes": [
+    {
+      "action": "correct_existing_pr_body",
+      "url": "https://github.com/pylint-dev/pylint/pull/11770",
+      "verified_body_matches": true
+    },
+    {
+      "action": "fast_forward_existing_pr_branch",
+      "url": "https://github.com/pylint-dev/pylint/pull/11770",
+      "old_head": "6282dd16d5e0bcf502ccc9361f8363af6660852c",
+      "new_head": "4d6c810e235fbbc9cc760021cf911a8d880b722e",
+      "local_tests": "42 passed, 2 skipped",
+      "remote_ci": "new checks queued/in progress, not yet green"
+    }
+  ]
+}

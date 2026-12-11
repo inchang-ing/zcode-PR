@@ -1,0 +1,37 @@
+{
+  "archive": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-diagnostic-evidence\\final.zip",
+  "sha256": "71074b3da032b6ffba6b5cfe50525c96759bfd9ce08d156be5e5e71590fbafae",
+  "bytes": 8708,
+  "members": [
+    {
+      "name": "dependencies.txt",
+      "bytes": 17829,
+      "sha256": "aa8a9edfd7877c9a946a07164180495fcc2613f239d6b2f337cf808ef5f86d17"
+    },
+    {
+      "name": "focused-timezone.log",
+      "bytes": 4913,
+      "sha256": "04f6927e43db58d6ed86382a5c2f723d5a851f13da2d79b2efcce503888af659"
+    },
+    {
+      "name": "focused-timezone-exit-codes.txt",
+      "bytes": 28,
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "name": "full-six-exit-codes.txt",
+      "bytes": 28,
+      "sha256": "99fd2624cb4c83119034c956dd5041ae3a959378b37fe8cc32347784a15d9a79"
+    },
+    {
+      "name": "full-six.log",
+      "bytes": 27102,
+      "sha256": "295fc44fc0d07960c777ab0aba32467df3fcd78a7bcd394fdc063c309c0a2775"
+    },
+    {
+      "name": "runtime.log",
+      "bytes": 515,
+      "sha256": "dbfd3f874c17cd72a69363a7e54a09d0747b5f4f7f4d28df6a648357a7c0d48c"
+    }
+  ]
+}

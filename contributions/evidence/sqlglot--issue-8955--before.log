@@ -1,0 +1,3372 @@
+Unable to set __version__, run `pip install -e .` or `python setup.py develop` first.
+EEEEEEEEE
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP read from default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5739, in test_initcap_nested_duckdb
+    nested_sql = parse_one("INITCAP(INITCAP(col))", read=read_dialect or None).sql(
+        "duckdb"
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP read from postgres]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5739, in test_initcap_nested_duckdb
+    nested_sql = parse_one("INITCAP(INITCAP(col))", read=read_dialect or None).sql(
+        "duckdb"
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP read from snowflake]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5739, in test_initcap_nested_duckdb
+    nested_sql = parse_one("INITCAP(INITCAP(col))", read=read_dialect or None).sql(
+        "duckdb"
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 81.
+  ') || ']+|[^' || (' 	
+' || CHR(11) || '!?@"\^#$&~_,.:;+\\\-*%/|\\\[\\\](){}<>') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP read from bigquery]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5739, in test_initcap_nested_duckdb
+    nested_sql = parse_one("INITCAP(INITCAP(col))", read=read_dialect or None).sql(
+        "duckdb"
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 81.
+  ') || ']+|[^' || (' 	
+' || CHR(11) || '\\\[\\\](){}/|<>!?@"\^#$&~_,.:;*%+\\\-') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP read from duckdb]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5739, in test_initcap_nested_duckdb
+    nested_sql = parse_one("INITCAP(INITCAP(col))", read=read_dialect or None).sql(
+        "duckdb"
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP INITCAP(INITCAP(INITCAP(col)))]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5755, in test_initcap_nested_duckdb
+    generated = parse_one(sql, read="postgres").sql("duckdb")
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1287, in _initcap_sql
+    this_sql = self.sql(expression, "this")
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1177, in sql
+    return self.sql(value)
+           ~~~~~~~~^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP INITCAP(INITCAP(LOWER(col)))]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5755, in test_initcap_nested_duckdb
+    generated = parse_one(sql, read="postgres").sql("duckdb")
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP INITCAP(UPPER(INITCAP(col)))]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5755, in test_initcap_nested_duckdb
+    generated = parse_one(sql, read="postgres").sql("duckdb")
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 4, Col: 85.
+  | ']+|[^' || (' 	
+' || CHR(11) || '!"#$%&''()*+,\\\-./:;<=>?@\\\[\\\]\^_`{|}~') || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+======================================================================
+ERROR: test_initcap_nested_duckdb (tests.dialects.test_dialect.TestDialect.test_initcap_nested_duckdb) [Nested INITCAP INITCAP(INITCAP(col, ' '))]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\zcode-PR\sqlglot-src\tests\dialects\test_dialect.py", line 5755, in test_initcap_nested_duckdb
+    generated = parse_one(sql, read="postgres").sql("duckdb")
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 1254, in sql
+    return Dialect.get_or_raise(dialect).generate(self, copy=copy, **opts)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1316, in generate
+    return self.generator(**opts).generate(expression, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1018, in generate
+    sql = self.sql(expression).strip()
+          ~~~~~~~~^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generator.py", line 1183, in sql
+    sql = handler(self, expression)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1296, in _initcap_sql
+    return _build_capitalization_sql(self, this_sql, escaped_delimiters_sql)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\generators\duckdb.py", line 1267, in _build_capitalization_sql
+    .when(
+     ~~~~^
+        f"REGEXP_MATCHES(LEFT({value_to_split}, 1), {delim_regex_sql})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\functions.py", line 115, in when
+    this=maybe_parse(condition, copy=copy, **opts),
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\expressions\core.py", line 2592, in maybe_parse
+    return sqlglot.parse_one(sql, read=dialect, into=into, **opts)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\__init__.py", line 163, in parse_one
+    result = dialect.parse(sql, **opts)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\dialects\dialect.py", line 1306, in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2222, in parse
+    return self._parse(
+           ~~~~~~~~~~~^
+        parse_method=self.__class__._parse_statement, raw_tokens=raw_tokens, sql=sql
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2342, in _parse
+    return self._parse_batch_statements(parse_method=parse_method, sep_first_statement=False)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2309, in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ~~~~~~~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2474, in _parse_statement
+    expression = self._parse_expression()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6248, in _parse_expression
+    return self._parse_alias(self._parse_assignment())
+                             ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9362, in _parse_select_or_expression
+    self._parse_alias(self._parse_assignment(), explicit=True)
+                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7629, in _parse_function_call
+    args = self._parse_function_args(alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in _parse_function_args
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9309, in _parse_csv
+    parse_result = parse_method()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7549, in <lambda>
+    return self._parse_csv(lambda: self._parse_lambda(alias=alias))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7840, in _parse_lambda
+    this = self._parse_select_or_expression(alias=alias)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 9364, in _parse_select_or_expression
+    else self._parse_assignment()
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6251, in _parse_assignment
+    this = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6789, in _parse_type
+    return self._parse_column()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7585, in _parse_function_call
+    return self._parse_window(parser(self))
+                              ~~~~~~^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 1584, in <lambda>
+    "CASE": lambda self: self._parse_case(),
+                         ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 8411, in _parse_case
+    then = self._parse_disjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6273, in _parse_disjunction
+    this = self._parse_conjunction()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6285, in _parse_conjunction
+    this = self._parse_equality()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6329, in _parse_equality
+    this = self._parse_comparison()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6350, in _parse_comparison
+    this = this or self._parse_range()
+                   ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6370, in _parse_range
+    this = this or self._parse_bitwise()
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6626, in _parse_bitwise
+    this = self._parse_term()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6661, in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6687, in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6711, in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6726, in _parse_unary
+    return self._parse_type()
+           ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 6731, in _parse_type
+    if not fallback_to_identifier and (atom := self._parse_atom()) is not None:
+                                               ~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7148, in _parse_atom
+    and (column := self._parse_column()) is not None
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7173, in _parse_column
+    this = self._parse_column_reference()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7260, in _parse_column_reference
+    this = self._parse_field()
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7503, in _parse_field
+    field = self._parse_primary() or self._parse_function(
+                                     ~~~~~~~~~~~~~~~~~~~~^
+        anonymous=anonymous_func, any_token=any_token
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7536, in _parse_function
+    func = self._parse_function_call(
+        functions=functions,
+    ...<2 lines>...
+        any_token=any_token,
+    )
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 7673, in _parse_function_call
+    self._match_r_paren(result)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 10244, in _match_r_paren
+    self.raise_error("Expecting )")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\zcode-PR\sqlglot-src\sqlglot\parser.py", line 2179, in raise_error
+    raise error
+sqlglot.errors.ParseError: Expecting ). Line 1, Col: 189.
+  || ']') THEN LIST_TRANSFORM(REGEXP_EXTRACT_ALL(col, '([' || ' ' || ']+|[^' || ' ' || ']+)'), LAMBDA [4mseg[0m, idx : CASE WHEN idx % 2 = 0 THEN UPPER(LEFT(seg, 1)) || LOWER(SUBSTRING(seg, 2)) ELSE seg END) ELS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.207s
+
+FAILED (errors=9)

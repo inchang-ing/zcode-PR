@@ -1,0 +1,186 @@
+[
+  {
+    "cell": null,
+    "code": "UP017",
+    "end_location": {
+      "column": 49,
+      "row": 37
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes_test.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone, UTC",
+          "end_location": {
+            "column": 40,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "UTC",
+          "end_location": {
+            "column": 49,
+            "row": 37
+          },
+          "location": {
+            "column": 37,
+            "row": 37
+          }
+        }
+      ],
+      "message": "Convert to `datetime.UTC` alias"
+    },
+    "location": {
+      "column": 37,
+      "row": 37
+    },
+    "message": "Use `datetime.UTC` alias",
+    "name": "datetime-timezone-utc",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/datetime-timezone-utc"
+  },
+  {
+    "cell": null,
+    "code": "UP017",
+    "end_location": {
+      "column": 49,
+      "row": 369
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes_test.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone, UTC",
+          "end_location": {
+            "column": 40,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "UTC",
+          "end_location": {
+            "column": 49,
+            "row": 369
+          },
+          "location": {
+            "column": 37,
+            "row": 369
+          }
+        }
+      ],
+      "message": "Convert to `datetime.UTC` alias"
+    },
+    "location": {
+      "column": 37,
+      "row": 369
+    },
+    "message": "Use `datetime.UTC` alias",
+    "name": "datetime-timezone-utc",
+    "noqa_row": 369,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/datetime-timezone-utc"
+  },
+  {
+    "cell": null,
+    "code": "UP017",
+    "end_location": {
+      "column": 49,
+      "row": 446
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes_test.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone, UTC",
+          "end_location": {
+            "column": 40,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "UTC",
+          "end_location": {
+            "column": 49,
+            "row": 446
+          },
+          "location": {
+            "column": 37,
+            "row": 446
+          }
+        }
+      ],
+      "message": "Convert to `datetime.UTC` alias"
+    },
+    "location": {
+      "column": 37,
+      "row": 446
+    },
+    "message": "Use `datetime.UTC` alias",
+    "name": "datetime-timezone-utc",
+    "noqa_row": 446,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/datetime-timezone-utc"
+  },
+  {
+    "cell": null,
+    "code": "UP017",
+    "end_location": {
+      "column": 49,
+      "row": 488
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\api\\external\\v1\\routes_test.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone, UTC",
+          "end_location": {
+            "column": 40,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "UTC",
+          "end_location": {
+            "column": 49,
+            "row": 488
+          },
+          "location": {
+            "column": 37,
+            "row": 488
+          }
+        }
+      ],
+      "message": "Convert to `datetime.UTC` alias"
+    },
+    "location": {
+      "column": 37,
+      "row": 488
+    },
+    "message": "Use `datetime.UTC` alias",
+    "name": "datetime-timezone-utc",
+    "noqa_row": 488,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/datetime-timezone-utc"
+  }
+]

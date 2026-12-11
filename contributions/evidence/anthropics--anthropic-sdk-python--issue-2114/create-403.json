@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-03T02:52:44.828Z",
+  "operation": "create_pull_request",
+  "repository": "anthropics/anthropic-sdk-python",
+  "head": "inchang-ing:codex/fix-2114-bedrock-beta-default-headers",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+      "error_code": "FORBIDDEN",
+      "error_data": {
+        "message": "Resource not accessible by integration",
+        "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
+        "status": "403"
+      }
+    },
+    "isError": true
+  },
+  "connector_writes_stopped": true,
+  "alternative_gh_creation_authorized": false
+}

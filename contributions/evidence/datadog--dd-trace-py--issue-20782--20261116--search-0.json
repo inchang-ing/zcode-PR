@@ -1,0 +1,22 @@
+{
+  "issues": [
+    {
+      "url": "https://github.com/DataDog/dd-trace-py/pull/20873",
+      "title": "fix(llmobs): keep the 1h cache-write split on streamed anthropic spans",
+      "issue_number": 20873,
+      "body": "Fixes #20782.\n\n`_on_message_start_chunk` copied `cache_creation_input_tokens` out of the `message_start` usage but dropped `cache_creation`, so `_extract_usage` found no TTL breakdown and booked every streamed cache write as 5m. Streamed 1h writes were reported as `ephemeral_5m_input_tokens`.\n\nThe fix carries the breakdown through. The non-streamed path was already correct and is unchanged.\n\nAdds `test_streamed_cache_creation_ttl_breakdown`, which asserts streamed and non-streamed extraction of the same usage agree across 1h, 5m and mixed writes. It fails before the fix on the 1h and mixed cases.\n\nReported by @chrikrah in #20782.",
+      "state": null,
+      "user": null,
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": null,
+      "created_at": null,
+      "updated_at": null,
+      "closed_at": null,
+      "display_url": "https://github.com/DataDog/dd-trace-py/pull/20873",
+      "display_title": "fix(llmobs): keep the 1h cache-write split on streamed anthropic spans"
+    }
+  ]
+}

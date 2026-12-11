@@ -1,0 +1,754 @@
+........................................................................ [  1%]
+...................................................FF.............FF.... [  3%]
+....................F..................................................F [  5%]
+...............s...........................................F............ [  6%]
+...............................................F........................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+.............................................................F.......... [ 16%]
+.FFF.................................................................... [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+..........................................s..............s.............. [ 84%]
+...................................................................s.... [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+...............s........................................................ [ 91%]
+.....ssssssss.sssssssssssssss.ssss...................................... [ 92%]
+........................................................................ [ 94%]
+.............................................................sssssssssss [ 96%]
+ssssssssssssssssssssssssssssssssssssssss................................ [ 98%]
+................s....................................................... [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+________________ test_available_blocks[AIImageCustomizerBlock] _________________
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1086: in _execute
+    raise BlockExecutionError(
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:43,845 [34mINFO[0m  [Test-AIImageCustomizerBlock] Executing 1 tests...
+2026-11-16 10:37:43,845 [34mINFO[0m      [Test-AIImageCustomizerBlock] mocking run_model...
+2026-11-16 10:37:43,846 [34mINFO[0m      [Test-AIImageCustomizerBlock] in: {'prompt': 'Make the scene more vibrant and colorful', 'model': <GeminiImageModel.NANO_BANANA_2: 'google/nano-banana-2'>, 'images': [], 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'output_format': <OutputFormat.JPG: 'jpg'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:43,859 [33mWARNING[0m  [33mVirus scanning failed for 49c1c71d-e438-447d-9ed5-140538bf8f22.jpg: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIImageCustomizerBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIImageCustomizerBlock] mocking run_model...
+INFO     backend.util.test:test.py:204     [Test-AIImageCustomizerBlock] in: {'prompt': 'Make the scene more vibrant and colorful', 'model': <GeminiImageModel.NANO_BANANA_2: 'google/nano-banana-2'>, 'images': [], 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'output_format': <OutputFormat.JPG: 'jpg'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 49c1c71d-e438-447d-9ed5-140538bf8f22.jpg: Error connecting to localhost:3310
+_________________ test_available_blocks[AIImageGeneratorBlock] _________________
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1086: in _execute
+    raise BlockExecutionError(
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:44,369 [34mINFO[0m  [Test-AIImageGeneratorBlock] Executing 1 tests...
+2026-11-16 10:37:44,369 [34mINFO[0m      [Test-AIImageGeneratorBlock] mocking _run_client...
+2026-11-16 10:37:44,370 [34mINFO[0m      [Test-AIImageGeneratorBlock] in: {'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}, 'prompt': "An octopus using a laptop in a snowy forest with 'AutoGPT' clearly visible on the screen", 'model': <ImageGenModel.NANO_BANANA_2: 'Nano Banana 2'>, 'size': <ImageSize.SQUARE: 'square'>, 'style': <ImageStyle.REALISTIC: 'realistic_image'>}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:44,376 [33mWARNING[0m  [33mVirus scanning failed for 461adf1b-78a4-4637-8a2c-3f28fa50a1c2.webp: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIImageGeneratorBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIImageGeneratorBlock] mocking _run_client...
+INFO     backend.util.test:test.py:204     [Test-AIImageGeneratorBlock] in: {'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}, 'prompt': "An octopus using a laptop in a snowy forest with 'AutoGPT' clearly visible on the screen", 'model': <ImageGenModel.NANO_BANANA_2: 'Nano Banana 2'>, 'size': <ImageSize.SQUARE: 'square'>, 'style': <ImageStyle.REALISTIC: 'realistic_image'>}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 461adf1b-78a4-4637-8a2c-3f28fa50a1c2.webp: Error connecting to localhost:3310
+_________________ test_available_blocks[AIVideoGeneratorBlock] _________________
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1086: in _execute
+    raise BlockExecutionError(
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:45,410 [34mINFO[0m  [Test-AIVideoGeneratorBlock] Executing 1 tests...
+2026-11-16 10:37:45,410 [34mINFO[0m      [Test-AIVideoGeneratorBlock] mocking generate_video...
+2026-11-16 10:37:45,410 [34mINFO[0m      [Test-AIVideoGeneratorBlock] in: {'prompt': 'A dog running in a field.', 'model': <FalModel.MOCHI: 'fal-ai/mochi-v1'>, 'credentials': {'provider': 'fal', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock FAL API key'}}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:45,415 [33mWARNING[0m  [33mVirus scanning failed for 4292bbdd-e1ae-42dc-b852-9ef2a25bea72.mp4: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIVideoGeneratorBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIVideoGeneratorBlock] mocking generate_video...
+INFO     backend.util.test:test.py:204     [Test-AIVideoGeneratorBlock] in: {'prompt': 'A dog running in a field.', 'model': <FalModel.MOCHI: 'fal-ai/mochi-v1'>, 'credentials': {'provider': 'fal', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock FAL API key'}}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 4292bbdd-e1ae-42dc-b852-9ef2a25bea72.mp4: Error connecting to localhost:3310
+__________________ test_available_blocks[AIImageEditorBlock] ___________________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/flux_kontext.py:164: in run
+    await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:45,440 [34mINFO[0m  [Test-AIImageEditorBlock] Executing 1 tests...
+2026-11-16 10:37:45,440 [34mINFO[0m      [Test-AIImageEditorBlock] mocking run_model...
+2026-11-16 10:37:45,440 [34mINFO[0m      [Test-AIImageEditorBlock] in: {'prompt': 'Add a hat to the cat', 'input_image': 'data:image/png;base64,MQ==', 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'seed': None, 'model': <ImageEditorModel.NANO_BANANA_2: 'Nano Banana 2'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:45,448 [33mWARNING[0m  [33mVirus scanning failed for 78dd3353-328f-4b49-bb2a-6582e51cd257.png: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIImageEditorBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIImageEditorBlock] mocking run_model...
+INFO     backend.util.test:test.py:204     [Test-AIImageEditorBlock] in: {'prompt': 'Add a hat to the cat', 'input_image': 'data:image/png;base64,MQ==', 'aspect_ratio': <AspectRatio.MATCH_INPUT_IMAGE: 'match_input_image'>, 'seed': None, 'model': <ImageEditorModel.NANO_BANANA_2: 'Nano Banana 2'>, 'credentials': {'provider': 'replicate', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Replicate API key'}}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 78dd3353-328f-4b49-bb2a-6582e51cd257.png: Error connecting to localhost:3310
+_____________ test_available_blocks[CreateTalkingAvatarVideoBlock] _____________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/talking_head.py:181: in run
+    stored_url = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:45,730 [34mINFO[0m  [Test-CreateTalkingAvatarVideoBlock] Executing 1 tests...
+2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] mocking create_clip...
+2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] mocking get_clip_status...
+2026-11-16 10:37:45,730 [34mINFO[0m      [Test-CreateTalkingAvatarVideoBlock] in: {'credentials': {'provider': 'd_id', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script_input': 'Welcome to AutoGPT', 'voice_id': 'en-US-JennyNeural', 'presenter_id': 'amy-Aq6OmGZnMt', 'driver_id': 'Vcq0R4a8F0', 'result_format': 'mp4', 'crop_type': 'wide', 'subtitles': False, 'ssml': False, 'max_polling_attempts': 5, 'polling_interval': 5}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:45,738 [33mWARNING[0m  [33mVirus scanning failed for 8acfec8c-f6ce-493a-808a-78a592448324.mp4: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-CreateTalkingAvatarVideoBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-CreateTalkingAvatarVideoBlock] mocking create_clip...
+INFO     backend.util.test:test.py:128     [Test-CreateTalkingAvatarVideoBlock] mocking get_clip_status...
+INFO     backend.util.test:test.py:204     [Test-CreateTalkingAvatarVideoBlock] in: {'credentials': {'provider': 'd_id', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script_input': 'Welcome to AutoGPT', 'voice_id': 'en-US-JennyNeural', 'presenter_id': 'amy-Aq6OmGZnMt', 'driver_id': 'Vcq0R4a8F0', 'result_format': 'mp4', 'crop_type': 'wide', 'subtitles': False, 'ssml': False, 'max_polling_attempts': 5, 'polling_interval': 5}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 8acfec8c-f6ce-493a-808a-78a592448324.mp4: Error connecting to localhost:3310
+_____________________ test_available_blocks[FileReadBlock] _____________________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/text.py:448: in run
+    stored_file_path = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:46,289 [34mINFO[0m  [Test-FileReadBlock] Executing 1 tests...
+2026-11-16 10:37:46,289 [34mINFO[0m      [Test-FileReadBlock] in: {'file_input': 'data:text/plain;base64,SGVsbG8gV29ybGQ='}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:46,293 [33mWARNING[0m  [33mVirus scanning failed for 00d6eba5-bf24-475b-a89e-1a938d04f19c.txt: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-FileReadBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:204     [Test-FileReadBlock] in: {'file_input': 'data:text/plain;base64,SGVsbG8gV29ybGQ='}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 00d6eba5-bf24-475b-a89e-1a938d04f19c.txt: Error connecting to localhost:3310
+_________________ test_available_blocks[GetTelegramFileBlock] __________________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/telegram/blocks.py:609: in run
+    file_result = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/telegram/blocks.py:618: in run
+    raise ValueError(f"Failed to download file: {e}") from e
+E   ValueError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:48,032 [34mINFO[0m  [Test-GetTelegramFileBlock] Executing 1 tests...
+2026-11-16 10:37:48,032 [34mINFO[0m      [Test-GetTelegramFileBlock] mocking _download_file...
+2026-11-16 10:37:48,032 [34mINFO[0m      [Test-GetTelegramFileBlock] in: {'file_id': 'AgACAgIAAxkBAAI...', 'credentials': {'provider': 'telegram', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Telegram Bot Token'}}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:48,037 [33mWARNING[0m  [33mVirus scanning failed for cf2cefde-b738-4df2-bebe-8b51c49f6ad3.bin: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-GetTelegramFileBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-GetTelegramFileBlock] mocking _download_file...
+INFO     backend.util.test:test.py:204     [Test-GetTelegramFileBlock] in: {'file_id': 'AgACAgIAAxkBAAI...', 'credentials': {'provider': 'telegram', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'Mock Telegram Bot Token'}}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for cf2cefde-b738-4df2-bebe-8b51c49f6ad3.bin: Error connecting to localhost:3310
+______________ test_available_blocks[BannerbearTextOverlayBlock] _______________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/bannerbear/text_overlay.py:253: in run
+    stored_url = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:37:48,687 [34mINFO[0m  [Test-BannerbearTextOverlayBlock] Executing 1 tests...
+2026-11-16 10:37:48,687 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] mocking _make_api_request...
+2026-11-16 10:37:48,687 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] in: {'template_id': 'jJWBKNELpQPvbX5R93Gk', 'text_modifications': [{'name': 'headline', 'text': 'Amazing Product Launch!', 'color': '#FF0000'}, {'name': 'subtitle', 'text': '50% OFF Today Only'}], 'credentials': {'provider': 'bannerbear', 'id': 'cd00c9c9-d2dd-4d17-abaf-eee4d26fe45d', 'type': 'api_key'}}
+2026-11-16 10:37:48,696 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] ✅ comparing `True` vs `True`
+2026-11-16 10:37:48,696 [34mINFO[0m      [Test-BannerbearTextOverlayBlock] ✅ comparing `success` vs `success`
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:37:48,698 [33mWARNING[0m  [33mVirus scanning failed for bd8a84b5-3b70-4a80-ac80-4d0fcfb81712.jpg: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-BannerbearTextOverlayBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-BannerbearTextOverlayBlock] mocking _make_api_request...
+INFO     backend.util.test:test.py:204     [Test-BannerbearTextOverlayBlock] in: {'template_id': 'jJWBKNELpQPvbX5R93Gk', 'text_modifications': [{'name': 'headline', 'text': 'Amazing Product Launch!', 'color': '#FF0000'}, {'name': 'subtitle', 'text': '50% OFF Today Only'}], 'credentials': {'provider': 'bannerbear', 'id': 'cd00c9c9-d2dd-4d17-abaf-eee4d26fe45d', 'type': 'api_key'}}
+INFO     backend.util.test:test.py:226     [Test-BannerbearTextOverlayBlock] ✅ comparing `True` vs `True`
+INFO     backend.util.test:test.py:226     [Test-BannerbearTextOverlayBlock] ✅ comparing `success` vs `success`
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for bd8a84b5-3b70-4a80-ac80-4d0fcfb81712.jpg: Error connecting to localhost:3310
+__________________ test_available_blocks[AgentFileInputBlock] __________________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/io.py:456: in run
+    yield "result", await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:38:37,529 [34mINFO[0m  [Test-AgentFileInputBlock] Executing 1 tests...
+2026-11-16 10:38:37,529 [34mINFO[0m      [Test-AgentFileInputBlock] in: {'value': 'data:image/png;base64,MQ==', 'name': 'file_upload_1', 'description': 'Example file upload 1'}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:38:37,535 [33mWARNING[0m  [33mVirus scanning failed for 98d0363b-6a4f-4962-9194-85b53585e045.png: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AgentFileInputBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:204     [Test-AgentFileInputBlock] in: {'value': 'data:image/png;base64,MQ==', 'name': 'file_upload_1', 'description': 'Example file upload 1'}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 98d0363b-6a4f-4962-9194-85b53585e045.png: Error connecting to localhost:3310
+_____________ test_available_blocks[AIShortformVideoCreatorBlock] ______________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/ai_shortform_video_block.py:362: in run
+    stored_url = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:38:37,768 [34mINFO[0m  [Test-AIShortformVideoCreatorBlock] Executing 1 tests...
+2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking create_webhook...
+2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking create_video...
+2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking check_video_status...
+2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] mocking wait_for_video...
+2026-11-16 10:38:37,768 [34mINFO[0m      [Test-AIShortformVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': '[close-up of a cat] Meow!', 'ratio': '9 / 16', 'resolution': '720p', 'frame_rate': 60, 'generation_preset': <GenerationPreset.LEONARDO: 'Default'>, 'background_music': <AudioTrack.HIGHWAY_NOCTURNE: 'Highway Nocturne'>, 'voice': <Voice.LILY: 'Lily'>, 'video_style': <VisualMediaType.STOCK_VIDEOS: 'stockVideo'>}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:38:37,776 [33mWARNING[0m  [33mVirus scanning failed for 7b763f85-494e-427a-bb82-438a4f39b571.mp4: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIShortformVideoCreatorBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking create_webhook...
+INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking create_video...
+INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking check_video_status...
+INFO     backend.util.test:test.py:128     [Test-AIShortformVideoCreatorBlock] mocking wait_for_video...
+INFO     backend.util.test:test.py:204     [Test-AIShortformVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': '[close-up of a cat] Meow!', 'ratio': '9 / 16', 'resolution': '720p', 'frame_rate': 60, 'generation_preset': <GenerationPreset.LEONARDO: 'Default'>, 'background_music': <AudioTrack.HIGHWAY_NOCTURNE: 'Highway Nocturne'>, 'voice': <Voice.LILY: 'Lily'>, 'video_style': <VisualMediaType.STOCK_VIDEOS: 'stockVideo'>}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 7b763f85-494e-427a-bb82-438a4f39b571.mp4: Error connecting to localhost:3310
+______________ test_available_blocks[AIAdMakerVideoCreatorBlock] _______________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/ai_shortform_video_block.py:514: in run
+    stored_url = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:38:37,892 [34mINFO[0m  [Test-AIAdMakerVideoCreatorBlock] Executing 1 tests...
+2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking create_webhook...
+2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking create_video...
+2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking check_video_status...
+2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] mocking wait_for_video...
+2026-11-16 10:38:37,892 [34mINFO[0m      [Test-AIAdMakerVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Test product launch!', 'input_media_urls': ['https://cdn.revid.ai/uploads/1747076315114-image.png']}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:38:37,900 [33mWARNING[0m  [33mVirus scanning failed for 5305a675-0946-4765-8c07-2536c1dbc806.mp4: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIAdMakerVideoCreatorBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking create_webhook...
+INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking create_video...
+INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking check_video_status...
+INFO     backend.util.test:test.py:128     [Test-AIAdMakerVideoCreatorBlock] mocking wait_for_video...
+INFO     backend.util.test:test.py:204     [Test-AIAdMakerVideoCreatorBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Test product launch!', 'input_media_urls': ['https://cdn.revid.ai/uploads/1747076315114-image.png']}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for 5305a675-0946-4765-8c07-2536c1dbc806.mp4: Error connecting to localhost:3310
+______________ test_available_blocks[AIScreenshotToVideoAdBlock] _______________
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:78: in __aenter__
+    self.reader, self.writer = await asyncio.open_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:1140: in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+E   OSError: Multiple exceptions: [Errno 111] Connect call failed ('::1', 3310, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 3310)
+
+The above exception was the direct cause of the following exception:
+backend/util/virus_scanner.py:268: in scan_content_safe
+    result = await get_virus_scanner().scan_file(content, filename=filename)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:134: in scan_file
+    if not await self._client.ping():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:203: in ping
+    return await self._answered(super().ping())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/util/virus_scanner.py:207: in _answered
+    return await asyncio.wait_for(call, self.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:203: in ping
+    async with _AsyncClamdNetworkSocket(self.host, self.port) as socket:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/aioclamd/__init__.py:82: in __aenter__
+    raise ClamdConnectionError(
+E   aioclamd.ClamdConnectionError: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/_base.py:879: in execute
+    async for output_name, output_data in self._execute(
+backend/blocks/_base.py:1080: in _execute
+    async for output_name, output_data in self.run(
+backend/blocks/ai_shortform_video_block.py:654: in run
+    stored_url = await store_media_file(
+backend/util/file.py:358: in store_media_file
+    await scan_content_safe(content, filename=filename)
+backend/util/virus_scanner.py:282: in scan_content_safe
+    raise VirusScanError(f"Virus scanning failed: {str(e)}") from e
+E   backend.api.features.store.exceptions.VirusScanError: Virus scanning failed: Error connecting to localhost:3310
+
+The above exception was the direct cause of the following exception:
+backend/blocks/test/test_block.py:50: in test_available_blocks
+    await execute_block_test(block_instance)
+backend/util/test.py:206: in execute_block_test
+    async for output_name, output_data in block.execute(
+backend/blocks/_base.py:887: in execute
+    raise (
+E   backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:38:38,008 [34mINFO[0m  [Test-AIScreenshotToVideoAdBlock] Executing 1 tests...
+2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking create_webhook...
+2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking create_video...
+2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking check_video_status...
+2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] mocking wait_for_video...
+2026-11-16 10:38:38,008 [34mINFO[0m      [Test-AIScreenshotToVideoAdBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Amazing numbers!', 'screenshot_url': 'https://cdn.revid.ai/uploads/1747080376028-image.png'}
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 10:38:38,015 [33mWARNING[0m  [33mVirus scanning failed for f374590c-529e-49ad-b1ba-e09036c67c10.mp4: Error connecting to localhost:3310[0m
+------------------------------ Captured log call -------------------------------
+INFO     backend.util.test:test.py:124 [Test-AIScreenshotToVideoAdBlock] Executing 1 tests...
+INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking create_webhook...
+INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking create_video...
+INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking check_video_status...
+INFO     backend.util.test:test.py:128     [Test-AIScreenshotToVideoAdBlock] mocking wait_for_video...
+INFO     backend.util.test:test.py:204     [Test-AIScreenshotToVideoAdBlock] in: {'credentials': {'provider': 'revid', 'id': '01234567-89ab-cdef-0123-456789abcdef', 'type': 'api_key', 'title': 'api_key'}, 'script': 'Amazing numbers!', 'screenshot_url': 'https://cdn.revid.ai/uploads/1747080376028-image.png'}
+WARNING  backend.util.virus_scanner:virus_scanner.py:281 Virus scanning failed for f374590c-529e-49ad-b1ba-e09036c67c10.mp4: Error connecting to localhost:3310
+=============================== warnings summary ===============================
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SearchInterface(BaseModel):
+
+backend/api/rest_api.py:49
+  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+
+backend/blocks/test/test_block.py: 24 warnings
+  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/data/redis_client.py:187: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.0.
+    await c.close()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/mandatory.xml -
+=========================== short test summary info ============================
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageCustomizerBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageGeneratorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIVideoGeneratorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIImageEditorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[CreateTalkingAvatarVideoBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[FileReadBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[GetTelegramFileBlock] - backend.util.exceptions.BlockExecutionError: Failed to download file: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[BannerbearTextOverlayBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AgentFileInputBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIShortformVideoCreatorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIAdMakerVideoCreatorBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+FAILED backend/blocks/test/test_block.py::test_available_blocks[AIScreenshotToVideoAdBlock] - backend.util.exceptions.BlockExecutionError: Virus scanning failed: Error connecting to localhost:3310
+12 failed, 4163 passed, 84 skipped, 26 warnings in 226.59s (0:03:46)

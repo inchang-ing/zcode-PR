@@ -1,0 +1,28 @@
+
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_and_returns_result PASSED [  4%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[False] PASSED [  9%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_reused_input_keeps_concurrent_handles_isolated[True] PASSED [ 13%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_yields_chunks_with_flat_input PASSED [ 18%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_accepts_dict_valued_flat_input PASSED [ 22%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_composes_with_init_streaming_callback PASSED [ 27%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_runtime_callback_overrides_init PASSED [ 31%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_warns_on_sync_runtime_callback 
+-------------------------------- live log call --------------------------------
+WARNING  haystack.dataclasses.streaming_chunk:streaming_chunk.py:262 A sync streaming callback was provided at runtime for use in an async context. It will run synchronously on the event loop and may block it.
+PASSED                                                                   [ 36%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_detects_streaming_callback_declared_via_set_input_type PASSED [ 40%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_streams_all_components_by_default PASSED [ 45%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_filters_to_selected_components PASSED [ 50%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_unknown_component_in_filter PASSED [ 54%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_raises_for_non_streaming_component_in_filter PASSED [ 59%]
+test/core/pipeline/test_async_pipeline_stream.py::test_stream_propagates_pipeline_exception_during_iteration PASSED [ 63%]
+test/core/pipeline/test_async_pipeline_stream.py::test_failing_callback_does_not_drop_chunk PASSED [ 68%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_reraises_original_failure PASSED [ 72%]
+test/core/pipeline/test_async_pipeline_stream.py::test_result_raises_when_pipeline_not_finished PASSED [ 77%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_cancels_pipeline_and_result_reports_cancelled PASSED [ 81%]
+test/core/pipeline/test_async_pipeline_stream.py::test_consumer_cancellation_cancels_pipeline PASSED [ 86%]
+test/core/pipeline/test_async_pipeline_stream.py::test_cancel_on_abandon_false_lets_pipeline_finish PASSED [ 90%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_propagates_caller_cancellation PASSED [ 95%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_respects_caller_deadline PASSED [100%]
+
+============================= 22 passed in 0.91s ==============================

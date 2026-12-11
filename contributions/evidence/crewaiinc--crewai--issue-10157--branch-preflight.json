@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-02T17:49:28.133200+00:00",
+  "head": "9701466f433b9ed7dc36955cb4b56131e531ff4b",
+  "branch": "codex/fix-10157-flow-reset-errors",
+  "base": "ae7e4dc6f9607f254cc75d6aa2900e6121be4755",
+  "current_upstream": "ae7e4dc6f9607f254cc75d6aa2900e6121be4755",
+  "relevant_upstream_changes": [],
+  "fork_branch_existed": false,
+  "push_performed": false,
+  "expected_files": [
+    "lib/crewai/src/crewai/utilities/reset_memories.py",
+    "lib/crewai/tests/cli/test_cli.py"
+  ]
+}

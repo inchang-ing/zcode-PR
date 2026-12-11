@@ -1,0 +1,7 @@
+Command: ../bu_venv/Scripts/python.exe -m pytest test_unstructured/partition/test_docx.py -q
+Commit: 6296cab96766fea1f5e8fdde923d2b04b538fc1d (after fix, current HEAD)
+Working dir: work/unstructured ; env UNSTRUCTURED_DISABLE_NOTICE=1
+Repo venv: work/bu_venv (Python 3.12.4)
+--- raw output ---
+..                                                                       [100%]
+2 passed, 221 deselected in 3.76s

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-02T14:41:48.121805+00:00",
+  "url": "https://github.com/Arize-ai/openinference/pull/3981",
+  "state": "closed",
+  "merged": false,
+  "head": "d7bf71166faf6d49049b3cd27d48007a75559cf8",
+  "closed_at": "2026-12-02T14:41:38Z",
+  "branch": "fix-3803",
+  "branch_preserved": true,
+  "patch_and_evidence_preserved": true,
+  "issue_still_open": true,
+  "issue_assignees_unchanged": [
+    "satyadevai"
+  ],
+  "reason_category": "scope",
+  "reason": "User explicitly approved withdrawal of current incorrect semantic-mapping proposal; not a duplicate and not a claim of upstream fix.",
+  "authorization": "User: 同意关闭 #3981，保留分支和证据",
+  "channel": "existing gh; connector403notretried",
+  "public_comment_added": false
+}

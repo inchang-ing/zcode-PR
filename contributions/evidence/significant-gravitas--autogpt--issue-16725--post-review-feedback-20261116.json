@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-16 12:33:41 UTC",
+  "head": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "review_count": 1,
+  "inline_count": 2,
+  "discussion_count": 3,
+  "recent_automated_review": {
+    "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#issuecomment-6776531999",
+    "author": "coderabbitai[bot]",
+    "updated_at": "2026-11-16T12:30:18Z",
+    "excerpt": "No actionable comments were generated in the recent review.",
+    "source_commit_mentioned": true
+  },
+  "inline_comments": [
+    {
+      "id": 4529356752,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356752",
+      "updated_at": "2026-11-16T12:25:13Z",
+      "commit_id": "623b2cac752f85ff4e79e7b202a9e969d5291da7"
+    },
+    {
+      "id": 4529356778,
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16726#discussion_r4529356778",
+      "updated_at": "2026-11-16T12:25:11Z",
+      "commit_id": "623b2cac752f85ff4e79e7b202a9e969d5291da7"
+    }
+  ],
+  "note": "Existing inline requests are addressed in tested source; no new request was found. Automated review is not human approval. Codecov comment has partial uploads while backend shards still run; no final percentage is inferred."
+}

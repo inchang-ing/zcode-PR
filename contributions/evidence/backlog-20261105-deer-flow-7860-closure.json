@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/bytedance/deer-flow/pull/7860",
+  "state": "closed",
+  "head": "5bc25ca3811c215becff0734eb2142d977a68ae3",
+  "merged": false,
+  "closed_at": "2026-11-05T04:44:47Z",
+  "branch": "fix/skill-read-pairing-per-turn",
+  "repo": "inchang-ing/deer-flow",
+  "authorization": "User explicitly agreed to close DeerFlow #7860; preserve branch, patch and test records."
+}

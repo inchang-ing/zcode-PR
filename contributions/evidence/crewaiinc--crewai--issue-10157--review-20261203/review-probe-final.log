@@ -1,0 +1,32 @@
+{"variant": "skip_first_reset", "flag": "--memory", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": "assert \"second store unavailable\" in result.stderr", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "second_error_before_first_reset", "flag": "--memory", "contract_accepted": false, "calls": ["FailingFlow"], "failed_assertion": "assert result.exit_code == 1", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "rollback_first", "flag": "--memory", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": "assert [memory._storage.count() for memory in memories] == [0, 1, 1]", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "continue_after_error", "flag": "--memory", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow", "LastFlow"], "failed_assertion": "assert \"[Flow (LastFlow)]\" not in result.stdout", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "second_error_before_first_reset", "flag": "--all", "contract_accepted": false, "calls": ["FailingFlow"], "failed_assertion": "assert result.exit_code == 1", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "skip_first_reset", "flag": "--all", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": "assert \"second store unavailable\" in result.stderr", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "swallow_error", "flag": "--memory", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow", "LastFlow"], "failed_assertion": "assert result.exit_code == 1", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "rollback_first", "flag": "--all", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": "assert [memory._storage.count() for memory in memories] == [0, 1, 1]", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "baseline", "flag": "--memory", "contract_accepted": true, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": null, "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "swallow_error", "flag": "--all", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow", "LastFlow"], "failed_assertion": "assert result.exit_code == 1", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "continue_after_error", "flag": "--all", "contract_accepted": false, "calls": ["FirstFlow", "FailingFlow", "LastFlow"], "failed_assertion": "assert \"[Flow (LastFlow)]\" not in result.stdout", "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.{"variant": "baseline", "flag": "--all", "contract_accepted": true, "calls": ["FirstFlow", "FailingFlow"], "failed_assertion": null, "test_sha256": "e3ceb499fd2ac1f5d95caf8d2d950791f916d21023f1332b4829de1b272f4a54", "scope": "isolated extracted-test probe, not full project verification"}
+.
+============================== warnings summary ===============================
+: 76 warnings
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\.venv\Lib\site-packages\pydantic\main.py:250: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+
+: 38 warnings
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:193: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "created_at": datetime.utcnow().isoformat(),
+
+: 38 warnings
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:194: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "last_accessed": datetime.utcnow().isoformat(),
+
+: 38 warnings
+  E:\zcode-PR\work\mail-pr-20261203-b\crewai10157\checkout\lib\crewai\src\crewai\memory\storage\lancedb_storage.py:220: DeprecatedWarning: create_scalar_index is deprecated as of 0.25.0. Use create_index() with config=BTree()/Bitmap()/LabelList() instead.
+    self._table.create_scalar_index("scope", index_type="BTREE", replace=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 190 warnings in 11.14s

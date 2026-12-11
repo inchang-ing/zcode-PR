@@ -1,0 +1,165 @@
+ran_at=2026-12-02T13:32:02.1163352Z
+commit=f47925d3e5e60a1d9403eafdcde047fb856c7b6e
+production_blob=b78cd72a438613f0c129e29b6e77354b26d5b560
+test_blob=0f2f3c8a955008b93e4da1d5c70e8f04340d46af
+command=hatch run python -m pytest -q --basetemp=E:\zcode-PR\work\backlog-20261202-b\haystack13703/pytest-red --junitxml=E:\zcode-PR\work\backlog-20261202-b\haystack13703/red.xml --cov=haystack/core/pipeline --cov-branch --cov-report= test/core/pipeline/test_async_pipeline_stream.py -k aclose_respects_caller_deadline or aclose_retrieves_late_cleanup_failure
+
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_respects_caller_deadline FAILED [ 33%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[caller-cancelled] FAILED [ 66%]
+test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[cleanup-timeout] FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_aclose_respects_caller_deadline _____________________
+
+    @pytest.mark.asyncio
+    async def test_aclose_respects_caller_deadline():
+        """An expired `asyncio.timeout()` must still raise in a caller awaiting `aclose()`."""
+        pipeline = Pipeline()
+        instance = SlowCleanupStreamer()
+        pipeline.add_component("worker", instance)
+    
+        handle = pipeline.stream(data={})
+        await asyncio.wait_for(instance.started.wait(), timeout=2)
+    
+        loop = asyncio.get_running_loop()
+        deadline = loop.create_future()
+    
+        async def request():
+            async with asyncio.timeout(None) as scope:
+                deadline.set_result(scope)
+                await handle.aclose()
+                return "returned normally"
+    
+        caller = asyncio.create_task(request())
+        scope = await asyncio.wait_for(deadline, timeout=2)
+        await asyncio.wait_for(instance.cleanup_started.wait(), timeout=2)
+        scope.reschedule(loop.time() - 1)
+        await asyncio.sleep(0)
+    
+        try:
+            with pytest.raises(TimeoutError):
+                await caller
+    
+            _, pending = await asyncio.wait({handle._task}, timeout=2)
+>           assert not pending, "the pipeline task must be cancelled again at the cleanup deadline"
+E           AssertionError: the pipeline task must be cancelled again at the cleanup deadline
+E           assert not {<Task cancelling name='Task-2' coro=<Pipeline.stream.<locals>.runner() running at E:\zcode-PR\work\backlog-20261202-b\haystack13703\checkout\haystack\core\pipeline\pipeline.py:1350> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]>>}
+
+test\core\pipeline\test_async_pipeline_stream.py:510: AssertionError
+________ test_aclose_retrieves_late_cleanup_failure[caller-cancelled] _________
+
+cancel_caller = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021A7FCC8D10>
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("cancel_caller", [True, False], ids=["caller-cancelled", "cleanup-timeout"])
+    async def test_aclose_retrieves_late_cleanup_failure(cancel_caller, monkeypatch):
+        if not cancel_caller:
+            monkeypatch.setattr(PipelineStreamHandle, "_CLEANUP_TIMEOUT_SECONDS", 0)
+        loop = asyncio.get_running_loop()
+        reported = []
+        previous_handler = loop.get_exception_handler()
+        release = asyncio.Event()
+        started = asyncio.Event()
+        cleanup_started = asyncio.Event()
+    
+        async def failing_cleanup():
+            started.set()
+            try:
+                await asyncio.Future()
+            finally:
+                cleanup_started.set()
+                try:
+                    await release.wait()
+                finally:
+                    raise RuntimeError("close failed")
+    
+        async def close_stream():
+            task = asyncio.create_task(failing_cleanup())
+            await started.wait()
+            handle = PipelineStreamHandle(queue=asyncio.Queue(), task=task)
+            caller = asyncio.create_task(handle.aclose())
+            try:
+                await cleanup_started.wait()
+                if cancel_caller:
+                    caller.cancel()
+                    with pytest.raises(asyncio.CancelledError):
+                        await caller
+                else:
+                    await caller
+            finally:
+                release.set()
+                # Let the task fail without reading its exception from this test.
+                await asyncio.wait({task})
+    
+        loop.set_exception_handler(lambda _loop, context: reported.append(context["message"]))
+        try:
+            await close_stream()
+            gc.collect()
+            await asyncio.sleep(0)
+>           assert "Task exception was never retrieved" not in reported
+E           AssertionError: assert 'Task exception was never retrieved' not in ['Task exception was never retrieved']
+
+test\core\pipeline\test_async_pipeline_stream.py:563: AssertionError
+_________ test_aclose_retrieves_late_cleanup_failure[cleanup-timeout] _________
+
+cancel_caller = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021A7FD62750>
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("cancel_caller", [True, False], ids=["caller-cancelled", "cleanup-timeout"])
+    async def test_aclose_retrieves_late_cleanup_failure(cancel_caller, monkeypatch):
+        if not cancel_caller:
+            monkeypatch.setattr(PipelineStreamHandle, "_CLEANUP_TIMEOUT_SECONDS", 0)
+        loop = asyncio.get_running_loop()
+        reported = []
+        previous_handler = loop.get_exception_handler()
+        release = asyncio.Event()
+        started = asyncio.Event()
+        cleanup_started = asyncio.Event()
+    
+        async def failing_cleanup():
+            started.set()
+            try:
+                await asyncio.Future()
+            finally:
+                cleanup_started.set()
+                try:
+                    await release.wait()
+                finally:
+                    raise RuntimeError("close failed")
+    
+        async def close_stream():
+            task = asyncio.create_task(failing_cleanup())
+            await started.wait()
+            handle = PipelineStreamHandle(queue=asyncio.Queue(), task=task)
+            caller = asyncio.create_task(handle.aclose())
+            try:
+                await cleanup_started.wait()
+                if cancel_caller:
+                    caller.cancel()
+                    with pytest.raises(asyncio.CancelledError):
+                        await caller
+                else:
+                    await caller
+            finally:
+                release.set()
+                # Let the task fail without reading its exception from this test.
+                await asyncio.wait({task})
+    
+        loop.set_exception_handler(lambda _loop, context: reported.append(context["message"]))
+        try:
+            await close_stream()
+            gc.collect()
+            await asyncio.sleep(0)
+>           assert "Task exception was never retrieved" not in reported
+E           AssertionError: assert 'Task exception was never retrieved' not in ['Task exception was never retrieved']
+
+test\core\pipeline\test_async_pipeline_stream.py:563: AssertionError
+- generated xml file: E:\zcode-PR\work\backlog-20261202-b\haystack13703\red.xml -
+=========================== short test summary info ===========================
+FAILED test/core/pipeline/test_async_pipeline_stream.py::test_aclose_respects_caller_deadline
+FAILED test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[caller-cancelled]
+FAILED test/core/pipeline/test_async_pipeline_stream.py::test_aclose_retrieves_late_cleanup_failure[cleanup-timeout]
+====================== 3 failed, 21 deselected in 3.09s =======================
+exit_code=1

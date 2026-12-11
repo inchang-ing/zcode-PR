@@ -1,0 +1,13 @@
+{
+  "content": "{\"id\":5863489,\"name\":\"require-signature-mergegate\",\"target\":\"branch\",\"source_type\":\"Organization\",\"source\":\"DataDog\",\"enforcement\":\"active\",\"conditions\":{\"ref_name\":{\"exclude\":[],\"include\":[\"~DEFAULT_BRANCH\"]}},\"rules\":[{\"type\":\"required_status_checks\",\"parameters\":{\"strict_required_status_checks_policy\":false,\"do_not_enforce_on_create\":false,\"required_status_checks\":[{\"context\":\"devflow/mergegate\"}]}}],\"node_id\":\"RRS_lACkVXNlcs4ABZKuzgBZeEE\",\"created_at\":\"2025-06-04T19:37:11.443+08:00\",\"updated_at\":\"2026-08-05T00:47:16.418+08:00\",\"current_user_can_bypass\":\"never\",\"_links\":{\"self\":{\"href\":\"https://api.github.com/repos/DataDog/dd-trace-py/rulesets/5863489\"},\"html\":{\"href\":\"https://github.com/DataDog/dd-trace-py/rules/5863489\"}}}",
+  "title": "5863489",
+  "modified_date": null,
+  "url": "https://api.github.com/repos/DataDog/dd-trace-py/rulesets/5863489",
+  "display_url": "https://api.github.com/repos/DataDog/dd-trace-py/rulesets/5863489",
+  "display_title": "5863489",
+  "structuredContent": {
+    "title": "5863489",
+    "content": "{\"id\":5863489,\"name\":\"require-signature-mergegate\",\"target\":\"branch\",\"source_type\":\"Organization\",\"source\":\"DataDog\",\"enforcement\":\"active\",\"conditions\":{\"ref_name\":{\"exclude\":[],\"include\":[\"~DEFAULT_BRANCH\"]}},\"rules\":[{\"type\":\"required_status_checks\",\"parameters\":{\"strict_required_status_checks_policy\":false,\"do_not_enforce_on_create\":false,\"required_status_checks\":[{\"context\":\"devflow/mergegate\"}]}}],\"node_id\":\"RRS_lACkVXNlcs4ABZKuzgBZeEE\",\"created_at\":\"2025-06-04T19:37:11.443+08:00\",\"updated_at\":\"2026-08-05T00:47:16.418+08:00\",\"current_user_can_bypass\":\"never\",\"_links\":{\"self\":{\"href\":\"https://api.github.com/repos/DataDog/dd-trace-py/rulesets/5863489\"},\"html\":{\"href\":\"https://github.com/DataDog/dd-trace-py/rules/5863489\"}}}",
+    "display_url": "https://api.github.com/repos/DataDog/dd-trace-py/rulesets/5863489"
+  }
+}

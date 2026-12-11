@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "RUF059",
+    "end_location": {
+      "column": 34,
+      "row": 441
+    },
+    "filename": "E:\\zcode-PR\\work\\backlog-20261116\\autogpt-16726\\autogpt_platform\\backend\\backend\\copilot\\tools\\helpers_test.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "_mock_credit",
+          "end_location": {
+            "column": 34,
+            "row": 441
+          },
+          "location": {
+            "column": 23,
+            "row": 441
+          }
+        }
+      ],
+      "message": "Prefix it with an underscore or any other dummy variable pattern"
+    },
+    "location": {
+      "column": 23,
+      "row": 441
+    },
+    "message": "Unpacked variable `mock_credit` is never used",
+    "name": "unused-unpacked-variable",
+    "noqa_row": 441,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-unpacked-variable"
+  }
+]

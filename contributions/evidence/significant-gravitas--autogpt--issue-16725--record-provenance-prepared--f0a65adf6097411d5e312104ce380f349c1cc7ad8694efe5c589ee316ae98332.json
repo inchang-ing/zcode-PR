@@ -1,0 +1,61 @@
+{
+  "record_prepared_at": "2026-11-16T11:31:13+00:00",
+  "policy_main_sha": "0e4985a0eaf1f0bb23efbf5f1cee589a9cc519b5",
+  "source_baseline_sha": "dbfe17569532353448e9577b2f62d1150ac79ee8",
+  "source_final_sha": "623b2cac752f85ff4e79e7b202a9e969d5291da7",
+  "original_remote_pr_head": "ba7417993c987db84301a8c8898d81cfd7057f25",
+  "baseline_workflow_harness_sha": "3930a9f652c1f0ede356d29fe5c8f8ced5d17fca",
+  "baseline_junit_suite_started_at": "2026-11-16T10:39:29.145784+00:00",
+  "baseline_job_url": "https://github.com/inchang-ing/AutoGPT/actions/runs/43849875872/job/133239365074",
+  "baseline_timestamp_source": {
+    "kind": "local",
+    "ref": "contributions/evidence/significant-gravitas--autogpt--issue-16725--linux-baseline-artifact-regressions.xml--f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad.xml",
+    "sha256": "f17a8210242186a1f718feb95553130898e09a9e9de5a7a34c38bde44b618aad"
+  },
+  "lockfile_blob": "623ecdff71719948eda2ccb7bca047dfd0970bad",
+  "regression_node_selectors": [
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone",
+    "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context",
+    "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace",
+    "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone"
+  ],
+  "baseline_case_ids": [
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[None-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-False-+0900]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[UTC-True-+0000]",
+    "backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900]",
+    "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[America/New_York]",
+    "backend/api/features/blocks/routes_test.py::test_execute_graph_block_forwards_execution_context[not-set]",
+    "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+    "backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Asia/Kolkata-True-+0530]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[Invalid/Timezone-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[None-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-False-+0900]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[UTC-True-+0000]",
+    "backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900]",
+    "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[Europe/Paris]",
+    "backend/executor/run_start_reads_test.py::test_a_new_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set]"
+  ],
+  "six_production_paths_in_complete_pr": [
+    "autogpt_platform/backend/backend/api/features/blocks/routes.py",
+    "autogpt_platform/backend/backend/blocks/time_blocks.py",
+    "autogpt_platform/backend/backend/executor/utils.py",
+    "autogpt_platform/backend/backend/api/external/v1/routes.py",
+    "autogpt_platform/backend/backend/api/features/graph_executions/review/service.py",
+    "autogpt_platform/backend/backend/copilot/tools/helpers.py"
+  ],
+  "test_only_baseline_to_final_diff": "autogpt_platform/backend/backend/api/external/v1/routes.py   |  7 ++++++-\n .../backend/api/features/graph_executions/review/service.py  |  5 +----\n autogpt_platform/backend/backend/copilot/tools/helpers.py    | 12 ++++++++----\n 3 files changed, 15 insertions(+), 9 deletions(-)",
+  "current_commit_metadata": "commit 623b2cac752f85ff4e79e7b202a9e969d5291da7\nAuthor:     inchang-ing <197932532+inchang-ing@users.noreply.github.com>\nAuthorDate: Mon Nov 16 19:16:23 2026 +0800\nCommit:     inchang-ing <197932532+inchang-ing@users.noreply.github.com>\nCommitDate: Mon Nov 16 19:16:23 2026 +0800\n\n    fix: preserve unset profile timezone through remaining execution paths\n    \n    Retain existing UTC normalization for invalid or missing external and Copilot profiles; pass the unset sentinel to time blocks in external, resumed, and Copilot execution.\n    \n    Co-authored-by: GPT-6 (Codex) <agent@example.invalid>",
+  "new_commits_metadata": "64925b2e0e1c59790152540f499c3b35d795a2dd\n2026-11-16T18:17:45+08:00\ntest: cover timezone context in direct and resumed execution\n\nCo-authored-by: GPT-6 (Codex) <agent@example.invalid>\n\ndbfe17569532353448e9577b2f62d1150ac79ee8\n2026-11-16T18:30:56+08:00\ntest: cover Copilot time block timezone fallback\n\nCo-authored-by: GPT-6 (Codex) <agent@example.invalid>\n\n623b2cac752f85ff4e79e7b202a9e969d5291da7\n2026-11-16T19:16:23+08:00\nfix: preserve unset profile timezone through remaining execution paths\n\nRetain existing UTC normalization for invalid or missing external and Copilot profiles; pass the unset sentinel to time blocks in external, resumed, and Copilot execution.\n\nCo-authored-by: GPT-6 (Codex) <agent@example.invalid>",
+  "runtime_scope": "Real pytest backend fixtures and production imports on Linux. Cost, user/workspace database and graph scheduling boundaries are mocked by project tests; no Windows POSIX emulation, AST extraction, or production module stub.",
+  "not_claimed": [
+    "human-maintainer approval",
+    "final GREEN or branch coverage before final artifacts arrive",
+    "live deployment",
+    "complete backend suite or hosted upstream CI green",
+    "exhaustive collision absence"
+  ]
+}

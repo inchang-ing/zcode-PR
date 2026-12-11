@@ -1,0 +1,13 @@
+{
+  "content": "[]",
+  "title": "comments",
+  "modified_date": null,
+  "url": "https://api.github.com/repos/DataDog/dd-trace-py/pulls/20873/comments?per_page=100",
+  "display_url": "https://api.github.com/repos/DataDog/dd-trace-py/pulls/20873/comments?per_page=100",
+  "display_title": "comments",
+  "structuredContent": {
+    "title": "comments",
+    "content": "[]",
+    "display_url": "https://api.github.com/repos/DataDog/dd-trace-py/pulls/20873/comments?per_page=100"
+  }
+}

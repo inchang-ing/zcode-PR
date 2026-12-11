@@ -1,0 +1,14 @@
+{
+  "status": "awaiting_user_approval",
+  "operation": "Use existing gh login only to save the prepared PR body",
+  "repository": "sphinx-doc/sphinx",
+  "pr": 14857,
+  "head": "e1cb005921b70ebaf1ea0ab99d5ed81b9b52bb50",
+  "body": "E:/zcode-PR/work/pr-progress-20261203-w/sphinx14857/body.md",
+  "body_sha256": "a35c5b744dcd882567205a359b4a1923c26a4f52c9430e6cbe322f8e8faba6d4",
+  "connector_403_recorded": true,
+  "connector_write_retries": 0,
+  "gh_write_authorized": false,
+  "body_published": false,
+  "code_changed": false
+}

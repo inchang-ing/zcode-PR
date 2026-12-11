@@ -1,0 +1,18 @@
+{
+  "started": "2026-12-03T02:49:17.659502+00:00",
+  "finished": "2026-12-03T02:49:20.602287+00:00",
+  "commit": "3bcc8346f54698f4dad58383306c46079e30eeb9",
+  "command": [
+    "C:/Program Files/GitHub CLI/gh.exe",
+    "repo",
+    "fork",
+    "anthropics/anthropic-sdk-python",
+    "--clone=false"
+  ],
+  "cwd": "E:\\zcode-PR\\work\\mail-pr-20261203-u\\anthropic2114\\checkout",
+  "exit_code": 0,
+  "environment": "Windows; CPython 3.12.4; repository uv.lock; real editable SDK; repository scripts",
+  "test_api_base_url": "unused local URL: all affected HTTP requests intercepted by respx/MockTransport",
+  "stdout_tail": "https://github.com/inchang-ing/anthropic-sdk-python\n",
+  "stderr_tail": ""
+}

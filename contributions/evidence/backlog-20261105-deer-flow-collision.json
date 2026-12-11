@@ -1,0 +1,137 @@
+{
+  "checked_at": "2026-11-05T04:44:33Z",
+  "repository": "bytedance/deer-flow",
+  "ours": {
+    "url": "https://github.com/bytedance/deer-flow/pull/7860",
+    "number": 7860,
+    "author": "inchang-ing",
+    "created_at": "2026-11-03T08:13:24Z",
+    "head": "5bc25ca3811c215becff0734eb2142d977a68ae3",
+    "base": "9e2cf685b00fb8944a796e089bd4cee910e1f299",
+    "head_repository": "inchang-ing/deer-flow",
+    "head_branch": "fix/skill-read-pairing-per-turn",
+    "state_at_read": "open",
+    "final_state": "closed",
+    "closed_at": "2026-11-05T04:44:47Z",
+    "merged": false,
+    "closure_source": "Parent agent reported successful GitHub close after explicit user approval; no GitHub mutation was performed by this child agent."
+  },
+  "earlier": {
+    "url": "https://github.com/bytedance/deer-flow/pull/7765",
+    "number": 7765,
+    "author": "umeGe",
+    "created_at": "2026-10-31T16:01:39Z",
+    "head": "0c86acf3b32ffb3049eb7bd2fe404377a75acbdf",
+    "state": "open",
+    "merged": false,
+    "title": "fix(agents): pair skill reads by occurrence when a provider reuses a call ID"
+  },
+  "overlapping_files": [
+    "backend/packages/harness/deerflow/agents/middlewares/skill_context.py",
+    "backend/tests/test_skill_context.py"
+  ],
+  "same_user_failure": "A reused tool_call_id overwrites the earlier skill path, so a valid skill read disappears from Active skills and raises a false mismatched-skill-read warning.",
+  "overlap": {
+    "same_function": "extract_skills",
+    "earlier_algorithm": "Records every assistant tool call in message order by id, including None for non-skill calls; each ToolMessage consumes one occurrence before error filtering.",
+    "our_algorithm": "Resets a deque per id on each AIMessage, but enqueues only valid skill reads and skips error messages before dequeue. Both replace the conversation-wide last-write-wins id map to preserve earlier skill reads.",
+    "differences": "Not byte-identical. The earlier PR builds occurrence queues across history, while our PR explicitly resets per assistant turn. This difference does not remove the overlap in the reported user failure and the same production/test files.",
+    "earlier_source_snippet": "def extract_skills(\n    messages: list[AnyMessage],\n    *,\n    skills_root: str,\n    read_tool_names: Collection[str],\n) -> list[SkillEntry]:\n    \"\"\"Enumerate skill-file reads (AI read_file call + paired ToolMessage result).\"\"\"\n    normalized_root = posixpath.normpath(skills_root.rstrip(\"/\") or \"/\")\n    read_names = frozenset(read_tool_names)\n\n    # Read results pair with reads in message order, one occurrence per call.\n    # Providers may reuse one ``tool_call_id`` across runs and thread history\n    # keeps both turns side by side, so a bare id -> path map would let a later\n    # read claim an earlier result and drop that skill from the reminder.\n    pending_reads_by_id: dict[str, list[str | None]] = {}\n    for message in messages:\n        if not isinstance(message, AIMessage):\n            continue\n        for tool_call in message.tool_calls or []:\n            tool_call_id = _tool_call_id(tool_call)\n            if tool_call_id is None:\n                continue\n            read_path: str | None = None\n            if _tool_call_name(tool_call) in read_names:\n                raw_path = _tool_call_path(tool_call)\n                normalized_path = _normalize_under_root(raw_path, normalized_root) if raw_path else None\n                if normalized_path and _is_skill_file(normalized_path):\n                    read_path = normalized_path\n            pending_reads_by_id.setdefault(tool_call_id, []).append(read_path)\n\n    entries: list[SkillEntry] = []\n    for index, message in enumerate(messages):\n        if not isinstance(message, ToolMessage):\n            continue\n        tool_call_id = str(message.tool_call_id) if message.tool_call_id else \"\"\n        pending_reads = pending_reads_by_id.get(tool_call_id)\n        expected_path = pending_reads.pop(0) if pending_reads else None\n        if expected_path is None:\n            continue\n        if getattr(message, \"status\", \"success\") == \"error\":\n            continue\n        if (message.additional_kwargs or {}).get(SKILL_CONTEXT_DENIED_KEY):\n            # The skill:activate decision denied this read's skill — the\n            # middleware stamped the denial instead of entry metadata on\n            # purpose, so this is not the \"missing metadata\" bug shape.\n            continue\n        metadata = read_skill_entry_metadata(message.additional_kwargs)\n        if metadata is None:\n            content = message.content if isinstance(message.content, str) else \"\"\n            if not _is_tool_error_text(content):\n                ",
+    "our_source_snippet": "def extract_skills(\n    messages: list[AnyMessage],\n    *,\n    skills_root: str,\n    read_tool_names: Collection[str],\n) -> list[SkillEntry]:\n    \"\"\"Enumerate skill-file reads (AI read_file call + paired ToolMessage result).\"\"\"\n    normalized_root = posixpath.normpath(skills_root.rstrip(\"/\") or \"/\")\n    read_names = frozenset(read_tool_names)\n\n    # A tool-call id is unique per response, not per conversation, so each\n    # ToolMessage answers a call from the most recent preceding AIMessage only\n    # (the rule `pair_tool_call_results` applies). Building one map over the\n    # whole conversation let a later turn that reused an id claim an earlier\n    # turn's read: the earlier result was matched against the wrong path and\n    # dropped from the ledger.\n    open_reads: dict[str, deque[str]] = defaultdict(deque)\n    entries: list[SkillEntry] = []\n    for index, message in enumerate(messages):\n        if isinstance(message, AIMessage):\n            open_reads = defaultdict(deque)\n            for tool_call in message.tool_calls or []:\n                if _tool_call_name(tool_call) not in read_names:\n                    continue\n                tool_call_id = _tool_call_id(tool_call)\n                raw_path = _tool_call_path(tool_call)\n                path = _normalize_under_root(raw_path, normalized_root) if raw_path else None\n                if tool_call_id and path and _is_skill_file(path):\n                    open_reads[tool_call_id].append(path)\n            continue\n        if not isinstance(message, ToolMessage):\n            continue\n        if getattr(message, \"status\", \"success\") == \"error\":\n            continue\n        tool_call_id = str(message.tool_call_id) if message.tool_call_id else \"\"\n        queue = open_reads.get(tool_call_id)\n        expected_path = queue.popleft() if queue else None\n        if expected_path is None:\n            continue\n        if (message.additional_kwargs or {}).get(SKILL_CONTEXT_DENIED_KEY):\n            # The skill:activate decision denied this read's skill — the\n            # middleware stamped the denial instead of entry metadata on\n            # purpose, so this is not the \"missing metadata\" bug shape.\n            continue\n        metadata = read_skill_entry_metadata(message.additional_kwargs)\n        if metadata is None:\n            content = message.content if isinstance(message.content, str) else \"\"\n            if not _is_tool_error_text(content):\n                logger.warning(\"missing skill read metadata: tool_call_i",
+    "earlier_tests": [
+      "    def test_keeps_each_read_when_a_provider_reuses_one_tool_call_id(self):\n        first_path = \"/mnt/skills/public/a/SKILL.md\"\n        second_path = \"/mnt/skills/public/b/SKILL.md\"\n        msgs = [\n            _ai_read(\"call_0\", first_path),\n            ToolMessage(content=\"A\", tool_call_id=\"call_0\", id=\"tm1\", additional_kwargs=_skill_metadata(first_path, \"A\")),\n            _ai_read(\"call_0\", second_path),\n            ToolMessage(content=\"B\", tool_call_id=\"call_0\", id=\"tm2\", additional_kwargs=_skill_metadata(second_path, \"B\")),\n        ]\n\n        out = extract_skills(msgs, skills_root=_ROOT, read_tool_names=_READ)\n\n        assert [entry[\"path\"] for entry in out] == [first_path, second_path]\n        assert [entry[\"description\"] for entry in out] == [\"A\", \"B\"]\n",
+      "    def test_reused_id_with_a_non_skill_read_keeps_later_skill_read(self):\n        first_path = \"/mnt/skills/public/a/SKILL.md\"\n        second_path = \"/mnt/skills/public/b/SKILL.md\"\n        msgs = [\n            _ai_read(\"call_0\", first_path),\n            ToolMessage(content=\"A\", tool_call_id=\"call_0\", id=\"tm1\", additional_kwargs=_skill_metadata(first_path, \"A\")),\n            _ai_read(\"call_0\", \"/workspace/notes.md\"),\n            ToolMessage(content=\"notes\", tool_call_id=\"call_0\", id=\"tm2\"),\n            _ai_read(\"call_0\", second_path),\n            ToolMessage(content=\"B\", tool_call_id=\"call_0\", id=\"tm3\", additional_kwargs=_skill_metadata(second_path, \"B\")),\n        ]\n\n        out = extract_skills(msgs, skills_root=_ROOT, read_tool_names=_READ)\n\n        assert [entry[\"path\"] for entry in out] == [first_path, second_path]\n\n\nclass TestRenderSkillContext:"
+    ],
+    "our_test": "    def test_extract_skills_pairs_a_reused_tool_call_id_with_the_call_of_its_own_turn(self, caplog):\n        msgs = [\n            _ai_read(\"call_0\", \"/mnt/skills/public/a/SKILL.md\"),\n            ToolMessage(\n                content=\"A\",\n                tool_call_id=\"call_0\",\n                additional_kwargs=_skill_metadata(\"/mnt/skills/public/a/SKILL.md\"),\n            ),\n            _ai_read(\"call_0\", \"/mnt/skills/custom/b/SKILL.md\"),\n            ToolMessage(\n                content=\"B\",\n                tool_call_id=\"call_0\",\n                additional_kwargs=_skill_metadata(\"/mnt/skills/custom/b/SKILL.md\"),\n            ),\n        ]\n\n        with caplog.at_level(\"WARNING\", logger=\"deerflow.agents.middlewares.skill_context\"):\n            entries = extract_skills(msgs, skills_root=_ROOT, read_tool_names=_READ)\n\n        assert [entry[\"path\"] for entry in entries] == [\n            \"/mnt/skills/public/a/SKILL.md\",\n            \"/mnt/skills/custom/b/SKILL.md\",\n        ]\n        assert \"mismatched skill read metadata\" not in caplog.text\n"
+  },
+  "policy": {
+    "path": "E:/zcode-PR/RULES.md",
+    "rule": "撞车策略调整：一旦发现有人在做同一处，立即换目标，不在评论区试探争抢。",
+    "repository_policy_reason": "",
+    "action": "Stop follow-up coding, retain evidence and branch; request explicit user approval for closure through parent. Approval and closure have now occurred."
+  },
+  "five_checks": {
+    "issue_number_query": "repo:bytedance/deer-flow is:pr 7858",
+    "title_query": "repo:bytedance/deer-flow is:pr \"skill read\"",
+    "issue_timeline": "https://api.github.com/repos/bytedance/deer-flow/issues/7858/timeline?per_page=100",
+    "same_file_query": "repo:bytedance/deer-flow is:pr is:open \"skill_context\"",
+    "signature_query": "repo:bytedance/deer-flow is:pr \"mismatched skill read metadata\"",
+    "issue_comments": "No comments or assignees on #7858 at read time; no author soft claim was found there. Earlier #7765 was independently found by title/signature/same-file review.",
+    "result": "BLOCKED by earlier open PR #7765; no patch was written."
+  },
+  "feedback": [
+    {
+      "url": "https://github.com/bytedance/deer-flow/pull/7860#discussion_r4452301611",
+      "created_at": "2026-11-03T08:19:39Z",
+      "body": "This queue only records valid skill-file reads, so it does not preserve the occurrence positions that the new per-response pairing promises. If one AIMessage contains duplicate `id` values for a non-read (or an outside-root/other non-skill read) followed by a skill read, the first ToolMessage consumes the skill path and the actual skill result has no path left, causing a false mismatch/drop. Record a `None` placeholder for every non-empty call id in the turn and enqueue the path only for valid skill reads."
+    },
+    {
+      "url": "https://github.com/bytedance/deer-flow/pull/7860#discussion_r4452301660",
+      "created_at": "2026-11-03T08:19:39Z",
+      "body": "The dequeue happens after the `status == \"error\"` guard, so an errored first occurrence does not consume its duplicate-id slot. With two same-turn calls using the supported per-id queue, a failed first read followed by a successful second read leaves the second result paired with the first path, producing a false mismatch and dropping the successful read. Consume one queued occurrence before filtering the result, as `pair_tool_call_results` does, and add a regression case for this sequence."
+    }
+  ],
+  "preserved": {
+    "clone": "E:/zcode-PR/workspaces/deer-flow",
+    "local_ref": "refs/heads/codex/archive-deer-flow-7860-20261105",
+    "commit": "5bc25ca3811c215becff0734eb2142d977a68ae3",
+    "verified_source_blob": "6902df9d83865302b260f75202f7f31f1e139ca4",
+    "remote_patch_file": "deer-flow-7860-remote-patches.json",
+    "new_patch_written": false,
+    "branches_deleted": false
+  },
+  "current_head_ci": [
+    {
+      "id": 41967896477,
+      "name": "Lint Check",
+      "status": "completed",
+      "conclusion": "action_required",
+      "run_number": 17995,
+      "jobs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896477/jobs",
+      "logs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896477/logs",
+      "workflow_id": 250498789
+    },
+    {
+      "id": 41967896432,
+      "name": "Backend Blocking IO",
+      "status": "completed",
+      "conclusion": "action_required",
+      "run_number": 12378,
+      "jobs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896432/jobs",
+      "logs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896432/logs",
+      "workflow_id": 283206034
+    },
+    {
+      "id": 41967896494,
+      "name": "Replay E2E (front-back contract)",
+      "status": "completed",
+      "conclusion": "action_required",
+      "run_number": 11721,
+      "jobs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896494/jobs",
+      "logs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896494/logs",
+      "workflow_id": 288355285
+    },
+    {
+      "id": 41967896608,
+      "name": "Frontend Unit Tests",
+      "status": "completed",
+      "conclusion": "action_required",
+      "run_number": 16506,
+      "jobs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896608/jobs",
+      "logs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896608/logs",
+      "workflow_id": 259627571
+    },
+    {
+      "id": 41967896427,
+      "name": "Unit Tests",
+      "status": "completed",
+      "conclusion": "action_required",
+      "run_number": 19632,
+      "jobs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896427/jobs",
+      "logs_url": "https://api.github.com/repos/bytedance/deer-flow/actions/runs/41967896427/logs",
+      "workflow_id": 237416140
+    }
+  ],
+  "current_head_unit_test_jobs": [],
+  "note": "All five current-head workflows are action_required and Unit Tests has no jobs. Old backend-unit-tests failures are not used to characterize this new head."
+}

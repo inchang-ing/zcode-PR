@@ -1,0 +1,245 @@
+F.......F..F.....                                                        [100%]
+=================================== FAILURES ===================================
+_ test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ced4531db80>
+test_user_id = '3e53486c-cf57-477e-ba2a-cb02dc828e1a'
+profile_timezone = 'not-set', use_user_timezone = True
+expected_offset = '+0900'
+
+    @pytest.mark.parametrize(
+        ("profile_timezone", "use_user_timezone", "expected_offset"),
+        [
+            (USER_TIMEZONE_NOT_SET, True, "+0900"),
+            ("UTC", True, "+0000"),
+            ("Invalid/Timezone", True, "+0000"),
+            (None, True, "+0000"),
+            ("UTC", False, "+0900"),
+        ],
+    )
+    def test_execute_time_block_uses_the_profile_or_configured_timezone(
+        monkeypatch: pytest.MonkeyPatch,
+        test_user_id: str,
+        profile_timezone: str | None,
+        use_user_timezone: bool,
+        expected_offset: str,
+    ) -> None:
+        """Unset profiles reach the real block without losing its timezone fallback."""
+        block = GetCurrentTimeBlock()
+        monkeypatch.setattr("backend.blocks.get_block", lambda _: block)
+        monkeypatch.setattr(
+            "backend.executor.utils.block_usage_cost", lambda *_a, **_k: (0, {})
+        )
+        user = MagicMock(id=test_user_id, timezone=profile_timezone)
+        monkeypatch.setattr(
+            "backend.api.external.v1.routes.user_db.get_user_by_id",
+            AsyncMock(return_value=user),
+        )
+    
+        response = client.post(
+            f"/blocks/{block.id}/execute",
+            json={
+                "trigger": "timezone regression",
+                "format_type": {
+                    "discriminator": "strftime",
+                    "format": "%z",
+                    "timezone": "Asia/Tokyo",
+                    "use_user_timezone": use_user_timezone,
+                },
+            },
+        )
+    
+        assert response.status_code == 200, response.text
+>       assert response.json() == {"time": [expected_offset]}
+E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E         
+E         Differing items:
+E         {'time': ['+0000']} != {'time': ['+0900']}
+E         
+E         Full diff:
+E           {
+E               'time': [
+E         -         '+0900',
+E         ?            ^
+E         +         '+0000',
+E         ?            ^
+E               ],
+E           }
+
+backend/api/external/v1/routes_test.py:236: AssertionError
+_ test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] _
+
+profile_timezone = 'not-set'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("profile_timezone", ["Europe/Paris", USER_TIMEZONE_NOT_SET])
+    async def test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace(
+        profile_timezone: str,
+    ) -> None:
+        meeting = Rendezvous(2)
+        answered: list[str] = []
+        answered_before_the_workspace: list[str] = []
+    
+        async def read_user(*_args: object, **_kwargs: object) -> SimpleNamespace:
+            await meeting.arrive()
+            answered.append("user")
+            return SimpleNamespace(timezone=profile_timezone)
+    
+        async def read_settings(*_args: object, **_kwargs: object) -> SimpleNamespace:
+            await meeting.arrive()
+            answered.append("settings")
+            return SimpleNamespace(
+                human_in_the_loop_safe_mode=False, sensitive_action_safe_mode=True
+            )
+    
+        async def get_or_create_workspace(*_args: object) -> SimpleNamespace:
+            answered_before_the_workspace.extend(answered)
+            return SimpleNamespace(id="workspace-1")
+    
+        add_execution = AsyncMock()
+        with (
+            patch.object(review_service, "get_user_by_id", read_user),
+            patch.object(review_service, "get_graph_settings", read_settings),
+            patch.object(
+                review_service, "get_or_create_workspace", get_or_create_workspace
+            ),
+            patch.object(review_service, "add_graph_execution", add_execution),
+        ):
+            await review_service._resume(
+                USER_ID, "x1", "g1", 3, organization_id="org-1", team_id="team-1"
+            )
+    
+        assert sorted(answered_before_the_workspace) == ["settings", "user"]
+        context = add_execution.await_args.kwargs["execution_context"]
+>       assert context.user_timezone == profile_timezone
+E       AssertionError: assert 'UTC' == 'not-set'
+E         
+E         - not-set
+E         + UTC
+
+backend/api/features/graph_executions/review/resume_reads_test.py:56: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-11-16 10:39:34,873 [34mINFO[0m  Resumed execution x1
+------------------------------ Captured log call -------------------------------
+INFO     backend.api.features.graph_executions.review.service:service.py:383 Resumed execution x1
+_ test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] _
+
+profile_timezone = 'not-set', use_user_timezone = True
+expected_offset = '+0900'
+
+    @pytest.mark.asyncio(loop_scope="session")
+    @pytest.mark.parametrize(
+        ("profile_timezone", "use_user_timezone", "expected_offset"),
+        [
+            (USER_TIMEZONE_NOT_SET, True, "+0900"),
+            ("Asia/Kolkata", True, "+0530"),
+            ("UTC", True, "+0000"),
+            ("Invalid/Timezone", True, "+0000"),
+            (None, True, "+0000"),
+            ("UTC", False, "+0900"),
+        ],
+    )
+    async def test_execute_time_block_uses_profile_or_configured_timezone(
+        profile_timezone: str | None,
+        use_user_timezone: bool,
+        expected_offset: str,
+    ) -> None:
+        block = GetCurrentTimeBlock()
+        with (
+            _patch_workspace(),
+            _patch_user_db() as user_accessor,
+            patch(
+                "backend.copilot.tools.helpers.block_usage_cost",
+                return_value=(0, {}),
+            ),
+        ):
+            user_accessor.return_value.get_user_by_id.return_value.timezone = (
+                profile_timezone
+            )
+            result = await execute_block(
+                block=block,
+                block_id=block.id,
+                input_data={
+                    "trigger": "timezone regression",
+                    "format_type": {
+                        "discriminator": "strftime",
+                        "format": "%z",
+                        "timezone": "Asia/Tokyo",
+                        "use_user_timezone": use_user_timezone,
+                    },
+                },
+                user_id=_USER,
+                session_id=_SESSION,
+                node_exec_id="exec-timezone",
+                matched_credentials={},
+                dry_run=False,
+            )
+    
+        assert isinstance(result, BlockOutputResponse), result
+        assert result.success is True
+>       assert result.outputs == {"time": [expected_offset]}
+E       AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+E         
+E         Differing items:
+E         {'time': ['+0000']} != {'time': ['+0900']}
+E         
+E         Full diff:
+E           {
+E               'time': [
+E         -         '+0900',
+E         ?            ^
+E         +         '+0000',
+E         ?            ^
+E               ],
+E           }
+
+backend/copilot/tools/helpers_test.py:229: AssertionError
+=============================== warnings summary ===============================
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/graphiti_core/driver/search_interface/search_interface.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SearchInterface(BaseModel):
+
+../../../../../.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45
+  /home/runner/.cache/pypoetry/virtualenvs/autogpt-platform-backend-Ajv4iu2i-py3.12/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+backend/api/rest_api.py:49
+  /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/backend/api/rest_api.py:49: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    import backend.api.features.feedback_prompts.routes as feedback_prompt_routes
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/AutoGPT/AutoGPT/autogpt_platform/backend/linux-validation/regressions.xml -
+=========================== short test summary info ============================
+FAILED backend/api/external/v1/routes_test.py::test_execute_time_block_uses_the_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+  
+  Differing items:
+  {'time': ['+0000']} != {'time': ['+0900']}
+  
+  Full diff:
+    {
+        'time': [
+  -         '+0900',
+  ?            ^
+  +         '+0000',
+  ?            ^
+        ],
+    }
+FAILED backend/api/features/graph_executions/review/resume_reads_test.py::test_a_resumed_run_reads_its_user_and_settings_side_by_side_then_its_workspace[not-set] - AssertionError: assert 'UTC' == 'not-set'
+  
+  - not-set
+  + UTC
+FAILED backend/copilot/tools/helpers_test.py::test_execute_time_block_uses_profile_or_configured_timezone[not-set-True-+0900] - AssertionError: assert {'time': ['+0000']} == {'time': ['+0900']}
+  
+  Differing items:
+  {'time': ['+0000']} != {'time': ['+0900']}
+  
+  Full diff:
+    {
+        'time': [
+  -         '+0900',
+  ?            ^
+  +         '+0000',
+  ?            ^
+        ],
+    }
+3 failed, 14 passed, 3 warnings in 6.12s
