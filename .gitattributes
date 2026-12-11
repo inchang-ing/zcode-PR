@@ -1,2 +1,7 @@
 # Evidence hashes refer to exact bytes, including line endings.
 contributions/evidence/** -text -whitespace
+
+# TaskStore verifies the exact bytes of the legacy migration sources.
+/dispatched.json -text
+/tools/inbox_handled.json -text
+/work_queue.json -text
